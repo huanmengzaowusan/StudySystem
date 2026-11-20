@@ -1,0 +1,1497 @@
+{
+  "id": "reading",
+  "name": "英语阅读",
+  "description": "按英语等级、难度与题型分类的阅读理解题库。全部为原创模拟文章，覆盖四级、六级与考研难度，配题干定位、选项辨析与中文解析。",
+  "levels": [
+    {
+      "id": "cet4",
+      "name": "四级",
+      "description": "大学英语四级阅读难度：句子结构相对直接，话题贴近校园与日常生活。"
+    },
+    {
+      "id": "cet6",
+      "name": "六级",
+      "description": "大学英语六级阅读难度：篇幅更长，论证更抽象，干扰项更依赖同义替换。"
+    },
+    {
+      "id": "kaoyan",
+      "name": "考研",
+      "description": "考研英语阅读难度：长难句密集，观点与证据交织，强调推理和作者态度。"
+    }
+  ],
+  "types": [
+    {
+      "id": "main",
+      "name": "主旨大意",
+      "description": "概括全文或段落中心，辨别主题句与支撑细节。"
+    },
+    {
+      "id": "detail",
+      "name": "细节理解",
+      "description": "定位原文事实、原因、结果与具体措施。"
+    },
+    {
+      "id": "infer",
+      "name": "推理判断",
+      "description": "基于原文信息做合理推断，避免过度引申。"
+    },
+    {
+      "id": "vocab",
+      "name": "词义猜测",
+      "description": "利用上下文、复现与逻辑关系判断词句含义。"
+    },
+    {
+      "id": "attitude",
+      "name": "态度观点",
+      "description": "判断作者或文中人物对某一对象的态度与立场。"
+    },
+    {
+      "id": "structure",
+      "name": "篇章结构",
+      "description": "识别论证展开方式、段落功能与文章组织逻辑。"
+    }
+  ],
+  "difficulties": ["简单", "中等", "困难"],
+  "passages": [
+    {
+      "id": "cet4-library",
+      "title": "The Library Without Books",
+      "topic": "校园与教育",
+      "level": "cet4",
+      "type": "main",
+      "difficulty": "简单",
+      "source": "原创模拟",
+      "suggestedMinutes": 6,
+      "passage": [
+        "Step into the newly renovated university library and the first thing you notice is not the books. It is the people. Students are editing video in a small studio, rehearsing a presentation in a glass room, and printing a model of a bridge on a 3D printer. The shelves are still there, but they take up far less space than they did ten years ago.",
+        "Librarians say the change is not about giving up on books. It is about responding to how students actually study. 'We used to be in the business of storing information,' one librarian explains. 'Now we help people judge information, organize it, and turn it into something new.' The library runs workshops on research skills, data analysis, and even public speaking.",
+        "Not everyone is happy. Some students miss the quiet pleasure of walking between shelves and discovering a book they did not know they needed. Researchers call this accidental discovery serendipity, and studies suggest it still plays an important role in learning. A student searching only online may find exactly what she asked for, but nothing she did not know to ask.",
+        "The solution, librarians argue, is balance. Most new libraries keep a carefully chosen print collection while investing in flexible spaces where people can work together. A library is no longer just a place that holds knowledge. It is a place where knowledge is made, tested, and shared."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "main",
+          "stem": "What is the passage mainly about?",
+          "options": [
+            "Why printed books are disappearing from universities",
+            "How libraries are changing into learning spaces",
+            "How to use a 3D printer in a library",
+            "Why students prefer quiet reading rooms"
+          ],
+          "answer": 1,
+          "explain": "全文围绕图书馆从「存书的地方」转向「学习与创造的空间」展开，末段明确总结。A 只是细节，C 是例子，D 与原文相反。"
+        },
+        {
+          "id": "q2",
+          "type": "detail",
+          "stem": "According to librarians, what is their new role?",
+          "options": [
+            "Storing as many books as possible",
+            "Helping students judge and use information",
+            "Selling technology to students",
+            "Keeping the library completely silent"
+          ],
+          "answer": 1,
+          "explain": "第二段直接引用馆员的话：现在帮助人们判断信息、组织信息并转化为新东西。B 是原文的同义改写。"
+        },
+        {
+          "id": "q3",
+          "type": "infer",
+          "stem": "Why do many librarians still keep a print collection?",
+          "options": [
+            "Because online search is forbidden on campus",
+            "Because accidental discovery still has learning value",
+            "Because students refuse to use computers",
+            "Because print books are always cheaper"
+          ],
+          "answer": 1,
+          "explain": "第三段说明「偶然发现」仍有价值，第四段提出保持精选纸质馆藏以取得平衡。B 是对 serendipity 作用的合理推断。"
+        },
+        {
+          "id": "q4",
+          "type": "vocab",
+          "stem": "The word 'serendipity' in paragraph 3 is closest in meaning to ______.",
+          "options": [
+            "careful planning",
+            "happy accidental discovery",
+            "difficult research",
+            "repeated failure"
+          ],
+          "answer": 1,
+          "explain": "上下文说学生在书架间闲逛时发现一本「不知道自己需要」的书，这正是「意外而愉快的发现」。"
+        }
+      ],
+      "vocab": [
+        { "w": "renovate", "zh": "翻新；整修" },
+        { "w": "serendipity", "zh": "意外发现美好事物的运气" },
+        { "w": "flexible", "zh": "灵活的；可调整的" },
+        { "w": "test", "zh": "检验；验证" }
+      ],
+      "tips": [
+        "主旨题先看首段转折与末段总结，再排除只覆盖某一段的选项。",
+        "遇到引语要区分「馆员说的」和「作者说的」，细节题常在这里设干扰。"
+      ]
+    },
+    {
+      "id": "cet4-walking-meetings",
+      "title": "Why Walking Meetings Work",
+      "topic": "职场与健康",
+      "level": "cet4",
+      "type": "detail",
+      "difficulty": "简单",
+      "source": "原创模拟",
+      "suggestedMinutes": 5,
+      "passage": [
+        "Sitting for hours is now recognized as a health risk, and many offices have responded with standing desks. But another solution is even simpler: the walking meeting. Instead of gathering around a table, two or three colleagues take their discussion outside and walk while they talk.",
+        "Supporters point to a famous study from Stanford University. Researchers found that participants who walked produced about 60 percent more creative ideas than those who stayed seated. Walking, it seems, loosens the mind as well as the body. However, the same study found that walking did not improve tasks that require sharp, focused calculation. For those tasks, sitting quietly was better.",
+        "Walking meetings also have practical advantages. They are usually shorter, because people cannot easily look at screens or drift into unrelated topics. Fresh air and movement reduce the tiredness that builds up in long meetings. And because fewer people can walk side by side, groups tend to stay small.",
+        "There are limits, of course. Walking meetings do not work well for detailed planning, for people with mobility difficulties, or in bad weather. Experts suggest using them for informal conversations, brainstorming, and one-to-one check-ins. They are a complement to ordinary meetings, not a replacement for every conversation."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "detail",
+          "stem": "What did the Stanford study find about walking?",
+          "options": [
+            "It made people feel more tired",
+            "It increased creative idea production",
+            "It improved mathematical calculation",
+            "It replaced the need for standing desks"
+          ],
+          "answer": 1,
+          "explain": "第二段明确说走路的人产生的创意想法比坐着的人多约 60%。B 直接对应原文。"
+        },
+        {
+          "id": "q2",
+          "type": "detail",
+          "stem": "For which task was sitting quietly found to be better?",
+          "options": [
+            "Brainstorming new ideas",
+            "Informal conversation",
+            "Tasks requiring focused calculation",
+            "One-to-one check-ins"
+          ],
+          "answer": 2,
+          "explain": "第二段末尾指出，走路对需要高度专注计算的任务没有帮助，这类任务坐着更好。"
+        },
+        {
+          "id": "q3",
+          "type": "infer",
+          "stem": "Why are walking meetings often shorter than ordinary meetings?",
+          "options": [
+            "Participants are not allowed to speak for long",
+            "People cannot easily look at screens or wander off topic",
+            "Walking makes people forget what they wanted to say",
+            "There are always only two participants"
+          ],
+          "answer": 1,
+          "explain": "第三段给出原因：不能方便地看屏幕，也不容易跑题。B 是原文原因的同义归纳。"
+        },
+        {
+          "id": "q4",
+          "type": "vocab",
+          "stem": "The word 'complement' in the last paragraph is closest in meaning to ______.",
+          "options": [
+            "something that adds to or improves another thing",
+            "something that completely replaces another thing",
+            "a formal rule for holding meetings",
+            "a criticism of ordinary meetings"
+          ],
+          "answer": 0,
+          "explain": "末句说走路会议是普通会议的 complement，而不是 replacement，说明它是「补充、相得益彰」而非替代。"
+        }
+      ],
+      "vocab": [
+        { "w": "colleague", "zh": "同事" },
+        { "w": "focused", "zh": "专注的" },
+        { "w": "drift", "zh": "偏离；走神" },
+        { "w": "complement", "zh": "补充物；与……相辅相成" }
+      ],
+      "tips": [
+        "细节题按题干关键词回原文定位，注意 however 后面的转折往往才是答案。",
+        "推断题要克制：只能推出原文明确支持的内容，不能加入常识想象。"
+      ]
+    },
+    {
+      "id": "cet4-say-no",
+      "title": "Learning to Say No",
+      "topic": "时间管理",
+      "level": "cet4",
+      "type": "infer",
+      "difficulty": "中等",
+      "source": "原创模拟",
+      "suggestedMinutes": 6,
+      "passage": [
+        "At the beginning of every term, many students say yes to almost everything: five clubs, a part-time job, a volunteering project, and an extra course. Each choice seems reasonable on its own. Together, they can leave a student exhausted and unable to do any of them well.",
+        "The problem is not laziness. It is that saying yes carries a hidden cost. Every hour given to one activity is an hour not available for another. Time is also fragmented: a meeting here and a shift there leave gaps too short for deep reading or real rest. Students often notice the damage only when their grades fall or they become ill.",
+        "Learning to say no is therefore a skill, not a sign of selfishness. A useful method is to pause before answering. Instead of agreeing immediately, say, 'Let me check my schedule and get back to you.' Then ask three questions: Do I have the time? Is this my responsibility? Will this matter in a year? If the answers are no, a polite refusal is usually respected more than a tired yes.",
+        "When saying no, be brief and honest. Acknowledge the request, explain your reason in one sentence, and, if possible, suggest another person or a later date. You do not owe everyone a detailed account of your life. Clear boundaries protect not only your time but also your relationships, because people learn that your yes is reliable."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "infer",
+          "stem": "What can be inferred about students who agree to everything?",
+          "options": [
+            "They are usually lazy people",
+            "They may perform worse in all their activities",
+            "They have more free time than others",
+            "They never become tired"
+          ],
+          "answer": 1,
+          "explain": "首段末句说结果可能是精疲力尽、每件事都做不好，因此可推出 B。A 与第二段「问题不是懒惰」矛盾。"
+        },
+        {
+          "id": "q2",
+          "type": "infer",
+          "stem": "Why is an immediate yes described as risky?",
+          "options": [
+            "It makes other people dislike you",
+            "It hides the cost to your other commitments",
+            "It always leads to failing a course",
+            "It is considered rude in most cultures"
+          ],
+          "answer": 1,
+          "explain": "第二段指出每个「是」都有隐性成本，会占用其他事情的时间。立即答应让人忽略这种成本。"
+        },
+        {
+          "id": "q3",
+          "type": "infer",
+          "stem": "What is the main purpose of pausing before answering a request?",
+          "options": [
+            "To make the other person wait as a punishment",
+            "To create time for a deliberate decision",
+            "To avoid ever giving a clear answer",
+            "To force the other person to withdraw the request"
+          ],
+          "answer": 1,
+          "explain": "第三段建议先说「我查一下日程再回复」，再用三个问题评估，目的是做出经过思考的决定，而不是敷衍。"
+        },
+        {
+          "id": "q4",
+          "type": "infer",
+          "stem": "Why does a clear no protect relationships?",
+          "options": [
+            "It prevents people from ever asking for help",
+            "It makes your eventual yes more trustworthy",
+            "It shows that you do not care about others",
+            "It avoids the need for any explanation"
+          ],
+          "answer": 1,
+          "explain": "末段说清楚拒绝能让人知道你的「是」是可靠的。B 是对「people learn that your yes is reliable」的概括。"
+        }
+      ],
+      "vocab": [
+        { "w": "fragment", "zh": "使碎片化；碎片" },
+        { "w": "selfishness", "zh": "自私" },
+        { "w": "acknowledge", "zh": "承认；回应" },
+        { "w": "boundary", "zh": "界限" }
+      ],
+      "tips": [
+        "推断题的答案通常不是原文原句，而是对两三处信息的合并。",
+        "注意作者态度词：skill、not a sign of selfishness 已经暗示了立场。"
+      ]
+    },
+    {
+      "id": "cet4-repair-cafe",
+      "title": "The Return of Repair Cafés",
+      "topic": "环保与社区",
+      "level": "cet4",
+      "type": "vocab",
+      "difficulty": "中等",
+      "source": "原创模拟",
+      "suggestedMinutes": 6,
+      "passage": [
+        "The first repair café opened in Amsterdam in 2009. The idea was simple: people bring broken household items, and volunteers help them fix them. Today there are thousands of such events around the world, from small towns to large cities.",
+        "Repair cafés began as a response to what is often called a throwaway culture. Many products are designed to be cheap to replace and difficult to repair. As a result, broken toasters, lamps, and bicycles end up in landfills even when the damage is small. Repair cafés offer a practical alternative: instead of throwing something away, you learn how to give it a second life.",
+        "The service is not simply free repair. Volunteers usually guide owners through the process rather than doing all the work themselves. The aim is to build confidence. A person who has replaced a plug or mended a seam is more likely to try again next time. The events also create a social space where strangers share tools, advice, and stories.",
+        "Repair cafés cannot solve the problem alone. Manufacturers still need to make products that last, and governments can require spare parts and repair instructions. But the movement shows that small local actions can change habits. Every repaired object keeps materials in use and reminds people that things can be fixed."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "vocab",
+          "stem": "The phrase 'throwaway culture' in paragraph 2 means a culture that ______.",
+          "options": [
+            "repairs things carefully",
+            "easily discards things after use",
+            "collects old objects as a hobby",
+            "avoids buying new products"
+          ],
+          "answer": 1,
+          "explain": "后文说产品被设计得「便宜到可以替换、难到无法维修」，坏掉就进垃圾填埋场，说明这种文化是「用完即弃」。"
+        },
+        {
+          "id": "q2",
+          "type": "vocab",
+          "stem": "What does 'give it a second life' most nearly mean?",
+          "options": [
+            "sell it to another person",
+            "use it again after repairing it",
+            "bury it in a landfill",
+            "give it away as a gift"
+          ],
+          "answer": 1,
+          "explain": "与「instead of throwing something away」形成对照，指修好后继续使用。"
+        },
+        {
+          "id": "q3",
+          "type": "detail",
+          "stem": "What do volunteers usually do at repair cafés?",
+          "options": [
+            "Repair everything by themselves",
+            "Guide owners through the repair process",
+            "Sell new products at a discount",
+            "Collect broken items for factories"
+          ],
+          "answer": 1,
+          "explain": "第三段明确说志愿者通常引导物主自己动手，而不是全部代劳。"
+        },
+        {
+          "id": "q4",
+          "type": "infer",
+          "stem": "What broader effect do repair cafés have?",
+          "options": [
+            "They make people see repair as a normal option",
+            "They force manufacturers to close factories",
+            "They replace all government regulation",
+            "They make new products more expensive"
+          ],
+          "answer": 0,
+          "explain": "末段说小范围行动能改变习惯，并提醒人们东西是可以修的。A 是对这一作用的合理概括。"
+        }
+      ],
+      "vocab": [
+        { "w": "throwaway", "zh": "用完即弃的" },
+        { "w": "landfill", "zh": "垃圾填埋场" },
+        { "w": "mend", "zh": "修补" },
+        { "w": "spare part", "zh": "备件" }
+      ],
+      "tips": [
+        "词义猜测题先找上下文中的同义复现或反义对照，再代入选项验证。",
+        "细节题要警惕「全做」「全部免费」这类绝对化表述。"
+      ]
+    },
+    {
+      "id": "cet4-sleep",
+      "title": "Sleep Is Part of the Job",
+      "topic": "健康与学习",
+      "level": "cet4",
+      "type": "detail",
+      "difficulty": "中等",
+      "source": "原创模拟",
+      "suggestedMinutes": 6,
+      "passage": [
+        "Many students treat sleep as something they can borrow against. Before an exam, they stay up late, drink coffee, and promise themselves they will rest later. The body rarely accepts this deal.",
+        "Research on memory helps explain why. During sleep, the brain replays and organizes what was learned during the day. Important information is strengthened, and connections between ideas are formed. Without enough sleep, studying can feel productive while much of what was read fails to stay in memory.",
+        "Sleep also affects mood and attention. A tired student is more likely to make careless mistakes, misread questions, and lose patience with difficult material. Caffeine can delay sleepiness, but it does not replace the benefits of sleep. Screens late at night make the problem worse, because bright light signals the brain that it is still daytime.",
+        "For students, the most useful change is often a consistent wake-up time, even on weekends. A short nap of about twenty minutes can restore attention without making it hard to sleep at night. Late-night study is sometimes unavoidable, but it should be an exception, not a habit. The hours before an exam are valuable; the hours of sleep before it may be more valuable still."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "detail",
+          "stem": "According to the passage, what does the brain do during sleep?",
+          "options": [
+            "It forgets most of the day's information",
+            "It organizes and strengthens what was learned",
+            "It produces caffeine naturally",
+            "It stops all mental activity"
+          ],
+          "answer": 1,
+          "explain": "第二段说睡眠中大脑会重放、整理白天的学习内容，强化重要信息并建立联系。"
+        },
+        {
+          "id": "q2",
+          "type": "detail",
+          "stem": "What does the passage say about caffeine?",
+          "options": [
+            "It can replace the benefits of sleep",
+            "It delays sleepiness but does not replace sleep",
+            "It improves memory during sleep",
+            "It makes screens less harmful at night"
+          ],
+          "answer": 1,
+          "explain": "第三段明确：咖啡因能推迟困意，但不能替代睡眠带来的好处。"
+        },
+        {
+          "id": "q3",
+          "type": "detail",
+          "stem": "How long is the short nap recommended in the passage?",
+          "options": [
+            "About five minutes",
+            "About twenty minutes",
+            "About one hour",
+            "About three hours"
+          ],
+          "answer": 1,
+          "explain": "末段给出约二十分钟的短午睡，可恢复注意力又不影响夜间睡眠。"
+        },
+        {
+          "id": "q4",
+          "type": "infer",
+          "stem": "What does the author suggest about staying up all night before an exam?",
+          "options": [
+            "It is the best way to remember material",
+            "It is usually a poor trade-off",
+            "It should become a weekly habit",
+            "It makes caffeine unnecessary"
+          ],
+          "answer": 1,
+          "explain": "末段说熬夜应是例外而非常态，并强调考前睡眠可能比考前复习更有价值，可推出这是不划算的交换。"
+        }
+      ],
+      "vocab": [
+        { "w": "borrow against", "zh": "透支；以……为抵押" },
+        { "w": "consolidate", "zh": "巩固（记忆等）" },
+        { "w": "consistent", "zh": "稳定的；一贯的" },
+        { "w": "unavoidable", "zh": "不可避免的" }
+      ],
+      "tips": [
+        "细节题常考数字与限定词，看到 about、at least 要圈出来。",
+        "末段往往是作者建议所在，推断题优先读最后两段。"
+      ]
+    },
+    {
+      "id": "cet4-bike-city",
+      "title": "A City Built for Bikes",
+      "topic": "城市与交通",
+      "level": "cet4",
+      "type": "main",
+      "difficulty": "中等",
+      "source": "原创模拟",
+      "suggestedMinutes": 7,
+      "passage": [
+        "For decades, city planners treated the bicycle as a toy. Roads were designed for cars, and cyclists were expected to ride at the edge of traffic. Then one city decided to reverse the order. It built a network of protected bike lanes separated from cars by concrete, plants, or parked vehicles.",
+        "The results surprised even supporters. Within a few years, the number of people cycling to work more than doubled. Accidents involving cyclists fell, especially among children and older riders. Local shops reported more customers, because people on bikes stop more easily than people in cars. Air quality improved, and traffic noise dropped.",
+        "The change was not without difficulties. Some residents worried about losing parking spaces. Delivery drivers needed loading zones. In winter, snow removal had to include bike lanes. The city responded by consulting residents and adjusting designs, rather than abandoning the plan.",
+        "The lesson is not that every city should copy one model. It is that streets shape behavior. If a city builds only for cars, it gets more cars. If it gives people safe, comfortable choices, many will take them. A bicycle network is therefore less about bicycles than about who a city is designed for."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "main",
+          "stem": "What is the main idea of the passage?",
+          "options": [
+            "Cycling is dangerous in most cities",
+            "Street design shapes how people travel",
+            "Every city should ban private cars",
+            "Bike lanes are too expensive to maintain"
+          ],
+          "answer": 1,
+          "explain": "文章用一座城市改造自行车道的结果说明：街道如何设计，会改变人们的出行方式。末段点明主旨。"
+        },
+        {
+          "id": "q2",
+          "type": "detail",
+          "stem": "What happened after protected bike lanes were built?",
+          "options": [
+            "The number of cyclists more than doubled",
+            "Car sales fell to zero",
+            "Local shops lost most of their customers",
+            "Air quality became worse"
+          ],
+          "answer": 0,
+          "explain": "第二段明确说骑车上班的人数在几年内翻了一倍多。"
+        },
+        {
+          "id": "q3",
+          "type": "detail",
+          "stem": "Which difficulty is mentioned in paragraph 3?",
+          "options": [
+            "Residents feared losing parking spaces",
+            "Bicycles could not be repaired",
+            "The city ran out of concrete",
+            "Children refused to ride to school"
+          ],
+          "answer": 0,
+          "explain": "第三段列举了停车位、卸货区和冬季除雪等问题，A 是其中之一。"
+        },
+        {
+          "id": "q4",
+          "type": "infer",
+          "stem": "What does the last sentence suggest?",
+          "options": [
+            "Bicycles are more important than any other transport",
+            "A city's priorities are revealed by what it designs for",
+            "Every city must adopt the same bicycle model",
+            "Cars should be removed from all streets"
+          ],
+          "answer": 1,
+          "explain": "「less about bicycles than about who a city is designed for」说明重点不在自行车本身，而在城市优先服务谁。"
+        }
+      ],
+      "vocab": [
+        { "w": "reverse", "zh": "颠倒；反转" },
+        { "w": "loading zone", "zh": "装卸区" },
+        { "w": "abandon", "zh": "放弃" },
+        { "w": "priority", "zh": "优先事项" }
+      ],
+      "tips": [
+        "主旨题不要选文章中的单个例子，要选能覆盖全文的概括。",
+        "细节题中的绝对化选项（zero、all）通常是干扰项。"
+      ]
+    },
+    {
+      "id": "cet6-convenience",
+      "title": "The Hidden Cost of Convenience",
+      "topic": "科技与消费",
+      "level": "cet6",
+      "type": "infer",
+      "difficulty": "中等",
+      "source": "原创模拟",
+      "suggestedMinutes": 7,
+      "passage": [
+        "The modern economy runs on removing friction. One click orders dinner, one tap calls a car, one subscription delivers films without a trip to a store. Each small convenience is genuinely useful. The trouble begins when conveniences add up.",
+        "Consider subscriptions. Individually, a streaming service or a meal-kit plan seems easy to justify. Together, they can quietly consume a large share of a monthly budget. Because payment is automatic, the moment of decision disappears. Companies know this. Making a service easy to start and slightly harder to cancel is not an accident; it is a design choice.",
+        "Convenience can also weaken skills. A person who always uses a navigation app may struggle to read a map. Someone who never cooks may lose the confidence to prepare a simple meal. These are small losses, but they matter when money is tight, technology fails, or circumstances change.",
+        "None of this means we should reject convenience. It means we should choose it deliberately. Some households now schedule a monthly review of subscriptions. Others keep one task deliberately manual, such as cooking on Sundays. A little friction, placed on purpose, can protect attention, money, and competence."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "infer",
+          "stem": "Why do some companies make cancellation slightly harder?",
+          "options": [
+            "To protect users from accidental mistakes",
+            "To keep customers paying for longer",
+            "To reduce the number of new users",
+            "To comply with government rules"
+          ],
+          "answer": 1,
+          "explain": "第二段说「容易开始、稍难取消」是设计选择，结合自动扣费，可推出目的是延长付费。A 是表面理由，不是作者暗示。"
+        },
+        {
+          "id": "q2",
+          "type": "infer",
+          "stem": "What hidden effect of navigation apps is mentioned?",
+          "options": [
+            "They make people better at reading maps",
+            "They may weaken people's map-reading ability",
+            "They increase the cost of travel",
+            "They prevent people from asking for directions"
+          ],
+          "answer": 1,
+          "explain": "第三段举例：总用导航的人可能读地图会吃力，即能力可能退化。"
+        },
+        {
+          "id": "q3",
+          "type": "infer",
+          "stem": "What does 'a little friction, placed on purpose' imply?",
+          "options": [
+            "Technology should be avoided completely",
+            "Small intentional limits can be beneficial",
+            "Companies should make all services slower",
+            "People should cancel every subscription"
+          ],
+          "answer": 1,
+          "explain": "末段给出月度检查订阅、固定周日做饭等例子，说明刻意保留一点「麻烦」能保护注意力与能力。"
+        },
+        {
+          "id": "q4",
+          "type": "attitude",
+          "stem": "What is the author's attitude toward convenience?",
+          "options": [
+            "Completely opposed",
+            "Useful but should be chosen consciously",
+            "Completely enthusiastic",
+            "Indifferent and uninterested"
+          ],
+          "answer": 1,
+          "explain": "末段开头明确「不是拒绝便利，而是有意识地选择」，态度是辩证的。"
+        }
+      ],
+      "vocab": [
+        { "w": "friction", "zh": "摩擦；阻力" },
+        { "w": "justify", "zh": "证明……合理" },
+        { "w": "deliberately", "zh": "有意地；审慎地" },
+        { "w": "competence", "zh": "能力；胜任力" }
+      ],
+      "tips": [
+        "推断题要区分「作者批评的现象」和「作者主张的做法」，不要混为一谈。",
+        "态度题找评价性形容词与转折句，如 none of this means...。"
+      ]
+    },
+    {
+      "id": "cet6-algorithm-editors",
+      "title": "When Algorithms Become Editors",
+      "topic": "媒体与人工智能",
+      "level": "cet6",
+      "type": "attitude",
+      "difficulty": "中等",
+      "source": "原创模拟",
+      "suggestedMinutes": 7,
+      "passage": [
+        "For most readers, the front page of a newspaper has been replaced by a feed. What appears there is chosen not by an editor with a view of the public interest, but by a system trained to predict what will keep each person looking. In this sense, algorithms have become editors without job titles.",
+        "The shift has real benefits. A reader interested in local news can find it without buying a national paper. Small publishers can reach audiences they could never afford to advertise to. But the logic of engagement rewards what is immediate and emotional. Outrage travels faster than analysis, and a story that makes people angry may be promoted over one that informs them.",
+        "Critics worry about filter bubbles, but the problem is subtler. Most people do see a range of views; they simply see the most provocative version of each. This can make compromise seem impossible and turn politics into performance. News organizations that depend on attention have little incentive to slow down.",
+        "The answer is not to remove algorithms, which are now part of the infrastructure of public speech. It is to make their goals explicit and contestable. Platforms could be required to explain why a story was shown, offer users meaningful control, and submit to independent audits. An editor can be asked, 'Why did you run this?' A system should face the same question."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "attitude",
+          "stem": "What is the author's attitude toward recommendation algorithms?",
+          "options": [
+            "They should be removed immediately",
+            "They have benefits but need transparency and oversight",
+            "They are neutral tools with no social effects",
+            "They are superior to human editors in every way"
+          ],
+          "answer": 1,
+          "explain": "文章承认算法带来便利，但指出其奖励情绪化内容的问题，末段主张公开目标、接受审计，态度是「保留但监管」。"
+        },
+        {
+          "id": "q2",
+          "type": "infer",
+          "stem": "How does the author's description of filter bubbles differ from the common view?",
+          "options": [
+            "People see no other views at all",
+            "People see extreme versions of many views",
+            "Filter bubbles do not exist",
+            "Only young people are affected"
+          ],
+          "answer": 1,
+          "explain": "第三段说问题更微妙：多数人确实会看到多种观点，但看到的是每种观点最刺激的版本。"
+        },
+        {
+          "id": "q3",
+          "type": "infer",
+          "stem": "Why do news organizations have little incentive to slow down?",
+          "options": [
+            "Slow stories are illegal",
+            "Their business depends on attracting attention",
+            "Readers prefer long analysis to quick news",
+            "Algorithms cannot process long articles"
+          ],
+          "answer": 1,
+          "explain": "第三段末句指出依赖注意力的媒体缺乏放慢脚步的动力，即商业模式驱动。"
+        },
+        {
+          "id": "q4",
+          "type": "attitude",
+          "stem": "What kind of regulation does the author seem to support?",
+          "options": [
+            "A complete ban on algorithmic ranking",
+            "Rules requiring explanation and independent review",
+            "Government control of all news content",
+            "No regulation at all"
+          ],
+          "answer": 1,
+          "explain": "末段提出解释推荐理由、给用户控制权、接受独立审计，属于透明与问责型监管。"
+        }
+      ],
+      "vocab": [
+        { "w": "engagement", "zh": "互动；参与度" },
+        { "w": "outrage", "zh": "愤怒；义愤" },
+        { "w": "provocative", "zh": "挑动性的；煽动的" },
+        { "w": "audit", "zh": "审计；审查" }
+      ],
+      "tips": [
+        "态度题不要只看作者批评了什么，更要看末段提出了什么解决方案。",
+        "注意 but 后的转折：filter bubbles 的常见说法被作者修正了。"
+      ]
+    },
+    {
+      "id": "cet6-slow-science",
+      "title": "The Case for Slow Science",
+      "topic": "科研与制度",
+      "level": "cet6",
+      "type": "structure",
+      "difficulty": "困难",
+      "source": "原创模拟",
+      "suggestedMinutes": 8,
+      "passage": [
+        "Science is often described as a marathon, but the career system rewards sprints. Researchers are judged by the number of papers they publish, the speed with which they publish them, and the attention those papers receive. The pressure is especially intense for young scholars seeking permanent positions.",
+        "The consequences are visible. Journals retract more papers than they once did. Large studies have failed to reproduce findings that were widely cited. Some of these failures reflect honest error, but others come from rushing: testing many hypotheses and reporting only the ones that look interesting, or slicing one study into several small papers.",
+        "The slow science movement argues that the solution is not simply to ask individuals to work more carefully. It is to change the incentives around them. Funders could support long-term projects whose value is not clear for a decade. Universities could reward careful review and replication, not only novelty. Journals could publish negative results, so that unsuccessful experiments still contribute knowledge.",
+        "This argument has a weakness: slow science can sound like a luxury available only to well-funded institutions. Critics note that early-career researchers cannot afford to wait. A serious version of the movement must therefore include concrete protections, such as longer grants and stable positions, rather than nostalgia for an imagined past."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "structure",
+          "stem": "How is the passage mainly organized?",
+          "options": [
+            "A problem, its causes, a proposed solution, and a limitation",
+            "A personal story followed by a moral lesson",
+            "A comparison of two countries",
+            "A list of scientific discoveries in chronological order"
+          ],
+          "answer": 0,
+          "explain": "第一段提出问题（速度压力），第二段分析后果与原因，第三段提出 slow science 方案，第四段指出局限。"
+        },
+        {
+          "id": "q2",
+          "type": "detail",
+          "stem": "What is the core claim of the slow science movement?",
+          "options": [
+            "Individual scientists should simply try harder",
+            "The incentive system around research should change",
+            "All research should stop for a decade",
+            "Only older scientists should receive funding"
+          ],
+          "answer": 1,
+          "explain": "第三段明确说解决方案不是要求个人更小心，而是改变周围激励机制。"
+        },
+        {
+          "id": "q3",
+          "type": "infer",
+          "stem": "Why does the author mention early-career researchers?",
+          "options": [
+            "To show that the solution must include practical protections",
+            "To argue that young researchers are less careful",
+            "To prove that slow science is impossible",
+            "To suggest that only young researchers need funding"
+          ],
+          "answer": 0,
+          "explain": "末段说年轻研究者等不起，因此 slow science 必须配套更长资助与稳定职位，说明方案需要现实保障。"
+        },
+        {
+          "id": "q4",
+          "type": "attitude",
+          "stem": "What is the author's overall stance?",
+          "options": [
+            "Sympathetic to slow science but demanding concrete conditions",
+            "Completely opposed to any reform",
+            "Convinced that speed always improves quality",
+            "Uninterested in the debate"
+          ],
+          "answer": 0,
+          "explain": "作者先呈现速度问题与 slow science 主张，再指出其弱点并要求具体保障，属于有保留的支持。"
+        }
+      ],
+      "vocab": [
+        { "w": "retract", "zh": "撤回（论文、声明）" },
+        { "w": "reproduce", "zh": "复现（实验结果）" },
+        { "w": "incentive", "zh": "激励；动机" },
+        { "w": "nostalgia", "zh": "怀旧" }
+      ],
+      "tips": [
+        "结构题先给每段标功能（问题 / 原因 / 方案 / 评价），再对照选项。",
+        "作者态度常藏在最后一段的转折与限定词中，如 weakness、must therefore。"
+      ]
+    },
+    {
+      "id": "cet6-rewilding",
+      "title": "Rewilding the Suburbs",
+      "topic": "环境与社区",
+      "level": "cet6",
+      "type": "main",
+      "difficulty": "中等",
+      "source": "原创模拟",
+      "suggestedMinutes": 7,
+      "passage": [
+        "The suburban lawn is one of the most common landscapes in the world: a flat, green surface cut short and kept free of insects. A growing movement wants to replace part of it with something wilder. Homeowners are letting grass grow, planting native flowers, and removing fences so that animals can move between gardens.",
+        "Supporters say the benefits go beyond appearance. Native plants provide food for bees and butterflies. Deeper roots absorb rainwater, reducing flooding. A meadow needs less watering and fewer chemicals than a lawn. In some neighborhoods, groups have converted entire streets into connected habitat corridors.",
+        "Not everyone welcomes the change. Neighbors may worry that tall grass looks untidy or attracts ticks. Local rules sometimes require lawns to be kept short. Wildlife can also create problems, such as deer eating garden vegetables. These concerns are real, and dismissing them rarely persuades anyone.",
+        "The most successful projects combine ambition with practical design. They use low-growing native plants near sidewalks, keep clear paths, and explain the purpose with signs. The aim is not to abandon care but to redefine it. A garden that supports life may look less neat, yet it can be more alive."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "main",
+          "stem": "What is the main idea of the passage?",
+          "options": [
+            "Lawns should be banned everywhere",
+            "Suburban rewilding has benefits but needs practical design",
+            "Wild animals are dangerous in all suburbs",
+            "Native plants are more expensive than grass"
+          ],
+          "answer": 1,
+          "explain": "文章既讲生态收益，也讲邻居担忧，末段强调成功项目要把目标与实用设计结合。"
+        },
+        {
+          "id": "q2",
+          "type": "detail",
+          "stem": "Which environmental benefit of native plants is mentioned?",
+          "options": [
+            "They absorb more rainwater",
+            "They make streets wider",
+            "They eliminate all insects",
+            "They require more chemicals"
+          ],
+          "answer": 0,
+          "explain": "第二段说更深的根系能吸收雨水、减少积水，同时需水量和化学品更少。"
+        },
+        {
+          "id": "q3",
+          "type": "detail",
+          "stem": "Which concern of neighbors is mentioned?",
+          "options": [
+            "Tall grass may look untidy or attract ticks",
+            "Native flowers cost too much",
+            "Wildlife will damage roads",
+            "Signs will block sunlight"
+          ],
+          "answer": 0,
+          "explain": "第三段列出「高草不整洁」「可能招蜱虫」「鹿吃菜」等担忧。"
+        },
+        {
+          "id": "q4",
+          "type": "infer",
+          "stem": "What does the author imply about dismissing neighbors' concerns?",
+          "options": [
+            "It is the fastest way to gain support",
+            "It rarely persuades anyone",
+            "It is required by local rules",
+            "It solves the tick problem"
+          ],
+          "answer": 1,
+          "explain": "第三段末句 direct 说 dismissing them rarely persuades anyone，即忽视担忧难以说服人。"
+        }
+      ],
+      "vocab": [
+        { "w": "rewild", "zh": "再野化；恢复自然生态" },
+        { "w": "native", "zh": "本土的；原生的" },
+        { "w": "corridor", "zh": "走廊；生态廊道" },
+        { "w": "dismiss", "zh": "不予理会；驳回" }
+      ],
+      "tips": [
+        "主旨题要兼顾文章的两面：好处与争议，不能只选其中一半。",
+        "细节题按段落顺序定位，本题三段分别对应收益与担忧。"
+      ]
+    },
+    {
+      "id": "cet6-attention-coin",
+      "title": "The Attention Economy's New Coin",
+      "topic": "数字经济",
+      "level": "cet6",
+      "type": "vocab",
+      "difficulty": "困难",
+      "source": "原创模拟",
+      "suggestedMinutes": 8,
+      "passage": [
+        "In the digital economy, attention is often described as a currency. The comparison is useful but incomplete. Money can be saved, while attention must be spent moment by moment. Once an hour is gone, it cannot be recovered or transferred to someone else.",
+        "Platforms compete for this scarce resource with sophisticated tools. Notifications interrupt, feeds refresh unpredictably, and short videos remove natural stopping points. The result is a race to the bottom in which the most stimulating content wins, regardless of whether it informs or entertains. Designers call the goal engagement, a neutral word for a contest over human time.",
+        "Some responses focus on individual discipline: turn off notifications, set timers, delete apps. These can help, but they place the entire burden on users. A more durable approach changes the conditions of choice. Regulations that limit autoplay or require clear time reports make it easier for people to act on their intentions.",
+        "Attention is not merely private. A society in which citizens cannot concentrate is less able to deliberate, create, and care for one another. Treating attention as a shared resource, rather than a private weakness, changes what counts as a solution."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "vocab",
+          "stem": "In paragraph 1, 'currency' is used to mean ______.",
+          "options": [
+            "something valuable that is spent",
+            "official money printed by a government",
+            "a form of language",
+            "a measure of intelligence"
+          ],
+          "answer": 0,
+          "explain": "作者用货币作比喻，强调注意力像钱一样有价值、会被消耗，但后文又指出它不能储存。"
+        },
+        {
+          "id": "q2",
+          "type": "vocab",
+          "stem": "The phrase 'a race to the bottom' most nearly means ______.",
+          "options": [
+            "a competition in which standards keep getting worse",
+            "a race to finish work as quickly as possible",
+            "a decline in the price of technology",
+            "a contest held at the bottom of a building"
+          ],
+          "answer": 0,
+          "explain": "上下文说「最刺激的内容获胜，不管是否有信息量」，说明平台竞相降低标准以争夺注意力。"
+        },
+        {
+          "id": "q3",
+          "type": "vocab",
+          "stem": "What does 'the conditions of choice' refer to?",
+          "options": [
+            "The environment in which people make decisions",
+            "The price of subscription services",
+            "The number of apps on a phone",
+            "The legal age for using social media"
+          ],
+          "answer": 0,
+          "explain": "第三段把它与「个人自律」对比，指改变人们做选择时所处的环境，如限制自动播放、提供用时报告。"
+        },
+        {
+          "id": "q4",
+          "type": "infer",
+          "stem": "What does the author think of individual discipline as a solution?",
+          "options": [
+            "It is useless and should be abandoned",
+            "It helps but is insufficient on its own",
+            "It is the only lasting solution",
+            "It is more important than regulation"
+          ],
+          "answer": 1,
+          "explain": "第三段承认自律「can help」，但指出它把全部负担压给用户，还需要改变选择环境，即有用但不充分。"
+        }
+      ],
+      "vocab": [
+        { "w": "scarce", "zh": "稀缺的" },
+        { "w": "unpredictably", "zh": "不可预测地" },
+        { "w": "durable", "zh": "持久的；可持续的" },
+        { "w": "deliberate", "zh": "深思熟虑；商议" }
+      ],
+      "tips": [
+        "词义猜测题用「代入法」：把选项放回原句，看逻辑是否通顺。",
+        "注意中性词的立场：engagement 看似中性，作者却指出它掩盖了时间争夺。"
+      ]
+    },
+    {
+      "id": "cet6-museums",
+      "title": "Why Museums Are Changing Their Stories",
+      "topic": "文化与历史",
+      "level": "cet6",
+      "type": "detail",
+      "difficulty": "中等",
+      "source": "原创模拟",
+      "suggestedMinutes": 7,
+      "passage": [
+        "Museums once presented their collections as finished stories. An object was placed in a case, labeled with a date and a place, and presented as part of a national or artistic narrative. In recent decades, many museums have begun to question that authority.",
+        "One change is co-curation. Museums are working with communities to decide how objects should be described and displayed. A mask collected during colonial rule may now be shown with the voices of the community it came from, including disagreement about whether it should be returned. Labels have become longer, and less certain.",
+        "Digital technology has widened access. High-resolution images allow people to study objects without traveling. Online exhibitions can include interviews, maps, and multiple languages. But digital access is not equal: it depends on devices, bandwidth, and skills that not every visitor has.",
+        "Museums also face practical limits. Consultation takes time and money. Some donors expect a traditional display. Staff may disagree about how much uncertainty a label can hold. Yet the shift reflects a broader idea: a museum is not a warehouse of facts but a place where a society examines its own story."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "detail",
+          "stem": "What does 'co-curation' mean in the passage?",
+          "options": [
+            "Museums working with communities on descriptions and displays",
+            "Museums selling objects to private collectors",
+            "Visitors designing their own museum buildings",
+            "Governments deciding what museums may display"
+          ],
+          "answer": 0,
+          "explain": "第二段直接解释：博物馆与社区合作决定物品如何被描述和展示。"
+        },
+        {
+          "id": "q2",
+          "type": "detail",
+          "stem": "What limitation of digital access is mentioned?",
+          "options": [
+            "Digital images are always low quality",
+            "Not everyone has the devices, bandwidth, or skills",
+            "Online exhibitions cannot include maps",
+            "Museums refuse to publish images online"
+          ],
+          "answer": 1,
+          "explain": "第三段末句明确说数字访问并不平等，依赖设备、带宽与技能。"
+        },
+        {
+          "id": "q3",
+          "type": "detail",
+          "stem": "Which practical limit do museums face?",
+          "options": [
+            "Consultation takes time and money",
+            "Objects cannot be labeled",
+            "Visitors are no longer interested in history",
+            "Digital images are illegal to share"
+          ],
+          "answer": 0,
+          "explain": "第四段列举咨询耗时耗钱、捐赠者期待传统展示、员工对不确定性的分歧等。"
+        },
+        {
+          "id": "q4",
+          "type": "infer",
+          "stem": "What does the phrase 'less certain' labels suggest?",
+          "options": [
+            "Museums are less sure where objects are stored",
+            "Museums now acknowledge multiple perspectives and uncertainty",
+            "Labels are written in simpler language",
+            "Museums have stopped writing labels"
+          ],
+          "answer": 1,
+          "explain": "前文说会加入来源社区的声音与归还争议，因此标签不再给出单一确定结论，而是承认多种视角。"
+        }
+      ],
+      "vocab": [
+        { "w": "co-curation", "zh": "共同策展" },
+        { "w": "colonial", "zh": "殖民时期的" },
+        { "w": "bandwidth", "zh": "带宽" },
+        { "w": "uncertainty", "zh": "不确定性" }
+      ],
+      "tips": [
+        "细节题注意引号中的术语，原文通常紧跟解释。",
+        "推断题要结合前后句：less certain 的原因在前一句的「多种声音」里。"
+      ]
+    },
+    {
+      "id": "kaoyan-productivity",
+      "title": "The Paradox of Productivity Apps",
+      "topic": "工作与科技",
+      "level": "kaoyan",
+      "type": "infer",
+      "difficulty": "困难",
+      "source": "原创模拟",
+      "suggestedMinutes": 9,
+      "passage": [
+        "Productivity applications promise a simple bargain: if you record every task, measure every hour, and review every week, you will gain control of your time. The promise is attractive because it turns an anxious feeling into a manageable system.",
+        "Yet the system can become the work. Users spend hours designing tags, colors, and dashboards. They experience the satisfaction of checking boxes without asking whether the boxes matter. Management theorists call this productivity theater: activity that signals seriousness while producing little of value.",
+        "There is a deeper problem. Tools are not neutral. A task manager built around short items encourages people to break work into short items. A calendar that treats every hour as equally available makes no room for thought that takes longer than an hour. The tool quietly becomes the manager.",
+        "None of this condemns the tools. A clear list can reduce anxiety, and a calendar can protect time for what matters. But the question should come first: what kind of work deserves my attention? A system that answers that question before asking which app to use is more likely to help. Efficiency is not the same as purpose."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "infer",
+          "stem": "What does 'productivity theater' imply about some users?",
+          "options": [
+            "They feel productive without producing much of value",
+            "They perform on stage for audiences",
+            "They refuse to use any digital tools",
+            "They finish work faster than others"
+          ],
+          "answer": 0,
+          "explain": "第二段把它解释为「显示认真、却产出很少价值」的活动，即获得 productivity 的感觉而非实质成果。"
+        },
+        {
+          "id": "q2",
+          "type": "infer",
+          "stem": "How do tools shape behavior according to paragraph 3?",
+          "options": [
+            "Their structure encourages certain ways of working",
+            "They have no influence on how people think",
+            "They only affect people who dislike technology",
+            "They make all tasks equally important"
+          ],
+          "answer": 0,
+          "explain": "第三段用任务管理器和日历的例子说明，工具的结构会引导人把工作切成小块、把时间当作均质资源。"
+        },
+        {
+          "id": "q3",
+          "type": "infer",
+          "stem": "What does the author suggest should come before choosing an app?",
+          "options": [
+            "Buying a faster computer",
+            "Clarifying what work deserves attention",
+            "Comparing prices of different apps",
+            "Learning to use every feature"
+          ],
+          "answer": 1,
+          "explain": "末段说应先问「什么样的工作值得我的注意力」，再决定用哪个应用。"
+        },
+        {
+          "id": "q4",
+          "type": "main",
+          "stem": "Which statement best captures the author's view?",
+          "options": [
+            "Productivity tools are harmful and should be avoided",
+            "Tools can help, but purpose matters more than efficiency",
+            "Checking boxes is the best way to measure progress",
+            "Time management is impossible without software"
+          ],
+          "answer": 1,
+          "explain": "作者既不否定工具，也强调「efficiency is not the same as purpose」，即目的优先于效率。"
+        }
+      ],
+      "vocab": [
+        { "w": "bargain", "zh": "交易；协议" },
+        { "w": "dashboard", "zh": "仪表盘；数据面板" },
+        { "w": "neutral", "zh": "中立的" },
+        { "w": "condemn", "zh": "谴责；否定" }
+      ],
+      "tips": [
+        "考研阅读常把作者观点放在让步句之后：None of this condemns... But...。",
+        "推断题不要选语气过强的选项，如 harmful、impossible。"
+      ]
+    },
+    {
+      "id": "kaoyan-data-governance",
+      "title": "Governing the Invisible Hand of Data",
+      "topic": "公共政策与数据",
+      "level": "kaoyan",
+      "type": "attitude",
+      "difficulty": "困难",
+      "source": "原创模拟",
+      "suggestedMinutes": 9,
+      "passage": [
+        "Data is often called the oil of the digital economy, but the metaphor misleads. Oil is consumed; data can be reused indefinitely. A better comparison may be infrastructure: roads, water, and electricity that many activities depend on. If data is infrastructure, the question of who controls it becomes a public question.",
+        "Today, much of that infrastructure is privately owned. A small number of firms can observe behavior across search, shopping, maps, and social life. This concentration produces efficiency, but also risks: limited competition, unequal bargaining power, and surveillance that individuals cannot meaningfully consent to.",
+        "Proposals abound. Some argue for data trusts that hold information on behalf of communities. Others favor public options that provide essential services without advertising. Still others emphasize portability, so that users can move their data between providers. Each proposal addresses part of the problem, and each creates new questions of governance.",
+        "The temptation is to look for a single technical fix. But data governance is political, not merely technical. It involves deciding which uses are acceptable, who bears the risks, and how decisions can be challenged. The author's sympathy lies with reform, yet he is skeptical of solutions that promise to settle these questions once and for all."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "attitude",
+          "stem": "What is the author's attitude toward treating data as infrastructure?",
+          "options": [
+            "Supportive, because it makes control of data a public issue",
+            "Opposed, because data is exactly like oil",
+            "Neutral, because the comparison has no consequences",
+            "Confused, because infrastructure cannot be owned"
+          ],
+          "answer": 0,
+          "explain": "首段说「更好的类比是基础设施」，并指出若如此，谁控制数据就成为公共问题，作者明显认同这一视角。"
+        },
+        {
+          "id": "q2",
+          "type": "attitude",
+          "stem": "How does the author view quick technical fixes?",
+          "options": [
+            "They are the only reliable solution",
+            "They are tempting but insufficient",
+            "They should be banned by governments",
+            "They have already solved the problem"
+          ],
+          "answer": 1,
+          "explain": "末段说「诱惑是寻找单一技术方案」，但数据治理是政治问题，说明技术方案有吸引力但不够。"
+        },
+        {
+          "id": "q3",
+          "type": "detail",
+          "stem": "Which risk of data concentration is mentioned?",
+          "options": [
+            "Limited competition and unequal bargaining power",
+            "Too many small companies",
+            "A shortage of digital advertising",
+            "Consumers refusing to use maps"
+          ],
+          "answer": 0,
+          "explain": "第二段列举了竞争受限、议价能力不平等、难以真正同意的监控等风险。"
+        },
+        {
+          "id": "q4",
+          "type": "infer",
+          "stem": "Why does the author present several proposals?",
+          "options": [
+            "To show that governance involves trade-offs and is politically complex",
+            "To prove that no proposal can ever work",
+            "To advertise one specific company",
+            "To argue that data should not be regulated"
+          ],
+          "answer": 0,
+          "explain": "第三段说每个方案解决一部分问题又带来新的治理问题，第四段强调治理是政治性的，故意在展示复杂性。"
+        }
+      ],
+      "vocab": [
+        { "w": "metaphor", "zh": "比喻" },
+        { "w": "surveillance", "zh": "监控" },
+        { "w": "portability", "zh": "可携带性；可迁移性" },
+        { "w": "skeptical", "zh": "怀疑的" }
+      ],
+      "tips": [
+        "态度题关注形容词与让步结构：sympathy lies with reform, yet skeptical...。",
+        "作者列举多个方案通常不是支持某一个，而是强调问题复杂。"
+      ]
+    },
+    {
+      "id": "kaoyan-rebound",
+      "title": "The Rebound Effect",
+      "topic": "环境与经济",
+      "level": "kaoyan",
+      "type": "structure",
+      "difficulty": "困难",
+      "source": "原创模拟",
+      "suggestedMinutes": 9,
+      "passage": [
+        "When a machine becomes more efficient, common sense says it will use less energy. Often it does, per unit of output. But at the level of the whole economy, the opposite can happen. This is the rebound effect: savings from efficiency are partly or wholly offset by increased use.",
+        "A car that uses less fuel per kilometer makes driving cheaper. Drivers may respond by driving farther, or by buying a larger vehicle. A factory that uses energy more efficiently may lower prices, sell more, and consume more energy in total. The efficiency gain is real; the expected reduction is not.",
+        "The policy implication is uncomfortable. If rebound is strong, technology alone will not deliver environmental goals. Governments may need to combine efficiency standards with prices, caps, or changes in infrastructure. Efficient cars on uncongested roads can still produce more emissions than fewer cars on well-funded public transport.",
+        "None of this argues against efficiency. It argues against treating efficiency as a complete strategy. The rebound effect is a reminder that energy use is shaped by behavior, prices, and systems. Counting only the direct savings is like measuring a diet by the calories saved in one meal while ignoring what is eaten later."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "structure",
+          "stem": "How does the passage develop its argument?",
+          "options": [
+            "It presents a paradox, gives examples, draws policy implications, and concludes",
+            "It tells a chronological story about a factory",
+            "It compares two unrelated scientific theories",
+            "It lists solutions before describing any problem"
+          ],
+          "answer": 0,
+          "explain": "首段提出反直觉现象（rebound），第二段举例，第三段谈政策含义，第四段总结。"
+        },
+        {
+          "id": "q2",
+          "type": "detail",
+          "stem": "What is the rebound effect?",
+          "options": [
+            "Efficiency savings are offset by increased use",
+            "Machines always use more energy over time",
+            "Prices fall when energy becomes scarce",
+            "Public transport consumes no energy"
+          ],
+          "answer": 0,
+          "explain": "首段定义：效率带来的节省被使用量增加部分或全部抵消。"
+        },
+        {
+          "id": "q3",
+          "type": "infer",
+          "stem": "What does the diet analogy suggest?",
+          "options": [
+            "Partial accounting can be misleading",
+            "Dieting never works",
+            "Calories should be ignored completely",
+            "Efficiency is irrelevant to energy use"
+          ],
+          "answer": 0,
+          "explain": "只算一顿饭省下的热量、忽略之后吃进去的，类比只算直接节省、忽略反弹，说明局部核算会误导。"
+        },
+        {
+          "id": "q4",
+          "type": "main",
+          "stem": "What is the author's conclusion about efficiency?",
+          "options": [
+            "It is necessary but not sufficient as a strategy",
+            "It should be abandoned because it backfires",
+            "It guarantees environmental goals",
+            "It matters only for factories"
+          ],
+          "answer": 0,
+          "explain": "末段明确：不是反对效率，而是反对把效率当作完整战略。"
+        }
+      ],
+      "vocab": [
+        { "w": "offset", "zh": "抵消" },
+        { "w": "per unit of output", "zh": "每单位产出" },
+        { "w": "emission", "zh": "排放（物）" },
+        { "w": "implication", "zh": "含义；影响" }
+      ],
+      "tips": [
+        "结构题抓住段落功能词：This is...、The policy implication...、None of this...。",
+        "类比题要说明「本体」和「喻体」的对应关系，不要只复述喻体。"
+      ]
+    },
+    {
+      "id": "kaoyan-university",
+      "title": "Universities and the Public Good",
+      "topic": "高等教育",
+      "level": "kaoyan",
+      "type": "main",
+      "difficulty": "中等",
+      "source": "原创模拟",
+      "suggestedMinutes": 8,
+      "passage": [
+        "Universities are increasingly described in the language of markets. Students are customers, degrees are products, and research is valued for its commercial return. This language has brought discipline to university management, but it can obscure what universities are for.",
+        "A university is not only a supplier of trained workers. It is a place where knowledge is pursued without an immediate customer, where disagreements are examined rather than avoided, and where citizens learn to judge evidence. These activities rarely produce quick returns, which is precisely why markets undersupply them.",
+        "The market framing also affects access. When tuition is high, students may choose degrees for their earning potential rather than their interest. Talented students from poor families may avoid fields that do not promise high salaries. The result is a narrower pool of researchers and a less informed public.",
+        "None of this means money does not matter. Universities need stable funding and honest management. But the public good they provide cannot be reduced to the sum of private benefits. A society that treats higher education only as a private investment should not be surprised when it produces private advantage and public neglect."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "main",
+          "stem": "What is the main argument of the passage?",
+          "options": [
+            "Universities create public goods that market logic cannot fully capture",
+            "Universities should be run exactly like private companies",
+            "Tuition should be raised to improve quality",
+            "Students should only study subjects with high salaries"
+          ],
+          "answer": 0,
+          "explain": "文章承认市场语言有一定作用，但核心在强调大学提供无法化约为私人收益的公共价值。"
+        },
+        {
+          "id": "q2",
+          "type": "detail",
+          "stem": "Which activity do markets tend to undersupply?",
+          "options": [
+            "Long-term knowledge and citizen judgment",
+            "Selling degrees to customers",
+            "Commercializing research",
+            "Reducing university funding"
+          ],
+          "answer": 0,
+          "explain": "第二段说这些活动很少有快速回报，正因如此市场会供给不足，指长期知识与公民判断力。"
+        },
+        {
+          "id": "q3",
+          "type": "infer",
+          "stem": "What effect of high tuition is suggested?",
+          "options": [
+            "Students may choose majors by earnings rather than interest",
+            "More poor students enter research fields",
+            "Universities stop offering any degrees",
+            "Public debate becomes more informed"
+          ],
+          "answer": 0,
+          "explain": "第三段说高学费会让学生按收入潜力而非兴趣选专业，并可能让贫困家庭学生回避低薪领域。"
+        },
+        {
+          "id": "q4",
+          "type": "attitude",
+          "stem": "What is the author's view of market language in higher education?",
+          "options": [
+            "It has some use but is incomplete",
+            "It is entirely destructive",
+            "It is the only valid way to describe universities",
+            "It has no effect on access"
+          ],
+          "answer": 0,
+          "explain": "首段承认它带来管理上的纪律，但会遮蔽大学的目的，态度是有限肯定。"
+        }
+      ],
+      "vocab": [
+        { "w": "obscure", "zh": "遮蔽；使模糊" },
+        { "w": "undersupply", "zh": "供给不足" },
+        { "w": "tuition", "zh": "学费" },
+        { "w": "public good", "zh": "公共物品；公共利益" }
+      ],
+      "tips": [
+        "主旨题要找反复出现的对立概念，如 market framing 与 public good。",
+        "态度题注意 but 与 rarely 这类限定词，避免把作者读成极端立场。"
+      ]
+    },
+    {
+      "id": "kaoyan-expertise",
+      "title": "The Fragility of Expertise",
+      "topic": "社会与知识",
+      "level": "kaoyan",
+      "type": "vocab",
+      "difficulty": "困难",
+      "source": "原创模拟",
+      "suggestedMinutes": 9,
+      "passage": [
+        "The phrase do your own research has become a badge of independence. In practice, it often means assembling a conclusion from fragments found online. The result can look like expertise while lacking the checks that make expertise trustworthy.",
+        "Expertise is not merely a large store of facts. It is a social practice: claims are tested by others, errors are corrected, and uncertainty is stated. A doctor's judgment is credible not because doctors never err, but because their errors are exposed to review, regulation, and comparison with evidence.",
+        "This does not make experts infallible. History is full of confident professionals who were wrong. The appropriate response is not to abandon expertise but to demand transparency and humility. Credible experts distinguish what they know from what they infer, and they change their minds when evidence changes.",
+        "The challenge for the public is to tell confidence from competence. Confidence is easy to display; competence is demonstrated through methods, records, and openness to challenge. A society that cannot make this distinction will be vulnerable to those who perform certainty while offering little evidence."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "vocab",
+          "stem": "The phrase 'a badge of independence' suggests that do your own research is used as ______.",
+          "options": [
+            "a symbol of independent thinking",
+            "an official research qualification",
+            "a warning against using the internet",
+            "a method approved by doctors"
+          ],
+          "answer": 0,
+          "explain": "badge 在此为比喻，指「独立的标志」，后文说实际常是把网上碎片拼成结论。"
+        },
+        {
+          "id": "q2",
+          "type": "vocab",
+          "stem": "The word 'infallible' in paragraph 3 means ______.",
+          "options": [
+            "never wrong",
+            "well educated",
+            "widely popular",
+            "extremely uncertain"
+          ],
+          "answer": 0,
+          "explain": "紧接着说「历史充满自信却犯错的专家」，说明 infallible 指「从不犯错」。"
+        },
+        {
+          "id": "q3",
+          "type": "vocab",
+          "stem": "What does 'humility' mean in the context of expertise?",
+          "options": [
+            "Willingness to admit limits and errors",
+            "Refusal to listen to others",
+            "Confidence in every judgment",
+            "A lack of professional training"
+          ],
+          "answer": 0,
+          "explain": "后文说可信专家区分「知道」与「推断」，并随证据改变看法，这正是承认局限的谦逊。"
+        },
+        {
+          "id": "q4",
+          "type": "infer",
+          "stem": "How can the public distinguish confidence from competence?",
+          "options": [
+            "By looking at methods, records, and openness to challenge",
+            "By choosing the loudest speaker",
+            "By avoiding all experts",
+            "By relying only on social media"
+          ],
+          "answer": 0,
+          "explain": "末段明确 competence 通过方法、记录和接受质疑来体现，而不是靠自信的表演。"
+        }
+      ],
+      "vocab": [
+        { "w": "expertise", "zh": "专业知识；专长" },
+        { "w": "infallible", "zh": "从不犯错的" },
+        { "w": "humility", "zh": "谦逊" },
+        { "w": "competence", "zh": "胜任力；真实能力" }
+      ],
+      "tips": [
+        "词义题优先看紧随其后的解释句，如冒号、破折号后的内容。",
+        "作者立场是「不要抛弃专业，而要要求透明与谦逊」，避免选成反智。"
+      ]
+    },
+    {
+      "id": "kaoyan-night-workers",
+      "title": "What Cities Owe Their Night Workers",
+      "topic": "城市与劳动",
+      "level": "kaoyan",
+      "type": "detail",
+      "difficulty": "中等",
+      "source": "原创模拟",
+      "suggestedMinutes": 8,
+      "passage": [
+        "A city at night is not empty; it is maintained. Cleaners wash office floors, nurses change shifts, bakers start before dawn, and delivery riders move through streets that most residents never see. The night economy depends on these workers, yet urban planning has often treated nighttime as a pause.",
+        "Transport is a basic problem. When bus and train services stop, night workers must rely on expensive taxis or long walks. The cost falls disproportionately on low-income workers, many of whom are women. Poor lighting and quiet streets add safety concerns that daytime commuters rarely consider.",
+        "Some cities are experimenting. Night bus networks, subsidized late-shift transport, and better lighting have improved conditions. Others have appointed night mayors to coordinate policy across transport, licensing, and safety. Affordable housing near employment centers also matters, because a short commute can be worth more than a small wage increase.",
+        "The deeper issue is visibility. Night workers are essential but often absent from public debate, because they are asleep when decisions are made or working when services are discussed. Recognizing their contribution is not only a matter of fairness. A city that ignores the night shift is likely to be less safe, less efficient, and less just."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "type": "detail",
+          "stem": "What transport problem do night workers face?",
+          "options": [
+            "Public services stop, forcing expensive taxis or long walks",
+            "Buses are too crowded during the day",
+            "Trains run too frequently at night",
+            "Taxis are banned after midnight"
+          ],
+          "answer": 0,
+          "explain": "第二段明确说公交和地铁停运后，夜班工人只能依赖昂贵出租车或长距离步行。"
+        },
+        {
+          "id": "q2",
+          "type": "detail",
+          "stem": "Which measure have some cities tried?",
+          "options": [
+            "Night bus networks and subsidized late-shift transport",
+            "Closing all businesses at night",
+            "Banning night work entirely",
+            "Removing street lighting to save money"
+          ],
+          "answer": 0,
+          "explain": "第三段列举夜班公交、补贴、照明改善和「夜间市长」等做法。"
+        },
+        {
+          "id": "q3",
+          "type": "detail",
+          "stem": "Why does affordable housing near workplaces matter?",
+          "options": [
+            "A short commute can be worth more than a small raise",
+            "It increases property prices",
+            "It reduces the number of night workers",
+            "It makes public transport unnecessary"
+          ],
+          "answer": 0,
+          "explain": "第三段末句直接指出，短通勤的价值可能超过小幅加薪。"
+        },
+        {
+          "id": "q4",
+          "type": "infer",
+          "stem": "Why are night workers often absent from public debate?",
+          "options": [
+            "Their schedules keep them away from meetings and discussions",
+            "They are not interested in city policy",
+            "They are not allowed to vote",
+            "They all live outside the city"
+          ],
+          "answer": 0,
+          "explain": "末段说决策时他们在睡觉、讨论服务时他们在工作，即时间安排使他们难以参与公共讨论。"
+        }
+      ],
+      "vocab": [
+        { "w": "disproportionately", "zh": "不成比例地" },
+        { "w": "subsidize", "zh": "补贴" },
+        { "w": "coordinate", "zh": "协调" },
+        { "w": "visibility", "zh": "可见性；被看见的程度" }
+      ],
+      "tips": [
+        "细节题注意「措施」与「原因」分开：夜班公交是措施，短通勤是住房理由。",
+        "末段常升华主题，推断题要结合 fairness 与 safer、efficient、just 的关系。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,976 @@
+{
+  "id": "java",
+  "title": "Java 标准库速查",
+  "description": "按使用场景整理 Java 标准库：基础类、集合、Stream、文本正则、I/O、日期时间、并发与常用工具。示例均以 JDK 21+ 语法编写。",
+  "headers": [
+    {
+      "id": "lang",
+      "name": "java.lang 基础类",
+      "summary": "String、StringBuilder、Object、Math、System 与包装类，是所有 Java 程序的基础。",
+      "functions": [
+        {
+          "name": "String",
+          "prototype": "String (不可变字符序列)",
+          "category": "字符串",
+          "desc": "不可变的 UTF-16 字符序列，所有修改类方法都返回新对象。",
+          "params": "可由字面量、char[]、byte[] 或另一个 String 构造。",
+          "returns": "字符串对象。",
+          "example": [
+            "String s = \"  Java 21  \";",
+            "System.out.println(s.trim());",
+            "System.out.println(s.toUpperCase());",
+            "System.out.println(s.contains(\"Java\"));",
+            "System.out.println(s.replace(\"21\", \"17\"));"
+          ],
+          "notes": "比较内容必须用 equals；循环中拼接大量字符串应改用 StringBuilder。"
+        },
+        {
+          "name": "StringBuilder",
+          "prototype": "StringBuilder(initialCapacity) / append / insert / reverse / toString",
+          "category": "字符串",
+          "desc": "可变的字符序列，适合频繁拼接、反转和构造输出。",
+          "params": "构造器可传初始容量或初始字符串；append 接受任意类型。",
+          "returns": "append / insert / reverse 返回自身，支持链式调用。",
+          "example": [
+            "StringBuilder sb = new StringBuilder();",
+            "sb.append(\"Java\").append(' ').append(21);",
+            "sb.insert(0, \"[\").append(']');",
+            "System.out.println(sb);",
+            "System.out.println(sb.reverse());"
+          ],
+          "notes": "StringBuilder 非线程安全；多线程共享时应使用 StringBuffer 或加锁。"
+        },
+        {
+          "name": "Object",
+          "prototype": "Object (所有类的根类)",
+          "category": "基类",
+          "desc": "定义 equals、hashCode、toString、getClass 等所有对象共有的方法。",
+          "params": "无参构造。",
+          "returns": "基类实例。",
+          "example": [
+            "Object a = \"hi\";",
+            "Object b = \"hi\";",
+            "System.out.println(a.equals(b));",
+            "System.out.println(a.toString());",
+            "System.out.println(a.hashCode() == b.hashCode());"
+          ],
+          "notes": "重写 equals 时必须同时重写 hashCode，否则 HashMap / HashSet 行为会出错。"
+        },
+        {
+          "name": "Math",
+          "prototype": "Math.max / min / abs / pow / sqrt / round / floor / ceil",
+          "category": "数学",
+          "desc": "提供常用数学函数，全部为静态方法。",
+          "params": "参数为 int / long / double 等数值类型。",
+          "returns": "计算结果的数值类型。",
+          "example": [
+            "System.out.println(Math.max(3, 9));",
+            "System.out.println(Math.abs(-7));",
+            "System.out.println(Math.pow(2, 10));",
+            "System.out.println(Math.round(3.6));",
+            "System.out.println(Math.floor(3.9));"
+          ],
+          "notes": "Math.round 返回 long；需要高精度计算时应使用 BigDecimal。"
+        },
+        {
+          "name": "System",
+          "prototype": "System.out / err / in / currentTimeMillis / getProperty / arraycopy",
+          "category": "运行时",
+          "desc": "访问标准输入输出、系统属性、时间和数组拷贝。",
+          "params": "getProperty 接收属性名；arraycopy 接收源、源起点、目标、目标起点、长度。",
+          "returns": "按方法而定。",
+          "example": [
+            "System.out.println(System.getProperty(\"java.version\"));",
+            "System.out.println(System.lineSeparator().length());",
+            "int[] from = {1, 2, 3, 4};",
+            "int[] to = new int[4];",
+            "System.arraycopy(from, 1, to, 0, 2);",
+            "System.out.println(java.util.Arrays.toString(to));"
+          ],
+          "notes": "System.currentTimeMillis 只适合粗粒度计时；精确计时用 System.nanoTime。"
+        },
+        {
+          "name": "Integer",
+          "prototype": "Integer.parseInt / valueOf / toBinaryString / MAX_VALUE",
+          "category": "包装类",
+          "desc": "int 的包装类型，提供解析、进制转换和常量。",
+          "params": "parseInt(String) 或 parseInt(String, radix)。",
+          "returns": "int 或 Integer；valueOf 会使用 -128..127 的缓存。",
+          "example": [
+            "int n = Integer.parseInt(\"42\");",
+            "System.out.println(n + 1);",
+            "System.out.println(Integer.toBinaryString(10));",
+            "System.out.println(Integer.MAX_VALUE);",
+            "System.out.println(Integer.compare(3, 5));"
+          ],
+          "notes": "Integer 与 int 自动装箱；用 == 比较两个 Integer 对象可能因缓存而误判，应使用 equals。"
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "name": "集合框架",
+      "summary": "List、Set、Map、Deque 与 Iterator 的常用操作，覆盖日常数据组织。",
+      "functions": [
+        {
+          "name": "List / ArrayList",
+          "prototype": "List<E> list = new ArrayList<>()",
+          "category": "列表",
+          "desc": "有序可重复集合，ArrayList 基于动态数组，随机访问快。",
+          "params": "可选初始容量；List.of 创建不可变列表。",
+          "returns": "列表对象。",
+          "example": [
+            "import java.util.ArrayList;",
+            "import java.util.Comparator;",
+            "import java.util.List;",
+            "",
+            "List<String> list = new ArrayList<>(List.of(\"b\", \"a\", \"c\"));",
+            "list.add(\"d\");",
+            "list.sort(Comparator.naturalOrder());",
+            "System.out.println(list);",
+            "System.out.println(list.get(0));",
+            "list.remove(\"b\");",
+            "System.out.println(list);"
+          ],
+          "notes": "按索引删除用 remove(int)，按值删除用 remove(Object)；在头部频繁插入应改用 LinkedList 或 Deque。"
+        },
+        {
+          "name": "Set / HashSet",
+          "prototype": "Set<E> set = new HashSet<>()",
+          "category": "集合",
+          "desc": "不重复集合，HashSet 基于哈希表，平均 O(1) 判断包含。",
+          "params": "可由另一个集合构造；LinkedHashSet 保序，TreeSet 排序。",
+          "returns": "集合对象。",
+          "example": [
+            "import java.util.HashSet;",
+            "import java.util.List;",
+            "import java.util.Set;",
+            "",
+            "Set<Integer> set = new HashSet<>(List.of(1, 2, 2, 3));",
+            "System.out.println(set.size());",
+            "System.out.println(set.contains(2));",
+            "set.add(4);",
+            "set.remove(1);",
+            "System.out.println(set);"
+          ],
+          "notes": "遍历顺序不确定；需要稳定顺序时用 LinkedHashSet，需要排序时用 TreeSet。"
+        },
+        {
+          "name": "Map / HashMap",
+          "prototype": "Map<K,V> map = new HashMap<>()",
+          "category": "映射",
+          "desc": "键值映射，键唯一；HashMap 无序，TreeMap 按键排序。",
+          "params": "put / get / getOrDefault / merge / computeIfAbsent。",
+          "returns": "get 返回 null 或缺失时的默认值。",
+          "example": [
+            "import java.util.Map;",
+            "import java.util.TreeMap;",
+            "",
+            "Map<String, Integer> count = new TreeMap<>();",
+            "for (String w : \"a b a c\".split(\" \")) {",
+            "    count.merge(w, 1, Integer::sum);",
+            "}",
+            "System.out.println(count.getOrDefault(\"z\", 0));",
+            "System.out.println(count);",
+            "System.out.println(count.keySet());"
+          ],
+          "notes": "遍历时不要直接修改 Map 结构；需要删除用 iterator 或 removeIf。"
+        },
+        {
+          "name": "Deque / ArrayDeque",
+          "prototype": "Deque<E> deque = new ArrayDeque<>()",
+          "category": "队列",
+          "desc": "双端队列，可同时作为栈和队列使用，两端操作 O(1)。",
+          "params": "push / pop 操作头部，offerLast / pollFirst 操作队列。",
+          "returns": "poll / pop 返回元素，空时返回 null 或抛异常。",
+          "example": [
+            "import java.util.ArrayDeque;",
+            "import java.util.Deque;",
+            "",
+            "Deque<Integer> deque = new ArrayDeque<>();",
+            "deque.push(1);",
+            "deque.push(2);",
+            "deque.offerLast(3);",
+            "System.out.println(deque);",
+            "System.out.println(deque.pop());",
+            "System.out.println(deque.pollFirst());"
+          ],
+          "notes": "ArrayDeque 不允许 null 元素；优先于 Stack 和 LinkedList。"
+        },
+        {
+          "name": "Iterator",
+          "prototype": "Iterator<E> it = collection.iterator()",
+          "category": "遍历",
+          "desc": "统一的遍历接口，支持在遍历中安全删除元素。",
+          "params": "hasNext / next / remove / forEachRemaining。",
+          "returns": "next 返回下一个元素。",
+          "example": [
+            "import java.util.ArrayList;",
+            "import java.util.Iterator;",
+            "import java.util.List;",
+            "",
+            "List<Integer> nums = new ArrayList<>(List.of(1, 2, 3, 4, 5));",
+            "Iterator<Integer> it = nums.iterator();",
+            "while (it.hasNext()) {",
+            "    if (it.next() % 2 == 1) it.remove();",
+            "}",
+            "System.out.println(nums);"
+          ],
+          "notes": "增强 for 期间直接调用集合的 remove 会抛 ConcurrentModificationException。"
+        },
+        {
+          "name": "Collections",
+          "prototype": "Collections.sort / reverse / max / min / frequency / unmodifiableList",
+          "category": "工具",
+          "desc": "集合的静态工具方法：排序、反转、最值、频次和只读视图。",
+          "params": "接收集合与可选的 Comparator。",
+          "returns": "按方法而定。",
+          "example": [
+            "import java.util.ArrayList;",
+            "import java.util.Collections;",
+            "import java.util.List;",
+            "",
+            "List<Integer> nums = new ArrayList<>(List.of(3, 1, 2, 2));",
+            "Collections.sort(nums);",
+            "System.out.println(nums);",
+            "System.out.println(Collections.max(nums));",
+            "System.out.println(Collections.frequency(nums, 2));",
+            "Collections.reverse(nums);",
+            "System.out.println(nums);"
+          ],
+          "notes": "Collections.unmodifiableList 只是只读视图，原列表变化仍会反映出来；需要独立副本用 List.copyOf。"
+        }
+      ]
+    },
+    {
+      "id": "stream",
+      "name": "函数式与 Stream",
+      "summary": "Stream、IntStream、Collectors、Optional 与 Comparator，声明式处理集合数据。",
+      "functions": [
+        {
+          "name": "Stream",
+          "prototype": "stream.filter / map / sorted / limit / collect",
+          "category": "流",
+          "desc": "惰性数据流水线，中间操作返回新流，终端操作触发计算。",
+          "params": "filter 接 Predicate，map 接 Function，sorted 可接 Comparator。",
+          "returns": "中间操作返回 Stream，终端操作返回结果。",
+          "example": [
+            "import java.util.List;",
+            "import java.util.stream.Collectors;",
+            "",
+            "List<Integer> nums = List.of(5, 1, 4, 2, 3);",
+            "List<Integer> result = nums.stream()",
+            "        .filter(n -> n % 2 == 0)",
+            "        .map(n -> n * 10)",
+            "        .sorted()",
+            "        .collect(Collectors.toList());",
+            "System.out.println(result);"
+          ],
+          "notes": "流只能消费一次；parallelStream 只在数据量大且任务独立时才有收益。"
+        },
+        {
+          "name": "IntStream",
+          "prototype": "IntStream.range / rangeClosed / of / sum / average / max",
+          "category": "数值流",
+          "desc": "避免装箱的 int 流，适合区间遍历和数值聚合。",
+          "params": "range(start, end) 左闭右开，rangeClosed 两端都包含。",
+          "returns": "数值流或其聚合结果。",
+          "example": [
+            "int sum = java.util.stream.IntStream.rangeClosed(1, 100).sum();",
+            "System.out.println(sum);",
+            "System.out.println(java.util.stream.IntStream.of(3, 9, 4).max().getAsInt());",
+            "System.out.println(java.util.stream.IntStream.range(0, 5).boxed().toList());"
+          ],
+          "notes": "max / average 返回 OptionalInt / OptionalDouble，空流直接 getAsInt 会抛异常。"
+        },
+        {
+          "name": "Collectors.groupingBy",
+          "prototype": "Collectors.groupingBy(classifier[, downstream])",
+          "category": "归约",
+          "desc": "按分类函数分组，可继续使用 counting、mapping、summingInt 等下游收集器。",
+          "params": "classifier：分类函数；downstream：可选的下游收集器。",
+          "returns": "Collector，结果为 Map。",
+          "example": [
+            "import java.util.List;",
+            "import java.util.Map;",
+            "import java.util.stream.Collectors;",
+            "",
+            "List<String> words = List.of(\"apple\", \"avocado\", \"banana\", \"blueberry\");",
+            "Map<Character, List<String>> byFirst = words.stream()",
+            "        .collect(Collectors.groupingBy(w -> w.charAt(0)));",
+            "System.out.println(byFirst);",
+            "Map<Character, Long> counts = words.stream()",
+            "        .collect(Collectors.groupingBy(w -> w.charAt(0), Collectors.counting()));",
+            "System.out.println(counts);"
+          ],
+          "notes": "默认返回 HashMap，顺序不稳定；需要有序结果时传 TreeMap::new 作为 mapFactory。"
+        },
+        {
+          "name": "Collectors.joining",
+          "prototype": "Collectors.joining([delimiter[, prefix, suffix]])",
+          "category": "归约",
+          "desc": "把字符串流拼接成一个字符串，可指定分隔符与前后缀。",
+          "params": "delimiter：分隔符；prefix / suffix：首尾包裹。",
+          "returns": "Collector，结果为 String。",
+          "example": [
+            "import java.util.List;",
+            "import java.util.stream.Collectors;",
+            "",
+            "List<String> names = List.of(\"Ada\", \"Bob\", \"Cara\");",
+            "System.out.println(names.stream().collect(Collectors.joining()));",
+            "System.out.println(names.stream().collect(Collectors.joining(\", \")));",
+            "System.out.println(names.stream().collect(Collectors.joining(\" | \", \"[\", \"]\")));"
+          ],
+          "notes": "joining 只接受 CharSequence；其他类型先 map(String::valueOf)。"
+        },
+        {
+          "name": "Optional",
+          "prototype": "Optional.of / ofNullable / map / orElse / orElseThrow",
+          "category": "空值处理",
+          "desc": "显式表达可能缺失的值，减少 null 判断与空指针。",
+          "params": "of 不允许 null，ofNullable 允许。",
+          "returns": "Optional 对象。",
+          "example": [
+            "import java.util.Optional;",
+            "",
+            "Optional<String> name = Optional.ofNullable(System.getProperty(\"no.such.key\"));",
+            "System.out.println(name.isPresent());",
+            "System.out.println(name.orElse(\"默认值\"));",
+            "System.out.println(name.map(String::length).orElse(0));"
+          ],
+          "notes": "不要用 Optional 作为字段或集合元素；get() 前必须确认存在，优先用 orElse 系列。"
+        },
+        {
+          "name": "Comparator",
+          "prototype": "Comparator.comparing / comparingInt / thenComparing / reversed",
+          "category": "排序",
+          "desc": "构造多级排序规则，支持键提取与方法引用。",
+          "params": "comparing 接键函数；thenComparing 追加次级排序。",
+          "returns": "Comparator 对象。",
+          "example": [
+            "import java.util.Comparator;",
+            "import java.util.List;",
+            "",
+            "record Person(String name, int age) {}",
+            "",
+            "List<Person> people = List.of(",
+            "        new Person(\"Bob\", 20),",
+            "        new Person(\"Ada\", 20),",
+            "        new Person(\"Cara\", 19));",
+            "people.stream()",
+            "        .sorted(Comparator.comparingInt(Person::age)",
+            "                .thenComparing(Person::name))",
+            "        .forEach(p -> System.out.println(p.name() + \" \" + p.age()));"
+          ],
+          "notes": "reversed 只反转前一级；链式调用时注意把它放在正确的位置。"
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "name": "文本与正则",
+      "summary": "格式化、拼接、正则匹配与替换、数字格式化和 Base64 编解码。",
+      "functions": [
+        {
+          "name": "String.format",
+          "prototype": "String.format(format, args...)",
+          "category": "格式化",
+          "desc": "按格式说明符生成字符串，支持宽度、精度、对齐和日期。",
+          "params": "%s 字符串、%d 整数、%.2f 小数、%n 换行。",
+          "returns": "格式化后的 String。",
+          "example": [
+            "String s = String.format(\"%s: %d, %.2f\", \"Java\", 21, Math.PI);",
+            "System.out.println(s);",
+            "System.out.println(String.format(\"|%5d|%-5s|\", 42, \"ab\"));"
+          ],
+          "notes": "格式化使用默认 Locale，小数分隔符可能随系统变化；需要固定输出时传 Locale.ROOT。"
+        },
+        {
+          "name": "String.join",
+          "prototype": "String.join(delimiter, elements...)",
+          "category": "拼接",
+          "desc": "用分隔符把多个字符串或可迭代对象拼接起来。",
+          "params": "delimiter：分隔符；elements：字符串或 Iterable<CharSequence>。",
+          "returns": "拼接后的 String。",
+          "example": [
+            "System.out.println(String.join(\"-\", \"a\", \"b\", \"c\"));",
+            "System.out.println(String.join(\", \", java.util.List.of(\"Ada\", \"Bob\")));"
+          ],
+          "notes": "元素必须实现 CharSequence；其他类型先 map 成字符串。"
+        },
+        {
+          "name": "Pattern",
+          "prototype": "Pattern.compile(regex[, flags])",
+          "category": "正则",
+          "desc": "把正则表达式编译成可复用对象，比每次调用 String.matches 更高效。",
+          "params": "regex：正则；flags：CASE_INSENSITIVE、MULTILINE 等。",
+          "returns": "Pattern 对象。",
+          "example": [
+            "import java.util.regex.Pattern;",
+            "",
+            "Pattern p = Pattern.compile(\"\\\\d+\");",
+            "System.out.println(p.matcher(\"abc123def45\").find());",
+            "System.out.println(p.split(\"a1b22c333\").length);",
+            "System.out.println(\"abc123\".matches(\".*\\\\d+.*\"));"
+          ],
+          "notes": "正则字符串里的反斜杠要写成 \\\\；需要多次匹配时复用 Pattern。"
+        },
+        {
+          "name": "Matcher",
+          "prototype": "matcher.find / matches / group / replaceAll",
+          "category": "正则",
+          "desc": "在输入文本上执行匹配、分组提取和替换。",
+          "params": "find 逐个定位；group(n) 取第 n 个分组；replaceAll 支持 $1 引用分组。",
+          "returns": "find 返回 boolean，group 返回 String。",
+          "example": [
+            "import java.util.regex.Matcher;",
+            "import java.util.regex.Pattern;",
+            "",
+            "Matcher m = Pattern.compile(\"(\\\\w+)@(\\\\w+)\\\\.com\").matcher(\"ada@example.com bob@test.com\");",
+            "while (m.find()) {",
+            "    System.out.println(m.group(1) + \" -> \" + m.group(2));",
+            "}",
+            "System.out.println(\"a1b2\".replaceAll(\"\\\\d\", \"#\"));"
+          ],
+          "notes": "group(0) 是整段匹配；分组从 1 开始编号。"
+        },
+        {
+          "name": "NumberFormat",
+          "prototype": "NumberFormat.getInstance / setMaximumFractionDigits / format",
+          "category": "格式化",
+          "desc": "按区域设置格式化数字、百分比和货币。",
+          "params": "getInstance、getPercentInstance、getCurrencyInstance。",
+          "returns": "NumberFormat 或其格式化结果。",
+          "example": [
+            "import java.text.NumberFormat;",
+            "",
+            "NumberFormat nf = NumberFormat.getInstance();",
+            "nf.setMaximumFractionDigits(2);",
+            "System.out.println(nf.format(1234.5678));",
+            "NumberFormat pct = NumberFormat.getPercentInstance();",
+            "System.out.println(pct.format(0.256));"
+          ],
+          "notes": "NumberFormat 不是线程安全的，多线程场景应每个线程独立创建。"
+        },
+        {
+          "name": "Base64",
+          "prototype": "Base64.getEncoder / getDecoder / getUrlEncoder",
+          "category": "编码",
+          "desc": "标准 Base64 与 URL 安全 Base64 的编解码。",
+          "params": "encode 接收 byte[]；encodeToString 接收 byte[]。",
+          "returns": "编码为 String 或 byte[]，解码为 byte[]。",
+          "example": [
+            "import java.nio.charset.StandardCharsets;",
+            "import java.util.Base64;",
+            "",
+            "String text = \"Java 编码\";",
+            "String encoded = Base64.getEncoder().encodeToString(text.getBytes(StandardCharsets.UTF_8));",
+            "System.out.println(encoded);",
+            "String decoded = new String(Base64.getDecoder().decode(encoded), StandardCharsets.UTF_8);",
+            "System.out.println(decoded);"
+          ],
+          "notes": "Base64 不是加密，只是编码；处理 URL 参数时用 getUrlEncoder 避免 + 和 /。"
+        }
+      ]
+    },
+    {
+      "id": "io",
+      "name": "文件与 I/O",
+      "summary": "Path、Files、缓冲字符流、Scanner 与 PrintWriter 的读写方式。",
+      "functions": [
+        {
+          "name": "Path",
+          "prototype": "Path.of(first, more...) / resolve / getFileName / toAbsolutePath",
+          "category": "路径",
+          "desc": "表示文件系统路径，拼接、解析和获取文件名都不访问磁盘。",
+          "params": "Path.of 接收路径片段；resolve 拼接子路径。",
+          "returns": "新的 Path。",
+          "example": [
+            "import java.nio.file.Path;",
+            "",
+            "Path root = Path.of(\"data\", \"logs\");",
+            "Path file = root.resolve(\"app.log\");",
+            "System.out.println(file);",
+            "System.out.println(file.getFileName());",
+            "System.out.println(file.toAbsolutePath().isAbsolute());"
+          ],
+          "notes": "Path 只是路径描述，创建、删除、读写要通过 Files。"
+        },
+        {
+          "name": "Files",
+          "prototype": "Files.exists / readString / writeString / createTempFile / deleteIfExists",
+          "category": "文件",
+          "desc": "现代文件工具类，一行完成中小文件的读写与临时文件管理。",
+          "params": "readString / writeString 可指定 Charset；createTempFile 接收前缀和后缀。",
+          "returns": "按方法而定，失败抛 IOException。",
+          "example": [
+            "import java.io.IOException;",
+            "import java.nio.file.Files;",
+            "import java.nio.file.Path;",
+            "",
+            "try {",
+            "    Path p = Files.createTempFile(\"dsh-\", \".txt\");",
+            "    Files.writeString(p, \"hello\");",
+            "    System.out.println(Files.readString(p));",
+            "    System.out.println(Files.size(p));",
+            "    Files.deleteIfExists(p);",
+            "} catch (IOException e) {",
+            "    System.out.println(\"失败：\" + e.getMessage());",
+            "}"
+          ],
+          "notes": "大文件不要整块 readString；按行处理用 Files.lines 或 BufferedReader。"
+        },
+        {
+          "name": "BufferedReader",
+          "prototype": "new BufferedReader(reader) / readLine",
+          "category": "读取",
+          "desc": "带缓冲的字符输入流，按行读取文本，适合日志和大文件。",
+          "params": "包装 Reader；readLine 返回 null 表示读完。",
+          "returns": "每行字符串或 null。",
+          "example": [
+            "import java.io.BufferedReader;",
+            "import java.io.IOException;",
+            "import java.io.StringReader;",
+            "",
+            "try (BufferedReader r = new BufferedReader(new StringReader(\"alpha\\nbeta\"))) {",
+            "    String line;",
+            "    while ((line = r.readLine()) != null) {",
+            "        System.out.println(line.toUpperCase());",
+            "    }",
+            "} catch (IOException e) {",
+            "    System.out.println(e.getMessage());",
+            "}"
+          ],
+          "notes": "用 try-with-resources 保证关闭；readLine 不包含换行符。"
+        },
+        {
+          "name": "BufferedWriter",
+          "prototype": "new BufferedWriter(writer) / write / newLine / flush",
+          "category": "写入",
+          "desc": "带缓冲的字符输出流，减少频繁磁盘写入。",
+          "params": "包装 Writer；newLine 写入平台换行符。",
+          "returns": "write 返回 void。",
+          "example": [
+            "import java.io.BufferedWriter;",
+            "import java.io.IOException;",
+            "import java.io.StringWriter;",
+            "",
+            "try (StringWriter sw = new StringWriter();",
+            "     BufferedWriter w = new BufferedWriter(sw)) {",
+            "    w.write(\"line1\");",
+            "    w.newLine();",
+            "    w.write(\"line2\");",
+            "    w.flush();",
+            "    System.out.println(sw.toString().lines().count());",
+            "} catch (IOException e) {",
+            "    System.out.println(e.getMessage());",
+            "}"
+          ],
+          "notes": "忘记 flush 或关闭会丢数据；try-with-resources 会自动关闭。"
+        },
+        {
+          "name": "Scanner",
+          "prototype": "new Scanner(source) / hasNext / next / nextInt / nextLine",
+          "category": "输入",
+          "desc": "把输入切成标记，支持基本类型解析，适合竞赛和简单文本解析。",
+          "params": "source 可以是 InputStream、File、String。",
+          "returns": "按方法返回 String 或基本类型。",
+          "example": [
+            "import java.util.Scanner;",
+            "",
+            "Scanner sc = new Scanner(\"3 5 7\");",
+            "int sum = 0;",
+            "while (sc.hasNextInt()) {",
+            "    sum += sc.nextInt();",
+            "}",
+            "System.out.println(sum);"
+          ],
+          "notes": "nextInt 后紧接 nextLine 会读到剩余换行，需要额外调用一次 nextLine 消耗。"
+        },
+        {
+          "name": "PrintWriter",
+          "prototype": "new PrintWriter(writer) / print / println / printf",
+          "category": "输出",
+          "desc": "带格式化能力的文本输出，println 自动换行且不会抛 IOException。",
+          "params": "可包装 Writer 或 OutputStream。",
+          "returns": "print / println 返回 void；checkError 检查写入错误。",
+          "example": [
+            "import java.io.PrintWriter;",
+            "import java.io.StringWriter;",
+            "",
+            "StringWriter sw = new StringWriter();",
+            "PrintWriter pw = new PrintWriter(sw);",
+            "pw.printf(\"%s=%d%n\", \"count\", 3);",
+            "pw.println(\"done\");",
+            "pw.flush();",
+            "System.out.println(sw.toString().trim());"
+          ],
+          "notes": "PrintWriter 会吞掉 IOException，需要时调用 checkError；网络或文件写入建议用 BufferedWriter。"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": "日期与时间",
+      "summary": "java.time 的不可变日期时间类型、格式化与时间间隔计算。",
+      "functions": [
+        {
+          "name": "LocalDate",
+          "prototype": "LocalDate.of / now / plusDays / minusMonths / getDayOfWeek",
+          "category": "日期",
+          "desc": "表示不带时区的日期，不可变且线程安全。",
+          "params": "of(year, month, day)；plus / minus 返回新对象。",
+          "returns": "LocalDate。",
+          "example": [
+            "import java.time.LocalDate;",
+            "",
+            "LocalDate date = LocalDate.of(2026, 11, 19);",
+            "System.out.println(date.plusDays(7));",
+            "System.out.println(date.minusMonths(1));",
+            "System.out.println(date.getDayOfWeek());",
+            "System.out.println(date.isLeapYear());"
+          ],
+          "notes": "月份可以用 Month.NOVEMBER，比数字更可读；日期对象不可变，必须接收返回值。"
+        },
+        {
+          "name": "LocalDateTime",
+          "prototype": "LocalDateTime.of / now / plusHours / toLocalDate",
+          "category": "时间",
+          "desc": "表示不带时区的日期和时间，精度到纳秒。",
+          "params": "of 接收年月日时分秒；plus / minus 返回新对象。",
+          "returns": "LocalDateTime。",
+          "example": [
+            "import java.time.LocalDateTime;",
+            "",
+            "LocalDateTime dt = LocalDateTime.of(2026, 11, 19, 8, 30);",
+            "System.out.println(dt.plusHours(2));",
+            "System.out.println(dt.toLocalDate());",
+            "System.out.println(dt.getHour());"
+          ],
+          "notes": "需要时区时用 ZonedDateTime；跨时区存储通常用 Instant。"
+        },
+        {
+          "name": "Duration",
+          "prototype": "Duration.between / ofMinutes / toSeconds / toMinutes",
+          "category": "间隔",
+          "desc": "表示两个时间点之间的时长，适合秒、纳秒级计算。",
+          "params": "between(start, end) 接收 Temporal。",
+          "returns": "Duration。",
+          "example": [
+            "import java.time.Duration;",
+            "import java.time.LocalDateTime;",
+            "",
+            "Duration d = Duration.between(",
+            "        LocalDateTime.of(2026, 11, 19, 8, 0),",
+            "        LocalDateTime.of(2026, 11, 19, 10, 30));",
+            "System.out.println(d.toMinutes());",
+            "System.out.println(d.toHours());",
+            "System.out.println(Duration.ofSeconds(90).toMinutes());"
+          ],
+          "notes": "Duration 用于时间，Period 用于日期；两者不能混用。"
+        },
+        {
+          "name": "Period",
+          "prototype": "Period.between / ofDays / ofMonths / getYears",
+          "category": "间隔",
+          "desc": "表示两个日期之间的年、月、日间隔。",
+          "params": "between(startDate, endDate)。",
+          "returns": "Period。",
+          "example": [
+            "import java.time.LocalDate;",
+            "import java.time.Period;",
+            "",
+            "Period p = Period.between(",
+            "        LocalDate.of(2020, 1, 15),",
+            "        LocalDate.of(2026, 11, 19));",
+            "System.out.println(p.getYears() + \" 年 \" + p.getMonths() + \" 月 \" + p.getDays() + \" 天\");"
+          ],
+          "notes": "Period 按日历字段计算，不换算成总天数；需要总天数用 ChronoUnit.DAYS.between。"
+        },
+        {
+          "name": "DateTimeFormatter",
+          "prototype": "DateTimeFormatter.ofPattern / format / parse",
+          "category": "格式化",
+          "desc": "线程安全的日期时间格式化与解析器。",
+          "params": "ofPattern 接收模式串，如 yyyy-MM-dd HH:mm。",
+          "returns": "DateTimeFormatter 或解析结果。",
+          "example": [
+            "import java.time.LocalDateTime;",
+            "import java.time.format.DateTimeFormatter;",
+            "",
+            "DateTimeFormatter fmt = DateTimeFormatter.ofPattern(\"yyyy-MM-dd HH:mm\");",
+            "LocalDateTime dt = LocalDateTime.of(2026, 11, 19, 8, 30);",
+            "System.out.println(dt.format(fmt));",
+            "System.out.println(LocalDateTime.parse(\"2026-11-19 08:30\", fmt));"
+          ],
+          "notes": "模式中的 MM 是月份、mm 是分钟、HH 是 24 小时制；不要使用已过时的 SimpleDateFormat 共享实例。"
+        },
+        {
+          "name": "Instant",
+          "prototype": "Instant.now / ofEpochMilli / plusSeconds / toEpochMilli",
+          "category": "时间戳",
+          "desc": "表示时间线上的一个瞬时点，适合日志、缓存和跨时区存储。",
+          "params": "ofEpochMilli 接收毫秒时间戳。",
+          "returns": "Instant。",
+          "example": [
+            "import java.time.Instant;",
+            "",
+            "Instant now = Instant.now();",
+            "System.out.println(now.isAfter(Instant.ofEpochMilli(0)));",
+            "System.out.println(now.plusSeconds(60).toEpochMilli() > now.toEpochMilli());"
+          ],
+          "notes": "展示给用户前要转换成 ZonedDateTime 或 LocalDateTime，并指定时区。"
+        }
+      ]
+    },
+    {
+      "id": "concurrent",
+      "name": "并发工具",
+      "summary": "线程、线程池、异步组合、显式锁、原子类与并发容器。",
+      "functions": [
+        {
+          "name": "Thread",
+          "prototype": "new Thread(Runnable) / start / join / interrupt / currentThread",
+          "category": "线程",
+          "desc": "创建和协同一段独立执行的任务。",
+          "params": "Runnable 描述任务；start 启动新线程。",
+          "returns": "start / join 返回 void。",
+          "example": [
+            "Thread t = new Thread(() -> System.out.println(\"子线程\"));",
+            "t.start();",
+            "try {",
+            "    t.join();",
+            "} catch (InterruptedException e) {",
+            "    Thread.currentThread().interrupt();",
+            "}",
+            "System.out.println(\"主线程\");"
+          ],
+          "notes": "直接调用 run 不会创建新线程；捕获 InterruptedException 后应恢复中断标记。"
+        },
+        {
+          "name": "ExecutorService",
+          "prototype": "Executors.newFixedThreadPool / submit / shutdown / awaitTermination",
+          "category": "线程池",
+          "desc": "复用线程执行任务，避免频繁创建销毁线程。",
+          "params": "submit 接收 Runnable 或 Callable，返回 Future。",
+          "returns": "Future 或 void。",
+          "example": [
+            "import java.util.concurrent.ExecutorService;",
+            "import java.util.concurrent.Executors;",
+            "import java.util.concurrent.Future;",
+            "",
+            "ExecutorService pool = Executors.newFixedThreadPool(2);",
+            "try {",
+            "    Future<Integer> f = pool.submit(() -> 6 * 7);",
+            "    System.out.println(f.get());",
+            "} catch (Exception e) {",
+            "    System.out.println(e.getMessage());",
+            "} finally {",
+            "    pool.shutdown();",
+            "}"
+          ],
+          "notes": "生产环境建议显式配置 ThreadPoolExecutor 的队列与拒绝策略，并确保最终 shutdown。"
+        },
+        {
+          "name": "CompletableFuture",
+          "prototype": "supplyAsync / thenApply / thenAccept / exceptionally / join",
+          "category": "异步",
+          "desc": "组合异步任务，用链式调用描述依赖关系与异常处理。",
+          "params": "supplyAsync 接收 Supplier；thenApply 接收 Function。",
+          "returns": "新的 CompletableFuture 或最终结果。",
+          "example": [
+            "import java.util.concurrent.CompletableFuture;",
+            "",
+            "String result = CompletableFuture.supplyAsync(() -> \"java\")",
+            "        .thenApply(String::toUpperCase)",
+            "        .thenApply(s -> s + \"!\")",
+            "        .join();",
+            "System.out.println(result);"
+          ],
+          "notes": "join 不抛受检异常，get 会抛 ExecutionException；异步任务默认使用 ForkJoinPool.commonPool。"
+        },
+        {
+          "name": "ReentrantLock",
+          "prototype": "new ReentrantLock() / lock / unlock / tryLock",
+          "category": "锁",
+          "desc": "可重入的显式锁，支持公平锁、可中断获取和超时尝试。",
+          "params": "构造器可传 fair 标志。",
+          "returns": "lock 返回 void，tryLock 返回 boolean。",
+          "example": [
+            "import java.util.concurrent.locks.ReentrantLock;",
+            "",
+            "ReentrantLock lock = new ReentrantLock();",
+            "lock.lock();",
+            "try {",
+            "    System.out.println(\"临界区\");",
+            "} finally {",
+            "    lock.unlock();",
+            "}",
+            "System.out.println(lock.isLocked());"
+          ],
+          "notes": "unlock 必须放在 finally 中，且只能由持有锁的线程释放。"
+        },
+        {
+          "name": "AtomicInteger",
+          "prototype": "new AtomicInteger() / incrementAndGet / getAndAdd / compareAndSet",
+          "category": "原子类",
+          "desc": "基于 CAS 的线程安全整数，适合高频计数与无锁更新。",
+          "params": "构造器可传初始值；compareAndSet 接收期望值与新值。",
+          "returns": "更新后的值或布尔结果。",
+          "example": [
+            "import java.util.concurrent.atomic.AtomicInteger;",
+            "",
+            "AtomicInteger counter = new AtomicInteger(10);",
+            "System.out.println(counter.incrementAndGet());",
+            "System.out.println(counter.addAndGet(5));",
+            "System.out.println(counter.compareAndSet(16, 100));",
+            "System.out.println(counter.get());"
+          ],
+          "notes": "CAS 在竞争激烈时会自旋重试；复合操作（先读后写）不能简单拆成多次原子调用。"
+        },
+        {
+          "name": "ConcurrentHashMap",
+          "prototype": "new ConcurrentHashMap<>() / putIfAbsent / computeIfAbsent / merge",
+          "category": "并发容器",
+          "desc": "线程安全的哈希表，读操作无锁，写操作分段或桶级加锁。",
+          "params": "computeIfAbsent 接收键与映射函数；merge 接收键、值与合并函数。",
+          "returns": "按方法返回旧值或计算后的值。",
+          "example": [
+            "import java.util.concurrent.ConcurrentHashMap;",
+            "import java.util.concurrent.ConcurrentMap;",
+            "",
+            "ConcurrentMap<String, Integer> map = new ConcurrentHashMap<>();",
+            "map.putIfAbsent(\"a\", 1);",
+            "map.computeIfAbsent(\"b\", k -> 0);",
+            "map.merge(\"a\", 1, Integer::sum);",
+            "System.out.println(map);"
+          ],
+          "notes": "不允许 null 键和 null 值；复合操作用 compute / merge 保证原子性。"
+        }
+      ]
+    },
+    {
+      "id": "utils",
+      "name": "常用工具类",
+      "summary": "Objects、UUID、Random、Arrays、Properties 与 BitSet 的日常用法。",
+      "functions": [
+        {
+          "name": "Objects",
+          "prototype": "Objects.equals / requireNonNull / hash / toString",
+          "category": "对象工具",
+          "desc": "提供空安全的比较、校验、哈希和字符串转换。",
+          "params": "equals 接收两个对象；requireNonNull 接收对象与可选消息。",
+          "returns": "按方法而定。",
+          "example": [
+            "import java.util.Objects;",
+            "",
+            "System.out.println(Objects.equals(null, null));",
+            "System.out.println(Objects.hash(\"a\", 1));",
+            "System.out.println(Objects.toString(null, \"默认值\"));",
+            "try {",
+            "    Objects.requireNonNull(null, \"不能为空\");",
+            "} catch (NullPointerException e) {",
+            "    System.out.println(e.getMessage());",
+            "}"
+          ],
+          "notes": "重写 equals / hashCode 时可以用 Objects.equals 与 Objects.hash 简化实现。"
+        },
+        {
+          "name": "UUID",
+          "prototype": "UUID.randomUUID / fromString / toString",
+          "category": "标识",
+          "desc": "生成全局唯一标识，常用于请求 id、文件名和临时键。",
+          "params": "randomUUID 无参；fromString 解析标准格式。",
+          "returns": "UUID 对象。",
+          "example": [
+            "import java.util.UUID;",
+            "",
+            "UUID id = UUID.randomUUID();",
+            "System.out.println(id.toString().length());",
+            "System.out.println(UUID.fromString(id.toString()).equals(id));"
+          ],
+          "notes": "UUID 不能保证绝对唯一，但碰撞概率极低；不要把它当作安全随机数使用。"
+        },
+        {
+          "name": "Random",
+          "prototype": "new Random(seed) / nextInt / nextDouble / nextBoolean",
+          "category": "随机",
+          "desc": "生成伪随机数，指定种子后序列可复现。",
+          "params": "nextInt(bound) 生成 [0, bound)。",
+          "returns": "随机值。",
+          "example": [
+            "import java.util.Random;",
+            "",
+            "Random r = new Random(42);",
+            "System.out.println(r.nextInt(100));",
+            "System.out.println(r.nextBoolean());",
+            "System.out.println(new Random(42).nextInt(100));"
+          ],
+          "notes": "安全和加密场景应使用 SecureRandom；共享 Random 实例是线程安全的，但竞争会影响性能。"
+        },
+        {
+          "name": "Arrays",
+          "prototype": "Arrays.sort / toString / asList / copyOf / fill",
+          "category": "数组工具",
+          "desc": "数组排序、打印、转列表、复制和填充。",
+          "params": "sort 可用 Comparator 对对象数组排序；copyOf 接收新长度。",
+          "returns": "按方法而定。",
+          "example": [
+            "import java.util.Arrays;",
+            "",
+            "int[] nums = {3, 1, 2};",
+            "Arrays.sort(nums);",
+            "System.out.println(Arrays.toString(nums));",
+            "System.out.println(Arrays.asList(\"a\", \"b\"));",
+            "System.out.println(Arrays.toString(Arrays.copyOf(nums, 5)));",
+            "Arrays.fill(nums, 0);",
+            "System.out.println(Arrays.toString(nums));"
+          ],
+          "notes": "Arrays.asList 返回固定长度列表，不能 add / remove；需要可变列表用 new ArrayList<>(...)。"
+        },
+        {
+          "name": "Properties",
+          "prototype": "Properties.load / store / getProperty / setProperty",
+          "category": "配置",
+          "desc": "键值对配置容器，可从流加载并写回，适合简单配置文件。",
+          "params": "load 接收 Reader / InputStream；store 接收 Writer 与注释。",
+          "returns": "getProperty 返回 String 或默认值。",
+          "example": [
+            "import java.io.StringReader;",
+            "import java.io.StringWriter;",
+            "import java.util.Properties;",
+            "",
+            "Properties p = new Properties();",
+            "p.setProperty(\"name\", \"Ada\");",
+            "p.setProperty(\"lang\", \"java\");",
+            "StringWriter out = new StringWriter();",
+            "p.store(out, \"demo\");",
+            "Properties loaded = new Properties();",
+            "loaded.load(new StringReader(out.toString()));",
+            "System.out.println(loaded.getProperty(\"lang\"));",
+            "System.out.println(loaded.stringPropertyNames());"
+          ],
+          "notes": "Properties 只支持字符串键值；复杂配置建议使用 YAML / JSON 或环境变量。"
+        },
+        {
+          "name": "BitSet",
+          "prototype": "new BitSet() / set / get / cardinality / nextSetBit",
+          "category": "位集合",
+          "desc": "紧凑的位向量，适合布尔标记、去重和集合运算。",
+          "params": "set(index) 置位，clear(index) 清位。",
+          "returns": "get 返回 boolean，cardinality 返回置位数量。",
+          "example": [
+            "import java.util.BitSet;",
+            "",
+            "BitSet bits = new BitSet(64);",
+            "for (int x : new int[]{1, 3, 5, 7}) bits.set(x);",
+            "System.out.println(bits.cardinality());",
+            "System.out.println(bits.nextSetBit(2));",
+            "System.out.println(bits.get(4));"
+          ],
+          "notes": "索引不能为负；稀疏数据使用 BitSet 可能浪费内存，应先用 HashSet。"
+        }
+      ]
+    }
+  ]
+}

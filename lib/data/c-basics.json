@@ -1,0 +1,1686 @@
+{
+  "id": "c-basics",
+  "title": "C 语言系统学习",
+  "description": "按章节组织 C 语言核心知识，每节包含要点、示例代码与常见坑。",
+  "chapters": [
+    {
+      "id": "build",
+      "title": "第 1 章 · 编译与运行",
+      "level": "入门",
+      "summary": "理解 C 程序从源代码到可执行文件的全过程，建立可重复的编译与调试习惯。",
+      "sections": [
+        {
+          "title": "1.1 C 程序的构成",
+          "body": [
+            "一个 C 程序由一个或多个源文件组成，每个源文件可以包含预处理指令、全局声明和函数定义。",
+            "程序从 main 函数开始执行，main 的返回值会交给操作系统：0 表示正常结束，非 0 表示异常。",
+            "函数必须先声明后使用；标准库函数通过 #include 引入对应的头文件。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    printf(\"Hello, C!\\n\");",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "1.2 编译的四个阶段",
+          "body": [
+            "预处理：展开 #include、#define，处理条件编译，生成 .i 文件。",
+            "编译：把预处理后的 C 代码翻译成汇编代码，生成 .s 文件。",
+            "汇编：把汇编代码翻译成机器指令，生成 .o / .obj 目标文件。",
+            "链接：把目标文件和库函数合并成可执行文件，解决外部符号引用。"
+          ],
+          "code": [
+            "gcc -E hello.c -o hello.i    # 预处理",
+            "gcc -S hello.i -o hello.s    # 编译",
+            "gcc -c hello.s -o hello.o    # 汇编",
+            "gcc hello.o -o hello         # 链接",
+            "",
+            "gcc -Wall -Wextra -g hello.c -o hello   # 常用：开警告 + 调试信息"
+          ]
+        },
+        {
+          "title": "1.3 常见错误与调试习惯",
+          "body": [
+            "编译错误通常是语法或类型问题；链接错误多是函数只声明未定义、库没链接。",
+            "运行错误多与未初始化、越界、空指针、内存泄漏有关，建议始终打开 -Wall -Wextra。",
+            "调试时先缩小范围：打印关键变量、用断点单步、检查数组下标与指针是否为空。",
+            "把编译器警告当成错误处理：用 -Wall -Wextra -Werror 能在开发阶段拦截未初始化变量、隐式函数声明和 printf 格式不匹配。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int a = 0;",
+            "    printf(\"a = %d\\n\", a);   // 先确认变量值，再排查逻辑",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "1.4 标准输入输出与交互程序",
+          "body": [
+            "printf 返回成功输出的字符数，scanf 返回成功匹配并赋值的变量个数；输入失败时 scanf 可能返回 0 或 EOF，必须检查返回值。",
+            "整型用 %d / %u / %ld，浮点用 %f / %lf（scanf 读 double 必须用 %lf），字符用 %c，字符串用 %s。",
+            "%c 不会自动跳过空白，写成 \" %c\" 可以跳过前导空白；%s 遇到空白就停止，并且要限制宽度，例如 %31s，防止越界。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int age;",
+            "    char name[32];",
+            "",
+            "    printf(\"请输入姓名和年龄：\");",
+            "    if (scanf(\"%31s %d\", name, &age) != 2) {",
+            "        fprintf(stderr, \"输入格式错误\\n\");",
+            "        return 1;",
+            "    }",
+            "    printf(\"%s 今年 %d 岁\\n\", name, age);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "1.5 算法表示与结构化设计",
+          "body": [
+            "算法是解决问题的有限步骤序列，具有有穷性、确定性、可行性、输入和输出五个基本特征；程序 = 数据结构 + 算法。",
+            "常用表示方法有三种：自然语言、流程图（起止框 / 处理框 / 判断框 / 输入输出框）和 N-S 图（把顺序、选择、循环画成嵌套矩形），伪代码则介于自然语言与代码之间。",
+            "结构化程序设计只使用顺序、选择、循环三种基本结构，避免随意跳转；自顶向下、逐步细化，把大问题拆成可独立验证的小步骤。",
+            "写代码前先画流程或列伪代码，能更早发现边界条件；流程图中的每个判断分支都应在代码里有对应处理。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int n;",
+            "    if (scanf(\"%d\", &n) != 1) return 1;",
+            "",
+            "    // 顺序：读入 n",
+            "    // 选择：n < 2 时直接判定不是素数",
+            "    // 循环：i 从 2 枚举到 sqrt(n)",
+            "    int is_prime = n >= 2;",
+            "    for (int i = 2; i * i <= n; ++i) {",
+            "        if (n % i == 0) { is_prime = 0; break; }",
+            "    }",
+            "    printf(\"%d\\n\", is_prime);",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "title": "第 2 章 · 数据类型与变量",
+      "level": "入门",
+      "summary": "掌握基本类型、取值范围、变量存储与类型转换，避免溢出和精度问题。",
+      "sections": [
+        {
+          "title": "2.1 基本类型与取值范围",
+          "body": [
+            "整型：char、short、int、long、long long，默认是否有符号由实现决定，char 在多数编译器上等价于 signed char。",
+            "浮点型：float、double、long double，分别对应单精度、双精度和扩展精度。",
+            "用 sizeof 查看类型字节数，用 <limits.h> 与 <float.h> 里的宏查看极值。",
+            "int 的宽度只保证至少 16 位；需要固定宽度时用 <stdint.h> 的 int32_t / uint64_t，并在 printf 中使用 PRIu64 等宏。",
+            "字符类型本质上是小整数：ASCII 中 '0'–'9'、'A'–'Z'、'a'–'z' 分别连续，digit - '0' 可把字符转成数值，'0' + digit 可转回字符；但不要假设字符集一定是 ASCII。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <limits.h>",
+            "",
+            "int main(void) {",
+            "    printf(\"int: %zu 字节\\n\", sizeof(int));",
+            "    printf(\"INT_MAX = %d\\n\", INT_MAX);",
+            "    printf(\"double: %zu 字节\\n\", sizeof(double));",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "2.2 常量与变量",
+          "body": [
+            "变量在使用前必须初始化；局部变量不会自动清零，全局变量和 static 变量会被零初始化。",
+            "const 修饰的是只读变量，不是编译期常量；真正需要编译期常量时用 #define 或 enum。",
+            "整数常量可以带后缀：10U 无符号、10L long、10LL long long；浮点常量默认是 double。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    const double PI = 3.1415926;",
+            "    unsigned int count = 10U;",
+            "    long long total = 100LL;",
+            "    printf(\"%.2f %u %lld\\n\", PI, count, total);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "2.3 类型转换与溢出",
+          "body": [
+            "隐式转换遵循从低精度到高精度的提升规则，但混合有无符号数时可能产生意外结果。",
+            "有符号整数溢出是未定义行为；无符号整数按模 2 的 N 次方回绕。",
+            "浮点数不能精确表示所有十进制小数，比较浮点数应使用误差范围而不是 ==。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <math.h>",
+            "",
+            "int main(void) {",
+            "    unsigned int u = 0U;",
+            "    u = u - 1U;                    // 回绕到最大值",
+            "    double a = 0.1 + 0.2;",
+            "    if (fabs(a - 0.3) < 1e-9) {",
+            "        printf(\"近似相等\\n\");",
+            "    }",
+            "    printf(\"%u\\n\", u);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "2.4 sizeof、取值范围与整数表示",
+          "body": [
+            "sizeof 是编译期运算符，结果是 size_t，单位是字节；对数组得到整个数组的字节数，对指针得到指针本身的大小。",
+            "整数通常用补码表示：-x 等价于 ~x + 1；有符号整数溢出是未定义行为，无符号整数按 2 的位宽次方回绕。",
+            "用 <limits.h> 查 INT_MAX、CHAR_BIT，用 <stdint.h> 的 int32_t、uint64_t 表示固定位宽；不要假设 int 一定是 32 位。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <limits.h>",
+            "#include <stdint.h>",
+            "",
+            "int main(void) {",
+            "    int a[10];",
+            "    printf(\"int=%zu, int*=%zu, array=%zu\\n\", sizeof(int), sizeof(int *), sizeof a);",
+            "    printf(\"INT_MAX=%d, INT_MIN=%d\\n\", INT_MAX, INT_MIN);",
+            "    printf(\"int32_t=%zu, uint64_t=%zu\\n\", sizeof(int32_t), sizeof(uint64_t));",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operators",
+      "title": "第 3 章 · 运算符与表达式",
+      "level": "入门",
+      "summary": "掌握算术、关系、逻辑、位运算与优先级，写出没有歧义的表达式。",
+      "sections": [
+        {
+          "title": "3.1 算术与赋值运算",
+          "body": [
+            "整数除法会向零截断，5 / 2 得 2；想得到小数需要至少一个操作数是浮点数。",
+            "% 只能用于整数，负数取模的结果符号与被除数一致。",
+            "复合赋值 +=、-=、*= 等可以简化代码，但不要在表达式里塞入过多副作用。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int a = 5, b = 2;",
+            "    printf(\"%d\\n\", a / b);          // 2",
+            "    printf(\"%.1f\\n\", (double)a / b); // 2.5",
+            "    printf(\"%d\\n\", -7 % 3);         // -1",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "3.2 关系、逻辑与短路",
+          "body": [
+            "关系运算符的结果是 int 类型的 0 或 1，不要把它当成布尔类型之外的魔法值。",
+            "&& 和 || 具有短路求值：左边能确定结果时右边不会执行。",
+            "可以用短路做空指针保护：p != NULL && p->value > 0。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int x = 0;",
+            "    if (x != 0 && 10 / x > 1) {   // 左边为假，右边不会执行",
+            "        printf(\"ok\\n\");",
+            "    }",
+            "    printf(\"%d\\n\", (3 > 2) && (2 > 1));",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "3.3 位运算与优先级",
+          "body": [
+            "位运算：& 与、| 或、^ 异或、~ 取反、<< 左移、>> 右移，常用于标志位和底层数据处理。",
+            "对无符号数右移是逻辑右移；对有符号负数右移由实现定义，尽量避免。",
+            "优先级记不住就加括号，尤其是位运算和比较运算混用时。",
+            "有符号整数溢出是未定义行为，无符号整数按 2^N 回绕；不要把无符号回绕当成可移植的溢出检测手段。",
+            "C 的运算符优先级共 15 级，多数运算符左结合，赋值运算符和条件运算符右结合；优先级与结合性记不清时直接加括号，别让读者猜。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    unsigned int flags = 0U;",
+            "    flags |= (1U << 2);          // 打开第 2 位",
+            "    flags &= ~(1U << 2);         // 关闭第 2 位",
+            "    printf(\"%u\\n\", (12U >> 1) & 3U);",
+            "    printf(\"%d\\n\", (1 | 2) == 3);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "3.4 自增、条件、逗号与求值顺序",
+          "body": [
+            "i++ 的值是自增前的副本，++i 的值是自增后的结果；同一条表达式中不要对同一变量多次自增或赋值。",
+            "条件运算符 a ? b : c 只求值被选中的分支，适合简单二选一；嵌套时加括号，避免可读性下降。",
+            "逗号运算符从左到右求值，整体结果是最后一个表达式的值；函数实参之间的逗号只是分隔符。",
+            "C 只对 &&、||、?: 和逗号等少数位置规定求值顺序，f() + g() 中谁先调用并不确定。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int i = 3;",
+            "    int a = i++;",
+            "    int b = ++i;",
+            "    int max = a > b ? a : b;",
+            "    int value = (1, 2, 3);",
+            "    printf(\"a=%d, b=%d, i=%d\\n\", a, b, i);",
+            "    printf(\"max=%d, value=%d\\n\", max, value);",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "title": "第 4 章 · 控制流",
+      "level": "入门",
+      "summary": "用分支和循环表达程序逻辑，掌握边界条件与提前退出。",
+      "sections": [
+        {
+          "title": "4.1 分支：if 与 switch",
+          "body": [
+            "if 的条件是任意标量表达式，非 0 为真；else 与最近的未匹配 if 配对。",
+            "switch 的表达式必须是整数类型，case 标签必须是编译期常量。",
+            "每个 case 末尾通常要 break，否则会继续执行下一个分支（fallthrough）。",
+            "switch 的 case 只是跳转标签，忘记 break 会贯穿；在 case 内定义变量要用花括号建立独立作用域。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int score = 86;",
+            "    if (score >= 90) printf(\"A\\n\");",
+            "    else if (score >= 80) printf(\"B\\n\");",
+            "    else printf(\"C\\n\");",
+            "",
+            "    switch (score / 10) {",
+            "        case 10:",
+            "        case 9:  printf(\"优秀\\n\"); break;",
+            "        case 8:  printf(\"良好\\n\"); break;",
+            "        default: printf(\"继续努力\\n\");",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "4.2 循环：for / while / do-while",
+          "body": [
+            "for 适合次数明确的循环，while 适合条件驱动的循环，do-while 至少执行一次。",
+            "循环边界要写清楚：从 0 到 n-1 是访问数组的常见形式。",
+            "死循环要确保有退出条件，读输入时注意 EOF。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int sum = 0;",
+            "    for (int i = 1; i <= 100; i += 1) {",
+            "        sum += i;",
+            "    }",
+            "    printf(\"sum = %d\\n\", sum);",
+            "",
+            "    int n = 3;",
+            "    do {",
+            "        printf(\"n = %d\\n\", n);",
+            "        n -= 1;",
+            "    } while (n > 0);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "4.3 break、continue 与 goto",
+          "body": [
+            "break 结束最近一层循环或 switch；continue 跳过本次循环剩余语句。",
+            "嵌套循环中 break 只跳出内层，需要跳出多层时可以用标志变量或 goto。",
+            "goto 只建议用于统一的错误清理出口，不要用它写面条代码。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    for (int i = 0; i < 5; i += 1) {",
+            "        if (i == 2) continue;",
+            "        if (i == 4) break;",
+            "        printf(\"%d \", i);",
+            "    }",
+            "    printf(\"\\n\");",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "4.4 循环模式、边界与状态机",
+          "body": [
+            "计数循环优先用 for，次数未知用 while，至少执行一次用 do-while；写循环前先确定循环不变式和结束条件。",
+            "边界错误多来自 <= 与 <、下标从 0 开始、长度为 0 或 1 的情况；先处理空输入，再写主逻辑。",
+            "switch 的每个 case 默认会继续向下执行，忘记 break 是常见 bug；多个 case 共用逻辑时可以有意 fallthrough，但要写注释。",
+            "枚举 + switch 适合实现状态机：把状态、输入事件和转移写成表，比层层 if 更容易维护。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int month;",
+            "    if (scanf(\"%d\", &month) != 1 || month < 1 || month > 12) return 1;",
+            "",
+            "    switch (month) {",
+            "    case 2:",
+            "        printf(\"28 或 29 天\\n\");",
+            "        break;",
+            "    case 4: case 6: case 9: case 11:",
+            "        printf(\"30 天\\n\");",
+            "        break;",
+            "    default:",
+            "        printf(\"31 天\\n\");",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "第 5 章 · 函数与递归",
+      "level": "基础",
+      "summary": "把逻辑拆成可复用函数，理解参数传递、作用域与递归调用栈。",
+      "sections": [
+        {
+          "title": "5.1 定义、声明与调用",
+          "body": [
+            "函数定义包含返回类型、函数名、参数列表和函数体；声明只需要原型。",
+            "调用前必须看到声明，跨文件使用时把原型放进头文件。",
+            "无参数用 void 明确表示，例如 int main(void)。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int add(int a, int b);          // 声明",
+            "",
+            "int main(void) {",
+            "    printf(\"%d\\n\", add(3, 4));",
+            "    return 0;",
+            "}",
+            "",
+            "int add(int a, int b) {          // 定义",
+            "    return a + b;",
+            "}"
+          ]
+        },
+        {
+          "title": "5.2 参数传递",
+          "body": [
+            "C 语言只有值传递：函数拿到的是实参的副本。",
+            "想修改调用者的变量，需要传地址（指针），在函数内解引用。",
+            "数组作为参数会退化为指向首元素的指针，函数内拿不到数组长度，通常额外传长度。",
+            "C 只有值传递：数组参数会退化为指针，函数内 sizeof(arr) 得到的是指针大小；需要长度时显式传入 size_t n。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "void swap(int *a, int *b) {",
+            "    int t = *a;",
+            "    *a = *b;",
+            "    *b = t;",
+            "}",
+            "",
+            "int main(void) {",
+            "    int x = 1, y = 2;",
+            "    swap(&x, &y);",
+            "    printf(\"%d %d\\n\", x, y);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "5.3 递归与调用栈",
+          "body": [
+            "递归函数必须有终止条件，并且每次递归都要向终止条件靠近。",
+            "每次调用都会占用栈空间，递归过深会栈溢出；能用迭代时优先迭代。",
+            "斐波那契这类重复子问题可以用记忆化或改为自底向上。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "long long fib(int n) {",
+            "    if (n <= 1) return n;",
+            "    return fib(n - 1) + fib(n - 2);",
+            "}",
+            "",
+            "int main(void) {",
+            "    for (int i = 0; i < 10; i += 1) {",
+            "        printf(\"%lld \", fib(i));",
+            "    }",
+            "    printf(\"\\n\");",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "5.4 数组参数、指针参数与递归技巧",
+          "body": [
+            "数组作为函数参数会退化为指向首元素的指针，函数内的 sizeof 得到的是指针大小；必须额外传入长度。",
+            "要修改调用方的变量就传地址，不修改就用 const 指针；返回指针时不能返回局部数组或局部变量的地址。",
+            "递归必须满足两个条件：有明确的终止条件，且每次递归都让问题规模变小；深度过大可能栈溢出，可改成迭代。",
+            "递归适合树、回溯和分治；如果存在大量重复子问题，考虑记忆化或动态规划。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "long long sum(const int *a, int n) {",
+            "    long long total = 0;",
+            "    for (int i = 0; i < n; ++i) total += a[i];",
+            "    return total;",
+            "}",
+            "",
+            "long long power(long long base, int exp) {",
+            "    if (exp == 0) return 1;",
+            "    if (exp % 2 == 0) {",
+            "        long long half = power(base, exp / 2);",
+            "        return half * half;",
+            "    }",
+            "    return base * power(base, exp - 1);",
+            "}",
+            "",
+            "int main(void) {",
+            "    int a[] = {1, 2, 3, 4};",
+            "    printf(\"sum=%lld, 2^10=%lld\\n\", sum(a, 4), power(2, 10));",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "第 6 章 · 数组",
+      "level": "基础",
+      "summary": "掌握一维、二维数组的存储与遍历，以及排序和查找的经典写法。",
+      "sections": [
+        {
+          "title": "6.1 一维数组",
+          "body": [
+            "数组在内存中连续存放，下标从 0 开始，合法范围是 0 到 n-1。",
+            "数组长度必须是编译期常量（C99 起支持变长数组，但要注意栈空间）。",
+            "数组名在大多数表达式里会退化为首元素指针。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int a[5] = {1, 2, 3, 4, 5};",
+            "    int n = (int)(sizeof(a) / sizeof(a[0]));",
+            "    for (int i = 0; i < n; i += 1) {",
+            "        printf(\"%d \", a[i]);",
+            "    }",
+            "    printf(\"\\n\");",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "6.2 二维数组",
+          "body": [
+            "二维数组按行优先连续存储，a[i][j] 等价于 *(*(a + i) + j)。",
+            "作为函数参数时，必须至少指明第二维长度：void f(int a[][4], int rows)。",
+            "遍历时外层走行、内层走列，缓存友好。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "void print(int a[][3], int rows) {",
+            "    for (int i = 0; i < rows; i += 1) {",
+            "        for (int j = 0; j < 3; j += 1) {",
+            "            printf(\"%d \", a[i][j]);",
+            "        }",
+            "        printf(\"\\n\");",
+            "    }",
+            "}",
+            "",
+            "int main(void) {",
+            "    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};",
+            "    print(m, 2);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "6.3 排序与查找",
+          "body": [
+            "冒泡排序适合教学，时间复杂度 O(n^2)，每轮把最大值推到末尾。",
+            "二分查找要求数组有序，每次排除一半区间，时间复杂度 O(log n)。",
+            "标准库提供 qsort 和 bsearch，需要自己写比较函数。",
+            "qsort 的比较函数必须返回 int，先把两个 const void * 转换成实际元素类型再比较；不要用浮点数直接相减作为返回值。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int binarySearch(const int *a, int n, int target) {",
+            "    int left = 0, right = n - 1;",
+            "    while (left <= right) {",
+            "        int mid = left + (right - left) / 2;",
+            "        if (a[mid] == target) return mid;",
+            "        if (a[mid] < target) left = mid + 1;",
+            "        else right = mid - 1;",
+            "    }",
+            "    return -1;",
+            "}",
+            "",
+            "int main(void) {",
+            "    int a[] = {1, 3, 5, 7, 9};",
+            "    printf(\"%d\\n\", binarySearch(a, 5, 7));",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "6.4 插入删除、双指针与前缀和",
+          "body": [
+            "有序数组插入 x 时，从后往前把大于 x 的元素右移，找到位置后写入；删除元素则把后面的元素左移并减少长度。",
+            "双指针可以从两端向中间移动（反转、两数之和），也可以同向快慢移动（去重、删除指定元素、合并有序数组）。",
+            "前缀和 prefix[i] 表示前 i 个元素之和，区间 [l, r] 的和为 prefix[r] - prefix[l - 1]，查询复杂度 O(1)。",
+            "使用前缀和时注意下标从 0 还是 1 开始，以及总和可能超过 int 范围。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int a[6] = {1, 1, 2, 2, 3, 3};",
+            "    int n = 6;",
+            "    int k = 0;",
+            "    for (int i = 0; i < n; ++i) {",
+            "        if (k == 0 || a[i] != a[k - 1]) a[k++] = a[i];",
+            "    }",
+            "    printf(\"unique=%d:\", k);",
+            "    for (int i = 0; i < k; ++i) printf(\" %d\", a[i]);",
+            "    printf(\"\\n\");",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pointers",
+      "title": "第 7 章 · 指针",
+      "level": "核心",
+      "summary": "理解地址、解引用、指针运算与函数指针，这是 C 语言的分水岭。",
+      "sections": [
+        {
+          "title": "7.1 地址与解引用",
+          "body": [
+            "指针保存的是地址，& 取地址，* 解引用。",
+            "指针必须指向有效对象才能解引用；空指针和野指针是运行错误的主要来源。",
+            "指针的类型决定解引用时读取多少字节，以及指针运算的步长。",
+            "指针未初始化、越界解引用和释放后使用都是未定义行为；打印指针用 %p 并转换为 void *。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int x = 42;",
+            "    int *p = &x;",
+            "    printf(\"x = %d, *p = %d\\n\", x, *p);",
+            "    *p = 100;",
+            "    printf(\"x = %d\\n\", x);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "7.2 指针与数组",
+          "body": [
+            "数组名退化为首元素地址，a[i] 等价于 *(a + i)。",
+            "指针加减整数会按所指类型的大小移动，不是按字节移动。",
+            "两个指针相减得到它们之间的元素个数，前提是指向同一数组。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int a[5] = {10, 20, 30, 40, 50};",
+            "    int *p = a;",
+            "    printf(\"%d %d\\n\", a[2], *(p + 2));",
+            "    printf(\"元素个数：%d\\n\", (int)(&a[4] - &a[0]));",
+            "    for (; p < a + 5; p += 1) {",
+            "        printf(\"%d \", *p);",
+            "    }",
+            "    printf(\"\\n\");",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "7.3 二级指针与函数指针",
+          "body": [
+            "二级指针保存指针的地址，常用于在函数内修改指针本身或动态二维数组。",
+            "函数指针保存函数入口地址，可以用来做回调、分发表。",
+            "复杂声明从变量名开始，按右左规则读：int (*fp)(int, int) 是函数指针。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int add(int a, int b) { return a + b; }",
+            "int mul(int a, int b) { return a * b; }",
+            "",
+            "int apply(int (*op)(int, int), int a, int b) {",
+            "    return op(a, b);",
+            "}",
+            "",
+            "int main(void) {",
+            "    printf(\"%d\\n\", apply(add, 3, 4));",
+            "    printf(\"%d\\n\", apply(mul, 3, 4));",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "7.4 指针数组、数组指针与二维数组",
+          "body": [
+            "int *a[10] 是指针数组，数组里放 10 个 int*；int (*p)[10] 是数组指针，p 指向一个含 10 个 int 的数组。",
+            "二维数组 a[3][4] 的 a[i] 是含 4 个 int 的一维数组，传参时写成 int a[][4] 或 int (*a)[4]，第二维长度不能省。",
+            "不要把 int ** 和 int [][N] 混用：前者是指向指针的指针，后者是指向一维数组的指针，内存布局不同。",
+            "指针数组常用来保存一组字符串，例如 char *names[] = {\"Alice\", \"Bob\"}，每个元素指向一个字符串字面量。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "void print_matrix(int (*a)[3], int rows) {",
+            "    for (int i = 0; i < rows; ++i) {",
+            "        for (int j = 0; j < 3; ++j) printf(\"%d \", a[i][j]);",
+            "        printf(\"\\n\");",
+            "    }",
+            "}",
+            "",
+            "int main(void) {",
+            "    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};",
+            "    const char *names[] = {\"Alice\", \"Bob\"};",
+            "    print_matrix(m, 2);",
+            "    printf(\"%s, %s\\n\", names[0], names[1]);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "7.5 命令行参数与程序入口",
+          "body": [
+            "带参数的 main 写成 int main(int argc, char *argv[])：argc 是参数个数（包含程序名），argv 是参数字符串数组，argv[0] 是程序名，argv[argc] 保证为 NULL。",
+            "命令行参数都是字符串，需要数字时用 strtol / strtod 转换并检查 endptr 与 errno；不要直接用 atoi，它无法区分 0 和非法输入。",
+            "参数个数或格式不对时应打印用法到 stderr 并返回非 0 退出码，方便脚本判断；不同 shell 对空格、引号和通配符的处理不同。",
+            "命令行参数适合传入文件名、模式和小规模配置；参数很多时应改用配置文件或环境变量，避免位置参数难以维护。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(int argc, char *argv[]) {",
+            "    if (argc < 2) {",
+            "        fprintf(stderr, \"用法：%s 文件名 [更多参数...]\\n\", argv[0]);",
+            "        return 1;",
+            "    }",
+            "    for (int i = 1; i < argc; ++i) {",
+            "        printf(\"参数 %d：%s\\n\", i, argv[i]);",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "第 8 章 · 字符串",
+      "level": "基础",
+      "summary": "理解以空字符结尾的字符数组，熟练使用 string.h 并手写常用函数。",
+      "sections": [
+        {
+          "title": "8.1 字符数组与字符串字面量",
+          "body": [
+            "C 字符串是以 '\\0' 结尾的字符数组，长度不包括结尾的空字符。",
+            "字符串字面量通常存放在只读区，不能通过指针修改。",
+            "char s[] = \"abc\" 会复制一份可修改的数组；char *s = \"abc\" 指向只读字面量。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    char s[] = \"abc\";",
+            "    printf(\"%s %zu\\n\", s, sizeof(s));   // abc 4",
+            "    s[0] = 'A';",
+            "    printf(\"%s\\n\", s);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "8.2 string.h 常用函数",
+          "body": [
+            "strlen 求长度，strcpy / strncpy 复制，strcat / strncat 拼接，strcmp / strncmp 比较。",
+            "strchr / strrchr 查找字符，strstr 查找子串，strtok 按分隔符切分。",
+            "所有目标缓冲区都必须足够大；更安全的做法是 snprintf、strncpy 并手动补 '\\0'。",
+            "strncpy 不保证结尾有 \\0，strncat 的第三个参数是剩余可追加字符数；更稳妥的是 snprintf 并检查返回值。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <string.h>",
+            "",
+            "int main(void) {",
+            "    char dst[32];",
+            "    snprintf(dst, sizeof(dst), \"%s-%d\", \"id\", 42);",
+            "    printf(\"%s, len = %zu\\n\", dst, strlen(dst));",
+            "    if (strcmp(dst, \"id-42\") == 0) {",
+            "        printf(\"equal\\n\");",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "8.3 手写字符串函数",
+          "body": [
+            "手写 strlen、strcpy、strcmp 是理解指针运算的好练习。",
+            "注意循环终止条件与 '\\0' 的处理，不要越界。",
+            "实现时可以用 const 修饰只读参数，向调用者表达约束。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "size_t myStrlen(const char *s) {",
+            "    const char *p = s;",
+            "    while (*p != '\\0') p += 1;",
+            "    return (size_t)(p - s);",
+            "}",
+            "",
+            "int main(void) {",
+            "    printf(\"%zu\\n\", myStrlen(\"hello\"));",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "8.4 安全输入、缓冲区与解析",
+          "body": [
+            "gets 不检查缓冲区长度，已从标准中移除；用 fgets(buf, sizeof buf, stdin) 读一行，并处理结尾可能存在的换行。",
+            "strcpy / strcat 不检查目标容量，容易缓冲区溢出；优先用 snprintf 或带 n 的函数，并确保结尾有 \\0。",
+            "解析输入时先校验长度和字符集，再转换成数值；strtol / strtod 能通过 endptr 和 errno 报告非法字符与溢出。",
+            "字符串函数以 \\0 作为结束标志，申请空间时别忘了给结尾留 1 个字节。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <string.h>",
+            "",
+            "int main(void) {",
+            "    char line[64];",
+            "    if (!fgets(line, sizeof line, stdin)) return 1;",
+            "    line[strcspn(line, \"\\n\")] = '\\0';",
+            "",
+            "    char out[64];",
+            "    snprintf(out, sizeof out, \"hello, %s\", line);",
+            "    printf(\"%s\\n\", out);",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structs",
+      "title": "第 9 章 · 结构体、联合体与枚举",
+      "level": "核心",
+      "summary": "用结构体组织相关数据，理解内存布局、指针访问与 typedef 的用法。",
+      "sections": [
+        {
+          "title": "9.1 定义与初始化",
+          "body": [
+            "struct 把多个不同类型的数据打包成一个整体，成员按声明顺序存放。",
+            "初始化可以用按顺序的花括号，也可以用指定初始化器 .name = value（C99）。",
+            "结构体可以嵌套，也可以包含数组和指针。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "struct Student {",
+            "    char name[20];",
+            "    int age;",
+            "    double score;",
+            "};",
+            "",
+            "int main(void) {",
+            "    struct Student s = {\"Lin\", 20, 92.5};",
+            "    printf(\"%s %d %.1f\\n\", s.name, s.age, s.score);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "9.2 结构体与指针",
+          "body": [
+            "通过指针访问成员用 ->，等价于 (*p).member。",
+            "大结构体传参时传指针可以避免复制开销，但要明确所有权和生命周期。",
+            "结构体赋值是浅拷贝：指针成员只复制地址，不复制它指向的数据。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "struct Point { int x, y; };",
+            "",
+            "void move(struct Point *p, int dx, int dy) {",
+            "    p->x += dx;",
+            "    p->y += dy;",
+            "}",
+            "",
+            "int main(void) {",
+            "    struct Point p = {1, 2};",
+            "    move(&p, 3, 4);",
+            "    printf(\"(%d, %d)\\n\", p.x, p.y);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "9.3 联合体、枚举与 typedef",
+          "body": [
+            "union 的所有成员共享同一块内存，同一时间只有一个成员有效。",
+            "enum 用来定义一组具名整数常量，提高可读性。",
+            "typedef 可以给类型起别名，让 struct 声明更简洁。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "typedef enum { RED, GREEN, BLUE } Color;",
+            "",
+            "typedef struct {",
+            "    int id;",
+            "    Color color;",
+            "} Item;",
+            "",
+            "int main(void) {",
+            "    Item it = {1, GREEN};",
+            "    printf(\"%d %d\\n\", it.id, it.color);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "9.4 内存对齐、位域与柔性数组",
+          "body": [
+            "结构体成员按各自对齐要求排列，编译器会在成员之间插入填充字节；sizeof(struct) 可能大于成员大小之和。",
+            "把占用大、对齐要求高的成员放在前面，通常能减少填充；用 offsetof 查看成员偏移，用 sizeof 检查布局。",
+            "位域用 unsigned int flag : 1 这种形式紧凑存位，但布局依赖实现，跨平台协议不要直接按位域读写。",
+            "柔性数组写成 char data[]，必须是结构体最后一个成员；malloc 时把额外长度一起算进去。",
+            "结构体布局受对齐影响，跨平台序列化时不要直接 fwrite 整个结构体；应按字段或使用固定宽度类型并显式处理字节序。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <stddef.h>",
+            "",
+            "struct A { char c; int i; short s; };",
+            "struct B { int i; short s; char c; };",
+            "",
+            "int main(void) {",
+            "    printf(\"A=%zu, B=%zu\\n\", sizeof(struct A), sizeof(struct B));",
+            "    printf(\"offset i=%zu, s=%zu\\n\", offsetof(struct A, i), offsetof(struct A, s));",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "第 10 章 · 动态内存管理",
+      "level": "核心",
+      "summary": "掌握堆内存的申请、扩容与释放，识别泄漏、重复释放和悬空指针。",
+      "sections": [
+        {
+          "title": "10.1 malloc / calloc / realloc / free",
+          "body": [
+            "malloc 申请未初始化内存，calloc 申请并清零，realloc 调整已分配块的大小。",
+            "申请后必须检查返回值是否为 NULL，使用完必须 free。",
+            "free 之后指针变为悬空指针，建议立即置为 NULL。",
+            "realloc 失败时原指针仍然有效，必须用临时指针接收返回值，避免直接覆盖造成内存泄漏。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <stdlib.h>",
+            "",
+            "int main(void) {",
+            "    int *a = malloc(5 * sizeof(int));",
+            "    if (a == NULL) return 1;",
+            "    for (int i = 0; i < 5; i += 1) a[i] = i * i;",
+            "    for (int i = 0; i < 5; i += 1) printf(\"%d \", a[i]);",
+            "    printf(\"\\n\");",
+            "    free(a);",
+            "    a = NULL;",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "10.2 动态数组",
+          "body": [
+            "动态数组通常维护三个量：数据指针、当前长度、当前容量。",
+            "容量不足时按倍数扩容，用 realloc 后要先把返回值存到临时变量，避免原指针丢失。",
+            "释放时只需要 free 数据指针本身。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <stdlib.h>",
+            "",
+            "int main(void) {",
+            "    int n = 0, cap = 4;",
+            "    int *a = malloc(cap * sizeof(int));",
+            "    if (a == NULL) return 1;",
+            "    for (int i = 0; i < 20; i += 1) {",
+            "        if (n == cap) {",
+            "            int next = cap * 2;",
+            "            int *tmp = realloc(a, next * sizeof(int));",
+            "            if (tmp == NULL) { free(a); return 1; }",
+            "            a = tmp;",
+            "            cap = next;",
+            "        }",
+            "        a[n++] = i;",
+            "    }",
+            "    printf(\"n = %d, cap = %d\\n\", n, cap);",
+            "    free(a);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "10.3 常见内存错误",
+          "body": [
+            "内存泄漏：申请后忘记 free，长时间运行会耗尽内存。",
+            "重复释放：同一块内存 free 两次是未定义行为。",
+            "越界写：申请 n 个元素却访问 a[n]，可能破坏堆管理信息。",
+            "使用已释放内存：free 后继续读写是悬空指针问题。"
+          ],
+          "code": [
+            "#include <stdlib.h>",
+            "",
+            "void bad(void) {",
+            "    int *p = malloc(4 * sizeof(int));",
+            "    p[4] = 0;        // 越界写",
+            "    free(p);",
+            "    // p[0] = 1;     // 释放后使用",
+            "}"
+          ]
+        },
+        {
+          "title": "10.4 栈堆布局、泄漏与检测",
+          "body": [
+            "进程内存通常分为代码段、数据段、BSS、堆和栈；局部变量和调用帧在栈上，malloc 分配的内存在堆上。",
+            "栈由系统自动回收，空间有限；堆的生命周期从 malloc 到 free，跨函数传递时要明确谁负责释放。",
+            "常见错误包括内存泄漏、重复 free、free 后继续使用、越界写、返回局部变量地址；free 后把指针置 NULL 只是辅助。",
+            "用 -fsanitize=address,undefined 或 Valgrind 检测内存问题；发布前至少跑一遍带警告和 Sanitizer 的构建。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <stdlib.h>",
+            "",
+            "int main(void) {",
+            "    int n = 10;",
+            "    int *a = malloc((size_t)n * sizeof *a);",
+            "    if (!a) {",
+            "        fprintf(stderr, \"内存分配失败\\n\");",
+            "        return 1;",
+            "    }",
+            "    for (int i = 0; i < n; ++i) a[i] = i * i;",
+            "    printf(\"%d\\n\", a[n - 1]);",
+            "    free(a);",
+            "    a = NULL;",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "title": "第 11 章 · 文件操作",
+      "level": "进阶",
+      "summary": "用 stdio 读写文本和二进制文件，掌握打开模式、错误检查与定位。",
+      "sections": [
+        {
+          "title": "11.1 打开与关闭",
+          "body": [
+            "fopen 返回 FILE *，失败返回 NULL；使用前必须检查。",
+            "模式：r 读、w 覆盖写、a 追加、r+ 读写、b 表示二进制。",
+            "fclose 会刷新缓冲区并释放资源，成功返回 0。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    FILE *fp = fopen(\"data.txt\", \"w\");",
+            "    if (fp == NULL) {",
+            "        perror(\"fopen\");",
+            "        return 1;",
+            "    }",
+            "    fputs(\"hello\\n\", fp);",
+            "    fclose(fp);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "11.2 文本读写",
+          "body": [
+            "fprintf / fscanf 按格式读写，fgets / fputs 按行或字符串读写。",
+            "fgets 会保留换行符（缓冲区够大时），需要自行去掉。",
+            "读到文件末尾时 feof 才变为真，循环条件应直接判断读取函数的返回值。",
+            "fopen 的 \"w\" 会截断文件，\"a\" 追加；文本模式在 Windows 会做 CRLF 转换，二进制读写必须用 \"rb\" / \"wb\"。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    FILE *fp = fopen(\"data.txt\", \"r\");",
+            "    if (fp == NULL) return 1;",
+            "    char line[256];",
+            "    while (fgets(line, sizeof(line), fp) != NULL) {",
+            "        printf(\"%s\", line);",
+            "    }",
+            "    fclose(fp);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "11.3 二进制读写与定位",
+          "body": [
+            "fread / fwrite 以字节块为单位读写，适合结构体数组等二进制数据。",
+            "fseek 移动文件位置，ftell 返回当前位置，rewind 回到开头。",
+            "二进制文件不要用文本模式打开，避免换行转换。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int a[3] = {10, 20, 30};",
+            "    FILE *fp = fopen(\"nums.bin\", \"wb\");",
+            "    if (fp == NULL) return 1;",
+            "    fwrite(a, sizeof(int), 3, fp);",
+            "    fclose(fp);",
+            "",
+            "    int b[3] = {0};",
+            "    fp = fopen(\"nums.bin\", \"rb\");",
+            "    if (fp == NULL) return 1;",
+            "    size_t n = fread(b, sizeof(int), 3, fp);",
+            "    printf(\"read %zu: %d %d %d\\n\", n, b[0], b[1], b[2]);",
+            "    fclose(fp);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "11.4 随机访问、错误处理与持久化",
+          "body": [
+            "fseek(fp, offset, whence) 移动文件位置，ftell 返回当前位置，rewind 回到开头；可以实现按记录随机读写。",
+            "文本模式在 Windows 上会把 \\n 转成 \\r\\n，二进制模式不转换；读写二进制结构体用 \"rb\" / \"wb\"。",
+            "每次 fopen 后检查 NULL，读写后检查返回值；feof 只有在读失败后才变为真，不要用 while (!feof(fp)) 作为唯一条件。",
+            "ferror(fp) 判断流是否发生错误，clearerr(fp) 同时清除错误标志和 EOF 标志；perror(prefix) 会把 errno 对应的系统错误信息打印到 stderr，适合快速定位打开或读写失败的原因。",
+            "简单持久化可以采用每行一条记录加固定分隔符的文本格式，或长度加数据块的二进制格式，并预留版本号。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    FILE *fp = fopen(\"numbers.bin\", \"wb\");",
+            "    if (!fp) return 1;",
+            "    int a[] = {10, 20, 30};",
+            "    fwrite(a, sizeof a[0], 3, fp);",
+            "    fclose(fp);",
+            "",
+            "    fp = fopen(\"numbers.bin\", \"rb\");",
+            "    if (!fp) return 1;",
+            "    int second;",
+            "    fseek(fp, (long)sizeof(int), SEEK_SET);",
+            "    if (fread(&second, sizeof second, 1, fp) == 1) printf(\"%d\\n\", second);",
+            "    fclose(fp);",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preprocessor",
+      "title": "第 12 章 · 预处理与多文件工程",
+      "level": "进阶",
+      "summary": "理解宏、条件编译、头文件保护，以及 static / extern 的链接含义。",
+      "sections": [
+        {
+          "title": "12.1 宏与条件编译",
+          "body": [
+            "#define 做文本替换，带参数的宏要给参数和整体加括号，避免优先级问题。",
+            "宏没有类型检查，能用 const、enum、inline 函数替代时优先替代。",
+            "条件编译常用于平台差异、调试开关和头文件保护。",
+            "宏参数要加括号，多语句宏用 do { ... } while (0) 包裹；能用有类型的 inline 函数就不要用宏。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "#define MAX(a, b) (((a) > (b)) ? (a) : (b))",
+            "",
+            "int main(void) {",
+            "#ifdef DEBUG",
+            "    printf(\"debug build\\n\");",
+            "#endif",
+            "    printf(\"%d\\n\", MAX(3, 5));",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "12.2 头文件与包含保护",
+          "body": [
+            "头文件放声明（函数原型、类型、宏），源文件放定义。",
+            "用 include guard 或 #pragma once 防止重复包含。",
+            "不要把函数定义和全局变量定义直接写进头文件，否则多文件链接时容易重复定义。"
+          ],
+          "code": [
+            "// math_utils.h",
+            "#ifndef MATH_UTILS_H",
+            "#define MATH_UTILS_H",
+            "",
+            "int add(int a, int b);",
+            "",
+            "#endif"
+          ]
+        },
+        {
+          "title": "12.3 static 与 extern",
+          "body": [
+            "static 修饰全局变量或函数时，把链接属性限制在本编译单元，避免符号冲突。",
+            "static 修饰局部变量时，变量只初始化一次，生命周期贯穿整个程序。",
+            "extern 声明变量或函数定义在别处，用于跨文件引用。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "static int counter(void) {",
+            "    static int n = 0;      // 只初始化一次",
+            "    n += 1;",
+            "    return n;",
+            "}",
+            "",
+            "int main(void) {",
+            "    printf(\"%d %d\\n\", counter(), counter());",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "12.4 宏陷阱、多文件构建与 Makefile",
+          "body": [
+            "宏是文本替换，不是函数：参数和整个表达式都要加括号，例如 #define MAX(a,b) ((a) > (b) ? (a) : (b))。",
+            "宏参数会被重复求值，传入 i++ 这类有副作用的表达式可能出问题；能用 static inline 函数时优先用函数。",
+            "# 把宏参数转成字符串，## 把两个记号拼接成一个；调试宏时用 gcc -E 查看预处理结果。",
+            "多文件工程把头文件的声明和源文件的定义分开；用 include guard 或 #pragma once 防止重复包含，用 Makefile 描述依赖。"
+          ],
+          "code": [
+            "#define MAX(a, b) ((a) > (b) ? (a) : (b))",
+            "#define STR(x) #x",
+            "#define CAT(a, b) a##b",
+            "",
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    int x = 3, y = 5;",
+            "    printf(\"%d\\n\", MAX(x, y));",
+            "    printf(\"%s\\n\", STR(hello));",
+            "    int CAT(var, 1) = 42;",
+            "    printf(\"%d\\n\", var1);",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitops",
+      "title": "第 13 章 · 位运算与数据表示",
+      "level": "进阶",
+      "summary": "从二进制位出发理解掩码、标志位、补码与字节序，写出更底层也更可控的 C 代码。",
+      "sections": [
+        {
+          "title": "13.1 位运算与掩码",
+          "body": [
+            "& 按位与、| 按位或、^ 按位异或、~ 按位取反、<< 左移、>> 右移；位运算只适用于整数类型。",
+            "掩码用来提取或修改指定二进制位：x & mask 提取，x | mask 置 1，x & ~mask 清 0，x ^ mask 翻转。",
+            "对无符号数右移补 0；对有符号负数右移是实现定义行为，跨平台代码应改用无符号类型。",
+            "移位量必须小于类型位宽，否则是未定义行为；1u << 31 是合法的，1 << 31 对有符号 int 可能溢出。",
+            "判断第 n 位用 (x >> n) & 1u，置位用 x |= (1u << n)，清除用 x &= ~(1u << n)；移位量必须小于类型宽度。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int main(void) {",
+            "    unsigned int x = 0xB2u;",
+            "    unsigned int mask = 0x0Fu;",
+            "    printf(\"low=%u\\n\", x & mask);",
+            "    printf(\"set=%u\\n\", x | (1u << 0));",
+            "    printf(\"clear=%u\\n\", x & ~(1u << 1));",
+            "    printf(\"toggle=%u\\n\", x ^ (1u << 2));",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "13.2 位标志、大小端与补码",
+          "body": [
+            "权限、选项、状态常用位标志表示：用 1u << n 定义每一位，组合用 |，判断用 &，不要用魔法数字。",
+            "补码下 -x = ~x + 1；有符号整数溢出是未定义行为，无符号整数按 2 的位宽次方回绕。",
+            "大小端描述多字节数据在内存中的字节顺序：小端低位字节在前，大端高位字节在前；文件和网络协议要明确约定。",
+            "可以用联合体或逐字节检查判断本机字节序，但跨平台传输更稳妥的做法是手动按字节序列化。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "enum { PERM_READ = 1u << 0, PERM_WRITE = 1u << 1, PERM_EXEC = 1u << 2 };",
+            "",
+            "int main(void) {",
+            "    unsigned int perm = PERM_READ | PERM_WRITE;",
+            "    printf(\"read=%d, exec=%d\\n\", (perm & PERM_READ) != 0, (perm & PERM_EXEC) != 0);",
+            "",
+            "    unsigned int x = 0x01020304u;",
+            "    unsigned char *p = (unsigned char *)&x;",
+            "    printf(\"first byte=%02X (%s endian)\\n\", p[0], p[0] == 0x04 ? \"little\" : \"big\");",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "第 14 章 · 作用域、生命周期与存储类",
+      "level": "核心",
+      "summary": "搞清楚变量在哪里可见、活多久、链接属性是什么，是写出可维护多文件程序的关键。",
+      "sections": [
+        {
+          "title": "14.1 作用域与生命周期",
+          "body": [
+            "作用域决定名字在哪里可见：块作用域、函数作用域、文件作用域；内层同名变量会遮蔽外层变量。",
+            "生命周期决定对象何时创建和销毁：自动变量随块结束，静态变量贯穿整个程序，动态内存持续到 free。",
+            "返回局部变量或局部数组的地址会产生悬空指针；需要返回数据时，用调用方传入的缓冲区或堆内存。",
+            "全局变量默认初始化为 0，局部自动变量不会自动初始化，使用前必须赋值。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "int next_id(void) {",
+            "    static int id = 0;",
+            "    return ++id;",
+            "}",
+            "",
+            "int main(void) {",
+            "    for (int i = 0; i < 3; ++i) {",
+            "        int local = i * 10;",
+            "        printf(\"%d %d\\n\", next_id(), local);",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "14.2 static / extern 与多文件链接",
+          "body": [
+            "函数内的 static 变量只初始化一次，生命周期贯穿程序；文件作用域的 static 把符号限制在本文件，避免命名冲突。",
+            "extern 用来声明这个变量或函数定义在别处；头文件放声明，源文件放定义。",
+            "全局变量在头文件中用 extern 声明，且只在一个 .c 文件中定义；否则会出现 multiple definition。",
+            "链接错误 undefined reference 通常是只声明未定义或漏编译源文件；multiple definition 通常是头文件里放了定义。",
+            "static 修饰全局变量或函数表示内部链接，修饰局部变量表示静态存储期；头文件里只写 extern 声明，定义放在一个 .c 文件。"
+          ],
+          "code": [
+            "/* util.h */",
+            "#ifndef UTIL_H",
+            "#define UTIL_H",
+            "extern int counter;",
+            "void bump(void);",
+            "#endif",
+            "",
+            "/* util.c */",
+            "#include \"util.h\"",
+            "int counter = 0;",
+            "void bump(void) { ++counter; }",
+            "",
+            "/* main.c */",
+            "#include <stdio.h>",
+            "#include \"util.h\"",
+            "int main(void) { bump(); bump(); printf(\"%d\\n\", counter); return 0; }"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debug",
+      "title": "第 15 章 · 调试、错误处理与工程实践",
+      "level": "进阶",
+      "summary": "让程序在出错时给出可定位的信息，并用工具而不是猜测来排查问题。",
+      "sections": [
+        {
+          "title": "15.1 断言、errno 与返回码",
+          "body": [
+            "assert 用于检查程序内部不变量，失败时终止并打印位置；发布版可用 NDEBUG 关闭，不要用它处理用户输入。",
+            "库函数失败时通常设置 errno，应立即保存并检查；strerror(errno) 可以把错误码转成可读文字。",
+            "函数用返回值表达结果：0 成功、非 0 失败，或返回 NULL / 负值；调用方必须检查，不能假设一定成功。",
+            "错误信息写到 stderr，正常结果写到 stdout，便于脚本和日志分离。",
+            "assert 在 NDEBUG 下会被移除，不能把有副作用的表达式放进 assert；生产代码用返回码与日志处理可恢复错误。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <errno.h>",
+            "#include <string.h>",
+            "#include <assert.h>",
+            "",
+            "int main(void) {",
+            "    int n = 5;",
+            "    assert(n > 0);",
+            "",
+            "    FILE *fp = fopen(\"missing.txt\", \"r\");",
+            "    if (!fp) {",
+            "        fprintf(stderr, \"open failed: %s\\n\", strerror(errno));",
+            "        return 1;",
+            "    }",
+            "    fclose(fp);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "15.2 GDB / Sanitizer / 防御式编程",
+          "body": [
+            "编译时打开 -g -Wall -Wextra，先消灭警告；GDB 常用命令：break、run、next、step、print、bt、watch。",
+            "AddressSanitizer 检测越界、use-after-free 和泄漏；UBSan 检测未定义行为；Valgrind 适合在 Linux 下做内存检查。",
+            "防御式编程：检查空指针和长度、防止整数溢出、初始化变量、统一使用半开区间 [0, n)。",
+            "复现 bug 时先构造最小输入，再逐步缩小范围；修复后补一个能覆盖该场景的测试。"
+          ],
+          "code": [
+            "gcc -g -Wall -Wextra -fsanitize=address,undefined main.c -o app",
+            "./app",
+            "",
+            "gdb ./app",
+            "(gdb) break main",
+            "(gdb) run",
+            "(gdb) next",
+            "(gdb) print n",
+            "(gdb) bt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stdlib",
+      "title": "第 16 章 · 标准库与常用算法",
+      "level": "进阶",
+      "summary": "掌握 qsort、bsearch、数值转换和复杂度分析，把标准库变成日常工具箱。",
+      "sections": [
+        {
+          "title": "16.1 qsort / bsearch 与函数指针",
+          "body": [
+            "qsort(base, nmemb, size, compar) 对任意数组排序，compar 返回负数、0 或正数表示小于、等于、大于。",
+            "比较函数的参数是 const void*，先转换成真实类型再比较；不要用 a - b 直接返回，差值可能溢出。",
+            "bsearch 要求数组已经有序，返回指向匹配元素的指针，找不到返回 NULL。",
+            "qsort 不稳定；需要稳定排序时，把原始下标作为第二关键字，或使用归并排序。",
+            "bsearch 只适用于已排序数组；qsort 不稳定，需要稳定排序时给元素加原始下标作为次级比较键。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <stdlib.h>",
+            "#include <string.h>",
+            "",
+            "typedef struct { char name[16]; int score; } Student;",
+            "",
+            "int cmp(const void *pa, const void *pb) {",
+            "    const Student *a = pa, *b = pb;",
+            "    if (a->score != b->score) return b->score - a->score;",
+            "    return strcmp(a->name, b->name);",
+            "}",
+            "",
+            "int main(void) {",
+            "    Student s[] = {{\"Alice\", 90}, {\"Bob\", 95}, {\"Carol\", 90}};",
+            "    qsort(s, 3, sizeof s[0], cmp);",
+            "    for (int i = 0; i < 3; ++i) printf(\"%s %d\\n\", s[i].name, s[i].score);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "16.2 字符串/数值转换与排序复杂度",
+          "body": [
+            "atoi 无法报告错误；strtol / strtod 通过 endptr 告诉解析停在哪里，并可用 errno 判断溢出。",
+            "snprintf 可以限制输出长度，适合拼接字符串；strtok 会修改原字符串且不可重入，多线程用 strtok_r。",
+            "冒泡、插入、选择排序平均 O(n^2)；快速排序平均 O(n log n)、最坏 O(n^2)；归并排序稳定且 O(n log n)，但需要额外空间。",
+            "数据量小或基本有序时插入排序很实用；工程中要根据稳定性、内存和最坏情况选择算法。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <stdlib.h>",
+            "#include <errno.h>",
+            "",
+            "int main(void) {",
+            "    const char *text = \"123abc\";",
+            "    char *end = NULL;",
+            "    errno = 0;",
+            "    long value = strtol(text, &end, 10);",
+            "    if (errno != 0 || end == text) return 1;",
+            "    printf(\"value=%ld, rest=%s\\n\", value, end);",
+            "",
+            "    char buf[32];",
+            "    snprintf(buf, sizeof buf, \"%ld%%\", value);",
+            "    printf(\"%s\\n\", buf);",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linkedlist",
+      "title": "第 17 章 · 链表与基础数据结构",
+      "level": "核心",
+      "summary": "用指针把分散的结点连成数据结构，掌握链表、栈和队列的基本操作与边界处理。",
+      "sections": [
+        {
+          "title": "17.1 单向链表的建立、遍历与查找",
+          "body": [
+            "结点包含数据域和 next 指针；head 为 NULL 表示空表，最后一个结点的 next 必须是 NULL。",
+            "尾插法维护 tail 可以 O(1) 追加；头插法简单但会逆序；建立完成后要检查每个结点是否成功分配。",
+            "遍历模板：for (Node *p = head; p; p = p->next)；查找返回结点指针，找不到返回 NULL。",
+            "释放链表要先用 next 保存后继，再 free 当前结点，避免释放后继续访问。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <stdlib.h>",
+            "",
+            "typedef struct Node { int value; struct Node *next; } Node;",
+            "",
+            "int main(void) {",
+            "    Node *head = NULL, *tail = NULL;",
+            "    for (int i = 1; i <= 3; ++i) {",
+            "        Node *node = malloc(sizeof *node);",
+            "        if (!node) return 1;",
+            "        node->value = i;",
+            "        node->next = NULL;",
+            "        if (!head) head = node;",
+            "        else tail->next = node;",
+            "        tail = node;",
+            "    }",
+            "    for (Node *p = head; p; p = p->next) printf(\"%d \", p->value);",
+            "    printf(\"\\n\");",
+            "    while (head) {",
+            "        Node *next = head->next;",
+            "        free(head);",
+            "        head = next;",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "17.2 插入、删除、反转与栈/队列",
+          "body": [
+            "插入和删除要找到前驱结点并保存后继；删除后立即 free，避免泄漏。",
+            "反转链表用 prev / cur / next 三个指针，逐个把 cur->next 指向 prev，最后返回新的头结点。",
+            "链表实现栈：头插 + 头删；实现队列：尾插 + 头删，维护 head 和 tail 并处理空表。",
+            "单链表只能单向遍历，需要频繁找前驱时可改用双向链表或额外维护前驱指针。",
+            "删除结点要先保存 next 再 free；反转链表用 prev / curr / next 三指针迭代，避免递归导致栈溢出。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "",
+            "typedef struct Node { int value; struct Node *next; } Node;",
+            "",
+            "Node *reverse(Node *head) {",
+            "    Node *prev = NULL;",
+            "    while (head) {",
+            "        Node *next = head->next;",
+            "        head->next = prev;",
+            "        prev = head;",
+            "        head = next;",
+            "    }",
+            "    return prev;",
+            "}",
+            "",
+            "int main(void) {",
+            "    Node n3 = {3, NULL}, n2 = {2, &n3}, n1 = {1, &n2};",
+            "    for (Node *p = reverse(&n1); p; p = p->next) printf(\"%d \", p->value);",
+            "    printf(\"\\n\");",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standards",
+      "title": "第 18 章 · C 标准与可移植性",
+      "level": "进阶",
+      "summary": "理解标准版本、未定义行为和平台差异，让代码在不同编译器和系统上稳定运行。",
+      "sections": [
+        {
+          "title": "18.1 C89-C17 与定长整数",
+          "body": [
+            "C89/C90 是最早广泛使用的标准；C99 引入 // 注释、变长数组、stdint.h、stdbool.h、复合字面量；C11 增加 _Atomic、_Generic、alignas；C17 主要是修订和缺陷修复。",
+            "用 <stdint.h> 的 int32_t、uint64_t 表示固定位宽，用 <stdbool.h> 的 bool、true、false 表达布尔值。",
+            "不要假设 int 一定是 32 位、long 一定是 64 位；需要固定宽度时用定长类型，需要最大宽度时用 intmax_t。",
+            "编译时用 -std=c11 或 -std=c17 明确标准；可移植代码尽量少用编译器扩展。",
+            "C11 起可用 _Static_assert、_Generic、_Atomic；C23 把 bool / true / false、static_assert、alignas / alignof 变成关键字，并加入 nullptr 与 typeof。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <stdint.h>",
+            "#include <stdbool.h>",
+            "",
+            "int main(void) {",
+            "    int32_t a = 2000000000;",
+            "    uint64_t b = 9000000000000000000ULL;",
+            "    bool ok = a > 0 && b > 0;",
+            "    printf(\"%s %lld\\n\", ok ? \"ok\" : \"bad\", (long long)b);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "18.2 未定义行为、对齐与跨平台",
+          "body": [
+            "未定义行为包括数组越界、空指针解引用、有符号整数溢出、读取未初始化变量、违反严格别名等，编译器可以做任意优化。",
+            "实现定义行为依赖平台，例如 char 是否有符号、负数右移、结构体布局；需要可移植时要显式处理。",
+            "对齐影响性能和正确性：malloc 返回的地址适合任何类型，结构体布局用 sizeof 和 offsetof 检查，不要手工假设。",
+            "跨平台传输数据时手动序列化每个字段，明确字节序和整数宽度，不要直接 fwrite 整个结构体。"
+          ],
+          "code": [
+            "#include <stdio.h>",
+            "#include <stddef.h>",
+            "#include <stdint.h>",
+            "",
+            "struct Packet {",
+            "    uint32_t id;",
+            "    uint16_t length;",
+            "    uint8_t type;",
+            "};",
+            "",
+            "int main(void) {",
+            "    printf(\"size=%zu, offset length=%zu, offset type=%zu\\n\",",
+            "           sizeof(struct Packet),",
+            "           offsetof(struct Packet, length),",
+            "           offsetof(struct Packet, type));",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modern-c",
+      "title": "第 19 章 · C11/C23 现代特性与并发",
+      "level": "进阶",
+      "summary": "补齐 C11 到 C23 的泛型宏、静态断言、对齐、原子操作、线程库与关键字变化，理解标准演进对可移植代码的影响。",
+      "sections": [
+        {
+          "title": "19.1 泛型、静态断言与对齐",
+          "body": [
+            "_Generic 按表达式的类型选择不同分支，常用于实现类型安全的宏，例如把 max(a, b) 分派到 max_int 或 max_double。",
+            "_Static_assert(条件, \"消息\") 在编译期检查常量表达式，适合校验结构体大小、类型宽度和平台假设；C23 可省略消息并写成 static_assert。",
+            "_Alignas / _Alignof 与 <stdalign.h> 控制或查询对齐，max_align_t 表示平台的最大基础对齐。",
+            "_Noreturn 标记不会返回的函数（如 exit 或 abort 的包装），帮助编译器优化并消除控制流警告。",
+            "匿名结构体和匿名联合体（C11）可以把公共字段直接嵌入外层结构，但涉及编译器扩展时要确认可移植性。"
+          ],
+          "code": "#include <stdio.h>\n#include <stdalign.h>\n\n#define max_of(a, b) _Generic((a), \\\n    int: max_int,                  \\\n    double: max_double)(a, b)\n\nstatic int max_int(int a, int b) { return a > b ? a : b; }\nstatic double max_double(double a, double b) { return a > b ? a : b; }\n\n_Static_assert(sizeof(int) >= 4, \"int 至少 4 字节\");\n\nint main(void) {\n    printf(\"%d\\n\", max_of(3, 8));\n    printf(\"%.1f\\n\", max_of(2.5, 1.5));\n    printf(\"alignof(double) = %zu\\n\", alignof(double));\n    return 0;\n}"
+        },
+        {
+          "title": "19.2 原子操作与线程",
+          "body": [
+            "<stdatomic.h> 提供 atomic_int、atomic_load / atomic_store、atomic_fetch_add 与 memory_order_*；共享变量的读改写要么用原子类型，要么用互斥量保护。",
+            "<threads.h> 是 C11 的可选线程库：thrd_create / thrd_join 创建线程，mtx_t 提供互斥，cnd_t 提供条件变量；实现不一定支持，需检查 __STDC_NO_THREADS__。",
+            "数据竞争是未定义行为；volatile 只阻止编译器优化，不是同步原语，不能替代原子操作或锁。",
+            "默认使用 memory_order_seq_cst 最直观；只有理解重排与 happens-before 之后，才考虑 relaxed / acquire / release。",
+            "线程函数签名是 int (*)(void *)，参数和返回值都通过 void * 传递，必须保证被指向对象的生命周期覆盖线程执行期。"
+          ],
+          "code": "#include <stdatomic.h>\n#include <stdio.h>\n#include <threads.h>\n\nstatic atomic_int counter = 0;\n\nstatic int worker(void *arg) {\n    (void)arg;\n    for (int i = 0; i < 100000; ++i) {\n        atomic_fetch_add_explicit(&counter, 1, memory_order_relaxed);\n    }\n    return 0;\n}\n\nint main(void) {\n    thrd_t a, b;\n    thrd_create(&a, worker, NULL);\n    thrd_create(&b, worker, NULL);\n    thrd_join(a, NULL);\n    thrd_join(b, NULL);\n    printf(\"counter = %d\\n\", atomic_load(&counter));\n    return 0;\n}"
+        },
+        {
+          "title": "19.3 C23 变化与迁移",
+          "body": [
+            "C23（ISO/IEC 9899:2024）把 bool、true、false、static_assert、alignas、alignof、thread_local 变成关键字，<stdbool.h> 等头文件保留兼容。",
+            "新增 nullptr（类型 nullptr_t）、typeof / typeof_unqual、constexpr、auto 类型推导，以及 [[nodiscard]] / [[fallthrough]] / [[deprecated]] 属性。",
+            "#embed 可以把二进制文件内容嵌入数组，__VA_OPT__ 简化可变参数宏。",
+            "C23 移除旧式 K&R 函数定义和未原型声明；main 的返回类型仍然必须是 int。",
+            "迁移时先用 -std=c17 与 -std=c23 双编译，再处理编译器扩展和第三方库兼容性。"
+          ],
+          "code": "#include <stdio.h>\n\nconstexpr int LIMIT = 3;\n\nstatic void show(int value) {\n    printf(\"value = %d\\n\", value);\n}\n\nint main(void) {\n    int *p = nullptr;\n    auto n = 2 + 3;\n    typeof(n) copy = n;\n    [[maybe_unused]] int unused = 0;\n\n    if (p == nullptr) {\n        puts(\"空指针\");\n    }\n    for (int i = 0; i < LIMIT; ++i) {\n        show(copy);\n    }\n    return 0;\n}"
+        }
+      ]
+    }
+  ]
+}

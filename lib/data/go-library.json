@@ -1,0 +1,661 @@
+{
+  "id": "go-library",
+  "title": "Go 标准库速查",
+  "description": "Go 常用标准库速查：fmt、strings、strconv、slices、maps、os/io、time、sync/atomic，共 8 组 48 条。",
+  "headers": [
+    {
+      "id": "fmt",
+      "name": "fmt 格式化输入输出",
+      "summary": "Println / Printf / Sprintf / Errorf / Scan / Sscanf，最常用的格式化与输入输出工具。",
+      "functions": [
+        {
+          "name": "fmt.Println",
+          "prototype": "func Println(a ...any) (n int, err error)",
+          "category": "输出",
+          "desc": "按默认格式输出参数，参数之间自动加空格，末尾自动换行。",
+          "params": "a ...any：任意数量、任意类型的参数。",
+          "returns": "写入的字节数 n 与写入错误 err。",
+          "example": [
+            "fmt.Println(\"hello\", 42)"
+          ],
+          "notes": "自动加空格适合调试；需要精确控制格式时用 fmt.Printf。"
+        },
+        {
+          "name": "fmt.Printf",
+          "prototype": "func Printf(format string, a ...any) (n int, err error)",
+          "category": "输出",
+          "desc": "按格式串把参数写到标准输出，支持 %v、%+v、%d、%s、%q、%f 等动词。",
+          "params": "format 是格式串；a 是与格式动词对应的参数。",
+          "returns": "写入的字节数 n 与写入错误 err。",
+          "example": [
+            "fmt.Printf(\"%s=%d\\n\", \"age\", 18)"
+          ],
+          "notes": "格式串与参数类型不匹配不会编译报错，go vet 会检查常见问题。"
+        },
+        {
+          "name": "fmt.Sprintf",
+          "prototype": "func Sprintf(format string, a ...any) string",
+          "category": "格式化",
+          "desc": "按格式串生成字符串并返回，不直接输出，适合拼接日志、错误信息和测试数据。",
+          "params": "format 格式串；a 为参数列表。",
+          "returns": "格式化后的字符串。",
+          "example": [
+            "s := fmt.Sprintf(\"%.2f\", 3.14159)",
+            "fmt.Println(s)"
+          ],
+          "notes": "高频循环拼接优先用 strings.Builder，避免反复分配字符串。"
+        },
+        {
+          "name": "fmt.Errorf",
+          "prototype": "func Errorf(format string, a ...any) error",
+          "category": "错误",
+          "desc": "创建带格式化信息的 error；用 %w 包装底层错误并保留错误链。",
+          "params": "format 格式串；a 为参数，%w 对应一个 error。",
+          "returns": "新的 error 值。",
+          "example": [
+            "return fmt.Errorf(\"open %s: %w\", name, err)"
+          ],
+          "notes": "Go 1.20+ 支持多个 %w；只有 %w 包装的错误能被 errors.Is / As 继续遍历。"
+        },
+        {
+          "name": "fmt.Scan",
+          "prototype": "func Scan(a ...any) (n int, err error)",
+          "category": "输入",
+          "desc": "从标准输入读取以空白分隔的值，按参数类型解析。",
+          "params": "a 为变量地址，例如 &n、&name。",
+          "returns": "成功读取的参数个数与错误。",
+          "example": [
+            "var name string",
+            "fmt.Scan(&name)"
+          ],
+          "notes": "遇到空白就停止；读取整行应使用 bufio.Scanner 或 bufio.Reader。"
+        },
+        {
+          "name": "fmt.Sscanf",
+          "prototype": "func Sscanf(str string, format string, a ...any) (n int, err error)",
+          "category": "输入",
+          "desc": "从字符串按格式解析到变量，不经过标准输入。",
+          "params": "str 是待解析字符串；format 是格式串；a 是变量地址。",
+          "returns": "成功解析的参数个数与错误。",
+          "example": [
+            "var h, m int",
+            "fmt.Sscanf(\"09:30\", \"%d:%d\", &h, &m)"
+          ],
+          "notes": "解析失败会返回 error；不要只检查 n 而忽略错误。"
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "name": "strings 字符串处理",
+      "summary": "查找、拆分、拼接、替换与裁剪，全部基于 UTF-8 文本的安全操作。",
+      "functions": [
+        {
+          "name": "strings.Contains",
+          "prototype": "func Contains(s, substr string) bool",
+          "category": "查找",
+          "desc": "判断字符串 s 是否包含子串 substr。",
+          "params": "s 原字符串；substr 子串。",
+          "returns": "包含返回 true，否则 false。",
+          "example": [
+            "fmt.Println(strings.Contains(\"golang\", \"go\"))"
+          ],
+          "notes": "空子串始终返回 true；区分大小写，需要忽略大小写时先 ToLower。"
+        },
+        {
+          "name": "strings.Split",
+          "prototype": "func Split(s, sep string) []string",
+          "category": "拆分",
+          "desc": "按分隔符拆分字符串，返回子串切片。",
+          "params": "s 原字符串；sep 分隔符。",
+          "returns": "拆分后的 []string。",
+          "example": [
+            "parts := strings.Split(\"go,c,cpp\", \",\")"
+          ],
+          "notes": "sep 为空时按 UTF-8 字符拆分；需要限制拆分次数用 SplitN。"
+        },
+        {
+          "name": "strings.Join",
+          "prototype": "func Join(elems []string, sep string) string",
+          "category": "拼接",
+          "desc": "用分隔符把字符串切片连接成一个字符串。",
+          "params": "elems 字符串切片；sep 分隔符。",
+          "returns": "连接后的字符串。",
+          "example": [
+            "fmt.Println(strings.Join([]string{\"a\", \"b\"}, \"-\"))"
+          ],
+          "notes": "Join 会预计算总长度，比循环 += 更高效。"
+        },
+        {
+          "name": "strings.ReplaceAll",
+          "prototype": "func ReplaceAll(s, old, new string) string",
+          "category": "替换",
+          "desc": "把字符串中所有 old 子串替换为 new。",
+          "params": "s 原字符串；old 旧子串；new 新子串。",
+          "returns": "替换后的新字符串。",
+          "example": [
+            "fmt.Println(strings.ReplaceAll(\"a-b-c\", \"-\", \"/\"))"
+          ],
+          "notes": "old 为空时会在每个字符之间插入 new；只替换前 n 个用 Replace。"
+        },
+        {
+          "name": "strings.TrimSpace",
+          "prototype": "func TrimSpace(s string) string",
+          "category": "裁剪",
+          "desc": "去掉字符串首尾的 Unicode 空白，包括空格、制表符和换行。",
+          "params": "s 原字符串。",
+          "returns": "去掉首尾空白后的字符串。",
+          "example": [
+            "line := strings.TrimSpace(\"  go  \")"
+          ],
+          "notes": "只处理首尾，不删除中间空白；按字符集合裁剪用 Trim / TrimLeft / TrimRight。"
+        },
+        {
+          "name": "strings.Cut",
+          "prototype": "func Cut(s, sep string) (before, after string, found bool)",
+          "category": "拆分",
+          "desc": "在第一个 sep 处把字符串切成前后两段。",
+          "params": "s 原字符串；sep 分隔符。",
+          "returns": "before、after 与是否找到分隔符。",
+          "example": [
+            "key, value, ok := strings.Cut(\"a=b\", \"=\")"
+          ],
+          "notes": "比 SplitN 更直观；未找到时 before 为原串、after 为空、found 为 false。"
+        }
+      ]
+    },
+    {
+      "id": "strconv",
+      "name": "strconv 类型转换",
+      "summary": "字符串与整数、浮点、布尔之间的解析和格式化，是输入处理与序列化的基础。",
+      "functions": [
+        {
+          "name": "strconv.Atoi",
+          "prototype": "func Atoi(s string) (int, error)",
+          "category": "解析",
+          "desc": "把十进制字符串解析为 int，等价于 ParseInt(s, 10, 0)。",
+          "params": "s 十进制整数字符串。",
+          "returns": "解析结果与错误。",
+          "example": [
+            "n, err := strconv.Atoi(\"42\")"
+          ],
+          "notes": "失败时返回 error，不要忽略；超出 int 范围也会失败。"
+        },
+        {
+          "name": "strconv.Itoa",
+          "prototype": "func Itoa(i int) string",
+          "category": "格式化",
+          "desc": "把 int 格式化为十进制字符串。",
+          "params": "i 整数。",
+          "returns": "十进制字符串。",
+          "example": [
+            "fmt.Println(strconv.Itoa(42))"
+          ],
+          "notes": "需要指定进制时用 FormatInt。"
+        },
+        {
+          "name": "strconv.ParseInt",
+          "prototype": "func ParseInt(s string, base int, bitSize int) (int64, error)",
+          "category": "解析",
+          "desc": "按指定进制和位宽解析有符号整数。",
+          "params": "s 待解析字符串；base 2–36 或 0 表示自动识别；bitSize 为 0/8/16/32/64。",
+          "returns": "int64 结果与错误。",
+          "example": [
+            "v, err := strconv.ParseInt(\"ff\", 16, 64)"
+          ],
+          "notes": "bitSize 会限制取值范围；解析无符号数用 ParseUint。"
+        },
+        {
+          "name": "strconv.ParseFloat",
+          "prototype": "func ParseFloat(s string, bitSize int) (float64, error)",
+          "category": "解析",
+          "desc": "把字符串解析为浮点数。",
+          "params": "s 待解析字符串；bitSize 为 32 或 64。",
+          "returns": "float64 结果与错误。",
+          "example": [
+            "f, err := strconv.ParseFloat(\"3.14\", 64)"
+          ],
+          "notes": "解析 nan / inf 也会成功，业务层需要额外校验有限性。"
+        },
+        {
+          "name": "strconv.FormatFloat",
+          "prototype": "func FormatFloat(f float64, fmt byte, prec, bitSize int) string",
+          "category": "格式化",
+          "desc": "按格式和精度把浮点数转换为字符串。",
+          "params": "f 浮点数；fmt 为 f/e/g 等；prec 为小数位或有效位；bitSize 为 32/64。",
+          "returns": "格式化后的字符串。",
+          "example": [
+            "fmt.Println(strconv.FormatFloat(3.14159, 'f', 2, 64))"
+          ],
+          "notes": "金融计算不要用浮点；需要定点小数时使用整数分或 decimal 库。"
+        },
+        {
+          "name": "strconv.Quote",
+          "prototype": "func Quote(s string) string",
+          "category": "格式化",
+          "desc": "把字符串转换为带双引号、可安全嵌入源码或日志的转义形式。",
+          "params": "s 原字符串。",
+          "returns": "带引号和转义的字符串。",
+          "example": [
+            "fmt.Println(strconv.Quote(\"a\\nb\"))"
+          ],
+          "notes": "调试日志中能看清不可见字符；不要用它做 HTML 转义。"
+        }
+      ]
+    },
+    {
+      "id": "slices",
+      "name": "slices 切片操作",
+      "summary": "Go 1.21+ 的泛型切片工具：排序、查找、反转与去重。",
+      "functions": [
+        {
+          "name": "slices.Sort",
+          "prototype": "func Sort[S ~[]E, E cmp.Ordered](x S)",
+          "category": "排序",
+          "desc": "对有序类型切片原地升序排序。",
+          "params": "x 为切片，元素类型需满足 cmp.Ordered。",
+          "returns": "无返回值，直接修改切片。",
+          "example": [
+            "nums := []int{3, 1, 2}",
+            "slices.Sort(nums)"
+          ],
+          "notes": "排序会修改底层数组；需要保留原顺序时先 slices.Clone。"
+        },
+        {
+          "name": "slices.SortFunc",
+          "prototype": "func SortFunc[S ~[]E, E any](x S, cmp func(a, b E) int)",
+          "category": "排序",
+          "desc": "按自定义比较函数排序，适合结构体和复杂规则。",
+          "params": "x 切片；cmp 返回负数表示 a 在前，0 表示相等，正数表示 b 在前。",
+          "returns": "无返回值。",
+          "example": [
+            "slices.SortFunc(users, func(a, b User) int { return cmp.Compare(a.Age, b.Age) })"
+          ],
+          "notes": "比较函数必须满足严格弱序，否则排序结果未定义。"
+        },
+        {
+          "name": "slices.Contains",
+          "prototype": "func Contains[S ~[]E, E comparable](s S, v E) bool",
+          "category": "查找",
+          "desc": "判断切片中是否存在指定元素。",
+          "params": "s 切片；v 目标值。",
+          "returns": "存在返回 true。",
+          "example": [
+            "fmt.Println(slices.Contains([]string{\"go\"}, \"go\"))"
+          ],
+          "notes": "线性查找 O(n)；频繁查找应改用 map 或排序后二分。"
+        },
+        {
+          "name": "slices.Index",
+          "prototype": "func Index[S ~[]E, E comparable](s S, v E) int",
+          "category": "查找",
+          "desc": "返回元素第一次出现的下标。",
+          "params": "s 切片；v 目标值。",
+          "returns": "下标，不存在返回 -1。",
+          "example": [
+            "i := slices.Index([]int{1, 2, 3}, 2)"
+          ],
+          "notes": "只返回第一个匹配项；需要全部位置时自行遍历。"
+        },
+        {
+          "name": "slices.Reverse",
+          "prototype": "func Reverse[S ~[]E, E any](s S)",
+          "category": "变换",
+          "desc": "原地反转切片元素顺序。",
+          "params": "s 切片。",
+          "returns": "无返回值。",
+          "example": [
+            "slices.Reverse([]int{1, 2, 3})"
+          ],
+          "notes": "直接修改底层数组；反转字符串应使用 []rune。"
+        },
+        {
+          "name": "slices.Compact",
+          "prototype": "func Compact[S ~[]E, E comparable](s S) S",
+          "category": "去重",
+          "desc": "删除相邻重复元素，返回压缩后的切片。",
+          "params": "s 已排序或相邻重复的切片。",
+          "returns": "压缩后的切片（与原切片共享底层数组）。",
+          "example": [
+            "nums = slices.Compact([]int{1, 1, 2, 3, 3})"
+          ],
+          "notes": "只处理相邻重复；要去除全局重复，先排序再 Compact。"
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "name": "maps 映射工具",
+      "summary": "Go 1.21+ 的泛型 map 工具：键值迭代、克隆、比较与批量删除。",
+      "functions": [
+        {
+          "name": "maps.Keys",
+          "prototype": "func Keys[Map ~map[K]V, K comparable, V any](m Map) iter.Seq[K]",
+          "category": "迭代",
+          "desc": "返回遍历所有键的迭代器，顺序与 map 迭代顺序一致（随机）。",
+          "params": "m 任意 map。",
+          "returns": "iter.Seq[K]。",
+          "example": [
+            "for k := range maps.Keys(m) { fmt.Println(k) }"
+          ],
+          "notes": "需要有序键时用 slices.Sorted(maps.Keys(m))。"
+        },
+        {
+          "name": "maps.Values",
+          "prototype": "func Values[Map ~map[K]V, K comparable, V any](m Map) iter.Seq[V]",
+          "category": "迭代",
+          "desc": "返回遍历所有值的迭代器。",
+          "params": "m 任意 map。",
+          "returns": "iter.Seq[V]。",
+          "example": [
+            "for v := range maps.Values(m) { total += v }"
+          ],
+          "notes": "值没有对应的键信息；需要键值对时直接 range map。"
+        },
+        {
+          "name": "maps.Clone",
+          "prototype": "func Clone[M ~map[K]V, K comparable, V any](m M) M",
+          "category": "复制",
+          "desc": "浅拷贝一个 map，返回新的 map。",
+          "params": "m 原 map。",
+          "returns": "新的 map，键值相同。",
+          "example": [
+            "copy := maps.Clone(original)"
+          ],
+          "notes": "值是引用类型时只复制引用；需要深拷贝要自行处理值。"
+        },
+        {
+          "name": "maps.Equal",
+          "prototype": "func Equal[M1, M2 ~map[K]V, K, V comparable](m1 M1, m2 M2) bool",
+          "category": "比较",
+          "desc": "判断两个 map 的键值是否完全相同。",
+          "params": "m1、m2 待比较的 map。",
+          "returns": "完全相同返回 true。",
+          "example": [
+            "fmt.Println(maps.Equal(a, b))"
+          ],
+          "notes": "值类型必须可比较；map 本身不能直接用 == 比较。"
+        },
+        {
+          "name": "maps.DeleteFunc",
+          "prototype": "func DeleteFunc[M ~map[K]V, K comparable, V any](m M, del func(K, V) bool)",
+          "category": "删除",
+          "desc": "按谓词批量删除 map 中的键值对。",
+          "params": "m 目标 map；del 返回 true 表示删除。",
+          "returns": "无返回值。",
+          "example": [
+            "maps.DeleteFunc(m, func(k string, v int) bool { return v == 0 })"
+          ],
+          "notes": "删除过程中遍历是安全的；不要在谓词里再修改同一个 map。"
+        },
+        {
+          "name": "maps.Collect",
+          "prototype": "func Collect[K comparable, V any](seq iter.Seq2[K, V]) map[K]V",
+          "category": "转换",
+          "desc": "把键值对迭代器收集为新的 map。",
+          "params": "seq 类型为 iter.Seq2[K, V]，例如 maps.All(m) 或自定义迭代器。",
+          "returns": "收集后的 map[K]V。",
+          "example": [
+            "copy := maps.Collect(maps.All(original))"
+          ],
+          "notes": "Go 1.23+ 可用；要把单值序列收集为切片，使用 slices.Collect。"
+        }
+      ]
+    },
+    {
+      "id": "osio",
+      "name": "os / io 文件与流",
+      "summary": "读写文件、打开关闭资源与流式复制；重点是错误处理和 defer 释放。",
+      "functions": [
+        {
+          "name": "os.ReadFile",
+          "prototype": "func ReadFile(name string) ([]byte, error)",
+          "category": "文件",
+          "desc": "一次性读取整个文件内容。",
+          "params": "name 文件路径。",
+          "returns": "文件字节内容与错误。",
+          "example": [
+            "data, err := os.ReadFile(\"config.json\")"
+          ],
+          "notes": "适合中小文件；大文件用 os.Open + io.Copy 或 bufio.Scanner。"
+        },
+        {
+          "name": "os.WriteFile",
+          "prototype": "func WriteFile(name string, data []byte, perm fs.FileMode) error",
+          "category": "文件",
+          "desc": "把字节写入文件；文件存在时截断，不存在时创建。",
+          "params": "name 路径；data 内容；perm 权限（如 0644）。",
+          "returns": "写入错误。",
+          "example": [
+            "err := os.WriteFile(\"out.txt\", []byte(\"hi\"), 0644)"
+          ],
+          "notes": "不会自动创建父目录；需要时先 os.MkdirAll。"
+        },
+        {
+          "name": "os.Open",
+          "prototype": "func Open(name string) (*File, error)",
+          "category": "文件",
+          "desc": "以只读方式打开文件，返回 *os.File。",
+          "params": "name 文件路径。",
+          "returns": "文件句柄与错误。",
+          "example": [
+            "f, err := os.Open(\"data.txt\")",
+            "if err == nil { defer f.Close() }"
+          ],
+          "notes": "成功打开后必须 Close；读操作可用 bufio 包装减少系统调用。"
+        },
+        {
+          "name": "os.Create",
+          "prototype": "func Create(name string) (*File, error)",
+          "category": "文件",
+          "desc": "创建或截断文件并以读写方式打开。",
+          "params": "name 文件路径。",
+          "returns": "文件句柄与错误。",
+          "example": [
+            "f, err := os.Create(\"out.txt\")",
+            "defer f.Close()"
+          ],
+          "notes": "会清空已有文件；保留原内容用 os.OpenFile 加 O_APPEND。"
+        },
+        {
+          "name": "io.ReadAll",
+          "prototype": "func ReadAll(r Reader) ([]byte, error)",
+          "category": "流",
+          "desc": "从 Reader 读取直到 EOF，返回全部字节。",
+          "params": "r 任意 io.Reader，例如 *os.File、http.Response.Body。",
+          "returns": "读取到的字节与错误。",
+          "example": [
+            "data, err := io.ReadAll(resp.Body)"
+          ],
+          "notes": "会把全部内容读入内存；处理未知大小输入时设置大小上限。"
+        },
+        {
+          "name": "io.Copy",
+          "prototype": "func Copy(dst Writer, src Reader) (written int64, err error)",
+          "category": "流",
+          "desc": "把 src 的数据流式复制到 dst，直到 EOF。",
+          "params": "dst 目标 Writer；src 源 Reader。",
+          "returns": "复制的字节数与错误。",
+          "example": [
+            "n, err := io.Copy(dst, src)"
+          ],
+          "notes": "大文件复制优先用它，避免一次性读入内存；需要进度可用 io.CopyBuffer。"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": "time 时间与定时器",
+      "summary": "时间点、时间段、格式化、解析与定时器，是服务端超时和调度的基础。",
+      "functions": [
+        {
+          "name": "time.Now",
+          "prototype": "func Now() Time",
+          "category": "时间点",
+          "desc": "返回当前本地时间。",
+          "params": "无。",
+          "returns": "当前 time.Time。",
+          "example": [
+            "start := time.Now()"
+          ],
+          "notes": "格式化和存储时通常转 UTC；比较时间用 Before / After。"
+        },
+        {
+          "name": "time.Since",
+          "prototype": "func Since(t Time) Duration",
+          "category": "时间段",
+          "desc": "返回从 t 到当前时间的时间段，等价于 time.Now().Sub(t)。",
+          "params": "t 起始时间。",
+          "returns": "time.Duration。",
+          "example": [
+            "fmt.Println(\"elapsed\", time.Since(start))"
+          ],
+          "notes": "适合测量耗时；需要毫秒数用 elapsed.Milliseconds()。"
+        },
+        {
+          "name": "time.Sleep",
+          "prototype": "func Sleep(d Duration)",
+          "category": "定时",
+          "desc": "让当前 goroutine 暂停指定时间段。",
+          "params": "d 暂停时长。",
+          "returns": "无。",
+          "example": [
+            "time.Sleep(100 * time.Millisecond)"
+          ],
+          "notes": "Sleep 不能被取消；可取消的等待用 time.NewTimer 或 context。"
+        },
+        {
+          "name": "time.Parse",
+          "prototype": "func Parse(layout, value string) (Time, error)",
+          "category": "解析",
+          "desc": "按布局字符串解析时间文本。",
+          "params": "layout 参考布局，如 2006-01-02 15:04:05；value 待解析文本。",
+          "returns": "time.Time 与错误。",
+          "example": [
+            "t, err := time.Parse(\"2006-01-02\", \"2026-12-01\")"
+          ],
+          "notes": "布局必须使用参考时间 2006-01-02 15:04:05，而不是 yyyy-MM-dd。"
+        },
+        {
+          "name": "Time.Format",
+          "prototype": "func (t Time) Format(layout string) string",
+          "category": "格式化",
+          "desc": "按布局把时间格式化为字符串。",
+          "params": "layout 参考布局；常用 time.RFC3339。",
+          "returns": "格式化后的字符串。",
+          "example": [
+            "now.Format(time.RFC3339)"
+          ],
+          "notes": "布局区分大小写和时区；跨系统传输优先使用 RFC3339。"
+        },
+        {
+          "name": "time.After",
+          "prototype": "func After(d Duration) <-chan Time",
+          "category": "定时",
+          "desc": "返回一个在 d 之后发送当前时间的 channel。",
+          "params": "d 等待时长。",
+          "returns": "只读的 <-chan time.Time。",
+          "example": [
+            "select {",
+            "case <-time.After(time.Second):",
+            "    fmt.Println(\"timeout\")",
+            "}"
+          ],
+          "notes": "每次调用都会创建定时器；循环中反复使用可能积累资源，改用 Timer。"
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "name": "sync / sync/atomic 并发同步",
+      "summary": "互斥锁、读写锁、等待组、一次性初始化、并发 map 与原子类型。",
+      "functions": [
+        {
+          "name": "sync.Mutex",
+          "prototype": "type Mutex struct { ... }\nfunc (m *Mutex) Lock()\nfunc (m *Mutex) Unlock()",
+          "category": "互斥锁",
+          "desc": "最基本的互斥锁，保护临界区，同一时刻只允许一个 goroutine 进入。",
+          "params": "Lock 获取锁；Unlock 释放锁。",
+          "returns": "无返回值。",
+          "example": [
+            "var mu sync.Mutex",
+            "mu.Lock()",
+            "total++",
+            "mu.Unlock()"
+          ],
+          "notes": "Unlock 必须与 Lock 配对；常用 defer mu.Unlock()，但要注意锁的持有范围。"
+        },
+        {
+          "name": "sync.RWMutex",
+          "prototype": "type RWMutex struct { ... }\nfunc (m *RWMutex) RLock()\nfunc (m *RWMutex) RUnlock()\nfunc (m *RWMutex) Lock()\nfunc (m *RWMutex) Unlock()",
+          "category": "读写锁",
+          "desc": "允许多个读者并发，写者独占；适合读多写少的场景。",
+          "params": "RLock / RUnlock 用于读；Lock / Unlock 用于写。",
+          "returns": "无返回值。",
+          "example": [
+            "var mu sync.RWMutex",
+            "mu.RLock()",
+            "defer mu.RUnlock()"
+          ],
+          "notes": "读锁也有开销；临界区极短时普通 Mutex 往往更快。"
+        },
+        {
+          "name": "sync.WaitGroup",
+          "prototype": "type WaitGroup struct { ... }\nfunc (wg *WaitGroup) Add(delta int)\nfunc (wg *WaitGroup) Done()\nfunc (wg *WaitGroup) Wait()",
+          "category": "等待组",
+          "desc": "等待一组 goroutine 完成。",
+          "params": "Add 增加计数；Done 减一；Wait 阻塞到计数归零。",
+          "returns": "无返回值。",
+          "example": [
+            "var wg sync.WaitGroup",
+            "wg.Add(1)",
+            "go func() { defer wg.Done() }()",
+            "wg.Wait()"
+          ],
+          "notes": "Add 必须在启动 goroutine 前调用；WaitGroup 不能复制。"
+        },
+        {
+          "name": "sync.Once",
+          "prototype": "type Once struct { ... }\nfunc (o *Once) Do(f func())",
+          "category": "初始化",
+          "desc": "保证函数在并发环境下只执行一次。",
+          "params": "f 要执行的初始化函数。",
+          "returns": "无返回值。",
+          "example": [
+            "var once sync.Once",
+            "once.Do(func() { cfg = load() })"
+          ],
+          "notes": "Go 1.21+ 可用 sync.OnceValue / OnceFunc 直接缓存返回值。"
+        },
+        {
+          "name": "sync.Map",
+          "prototype": "type Map struct { ... }\nfunc (m *Map) Load(key any) (value any, ok bool)\nfunc (m *Map) Store(key, value any)\nfunc (m *Map) Delete(key any)",
+          "category": "并发 map",
+          "desc": "并发安全的 map，适合读多写少、键集合相对稳定的场景。",
+          "params": "键值均为 any；Load / Store / Delete / Range。",
+          "returns": "Load 返回值与是否存在。",
+          "example": [
+            "var m sync.Map",
+            "m.Store(\"go\", 1)",
+            "v, ok := m.Load(\"go\")"
+          ],
+          "notes": "普通 map + Mutex 通常更灵活；不要假设 sync.Map 在所有场景都更快。"
+        },
+        {
+          "name": "atomic.Int64",
+          "prototype": "type Int64 struct { ... }\nfunc (x *Int64) Add(delta int64) int64\nfunc (x *Int64) Load() int64\nfunc (x *Int64) Store(val int64)",
+          "category": "原子操作",
+          "desc": "原子读写与累加，避免数据竞争，适合计数器和标志位。",
+          "params": "Add 增量；Load 读取；Store 写入；CompareAndSwap 比较交换。",
+          "returns": "Add 返回新值，Load 返回当前值。",
+          "example": [
+            "var n atomic.Int64",
+            "n.Add(1)",
+            "fmt.Println(n.Load())"
+          ],
+          "notes": "原子操作只保证单变量一致性；多个变量之间仍需要锁。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2667 @@
+{
+  "id": "grammar",
+  "name": "英语语法",
+  "description": "覆盖四六级与系统英语语法：词法、句法、16 种时态、语态情态、非谓语、从句、特殊句式、构词搭配和应试应用。",
+  "categories": [
+    {
+      "id": "parts",
+      "name": "词法基础",
+      "description": "名词、冠词、代词、限定词、数词、形容词副词、介词、动词、连词、主谓一致与构词法。"
+    },
+    {
+      "id": "syntax",
+      "name": "句子与句法",
+      "description": "句子成分、五种基本句型、句子种类、语序、否定与句子结构。"
+    },
+    {
+      "id": "tense",
+      "name": "时态",
+      "description": "现在、过去、将来、过去将来四个时间 × 一般、进行、完成、完成进行四种体。"
+    },
+    {
+      "id": "voice",
+      "name": "语态与情态",
+      "description": "被动语态、情态动词、情态完成式、虚拟语气、条件句与使役结构。"
+    },
+    {
+      "id": "nonfinite",
+      "name": "非谓语",
+      "description": "不定式、动名词、分词的时态语态、动词搭配与逻辑主语。"
+    },
+    {
+      "id": "clause",
+      "name": "从句",
+      "description": "定语、名词性、状语从句的进阶用法，以及从句简化与间接引语。"
+    },
+    {
+      "id": "special",
+      "name": "特殊句式",
+      "description": "There be、疑问句、祈使句、感叹句、倒装、强调、省略、比较与反义疑问句。"
+    },
+    {
+      "id": "lexis",
+      "name": "构词与搭配",
+      "description": "短语动词、固定搭配与易混词辨析。"
+    },
+    {
+      "id": "exam",
+      "name": "四六级应用",
+      "description": "时态一致、平行结构、长难句、中式错误、语法填空、改错、翻译与写作语法。"
+    }
+  ],
+  "topics": [
+    {
+      "id": "noun-countability",
+      "category": "parts",
+      "title": "名词与可数性",
+      "level": "基础",
+      "summary": "名词的可数性决定冠词、复数和主谓一致，先判断能不能数。",
+      "rules": [
+        "可数名词单数前通常要有限定词（a/an/the/my 等），复数一般加 -s/-es。",
+        "不可数名词没有复数形式，不能直接与 a/an 连用，计量时用 a piece of / an amount of 等。",
+        "有些名词兼作可数与不可数，意义不同：paper（纸 / 论文）、experience（经验 / 经历）。",
+        "集合名词作整体时谓语用单数，强调成员时可用复数。"
+      ],
+      "examples": [
+        {
+          "en": "She gave me a useful piece of advice.",
+          "zh": "她给了我一条有用的建议。"
+        },
+        {
+          "en": "The police are looking into the case.",
+          "zh": "警方正在调查此案。"
+        }
+      ],
+      "pitfalls": [
+        "advice, information, furniture, equipment 都是不可数名词，不能加 -s。",
+        "“a news” 错误，应说 a piece of news。"
+      ],
+      "keywords": [
+        "可数",
+        "不可数",
+        "量词",
+        "集合名词"
+      ]
+    },
+    {
+      "id": "noun-plural-possessive",
+      "category": "parts",
+      "title": "名词复数与所有格",
+      "level": "基础",
+      "summary": "复数规则、不规则复数与所有格形式是名词学习的三大基础。",
+      "rules": [
+        "规则复数一般加 -s；以 s/x/ch/sh 结尾加 -es；辅音字母 + y 变 y 为 i 再加 -es。",
+        "以 f/fe 结尾多数变 ves（leaf→leaves），但有例外：roof→roofs、belief→beliefs。",
+        "不规则复数要单独记：man→men、child→children、tooth→teeth、mouse→mice、phenomenon→phenomena。",
+        "所有格：单数名词加 's；以 s 结尾的复数只加 '；不以 s 结尾的复数加 's。",
+        "无生命名词通常用 of 结构；表示“其中之一”可用双重所有格：a friend of mine。"
+      ],
+      "examples": [
+        {
+          "en": "The children's books are on the shelf.",
+          "zh": "孩子们的书在书架上。"
+        },
+        {
+          "en": "A friend of mine works in Beijing.",
+          "zh": "我的一位朋友在北京工作。"
+        }
+      ],
+      "pitfalls": [
+        "“three childs” 错误，child 的复数是 children。",
+        "“a friend of me” 错误，双重所有格用名词性物主代词：a friend of mine。"
+      ],
+      "keywords": [
+        "复数",
+        "不规则复数",
+        "所有格",
+        "of 结构",
+        "双重所有格"
+      ]
+    },
+    {
+      "id": "article",
+      "category": "parts",
+      "title": "冠词 a / an / the",
+      "level": "基础",
+      "summary": "冠词的选择取决于名词是否特指、是否可数以及开头的读音。",
+      "rules": [
+        "首次提到可数名词单数用 a/an；再次提到或双方已知用 the。",
+        "以元音音素开头用 an（an hour, an MBA），不是看首字母。",
+        "泛指复数或不可数名词通常不用冠词；特指时用 the。",
+        "世界上独一无二的事物、最高级、序数词前一般用 the。"
+      ],
+      "examples": [
+        {
+          "en": "He is an honest man.",
+          "zh": "他是个诚实的人。"
+        },
+        {
+          "en": "The sun rises in the east.",
+          "zh": "太阳从东方升起。"
+        }
+      ],
+      "pitfalls": [
+        "“an university” 错误，university 以辅音音素 /j/ 开头，用 a。",
+        "固定搭配要整体记：go to school（上学）与 go to the school（去学校）。"
+      ],
+      "keywords": [
+        "a/an",
+        "the",
+        "特指",
+        "泛指",
+        "零冠词"
+      ]
+    },
+    {
+      "id": "pronoun",
+      "category": "parts",
+      "title": "代词与指代",
+      "level": "基础",
+      "summary": "代词要保证数、性、格一致，并避免指代不明。",
+      "rules": [
+        "主格作主语，宾格作宾语；形容词性物主代词后必须接名词。",
+        "反身代词用于主语和宾语同一人，或固定搭配 by oneself。",
+        "不定代词 everyone/everybody 作主语时谓语用单数，指代常用 they/them。",
+        "one/ones 替代前面出现的可数名词，that/those 常替代不可数或复数名词。"
+      ],
+      "examples": [
+        {
+          "en": "The book is mine; hers is on the desk.",
+          "zh": "这本书是我的，她的在桌上。"
+        },
+        {
+          "en": "Each student should bring his or her own dictionary.",
+          "zh": "每个学生都应带自己的词典。"
+        }
+      ],
+      "pitfalls": [
+        "“Between you and I” 错误，介词后用宾格 me。",
+        "this/that 指代前文整句时要注意逻辑，避免悬垂指代。"
+      ],
+      "keywords": [
+        "主格",
+        "宾格",
+        "物主代词",
+        "反身代词",
+        "指代"
+      ]
+    },
+    {
+      "id": "determiner",
+      "category": "parts",
+      "title": "限定词与数量表达",
+      "level": "进阶",
+      "summary": "限定词决定名词的“哪个、多少”，重点是 some/any、few/little 和数量短语的主谓一致。",
+      "rules": [
+        "限定词放在名词前，中位限定词（a/an、the、my、this、each 等）通常只能用一个，后位限定词（two、many、more 等）可以叠加。",
+        "some 多用于肯定句，any 多用于否定句、疑问句和条件句；表示请求或期待肯定回答的疑问句仍用 some。",
+        "few / a few 接可数名词复数，little / a little 接不可数名词；带 a 表示“有一些”，不带 a 表示“几乎没有”。",
+        "many / much 偏正式，a lot of / lots of 更通用；each 强调个体，every 强调整体中的每一个。",
+        "a number of + 复数名词，谓语用复数；the number of + 复数名词，谓语用单数。"
+      ],
+      "examples": [
+        {
+          "en": "A number of students have signed up for the lecture.",
+          "zh": "许多学生报名参加了讲座。"
+        },
+        {
+          "en": "There is little time left, so we must hurry.",
+          "zh": "剩下的时间不多了，我们得快点。"
+        }
+      ],
+      "pitfalls": [
+        "“a few of water” 错误，water 不可数，应用 a little water。",
+        "“every of the students” 错误，应说 every student 或 every one of the students。"
+      ],
+      "keywords": [
+        "some/any",
+        "few/little",
+        "many/much",
+        "数量表达",
+        "主谓一致"
+      ]
+    },
+    {
+      "id": "numeral",
+      "category": "parts",
+      "title": "数词与序数",
+      "level": "基础",
+      "summary": "基数词表示数量，序数词表示顺序；分数、百分数、年代和日期的读法有固定规则。",
+      "rules": [
+        "基数词 one, two, three；序数词 first, second, third，多数序数词由基数词加 -th 构成。",
+        "分数：分子用基数词，分母用序数词；分子大于 1 时分母加 -s，如 two thirds、three quarters。",
+        "分数或百分数作主语时，谓语与 of 后面的名词保持一致：Two thirds of the water is polluted. / Two thirds of the students are here.",
+        "年份读作两位一组或整千：1998 读 nineteen ninety-eight；年代用 in the 1990s。",
+        "表示“又一、再一”用 a second / a third，不表示顺序而表示重复。"
+      ],
+      "examples": [
+        {
+          "en": "Three quarters of the earth is covered by water.",
+          "zh": "地球表面四分之三是水。"
+        },
+        {
+          "en": "He was the first person to arrive.",
+          "zh": "他是第一个到达的人。"
+        }
+      ],
+      "pitfalls": [
+        "“three fourths students” 错误，表示“……中的几分之几”要加 of：three fourths of the students。",
+        "序数词前通常加 the，但表示“再一次”时用 a/an。"
+      ],
+      "keywords": [
+        "基数词",
+        "序数词",
+        "分数",
+        "百分数",
+        "年代"
+      ]
+    },
+    {
+      "id": "adj-adv",
+      "category": "parts",
+      "title": "形容词与副词",
+      "level": "基础",
+      "summary": "形容词修饰名词或作表语，副词修饰动词、形容词和整句。",
+      "rules": [
+        "形容词作定语放在名词前，作表语放在系动词后。",
+        "副词常由形容词加 -ly 构成，但 friendly, lovely 是形容词。",
+        "系动词（be, feel, look, sound, taste, become）后用形容词。",
+        "多个形容词排序：观点 → 大小 → 年龄 → 形状 → 颜色 → 国籍 → 材料。"
+      ],
+      "examples": [
+        {
+          "en": "She looks happy.",
+          "zh": "她看起来很开心。"
+        },
+        {
+          "en": "He speaks English fluently.",
+          "zh": "他英语说得很流利。"
+        }
+      ],
+      "pitfalls": [
+        "“taste deliciously” 错误，系动词后用 delicious。",
+        "hard/hardly、late/lately 意义不同，不能混用。"
+      ],
+      "keywords": [
+        "定语",
+        "表语",
+        "系动词",
+        "-ly",
+        "语序"
+      ]
+    },
+    {
+      "id": "preposition",
+      "category": "parts",
+      "title": "介词与固定搭配",
+      "level": "进阶",
+      "summary": "介词搭配多由习惯决定，重点记动词、形容词与介词的固定组合。",
+      "rules": [
+        "表示时间：at 用于时刻，on 用于具体某天，in 用于月份、年份或较长时段。",
+        "表示地点：at 强调点，on 强调面，in 强调范围内部。",
+        "常见搭配：depend on, be interested in, be good at, contribute to。",
+        "介词后接名词、代词宾格或动名词，不接动词原形。"
+      ],
+      "examples": [
+        {
+          "en": "We arrived at the station at seven.",
+          "zh": "我们七点到达车站。"
+        },
+        {
+          "en": "She is good at solving problems.",
+          "zh": "她擅长解决问题。"
+        }
+      ],
+      "pitfalls": [
+        "“discuss about” 多余，discuss 后直接接宾语。",
+        "look forward to 中 to 是介词，后接 doing。"
+      ],
+      "keywords": [
+        "时间介词",
+        "地点介词",
+        "固定搭配",
+        "动名词"
+      ]
+    },
+    {
+      "id": "verb-types",
+      "category": "parts",
+      "title": "动词分类与用法",
+      "level": "基础",
+      "summary": "实义动词、系动词、助动词和情态动词决定句子能否成立，及物与不及物决定要不要宾语。",
+      "rules": [
+        "及物动词后直接接宾语，不及物动词不能直接接宾语；部分动词兼作两类且意义不同。",
+        "系动词（be, become, seem, look, feel, sound, taste, remain）后接表语，表语常用形容词或名词。",
+        "助动词 do / be / have 用来构成疑问、否定、时态和语态；情态动词后接动词原形。",
+        "短语动词分为“动词 + 副词”和“动词 + 介词”；可分短语动词的代词宾语要放在中间。"
+      ],
+      "examples": [
+        {
+          "en": "She turned off the light and then turned it on again.",
+          "zh": "她关掉灯，然后又把它打开。"
+        },
+        {
+          "en": "He remained silent throughout the meeting.",
+          "zh": "整个会议期间他都保持沉默。"
+        }
+      ],
+      "pitfalls": [
+        "“listen music” 错误，listen 是不及物动词，应说 listen to music。",
+        "“turn off it” 错误，代词宾语放中间：turn it off。"
+      ],
+      "keywords": [
+        "及物动词",
+        "不及物动词",
+        "系动词",
+        "助动词",
+        "短语动词"
+      ]
+    },
+    {
+      "id": "conjunction",
+      "category": "parts",
+      "title": "连词与连接",
+      "level": "进阶",
+      "summary": "连词负责连接词、短语和句子，并列连词连接对等成分，从属连词引导从句。",
+      "rules": [
+        "并列连词 and / but / or / so / for / yet 连接对等成分；关联连词 either...or、neither...nor、not only...but also、both...and 要成对使用。",
+        "从属连词 because / although / if / unless / while / when / so that 等引导状语从句。",
+        "either...or 和 neither...nor 连接主语时，谓语通常与最近的主语一致；both...and 连接主语时谓语用复数。",
+        "because 不能与 so 连用，although / though 不能与 but 连用。"
+      ],
+      "examples": [
+        {
+          "en": "Either you or he is responsible for the mistake.",
+          "zh": "你或者他要为这个错误负责。"
+        },
+        {
+          "en": "Although it was raining, they went out for a walk.",
+          "zh": "尽管在下雨，他们还是出去散步了。"
+        }
+      ],
+      "pitfalls": [
+        "“Although..., but...” 是典型中式错误，两个连词只能保留一个。",
+        "“not only... but also” 连接主语时，谓语与最近的主语一致。"
+      ],
+      "keywords": [
+        "并列连词",
+        "从属连词",
+        "关联连词",
+        "就近原则"
+      ]
+    },
+    {
+      "id": "subject-verb-agreement",
+      "category": "parts",
+      "title": "主谓一致",
+      "level": "高频",
+      "summary": "谓语动词的单复数要与真正的主语保持一致。",
+      "rules": [
+        "找主语时先去掉介词短语和插入语：The list of items is long.",
+        "and 连接两个主语一般用复数；但指同一人或同一概念时用单数。",
+        "each/every/either/neither + 单数名词作主语时谓语用单数。",
+        "分数或百分数 + of + 名词，谓语与 of 后的名词一致。"
+      ],
+      "examples": [
+        {
+          "en": "The number of students is increasing.",
+          "zh": "学生人数在增加。"
+        },
+        {
+          "en": "A number of students are absent.",
+          "zh": "许多学生缺席。"
+        }
+      ],
+      "pitfalls": [
+        "the number of 用单数，a number of 用复数。",
+        "倒装句中谓语仍与后面的真正主语一致：There are two books."
+      ],
+      "keywords": [
+        "主谓一致",
+        "就近原则",
+        "分数",
+        "集合名词"
+      ]
+    },
+    {
+      "id": "sentence-elements",
+      "category": "syntax",
+      "title": "句子成分",
+      "level": "基础",
+      "summary": "先找谓语动词，再确定主语、宾语、表语、定语、状语和补语，是分析所有句子的起点。",
+      "rules": [
+        "主语是句子陈述的对象，谓语说明主语的动作或状态，谓语核心通常是动词。",
+        "宾语承受动作，表语位于系动词后说明主语的身份或状态，定语修饰名词，状语修饰动词、形容词或整句。",
+        "宾语补足语补充说明宾语，和双宾语不同：give me a book 是双宾语，make me happy 是宾语补足语。",
+        "同位语用来说明前面的名词，常由名词、代词或从句充当。"
+      ],
+      "examples": [
+        {
+          "en": "The teacher asked us to hand in our homework.",
+          "zh": "老师让我们交作业。"
+        },
+        {
+          "en": "She made him happy.",
+          "zh": "她让他很开心。"
+        }
+      ],
+      "pitfalls": [
+        "不要把表语当宾语：He is a doctor 中 a doctor 是表语。",
+        "状语位置灵活，判断成分时要看它修饰谁，而不是只看位置。"
+      ],
+      "keywords": [
+        "主语",
+        "谓语",
+        "宾语",
+        "表语",
+        "补语",
+        "状语"
+      ]
+    },
+    {
+      "id": "basic-patterns",
+      "category": "syntax",
+      "title": "五种基本句型",
+      "level": "基础",
+      "summary": "所有复杂句都能拆回 SV、SVO、SVC、SVOO、SVOC 五种基本结构。",
+      "rules": [
+        "SV：主语 + 不及物动词，如 The baby slept。",
+        "SVO：主语 + 及物动词 + 宾语，如 She read a book。",
+        "SVC：主语 + 系动词 + 表语，如 He is a teacher / She looks happy。",
+        "SVOO：主语 + 双宾动词 + 间接宾语 + 直接宾语，如 She gave me a book。",
+        "SVOC：主语 + 动词 + 宾语 + 宾语补足语，如 They elected him president。"
+      ],
+      "examples": [
+        {
+          "en": "She gave me a book.",
+          "zh": "她给了我一本书。"
+        },
+        {
+          "en": "They elected him president.",
+          "zh": "他们选他当主席。"
+        }
+      ],
+      "pitfalls": [
+        "“He gave to me a book” 不自然，通常说 give me a book 或 give a book to me。",
+        "SVC 中系动词后不能用副词：She looks happy，不是 She looks happily。"
+      ],
+      "keywords": [
+        "SV",
+        "SVO",
+        "SVC",
+        "SVOO",
+        "SVOC"
+      ]
+    },
+    {
+      "id": "sentence-types",
+      "category": "syntax",
+      "title": "句子种类",
+      "level": "基础",
+      "summary": "按用途分为陈述句、疑问句、祈使句和感叹句，每种句子有固定的语序和标点。",
+      "rules": [
+        "陈述句用陈述语序，肯定句直接陈述，否定句借助 not / no / 否定词。",
+        "疑问句包括一般疑问句、特殊疑问句、选择疑问句和反意疑问句。",
+        "祈使句以动词原形开头，主语 you 通常省略；否定用 Don't + 动词原形。",
+        "感叹句用 What 修饰名词，用 How 修饰形容词或副词。"
+      ],
+      "examples": [
+        {
+          "en": "Do you know where he lives?",
+          "zh": "你知道他住在哪里吗？"
+        },
+        {
+          "en": "What a beautiful day it is!",
+          "zh": "今天天气真好！"
+        }
+      ],
+      "pitfalls": [
+        "宾语从句要用陈述语序：不能说 Do you know where does he live?",
+        "祈使句通常不出现主语 you，但可以用 Do 加强语气：Do be careful。"
+      ],
+      "keywords": [
+        "陈述句",
+        "疑问句",
+        "祈使句",
+        "感叹句"
+      ]
+    },
+    {
+      "id": "word-order",
+      "category": "syntax",
+      "title": "语序",
+      "level": "基础",
+      "summary": "英语依靠语序表达语法关系，基本顺序是主语 + 谓语 + 宾语，状语和定语有固定位置。",
+      "rules": [
+        "基本语序为 SVO；疑问句需要提前助动词、be 动词或情态动词。",
+        "多个状语通常按“方式 → 地点 → 时间”排列：She sang beautifully at the concert last night。",
+        "形容词作定语按“观点 → 大小 → 年龄 → 形状 → 颜色 → 国籍 → 材料”排序。",
+        "enough 修饰形容词或副词时后置：old enough；修饰名词时前置：enough time。",
+        "疑问词作主语时用陈述语序：Who broke the window?"
+      ],
+      "examples": [
+        {
+          "en": "She sang beautifully at the concert last night.",
+          "zh": "昨晚她在音乐会上唱得很动听。"
+        },
+        {
+          "en": "He is old enough to drive.",
+          "zh": "他到了可以开车的年龄。"
+        }
+      ],
+      "pitfalls": [
+        "“I very like it” 错误，very 不直接修饰动词，应说 I like it very much。",
+        "“enough old” 错误，应为 old enough。"
+      ],
+      "keywords": [
+        "SVO",
+        "状语顺序",
+        "形容词顺序",
+        "enough",
+        "疑问语序"
+      ]
+    },
+    {
+      "id": "negation",
+      "category": "syntax",
+      "title": "否定句",
+      "level": "进阶",
+      "summary": "否定不只靠 not，还涉及否定词、否定转移、部分否定和双重否定。",
+      "rules": [
+        "not 否定谓语，no 直接否定名词或表示“没有”；never / hardly / seldom / few / little 本身含否定意义。",
+        "否定转移：I don't think / believe / suppose + 从句，否定形式在主句，意义否定从句。",
+        "not + all / both / every 通常表示部分否定，意为“并非全都”。",
+        "双重否定表示肯定：He never goes out without an umbrella。",
+        "否定句中通常用 any 代替 some。"
+      ],
+      "examples": [
+        {
+          "en": "I don't think he will come tonight.",
+          "zh": "我认为他今晚不会来。"
+        },
+        {
+          "en": "Not all students passed the exam.",
+          "zh": "并非所有学生都通过了考试。"
+        }
+      ],
+      "pitfalls": [
+        "“I think he isn't right” 语法上成立，但否定转移更自然：I don't think he is right。",
+        "hardly... when 是固定搭配，不要写成 hardly... than。"
+      ],
+      "keywords": [
+        "not",
+        "no",
+        "否定转移",
+        "部分否定",
+        "双重否定"
+      ]
+    },
+    {
+      "id": "sentence-structure",
+      "category": "syntax",
+      "title": "简单句、并列句与复合句",
+      "level": "进阶",
+      "summary": "按结构把句子分为简单句、并列句、复合句和并列复合句，关键是分句之间如何连接。",
+      "rules": [
+        "简单句只有一套主谓结构，但可以有并列主语、并列宾语或并列谓语。",
+        "并列句用并列连词或分号连接两个独立分句，如 He was tired, but he kept working。",
+        "复合句包含一个主句和至少一个从句，从句由从属连词或关系词引导。",
+        "并列复合句同时包含并列和从属关系，如 He said he would come, but he didn't。"
+      ],
+      "examples": [
+        {
+          "en": "He was tired, but he kept working.",
+          "zh": "他很累，但仍继续工作。"
+        },
+        {
+          "en": "The book that you lent me is interesting.",
+          "zh": "你借给我的那本书很有趣。"
+        }
+      ],
+      "pitfalls": [
+        "两个完整句子不能只用逗号连接（comma splice），要加连词或分号。",
+        "从句不能独立成句；写完后检查每个分句是否都有完整的主谓结构。"
+      ],
+      "keywords": [
+        "简单句",
+        "并列句",
+        "复合句",
+        "comma splice"
+      ]
+    },
+    {
+      "id": "punctuation",
+      "category": "syntax",
+      "title": "标点与句子连接",
+      "level": "基础",
+      "summary": "标点决定句子的边界和逻辑关系，逗号不能随便连接两个完整句子。",
+      "rules": [
+        "陈述句用句号，疑问句用问号，感叹号只在强烈情感时使用，正式写作中应少用。",
+        "逗号不能连接两个独立分句（comma splice），要用句号、分号或并列连词。",
+        "分号连接两个关系紧密的独立分句；冒号用于引出解释、列表或引语。",
+        "所有格与缩略要区分：students' books 是学生的书，it's 是 it is 的缩略，its 是物主代词。",
+        "直接引语的标点通常放在引号内（美式英语）。"
+      ],
+      "examples": [
+        {
+          "en": "He was tired; however, he kept working.",
+          "zh": "他很累，然而仍继续工作。"
+        },
+        {
+          "en": "She said, \"I will be there at eight.\"",
+          "zh": "她说：“我八点到。”"
+        }
+      ],
+      "pitfalls": [
+        "“I like tea, I don't like coffee” 是 comma splice，应改为两个句子或用分号 / but。",
+        "“its'” 不存在；its 本身就是物主代词。"
+      ],
+      "keywords": [
+        "逗号",
+        "分号",
+        "冒号",
+        "所有格",
+        "comma splice"
+      ]
+    },
+    {
+      "id": "present-simple",
+      "category": "tense",
+      "title": "一般现在时",
+      "level": "基础",
+      "summary": "表示习惯、事实、普遍真理和按计划发生的将来。",
+      "rules": [
+        "第三人称单数动词加 -s/-es。",
+        "常与 always, usually, often, every day 等频率副词连用。",
+        "时间表、日程安排可用一般现在时表示将来。",
+        "客观真理、科学事实始终用一般现在时。"
+      ],
+      "examples": [
+        {
+          "en": "Water boils at 100°C.",
+          "zh": "水在 100 摄氏度沸腾。"
+        },
+        {
+          "en": "The train leaves at 8:00 tomorrow.",
+          "zh": "火车明天八点出发。"
+        }
+      ],
+      "pitfalls": [
+        "第三人称单数别漏 -s：He goes，不是 He go。",
+        "不要用一般现在时表示正在发生的动作，应用现在进行时。"
+      ],
+      "keywords": [
+        "一般现在时",
+        "第三人称单数",
+        "频率副词",
+        "客观真理"
+      ]
+    },
+    {
+      "id": "present-continuous",
+      "category": "tense",
+      "title": "现在进行时",
+      "level": "基础",
+      "summary": "am/is/are + doing，表示此刻正在发生、现阶段暂时持续或已经安排好的将来动作。",
+      "rules": [
+        "结构为 am/is/are + 动词 -ing，常与 now、at the moment、look、listen 连用。",
+        "表示此刻正在进行的动作，也可表示现阶段暂时的情况：I am staying with friends this week。",
+        "表示已经安排好的将来：We are flying to Shanghai tomorrow。",
+        "与 always 连用可表示反复发生并带有不满或赞叹：He is always losing his keys。",
+        "状态动词 know、like、want、belong、believe 一般不用进行时。"
+      ],
+      "examples": [
+        {
+          "en": "She is preparing for the final exam.",
+          "zh": "她正在为期末考试做准备。"
+        },
+        {
+          "en": "We are flying to Shanghai tomorrow morning.",
+          "zh": "我们明天早上飞往上海。"
+        }
+      ],
+      "pitfalls": [
+        "“I am knowing the answer” 错误，know 是状态动词，用 I know the answer。",
+        "进行时表将来通常要有确定的安排或时间，不能随意替换一般将来时。"
+      ],
+      "keywords": [
+        "be doing",
+        "正在进行",
+        "暂时",
+        "将来安排",
+        "状态动词"
+      ]
+    },
+    {
+      "id": "present-perfect",
+      "category": "tense",
+      "title": "现在完成时",
+      "level": "高频",
+      "summary": "表示过去发生但与现在有联系的动作，或从过去持续到现在的状态。",
+      "rules": [
+        "结构为 have/has + 过去分词。",
+        "常与 already, yet, just, ever, never, since, for 连用。",
+        "表示经历、结果、持续三类意义。",
+        "不与明确的过去时间状语（yesterday, last year）连用。"
+      ],
+      "examples": [
+        {
+          "en": "I have lived here for five years.",
+          "zh": "我在这里住了五年。"
+        },
+        {
+          "en": "She has just finished her homework.",
+          "zh": "她刚做完作业。"
+        }
+      ],
+      "pitfalls": [
+        "“I have seen him yesterday” 错误，应改为 I saw him yesterday。",
+        "瞬间动词的完成时不能与 for/since 连用表示持续，如不能说 have bought for two years。"
+      ],
+      "keywords": [
+        "现在完成时",
+        "since",
+        "for",
+        "过去分词",
+        "经历"
+      ]
+    },
+    {
+      "id": "present-perfect-continuous",
+      "category": "tense",
+      "title": "现在完成进行时",
+      "level": "进阶",
+      "summary": "have/has been doing，强调从过去持续到现在、可能仍将继续的动作过程。",
+      "rules": [
+        "结构为 have/has been + 动词 -ing，常与 for、since、all day、recently 连用。",
+        "表示动作从过去开始，一直持续到现在，并可能继续下去：I have been reading for two hours。",
+        "也可表示最近反复发生的动作，强调过程而不是结果。",
+        "与现在完成时的区别：完成进行强调“一直在做”，现在完成强调“已经做完”。",
+        "瞬间动词（finish、start、buy）通常不用于完成进行时的持续意义。"
+      ],
+      "examples": [
+        {
+          "en": "I have been reading this book for two hours.",
+          "zh": "这本书我已经读了两小时了。"
+        },
+        {
+          "en": "It has been raining since morning.",
+          "zh": "从早上开始一直在下雨。"
+        }
+      ],
+      "pitfalls": [
+        "“I have been finishing the report” 不自然，finish 是瞬间动词，应说 I have finished the report。",
+        "不要与明确的过去时间状语连用，如 yesterday、last week。"
+      ],
+      "keywords": [
+        "have been doing",
+        "持续",
+        "for/since",
+        "过程"
+      ]
+    },
+    {
+      "id": "past-simple",
+      "category": "tense",
+      "title": "一般过去时",
+      "level": "基础",
+      "summary": "表示过去某个时间发生并已结束的动作或状态。",
+      "rules": [
+        "常与 yesterday, last week, in 2020, ago 等过去时间状语连用。",
+        "规则动词加 -ed，不规则动词需单独记。",
+        "过去习惯可用 used to + 动词原形。",
+        "叙述过去连续动作时，按发生顺序使用一般过去时。"
+      ],
+      "examples": [
+        {
+          "en": "I visited my grandparents last weekend.",
+          "zh": "我上周末看望了祖父母。"
+        },
+        {
+          "en": "She used to walk to school.",
+          "zh": "她过去常步行上学。"
+        }
+      ],
+      "pitfalls": [
+        "有明确过去时间时不要用现在完成时。",
+        "did 后接动词原形：Did you go? 不是 Did you went?"
+      ],
+      "keywords": [
+        "一般过去时",
+        "不规则动词",
+        "used to",
+        "过去时间"
+      ]
+    },
+    {
+      "id": "past-continuous",
+      "category": "tense",
+      "title": "过去进行时",
+      "level": "基础",
+      "summary": "was/were doing，表示过去某一时刻或某一段时间正在进行的动作。",
+      "rules": [
+        "结构为 was/were + 动词 -ing，常与 at that time、this time yesterday、when、while 连用。",
+        "表示过去某一时刻正在发生：I was watching TV at eight last night。",
+        "表示过去某段时间内持续的动作：They were travelling in Europe last summer。",
+        "when 常引导短暂动作，while 常引导持续动作；进行时提供背景，一般过去时叙述事件。",
+        "过去进行时可表示过去将来已安排的动作：She said she was leaving soon。"
+      ],
+      "examples": [
+        {
+          "en": "I was watching TV when he called.",
+          "zh": "他打电话时我正在看电视。"
+        },
+        {
+          "en": "While she was cooking, I was cleaning the room.",
+          "zh": "她做饭时我在打扫房间。"
+        }
+      ],
+      "pitfalls": [
+        "状态动词通常不用进行时：I knew him，不是 I was knowing him。",
+        "when 从句和主句都用进行时也可以，但要保证逻辑上两个动作同时持续。"
+      ],
+      "keywords": [
+        "was/were doing",
+        "过去某时",
+        "when/while",
+        "背景动作"
+      ]
+    },
+    {
+      "id": "past-perfect",
+      "category": "tense",
+      "title": "过去完成时",
+      "level": "进阶",
+      "summary": "表示在过去某一时间或动作之前已经完成的动作，即“过去的过去”。",
+      "rules": [
+        "结构为 had + 过去分词。",
+        "常与 by the time, before, when, already 等连用。",
+        "用于两个过去动作中先发生的那个。",
+        "在间接引语中，过去完成时可表示比引述动词更早的动作。"
+      ],
+      "examples": [
+        {
+          "en": "By the time we arrived, the film had started.",
+          "zh": "我们到达时电影已经开始了。"
+        },
+        {
+          "en": "He said he had finished the report.",
+          "zh": "他说他已经完成了报告。"
+        }
+      ],
+      "pitfalls": [
+        "只有一个过去动作时通常不用过去完成时。",
+        "注意与现在完成时区分：过去完成时的参照点是过去。"
+      ],
+      "keywords": [
+        "过去完成时",
+        "过去的过去",
+        "by the time",
+        "before"
+      ]
+    },
+    {
+      "id": "past-perfect-continuous",
+      "category": "tense",
+      "title": "过去完成进行时",
+      "level": "进阶",
+      "summary": "had been doing，表示从过去更早时间持续到某个过去时间点，并可能继续的动作。",
+      "rules": [
+        "结构为 had been + 动词 -ing，常与 for、since、before、by the time 连用。",
+        "需要一个明确的过去参照点，动作在该参照点之前已经开始并持续。",
+        "强调持续过程；过去完成时则强调在该过去时间点之前已经完成。",
+        "瞬间动词通常不用于完成进行时的持续意义。"
+      ],
+      "examples": [
+        {
+          "en": "She had been working there for five years before she resigned.",
+          "zh": "她辞职前已在那里工作了五年。"
+        },
+        {
+          "en": "They had been waiting for an hour when the bus finally came.",
+          "zh": "公交车终于来时，他们已经等了一小时。"
+        }
+      ],
+      "pitfalls": [
+        "没有过去参照点时会产生歧义，必须让读者知道“到哪个过去时间为止”。",
+        "“He had been finishing the work” 不自然，finish 是瞬间动词。"
+      ],
+      "keywords": [
+        "had been doing",
+        "过去的过去",
+        "持续",
+        "过去参照点"
+      ]
+    },
+    {
+      "id": "future",
+      "category": "tense",
+      "title": "将来时态",
+      "level": "基础",
+      "summary": "will、be going to、现在进行时和一般现在时都能表将来，但语气不同。",
+      "rules": [
+        "will + 动词原形：临时决定、预测、承诺。",
+        "be going to：已有计划或有明显迹象的预测。",
+        "现在进行时表示已安排好的近期将来。",
+        "一般现在时表示时刻表、日程安排。"
+      ],
+      "examples": [
+        {
+          "en": "I will call you later.",
+          "zh": "我稍后给你打电话。"
+        },
+        {
+          "en": "We are meeting at 9 tomorrow.",
+          "zh": "我们明天九点见面。"
+        }
+      ],
+      "pitfalls": [
+        "不要用 will 表示已经安排好的日程，优先用现在进行时。",
+        "时间或条件状语从句中不用 will，用一般现在时表将来。"
+      ],
+      "keywords": [
+        "will",
+        "be going to",
+        "现在进行时",
+        "将来"
+      ]
+    },
+    {
+      "id": "future-continuous",
+      "category": "tense",
+      "title": "将来进行时",
+      "level": "进阶",
+      "summary": "will be doing，表示将来某一时刻正在进行，或按计划将来会发生的动作。",
+      "rules": [
+        "结构为 will be + 动词 -ing，常与 this time tomorrow、at eight tomorrow 连用。",
+        "表示将来某一时刻正在进行的动作：This time tomorrow I will be taking the exam。",
+        "表示按计划或安排将来会发生的事，语气比一般将来时更确定。",
+        "状态动词通常不用进行时。",
+        "将来进行时也可使请求或陈述显得委婉。"
+      ],
+      "examples": [
+        {
+          "en": "This time tomorrow I will be taking the exam.",
+          "zh": "明天这个时候我正在考试。"
+        },
+        {
+          "en": "Don't call at eight; we will be having dinner.",
+          "zh": "八点别打电话，我们那时正在吃饭。"
+        }
+      ],
+      "pitfalls": [
+        "“I will be knowing the answer” 错误，know 不用进行时。",
+        "将来进行时不表示意愿，不要把它与 will 的“愿意”用法混淆。"
+      ],
+      "keywords": [
+        "will be doing",
+        "将来某时",
+        "计划",
+        "进行"
+      ]
+    },
+    {
+      "id": "future-perfect",
+      "category": "tense",
+      "title": "将来完成时",
+      "level": "进阶",
+      "summary": "will have done，表示到将来某一时间点之前已经完成的动作。",
+      "rules": [
+        "结构为 will have + 过去分词，常与 by、by the time、before + 将来时间连用。",
+        "表示到将来某时已经完成：By next June, she will have graduated。",
+        "by the end of + 将来时间常搭配将来完成时。",
+        "强调完成结果，不强调持续过程；强调持续时用将来完成进行时。",
+        "时间状语从句中用一般现在时表将来：By the time you arrive, I will have finished。"
+      ],
+      "examples": [
+        {
+          "en": "By next June, she will have graduated from college.",
+          "zh": "到明年六月，她将已经大学毕业。"
+        },
+        {
+          "en": "By the time you arrive, I will have finished the work.",
+          "zh": "你到的时候，我将已经完成工作。"
+        }
+      ],
+      "pitfalls": [
+        "by the time 引导的时间状语从句用一般现在时表将来，不用 will。",
+        "不要与将来完成进行时混用：强调“持续多久”时才用完成进行。"
+      ],
+      "keywords": [
+        "will have done",
+        "by",
+        "将来完成",
+        "完成结果"
+      ]
+    },
+    {
+      "id": "future-perfect-continuous",
+      "category": "tense",
+      "title": "将来完成进行时",
+      "level": "进阶",
+      "summary": "will have been doing，表示到将来某一时间点为止已经持续一段时间的动作。",
+      "rules": [
+        "结构为 will have been + 动词 -ing，常与 by... for... 连用。",
+        "强调到将来某时为止动作已经持续了多久，并可能继续。",
+        "使用频率较低，多见于强调持续过程的书面表达。",
+        "状态动词通常不用进行时。"
+      ],
+      "examples": [
+        {
+          "en": "By next month, he will have been working here for ten years.",
+          "zh": "到下个月，他就在这里工作满十年了。"
+        },
+        {
+          "en": "By 2030, they will have been living in this city for two decades.",
+          "zh": "到 2030 年，他们就将在这座城市生活二十年了。"
+        }
+      ],
+      "pitfalls": [
+        "不要与将来完成时混用：强调持续过程才用完成进行。",
+        "必须有明确的将来参照点和持续时间，否则句子会显得冗余。"
+      ],
+      "keywords": [
+        "will have been doing",
+        "将来",
+        "持续",
+        "by...for..."
+      ]
+    },
+    {
+      "id": "future-in-the-past",
+      "category": "tense",
+      "title": "过去将来时",
+      "level": "进阶",
+      "summary": "would do / was going to do，表示从过去某一时间看将要发生的动作。",
+      "rules": [
+        "基本结构为 would + 动词原形，也可用 was/were going to、was/were to、was/were about to。",
+        "常用于宾语从句和间接引语：He said he would come the next day。",
+        "was/were going to 表示过去的计划或迹象；was/were about to 表示即将发生。",
+        "过去将来完成时 would have done 表示从过去看将来某时之前会完成，常用于虚拟或推测。"
+      ],
+      "examples": [
+        {
+          "en": "He said he would come the next day.",
+          "zh": "他说他第二天会来。"
+        },
+        {
+          "en": "She was about to leave when the phone rang.",
+          "zh": "她正要离开时电话响了。"
+        }
+      ],
+      "pitfalls": [
+        "主句是过去时，宾语从句通常用过去将来：He said he would come，而不是 will come。",
+        "过去将来时不是过去完成时，注意时间参照点是“过去看将来”。"
+      ],
+      "keywords": [
+        "would do",
+        "was going to",
+        "间接引语",
+        "过去将来"
+      ]
+    },
+    {
+      "id": "future-in-the-past-continuous",
+      "category": "tense",
+      "title": "过去将来进行时",
+      "level": "进阶",
+      "summary": "would be doing，表示从过去某一时间看，将来某一时刻正在进行的动作。",
+      "rules": [
+        "结构为 would be + 动词 -ing，是 will be doing 的过去形式。",
+        "常用于宾语从句和间接引语：He said he would be working at nine。",
+        "时间参照点是过去，动作发生在“过去的将来”某一时刻。",
+        "使用频率较低，多见于书面叙述和间接引语。",
+        "状态动词通常不用进行时。"
+      ],
+      "examples": [
+        {
+          "en": "He said he would be working at nine the next morning.",
+          "zh": "他说第二天早上九点他会在工作。"
+        },
+        {
+          "en": "She told me she would be waiting at the station.",
+          "zh": "她告诉我她会在车站等。"
+        }
+      ],
+      "pitfalls": [
+        "主句是过去时，宾语从句用 would be doing，而不是 will be doing。",
+        "不要与过去进行时混淆：过去进行时是“过去某时正在”，过去将来进行时是“从过去看将来某时正在”。"
+      ],
+      "keywords": [
+        "would be doing",
+        "过去将来",
+        "进行",
+        "间接引语"
+      ]
+    },
+    {
+      "id": "future-in-the-past-perfect",
+      "category": "tense",
+      "title": "过去将来完成时",
+      "level": "进阶",
+      "summary": "would have done，表示从过去看将来某时之前已经完成，或过去本将完成而未完成。",
+      "rules": [
+        "结构为 would have + 过去分词，是 will have done 的过去形式。",
+        "在间接引语中表示从过去看将来某时之前已经完成：He said he would have finished by Friday。",
+        "常用于虚拟或推测，表示与过去事实相反：I would have called you, but I lost your number。",
+        "时间参照点在过去的将来，常与 by then、by the end of 等连用。",
+        "强调完成结果，不强调持续过程。"
+      ],
+      "examples": [
+        {
+          "en": "He said he would have finished the report by Friday.",
+          "zh": "他说到周五就会完成报告。"
+        },
+        {
+          "en": "I would have called you, but I lost your number.",
+          "zh": "我本来会给你打电话的，但我把你的号码弄丢了。"
+        }
+      ],
+      "pitfalls": [
+        "不要与过去完成时 had done 混淆：过去完成时以过去为参照，过去将来完成时以“过去的将来”为参照。",
+        "would have done 在虚拟条件句中表示“本来会做而未做”，不要理解为单纯将来完成。"
+      ],
+      "keywords": [
+        "would have done",
+        "过去将来完成",
+        "虚拟",
+        "间接引语"
+      ]
+    },
+    {
+      "id": "future-in-the-past-perfect-continuous",
+      "category": "tense",
+      "title": "过去将来完成进行时",
+      "level": "进阶",
+      "summary": "would have been doing，表示从过去看将来某时之前已经持续一段时间的动作，使用频率很低。",
+      "rules": [
+        "结构为 would have been + 动词 -ing，是 will have been doing 的过去形式。",
+        "强调到“过去的将来”某一时间点为止，动作已经持续了多久。",
+        "需要同时具备过去参照点和持续时间，多见于间接引语或书面叙述。",
+        "使用频率很低，考试中应先保证基本时态和语态正确。",
+        "状态动词通常不用进行时。"
+      ],
+      "examples": [
+        {
+          "en": "He said that by June he would have been working there for ten years.",
+          "zh": "他说到六月他就在那里工作满十年了。"
+        },
+        {
+          "en": "She told me that by then she would have been studying abroad for two years.",
+          "zh": "她告诉我到那时她就在国外学习两年了。"
+        }
+      ],
+      "pitfalls": [
+        "不要与过去完成进行时 had been doing 混淆：后者以过去为参照，前者以“过去的将来”为参照。",
+        "句子需要明确的持续时间和过去参照点，否则会显得冗余。"
+      ],
+      "keywords": [
+        "would have been doing",
+        "过去将来",
+        "持续",
+        "完成进行"
+      ]
+    },
+    {
+      "id": "passive",
+      "category": "voice",
+      "title": "被动语态",
+      "level": "高频",
+      "summary": "被动语态强调动作的承受者，结构为 be + 过去分词。",
+      "rules": [
+        "一般现在时被动：am/is/are + done；一般过去时：was/were + done。",
+        "完成时被动：have/has/had been + done。",
+        "情态动词被动：情态动词 + be + done。",
+        "只有及物动词才有被动语态，不及物动词不能直接变被动。"
+      ],
+      "examples": [
+        {
+          "en": "The bridge was built in 1990.",
+          "zh": "这座桥建于 1990 年。"
+        },
+        {
+          "en": "The problem must be solved immediately.",
+          "zh": "这个问题必须立即解决。"
+        }
+      ],
+      "pitfalls": [
+        "“The accident was happened” 错误，happen 是不及物动词。",
+        "短语动词变被动时介词不能丢：The children are looked after."
+      ],
+      "keywords": [
+        "被动语态",
+        "be + done",
+        "及物动词",
+        "情态动词"
+      ]
+    },
+    {
+      "id": "modal",
+      "category": "voice",
+      "title": "情态动词",
+      "level": "基础",
+      "summary": "情态动词表达能力、许可、义务、推测等语气，后接动词原形。",
+      "rules": [
+        "can/could 表能力或许可；may/might 表许可或推测。",
+        "must 表必须或肯定推测；have to 强调客观需要。",
+        "should/ought to 表建议或义务。",
+        "情态动词 + have done 表示对过去的推测或遗憾。"
+      ],
+      "examples": [
+        {
+          "en": "You must finish it today.",
+          "zh": "你今天必须完成它。"
+        },
+        {
+          "en": "She might have missed the bus.",
+          "zh": "她可能错过了公交车。"
+        }
+      ],
+      "pitfalls": [
+        "情态动词后不能加 -s 或 to（ought to 除外）。",
+        "must 的否定回答用 needn't，不用 mustn't（mustn't 表示禁止）。"
+      ],
+      "keywords": [
+        "情态动词",
+        "推测",
+        "must",
+        "should",
+        "have done"
+      ]
+    },
+    {
+      "id": "modal-perfect",
+      "category": "voice",
+      "title": "情态动词 + 完成式",
+      "level": "进阶",
+      "summary": "情态动词后接 have done，用来对过去进行推测、遗憾或责备。",
+      "rules": [
+        "must have done：对过去的肯定推测，“一定做过”。",
+        "can't / couldn't have done：对过去的否定推测，“不可能做过”。",
+        "may / might have done：对过去的可能性推测，“也许做过”。",
+        "should / ought to have done：本该做而未做；needn't have done：本不必做却做了。",
+        "could have done：本来能够做而未做；would have done：本来会做。"
+      ],
+      "examples": [
+        {
+          "en": "She must have forgotten the meeting.",
+          "zh": "她一定是忘了会议。"
+        },
+        {
+          "en": "You needn't have bought so much food.",
+          "zh": "你本不必买这么多食物。"
+        }
+      ],
+      "pitfalls": [
+        "mustn't 表示“禁止”，不能用于过去推测；对过去的否定推测用 can't / couldn't have done。",
+        "should have done 表示“本该做”，would have done 表示“本来会做”，意义不同。"
+      ],
+      "keywords": [
+        "must have done",
+        "can't have done",
+        "should have done",
+        "过去推测"
+      ]
+    },
+    {
+      "id": "subjunctive",
+      "category": "voice",
+      "title": "虚拟语气",
+      "level": "进阶",
+      "summary": "虚拟语气表示与事实相反的假设、愿望或建议。",
+      "rules": [
+        "与现在事实相反：If + 过去式，主句 would/could/might + 动词原形。",
+        "与过去事实相反：If + had done，主句 would/could/might + have done。",
+        "与将来事实相反：If + were to do / should do，主句 would + 动词原形。",
+        "表示建议、要求、命令的动词后，that 从句用 (should) + 动词原形。"
+      ],
+      "examples": [
+        {
+          "en": "If I were you, I would accept the offer.",
+          "zh": "如果我是你，我会接受这个提议。"
+        },
+        {
+          "en": "The teacher suggested that we (should) review the notes.",
+          "zh": "老师建议我们复习笔记。"
+        }
+      ],
+      "pitfalls": [
+        "虚拟条件句中 be 动词通常用 were。",
+        "suggest 表示“暗示”时不用虚拟语气，按普通宾语从句处理。"
+      ],
+      "keywords": [
+        "虚拟语气",
+        "if 条件句",
+        "were",
+        "(should) do"
+      ]
+    },
+    {
+      "id": "conditionals",
+      "category": "voice",
+      "title": "条件句与混合虚拟",
+      "level": "进阶",
+      "summary": "条件句按真实程度分为零、一、二、三类条件句，时间错位时使用混合虚拟。",
+      "rules": [
+        "零条件：if + 一般现在时，主句一般现在时，表示普遍真理：If you heat ice, it melts。",
+        "第一条件：if + 一般现在时，主句 will do，表示真实可能的将来：If it rains, we will stay home。",
+        "第二条件：if + 一般过去时，主句 would do，表示与现在事实相反或不太可能：If I were you, I would wait。",
+        "第三条件：if + had done，主句 would have done，表示与过去事实相反：If she had left earlier, she would have caught the train。",
+        "混合虚拟：从句与主句时间不一致时分别选择对应形式：If I had taken your advice, I would be a doctor now。"
+      ],
+      "examples": [
+        {
+          "en": "If I were you, I would apply for the job.",
+          "zh": "如果我是你，我会申请这份工作。"
+        },
+        {
+          "en": "If she had left earlier, she would have caught the train.",
+          "zh": "如果她早点出发，就赶上火车了。"
+        }
+      ],
+      "pitfalls": [
+        "if 条件从句通常不用 will 表将来，但宾语从句可以：I don't know if he will come。",
+        "第二条件中 be 动词通常用 were：If I were you。"
+      ],
+      "keywords": [
+        "零条件",
+        "第一条件",
+        "第二条件",
+        "第三条件",
+        "混合虚拟"
+      ]
+    },
+    {
+      "id": "causative",
+      "category": "voice",
+      "title": "使役结构",
+      "level": "进阶",
+      "summary": "have / get / make / let 等使役动词表示“让某人做”或“让某事被做”。",
+      "rules": [
+        "have sth done：让某事被别人做，或遭遇某事：I had my hair cut yesterday。",
+        "get sth done：更口语化的“让某事被做”：She got her car repaired。",
+        "have / make / let sb do sth：后接动词原形，不带 to。",
+        "get / ask / tell sb to do sth：后接带 to 的不定式。",
+        "使役结构的被动：have been done、be made to do（make 变被动时 to 要还原）。"
+      ],
+      "examples": [
+        {
+          "en": "I had my hair cut yesterday.",
+          "zh": "我昨天理了发。"
+        },
+        {
+          "en": "She got her brother to help her.",
+          "zh": "她让弟弟帮她。"
+        }
+      ],
+      "pitfalls": [
+        "“I had cut my hair” 是自己剪；让别人剪要说 I had my hair cut。",
+        "“make sb to do” 错误，主动语态中 make 后省略 to。"
+      ],
+      "keywords": [
+        "have sth done",
+        "get sth done",
+        "make/let",
+        "使役动词"
+      ]
+    },
+    {
+      "id": "infinitive",
+      "category": "nonfinite",
+      "title": "不定式",
+      "level": "高频",
+      "summary": "不定式 to do 可作主语、宾语、定语、状语和表语，常表示目的或将来。",
+      "rules": [
+        "常接不定式作宾语的动词：want, hope, decide, plan, refuse, manage。",
+        "作目的状语：to do 表示“为了做某事”。",
+        "作定语时通常放在名词后：something to eat。",
+        "有些动词接不定式与动名词意义不同：remember/forget/stop。"
+      ],
+      "examples": [
+        {
+          "en": "She decided to study abroad.",
+          "zh": "她决定出国留学。"
+        },
+        {
+          "en": "I have a lot of work to do.",
+          "zh": "我有很多工作要做。"
+        }
+      ],
+      "pitfalls": [
+        "“look forward to do” 错误，to 是介词，后接 doing。",
+        "不定式符号 to 在有些结构中省略：make/let/have sb. do。"
+      ],
+      "keywords": [
+        "不定式",
+        "to do",
+        "目的状语",
+        "固定搭配"
+      ]
+    },
+    {
+      "id": "gerund",
+      "category": "nonfinite",
+      "title": "动名词",
+      "level": "高频",
+      "summary": "动名词 doing 具有名词性质，可作主语、宾语和介词宾语。",
+      "rules": [
+        "常接动名词作宾语的动词：enjoy, mind, avoid, finish, practice, suggest。",
+        "介词后必须接动名词。",
+        "动名词作主语时谓语用单数。",
+        "有些动词后接 doing 或 to do 意义不同：stop, remember, forget, try。"
+      ],
+      "examples": [
+        {
+          "en": "She enjoys reading novels.",
+          "zh": "她喜欢读小说。"
+        },
+        {
+          "en": "Swimming is good exercise.",
+          "zh": "游泳是很好的运动。"
+        }
+      ],
+      "pitfalls": [
+        "“I look forward to see you” 错误，应为 to seeing。",
+        "“I suggest to go” 错误，应为 suggest going 或 suggest that we go。"
+      ],
+      "keywords": [
+        "动名词",
+        "doing",
+        "介词宾语",
+        "固定搭配"
+      ]
+    },
+    {
+      "id": "participle",
+      "category": "nonfinite",
+      "title": "分词",
+      "level": "进阶",
+      "summary": "分词包括现在分词 -ing 和过去分词 -ed，可作定语、状语和补语。",
+      "rules": [
+        "现在分词表示主动、进行；过去分词表示被动、完成。",
+        "分词作定语时，单个分词前置，分词短语后置。",
+        "分词作状语时，其逻辑主语应与主句主语一致。",
+        "常见结构：be done, have done, seen from..., given...。"
+      ],
+      "examples": [
+        {
+          "en": "The girl standing there is my sister.",
+          "zh": "站在那儿的女孩是我妹妹。"
+        },
+        {
+          "en": "Seen from the hill, the city looks beautiful.",
+          "zh": "从山上看，城市很美。"
+        }
+      ],
+      "pitfalls": [
+        "避免悬垂分词：Walking in the street, the shop attracted me. 逻辑主语不一致。",
+        "现在分词与过去分词不要混用：exciting news 与 excited students。"
+      ],
+      "keywords": [
+        "现在分词",
+        "过去分词",
+        "逻辑主语",
+        "悬垂分词"
+      ]
+    },
+    {
+      "id": "nonfinite-forms",
+      "category": "nonfinite",
+      "title": "非谓语的时态与语态",
+      "level": "进阶",
+      "summary": "非谓语也有一般式、完成式和被动式，选择时看动作与谓语的时间先后和主被动关系。",
+      "rules": [
+        "不定式：一般式 to do、完成式 to have done、进行式 to be doing、被动式 to be done。",
+        "动名词：一般式 doing、完成式 having done、被动式 being done、完成被动式 having been done。",
+        "分词：一般式 doing / done，完成式 having done / having been done。",
+        "完成式表示非谓语动作发生在谓语动作之前；被动式表示逻辑主语是动作承受者。",
+        "非谓语不能单独作谓语，句子里必须另有限定动词。"
+      ],
+      "examples": [
+        {
+          "en": "He seems to have finished the work.",
+          "zh": "他似乎已经完成了工作。"
+        },
+        {
+          "en": "Having been warned, they changed their plan.",
+          "zh": "被警告之后，他们改变了计划。"
+        }
+      ],
+      "pitfalls": [
+        "不要用非谓语替代谓语：不能说 He to finish the work。",
+        "动作先后不明显时用一般式即可，滥用完成式会让句子笨重。"
+      ],
+      "keywords": [
+        "to have done",
+        "having done",
+        "being done",
+        "完成式",
+        "被动式"
+      ]
+    },
+    {
+      "id": "verb-patterns",
+      "category": "nonfinite",
+      "title": "动词后接 to do / doing",
+      "level": "高频",
+      "summary": "有些动词只接不定式，有些只接动名词，还有些两种都接但意义不同。",
+      "rules": [
+        "只接不定式：decide、hope、plan、refuse、promise、manage、afford、agree。",
+        "只接动名词：enjoy、mind、avoid、suggest、finish、practise、consider、admit。",
+        "意义不同：remember/forget to do（记得/忘记要做）与 remember/forget doing（记得/忘记做过）；stop to do（停下来去做）与 stop doing（停止做）。",
+        "接宾语 + to do：ask、tell、want、expect、encourage、allow、persuade。",
+        "介词后接动名词：be interested in doing、look forward to doing。"
+      ],
+      "examples": [
+        {
+          "en": "She avoided answering the question.",
+          "zh": "她回避了这个问题。"
+        },
+        {
+          "en": "Remember to lock the door before you leave.",
+          "zh": "离开前记得锁门。"
+        }
+      ],
+      "pitfalls": [
+        "“suggest to do” 错误，应说 suggest doing 或 suggest that 从句。",
+        "“look forward to see” 错误，to 是介词，应用 seeing。"
+      ],
+      "keywords": [
+        "to do",
+        "doing",
+        "动词搭配",
+        "remember/forget",
+        "stop"
+      ]
+    },
+    {
+      "id": "dangling-modifier",
+      "category": "nonfinite",
+      "title": "逻辑主语与悬垂修饰",
+      "level": "进阶",
+      "summary": "分词或不定式短语作状语时，其逻辑主语必须与主句主语一致，否则形成悬垂修饰。",
+      "rules": [
+        "分词短语作状语时，主句主语就是分词的逻辑主语：Walking along the street, I met an old friend。",
+        "判断方法：把状语还原成从句，看主语是否与主句一致。",
+        "独立主格结构可以自带逻辑主语：Weather permitting, we will go out。",
+        "有些固定表达的逻辑主语是说话人，如 generally speaking、judging from，属于可接受例外。"
+      ],
+      "examples": [
+        {
+          "en": "Walking along the street, I met an old friend.",
+          "zh": "走在街上时，我遇到了一位老朋友。"
+        },
+        {
+          "en": "Weather permitting, the match will go on.",
+          "zh": "天气允许的话，比赛将继续进行。"
+        }
+      ],
+      "pitfalls": [
+        "“Walking along the street, a car hit me” 悬垂：车不会走路，应说 While I was walking...。",
+        "“To learn English well, practice is needed” 逻辑主语不一致，应说 To learn English well, you need practice。"
+      ],
+      "keywords": [
+        "逻辑主语",
+        "悬垂修饰",
+        "独立主格",
+        "分词状语"
+      ]
+    },
+    {
+      "id": "absolute-construction",
+      "category": "nonfinite",
+      "title": "独立主格结构",
+      "level": "进阶",
+      "summary": "独立主格由“逻辑主语 + 非谓语/形容词/介词短语”构成，逻辑主语与主句不同。",
+      "rules": [
+        "基本形式：名词/代词 + 分词、形容词、副词或介词短语，如 Weather permitting, we will go。",
+        "逻辑主语与动作是主动关系用 doing，被动或完成关系用 done / having been done。",
+        "with 复合结构：with + 宾语 + doing/done/形容词/介词短语，如 with the work finished。",
+        "独立主格可表示时间、原因、条件、伴随或方式。",
+        "独立主格不是完整句子，不能单独成句，也不能与主句用并列连词硬连。"
+      ],
+      "examples": [
+        {
+          "en": "Weather permitting, we will go hiking tomorrow.",
+          "zh": "天气允许的话，我们明天去徒步。"
+        },
+        {
+          "en": "With the work finished, she went home.",
+          "zh": "工作完成后，她回家了。"
+        }
+      ],
+      "pitfalls": [
+        "独立主格的逻辑主语与主句主语不同；相同时应改用普通分词短语。",
+        "“Weather permits, we will go” 缺少连接词或独立主格形式，应改为 Weather permitting。"
+      ],
+      "keywords": [
+        "独立主格",
+        "with 复合结构",
+        "逻辑主语",
+        "分词"
+      ]
+    },
+    {
+      "id": "attributive",
+      "category": "clause",
+      "title": "定语从句",
+      "level": "高频",
+      "summary": "定语从句修饰名词或代词，分为限制性和非限制性。",
+      "rules": [
+        "先行词是人用 who/whom/whose，是物用 which/that。",
+        "关系副词 when/where/why 分别在先行词表示时间、地点、原因时使用。",
+        "非限制性定语从句用逗号隔开，不能用 that。",
+        "介词 + which/whom 是正式用法，介词的选择看搭配。"
+      ],
+      "examples": [
+        {
+          "en": "The book that I bought yesterday is interesting.",
+          "zh": "我昨天买的书很有趣。"
+        },
+        {
+          "en": "Mr. Li, who teaches English, is very patient.",
+          "zh": "李老师教英语，他很有耐心。"
+        }
+      ],
+      "pitfalls": [
+        "非限制性定语从句不能用 that。",
+        "关系代词作主语时不能省略；作宾语时可以省略。"
+      ],
+      "keywords": [
+        "定语从句",
+        "关系代词",
+        "关系副词",
+        "非限制性"
+      ]
+    },
+    {
+      "id": "attributive-advanced",
+      "category": "clause",
+      "title": "定语从句进阶",
+      "level": "进阶",
+      "summary": "关系词的选择取决于先行词和它在从句中的成分，限制性与非限制性用法差别明显。",
+      "rules": [
+        "关系代词 who/whom 指人，which 指物，that 可指人或物；whose 表所属。",
+        "关系副词 when/where/why 分别在从句中作时间、地点、原因状语。",
+        "介词 + which/whom 可用于正式表达，介词后不能用 that。",
+        "限制性定语从句不用逗号，非限制性定语从句用逗号隔开，且不能用 that。",
+        "关系词在限制性从句中作宾语时可以省略。"
+      ],
+      "examples": [
+        {
+          "en": "The book (that) you lent me is interesting.",
+          "zh": "你借给我的那本书很有趣。"
+        },
+        {
+          "en": "He failed the exam, which surprised us.",
+          "zh": "他考试没通过，这让我们很惊讶。"
+        }
+      ],
+      "pitfalls": [
+        "非限制性定语从句不能用 that：He passed the exam, which...。",
+        "“the man who his car was stolen” 错误，应说 the man whose car was stolen。"
+      ],
+      "keywords": [
+        "关系代词",
+        "关系副词",
+        "非限制性",
+        "介词+which",
+        "whose"
+      ]
+    },
+    {
+      "id": "noun-clause",
+      "category": "clause",
+      "title": "名词性从句",
+      "level": "进阶",
+      "summary": "名词性从句包括主语、宾语、表语和同位语从句，在句中充当名词成分。",
+      "rules": [
+        "主语从句常用 that, whether, what, who 等引导。",
+        "宾语从句用陈述语序，不用疑问语序。",
+        "表语从句放在系动词后；同位语从句解释抽象名词内容。",
+        "whether 可引导所有名词性从句，if 一般只引导宾语从句。"
+      ],
+      "examples": [
+        {
+          "en": "What he said surprised everyone.",
+          "zh": "他说的话让所有人吃惊。"
+        },
+        {
+          "en": "The question is whether we should go on.",
+          "zh": "问题是我们是否应该继续。"
+        }
+      ],
+      "pitfalls": [
+        "宾语从句要用陈述语序：I don't know where he is，不是 where is he。",
+        "that 引导主语从句时通常不能省略。"
+      ],
+      "keywords": [
+        "名词性从句",
+        "主语从句",
+        "宾语从句",
+        "表语从句",
+        "同位语从句"
+      ]
+    },
+    {
+      "id": "noun-clause-advanced",
+      "category": "clause",
+      "title": "名词性从句进阶",
+      "level": "进阶",
+      "summary": "名词性从句可作主语、宾语、表语和同位语，重点是连接词选择和形式主语。",
+      "rules": [
+        "that 无词义、不作成分，只起连接作用；whether/if 表示“是否”；wh- 词有词义并在从句中作成分。",
+        "主语从句常用 it 作形式主语：It is important that we stay calm。",
+        "同位语从句解释抽象名词，如 fact、news、idea、belief、hope，常用 that 引导。",
+        "宾语从句用陈述语序；whether 可用于介词后、句首和不定式前，if 不行。",
+        "同位语从句的 that 不作成分，定语从句的 that 在从句中作主语或宾语。"
+      ],
+      "examples": [
+        {
+          "en": "It is important that we stay calm.",
+          "zh": "保持冷静很重要。"
+        },
+        {
+          "en": "The news that he resigned surprised everyone.",
+          "zh": "他辞职的消息让所有人吃惊。"
+        }
+      ],
+      "pitfalls": [
+        "“The news which he resigned” 错误，同位语从句用 that。",
+        "宾语从句不能用疑问语序：I wonder where he lives。"
+      ],
+      "keywords": [
+        "主语从句",
+        "宾语从句",
+        "同位语从句",
+        "形式主语",
+        "whether"
+      ]
+    },
+    {
+      "id": "adverbial",
+      "category": "clause",
+      "title": "状语从句",
+      "level": "高频",
+      "summary": "状语从句表示时间、条件、原因、让步、目的、结果等逻辑关系。",
+      "rules": [
+        "时间：when, while, as, before, after, until, as soon as。",
+        "条件：if, unless, as long as, provided that。",
+        "原因：because, since, as, now that；结果：so...that, such...that。",
+        "让步：although, though, even if, while；目的：so that, in order that。"
+      ],
+      "examples": [
+        {
+          "en": "As soon as he arrived, he called me.",
+          "zh": "他一到就给我打了电话。"
+        },
+        {
+          "en": "Although it was raining, they went out.",
+          "zh": "尽管下雨，他们还是出去了。"
+        }
+      ],
+      "pitfalls": [
+        "although 与 but 不能同时使用；because 与 so 不能同时使用。",
+        "时间或条件状语从句中不用 will 表将来。"
+      ],
+      "keywords": [
+        "状语从句",
+        "时间",
+        "条件",
+        "让步",
+        "主将从现"
+      ]
+    },
+    {
+      "id": "adverbial-advanced",
+      "category": "clause",
+      "title": "状语从句进阶",
+      "level": "进阶",
+      "summary": "状语从句按意义分为九类，重点掌握主将从现、让步倒装和状语从句的省略。",
+      "rules": [
+        "九类状语从句：时间、地点、原因、条件、让步、目的、结果、方式、比较。",
+        "时间/条件状语从句用一般现在时表将来：As soon as he arrives, we will start。",
+        "结果用 so...that / such...that；目的用 so that / in order that。",
+        "让步连词：although、though、even if、while、no matter wh-；as 引导让步需倒装：Child as he is, he knows a lot。",
+        "主语与主句一致且谓语含 be 时，可省略“主语 + be”：Although tired, she kept working。"
+      ],
+      "examples": [
+        {
+          "en": "As soon as he arrives, we will start.",
+          "zh": "他一到我们就开始。"
+        },
+        {
+          "en": "Although tired, she kept working.",
+          "zh": "尽管很累，她仍继续工作。"
+        }
+      ],
+      "pitfalls": [
+        "although / though 不能与 but 连用，because 不能与 so 连用。",
+        "so...that 中间接形容词或副词，such...that 中间接名词短语。"
+      ],
+      "keywords": [
+        "九类状语",
+        "主将从现",
+        "让步倒装",
+        "省略",
+        "so that"
+      ]
+    },
+    {
+      "id": "clause-reduction",
+      "category": "clause",
+      "title": "从句简化",
+      "level": "进阶",
+      "summary": "定语从句和状语从句可以在保持意义不变的前提下，简化为分词、不定式或介词短语。",
+      "rules": [
+        "定语从句可简化为分词短语：The man who is standing there → The man standing there。",
+        "被动关系用过去分词：The book which was written by him → The book written by him。",
+        "状语从句主语与主句一致且含 be 时，可省略主语和 be：Because he was tired → Being tired。",
+        "表示目的或结果可用不定式：He got up early so that he could catch the bus → He got up early to catch the bus。",
+        "简化后逻辑主语必须与主句一致，否则形成悬垂修饰。"
+      ],
+      "examples": [
+        {
+          "en": "The man standing there is my teacher.",
+          "zh": "站在那里的那个人是我的老师。"
+        },
+        {
+          "en": "Being tired, he stopped working.",
+          "zh": "因为累了，他停止了工作。"
+        }
+      ],
+      "pitfalls": [
+        "简化后逻辑主语不一致会出错：Walking home, the rain started 错误。",
+        "having done 表示先发生，不要在所有简化句里滥用完成式。"
+      ],
+      "keywords": [
+        "分词短语",
+        "简化",
+        "省略",
+        "逻辑主语"
+      ]
+    },
+    {
+      "id": "reported-speech",
+      "category": "clause",
+      "title": "间接引语与语序",
+      "level": "基础",
+      "summary": "间接引语需要调整人称、时态、时间地点状语，并保持陈述语序。",
+      "rules": [
+        "直接引语变间接引语时，人称随转述者调整。",
+        "主句为过去时，从句时态通常向过去推一格。",
+        "时间状语：now → then，today → that day，tomorrow → the next day。",
+        "地点状语：here → there；指示代词：this → that。"
+      ],
+      "examples": [
+        {
+          "en": "She said (that) she would come the next day.",
+          "zh": "她说她第二天会来。"
+        },
+        {
+          "en": "He asked me where I lived.",
+          "zh": "他问我住在哪里。"
+        }
+      ],
+      "pitfalls": [
+        "转述疑问句时用陈述语序，不用问号。",
+        "转述客观真理时保持一般现在时。"
+      ],
+      "keywords": [
+        "间接引语",
+        "时态后移",
+        "陈述语序",
+        "时间状语"
+      ]
+    },
+    {
+      "id": "there-be",
+      "category": "special",
+      "title": "There be 句型",
+      "level": "基础",
+      "summary": "There be 表示“某处存在某物”，be 动词的形式由后面的名词和时态决定。",
+      "rules": [
+        "基本结构：There is/are + 名词 + 地点/时间。",
+        "多个名词并列时，be 动词常与最近的名词一致：There is a pen and two books on the desk。",
+        "There be 表示“存在”，have 表示“拥有”，不能混用。",
+        "There be 可用于各种时态和情态：There was、There have been、There will be、There must be。",
+        "There is no + 名词/动名词可表示“无法、没有必要”：There is no telling what will happen。"
+      ],
+      "examples": [
+        {
+          "en": "There is a library near the campus.",
+          "zh": "校园附近有一座图书馆。"
+        },
+        {
+          "en": "There have been many changes in recent years.",
+          "zh": "近年来发生了许多变化。"
+        }
+      ],
+      "pitfalls": [
+        "“There have a book” 错误，存在句用 There is a book。",
+        "“There is two books” 错误，复数名词用 There are。"
+      ],
+      "keywords": [
+        "There be",
+        "存在句",
+        "就近原则",
+        "时态"
+      ]
+    },
+    {
+      "id": "it-usage",
+      "category": "special",
+      "title": "It 的用法",
+      "level": "进阶",
+      "summary": "It 既可指代事物和天气时间，也可作形式主语、形式宾语，并构成强调句型。",
+      "rules": [
+        "it 指代前文提到的事物、动物或情况，也可指时间、天气、距离、温度。",
+        "形式主语：It is important to learn grammar. / It is said that he is abroad.",
+        "形式宾语：I find it hard to concentrate. / She made it clear that she disagreed.",
+        "强调句型：It is/was + 被强调部分 + that/who + 其余部分。",
+        "固定表达：It takes sb some time to do sth；It is no use doing sth；make it。"
+      ],
+      "examples": [
+        {
+          "en": "It is important to keep a balance between study and rest.",
+          "zh": "保持学习与休息的平衡很重要。"
+        },
+        {
+          "en": "I find it difficult to finish the work on time.",
+          "zh": "我发现按时完成这项工作很难。"
+        }
+      ],
+      "pitfalls": [
+        "形式宾语不能省略：I find it difficult to...，不是 I find difficult to...。",
+        "强调句型不能直接强调谓语动词；强调谓语用 do/does/did + 动词原形。"
+      ],
+      "keywords": [
+        "形式主语",
+        "形式宾语",
+        "强调句型",
+        "it 指代"
+      ]
+    },
+    {
+      "id": "question-types",
+      "category": "special",
+      "title": "疑问句体系",
+      "level": "基础",
+      "summary": "疑问句分为一般、特殊、选择和反意疑问句，语序和回答方式各不相同。",
+      "rules": [
+        "一般疑问句把 be 动词、助动词或情态动词提到主语前，用 Yes/No 回答。",
+        "特殊疑问句 = 疑问词 + 一般疑问句语序；疑问词作主语时用陈述语序：Who broke the window?",
+        "选择疑问句用 or 连接选项，不能用 Yes/No 回答。",
+        "反意疑问句由陈述句 + 简短问句构成，前肯后否、前否后肯。",
+        "宾语从句中的疑问句用陈述语序：Do you know where he lives?"
+      ],
+      "examples": [
+        {
+          "en": "Who broke the window?",
+          "zh": "谁打破了窗户？"
+        },
+        {
+          "en": "Would you like tea or coffee?",
+          "zh": "你想喝茶还是咖啡？"
+        }
+      ],
+      "pitfalls": [
+        "特殊疑问词作主语时不用 do 提前：Who broke...，不是 Who did break...（除非强调）。",
+        "宾语从句不能倒装：I wonder where he lives。"
+      ],
+      "keywords": [
+        "一般疑问句",
+        "特殊疑问句",
+        "选择疑问句",
+        "反意疑问句",
+        "语序"
+      ]
+    },
+    {
+      "id": "tag-question",
+      "category": "special",
+      "title": "反义疑问句",
+      "level": "基础",
+      "summary": "反义疑问句由陈述句加简短问句构成，前后肯定否定相反。",
+      "rules": [
+        "前肯后否，前否后肯。",
+        "问句主语用代词，谓语助动词与主句一致。",
+        "含 never, hardly, seldom, few, little 等否定词时，问句用肯定形式。",
+        "Let's 开头的祈使句用 shall we；一般祈使句用 will you。"
+      ],
+      "examples": [
+        {
+          "en": "You are a student, aren't you?",
+          "zh": "你是学生，对吧？"
+        },
+        {
+          "en": "She hardly ever goes out, does she?",
+          "zh": "她几乎不外出，对吧？"
+        }
+      ],
+      "pitfalls": [
+        "“I am...” 的反义问句用 aren't I。",
+        "含否定前缀的词（如 unhappy）仍按肯定句处理。"
+      ],
+      "keywords": [
+        "反义疑问句",
+        "前肯后否",
+        "否定词",
+        "shall we"
+      ]
+    },
+    {
+      "id": "imperative",
+      "category": "special",
+      "title": "祈使句",
+      "level": "基础",
+      "summary": "祈使句用动词原形表达请求、命令、建议，主语 you 通常省略。",
+      "rules": [
+        "肯定祈使句以动词原形开头：Close the door, please。",
+        "否定祈使句用 Don't / Never + 动词原形：Don't be late。",
+        "加强语气用 Do + 动词原形：Do be careful。",
+        "Let's 包括说话对象，反意疑问用 shall we；Let us 不包括对方，反意疑问用 will you。",
+        "祈使句 + and/or 可表示条件与结果：Hurry up, or you will be late。"
+      ],
+      "examples": [
+        {
+          "en": "Close the door, please.",
+          "zh": "请关门。"
+        },
+        {
+          "en": "Hurry up, or you will be late.",
+          "zh": "快点，否则你会迟到。"
+        }
+      ],
+      "pitfalls": [
+        "“Not open the door” 错误，否定祈使句用 Don't open the door。",
+        "Let's 与 Let us 的反意疑问句不同，不要混用。"
+      ],
+      "keywords": [
+        "动词原形",
+        "Don't",
+        "Let's",
+        "and/or"
+      ]
+    },
+    {
+      "id": "exclamation",
+      "category": "special",
+      "title": "感叹句",
+      "level": "基础",
+      "summary": "感叹句用 What 修饰名词、用 How 修饰形容词或副词，表达强烈情感。",
+      "rules": [
+        "What + a/an + 形容词 + 单数可数名词 + 主谓：What a beautiful day it is!",
+        "What + 形容词 + 复数名词/不可数名词 + 主谓：What beautiful flowers they are!",
+        "How + 形容词/副词 + 主谓：How fast he runs!",
+        "How + 形容词 + a/an + 单数名词 + 主谓：How beautiful a girl she is!",
+        "口语中常省略主语和谓语：What a mess! / How nice!"
+      ],
+      "examples": [
+        {
+          "en": "What a wonderful idea it is!",
+          "zh": "这真是个绝妙的主意！"
+        },
+        {
+          "en": "How fast he runs!",
+          "zh": "他跑得真快！"
+        }
+      ],
+      "pitfalls": [
+        "“How a beautiful girl” 错误，应说 What a beautiful girl 或 How beautiful the girl is。",
+        "不可数名词前不能用 a/an：What good news it is!"
+      ],
+      "keywords": [
+        "What",
+        "How",
+        "感叹句",
+        "省略"
+      ]
+    },
+    {
+      "id": "inversion",
+      "category": "special",
+      "title": "倒装句",
+      "level": "进阶",
+      "summary": "倒装句把谓语或助动词提前，用于强调、否定或特定结构。",
+      "rules": [
+        "否定词置于句首时部分倒装：Never have I seen such a thing.",
+        "only + 状语置于句首时部分倒装：Only then did he realize the truth.",
+        "so/neither/nor 表示“也一样 / 也不”时倒装。",
+        "地点状语置于句首且谓语为 be/come/go 时可完全倒装。"
+      ],
+      "examples": [
+        {
+          "en": "Never have I heard such a story.",
+          "zh": "我从未听过这样的故事。"
+        },
+        {
+          "en": "Here comes the bus.",
+          "zh": "公交车来了。"
+        }
+      ],
+      "pitfalls": [
+        "部分倒装只提前助动词，实义动词保持原形。",
+        "倒装后主谓一致仍按真正主语判断。"
+      ],
+      "keywords": [
+        "倒装",
+        "否定词",
+        "only",
+        "so/neither",
+        "完全倒装"
+      ]
+    },
+    {
+      "id": "emphasis",
+      "category": "special",
+      "title": "强调句",
+      "level": "进阶",
+      "summary": "强调句用 It is/was ... that ... 突出句子某一成分。",
+      "rules": [
+        "基本结构：It is/was + 被强调部分 + that/who + 其余部分。",
+        "强调人时可用 who，强调其他成分用 that。",
+        "判断方法：去掉 It is/was 和 that 后，剩余部分能组成完整句子。",
+        "强调谓语时用 do/does/did + 动词原形。"
+      ],
+      "examples": [
+        {
+          "en": "It was in 2020 that we met.",
+          "zh": "我们是在 2020 年认识的。"
+        },
+        {
+          "en": "She does like reading.",
+          "zh": "她确实喜欢阅读。"
+        }
+      ],
+      "pitfalls": [
+        "强调句不能用 when/where 代替 that。",
+        "注意与定语从句区分：强调句去掉结构后句子完整。"
+      ],
+      "keywords": [
+        "强调句",
+        "It is...that",
+        "do/does/did",
+        "强调谓语"
+      ]
+    },
+    {
+      "id": "ellipsis",
+      "category": "special",
+      "title": "省略与替代",
+      "level": "进阶",
+      "summary": "省略和替代可以避免重复，使句子更简洁，但必须保持意义清楚。",
+      "rules": [
+        "并列句中可省略重复的谓语或宾语。",
+        "状语从句中当主语与主句一致且含 be 动词时，可省略主语和 be。",
+        "用 do/so/one/ones 替代前文内容。",
+        "不定式省略时可保留 to，表示已提及的动作。"
+      ],
+      "examples": [
+        {
+          "en": "He can swim, and so can I.",
+          "zh": "他会游泳，我也会。"
+        },
+        {
+          "en": "When (you are) in doubt, ask for help.",
+          "zh": "有疑问时就求助。"
+        }
+      ],
+      "pitfalls": [
+        "省略不能造成歧义或改变逻辑关系。",
+        "比较结构中不要漏掉必要的助动词。"
+      ],
+      "keywords": [
+        "省略",
+        "替代",
+        "so do I",
+        "不定式省略"
+      ]
+    },
+    {
+      "id": "comparison",
+      "category": "special",
+      "title": "比较结构",
+      "level": "高频",
+      "summary": "比较结构用于比较人或事物，要注意比较对象一致和倍数表达。",
+      "rules": [
+        "原级：as + 形容词/副词原级 + as。",
+        "比较级：形容词/副词比较级 + than；最高级：the + 最高级 + 范围。",
+        "倍数表达：A is three times as large as B 或 three times larger than B。",
+        "比较对象要一致，常用 that/those 替代避免重复。"
+      ],
+      "examples": [
+        {
+          "en": "This room is as big as that one.",
+          "zh": "这个房间和那个一样大。"
+        },
+        {
+          "en": "The population of China is larger than that of Japan.",
+          "zh": "中国人口比日本多。"
+        }
+      ],
+      "pitfalls": [
+        "不能比较不对等的成分：The weather in Beijing is colder than Shanghai. 错误。",
+        "比较级前一般不加 the，除非特指两者中较……的那个。"
+      ],
+      "keywords": [
+        "比较级",
+        "最高级",
+        "as...as",
+        "倍数",
+        "比较对象"
+      ]
+    },
+    {
+      "id": "word-formation",
+      "category": "lexis",
+      "title": "构词法",
+      "level": "进阶",
+      "summary": "派生、合成和转化是英语扩充词汇的三种主要方式，词缀往往同时改变词义和词性。",
+      "rules": [
+        "派生：前缀多改变词义（un-, in-, im-, dis-, re-, pre-, mis-, over-），后缀多改变词性（-tion, -ment, -ness, -ful, -less, -able, -ly）。",
+        "否定前缀要看词根首字母：in- 在 m 前变 im-（impossible），在 l 前变 il-（illegal），在 r 前变 ir-（irregular）。",
+        "合成：两个或多个词组成新词，如 grown-up、mother-in-law、well-known；注意复数和连字符位置。",
+        "转化：词形不变而词性改变，如 book（书 → 预订）、the rich（富人）。"
+      ],
+      "examples": [
+        {
+          "en": "His explanation was not convincing enough.",
+          "zh": "他的解释不够有说服力。"
+        },
+        {
+          "en": "The company rebranded its products to attract young customers.",
+          "zh": "公司重新打造产品品牌以吸引年轻顾客。"
+        }
+      ],
+      "pitfalls": [
+        "“inpossible” 错误，m 前用 im-：impossible。",
+        "不要混用同根不同词性：succeed（动词）、success（名词）、successful（形容词）。"
+      ],
+      "keywords": [
+        "前缀",
+        "后缀",
+        "合成",
+        "转化",
+        "词性"
+      ]
+    },
+    {
+      "id": "phrasal-verbs",
+      "category": "lexis",
+      "title": "短语动词",
+      "level": "进阶",
+      "summary": "短语动词由动词 + 副词/介词构成，意义常不能逐字推断，代词宾语的位置也有规则。",
+      "rules": [
+        "动词 + 副词：部分短语动词可分隔，代词宾语放中间：turn it off。",
+        "动词 + 介词：不可分隔，宾语放在介词后：look after him。",
+        "动词 + 副词 + 介词：整体不可分隔：put up with the noise。",
+        "短语动词分及物和不及物，不及物短语动词不能直接接宾语。",
+        "常见短语：turn on/off、put off、give up、look after、run out of、put up with。"
+      ],
+      "examples": [
+        {
+          "en": "Please turn it off before you leave.",
+          "zh": "离开前请把它关掉。"
+        },
+        {
+          "en": "She looks after her younger brother every day.",
+          "zh": "她每天照顾弟弟。"
+        }
+      ],
+      "pitfalls": [
+        "“turn off it” 错误，代词宾语放中间：turn it off。",
+        "“look after him” 正确，after 是介词，不能把 him 提前。"
+      ],
+      "keywords": [
+        "动词+副词",
+        "动词+介词",
+        "代词位置",
+        "固定短语"
+      ]
+    },
+    {
+      "id": "collocation",
+      "category": "lexis",
+      "title": "固定搭配与易混词",
+      "level": "高频",
+      "summary": "固定搭配靠积累，重点掌握动名、形名、介词搭配以及及物与不及物的区别。",
+      "rules": [
+        "动名搭配：make a decision、take measures、pay attention to、draw a conclusion。",
+        "形名搭配：heavy rain、strong wind、great importance、serious problem。",
+        "介词搭配：depend on、consist of、be responsible for、be interested in。",
+        "及物与不及物：rise 不及物，raise 及物；lie 不及物，lay 及物。",
+        "易混词先判断词性和搭配：affect（动词）与 effect（名词），borrow（借入）与 lend（借出）。"
+      ],
+      "examples": [
+        {
+          "en": "We need to take effective measures to protect the environment.",
+          "zh": "我们需要采取有效措施保护环境。"
+        },
+        {
+          "en": "The new policy will affect millions of people.",
+          "zh": "新政策将影响数百万人。"
+        }
+      ],
+      "pitfalls": [
+        "“do a decision” 错误，应说 make a decision。",
+        "“borrow me a book” 错误，borrow 是借入，借出用 lend me a book。"
+      ],
+      "keywords": [
+        "动名搭配",
+        "形名搭配",
+        "介词搭配",
+        "affect/effect",
+        "borrow/lend"
+      ]
+    },
+    {
+      "id": "confusable-words",
+      "category": "lexis",
+      "title": "易混词辨析",
+      "level": "进阶",
+      "summary": "形近、音近或义近的词容易混用，判断时先看词性，再看搭配和语境。",
+      "rules": [
+        "adapt（适应）与 adopt（采用、收养）：adapt to the environment / adopt a plan。",
+        "principal（校长、主要的）与 principle（原则）：the school principal / a basic principle。",
+        "economic（经济的）与 economical（节约的）：economic development / an economical car。",
+        "sensible（明智的）与 sensitive（敏感的）：a sensible decision / sensitive skin。",
+        "affect（动词，影响）与 effect（名词，影响、效果）：affect the result / have an effect on。"
+      ],
+      "examples": [
+        {
+          "en": "The principal announced the new policy.",
+          "zh": "校长宣布了新政策。"
+        },
+        {
+          "en": "This car is more economical than that one.",
+          "zh": "这辆车比那辆更省油。"
+        }
+      ],
+      "pitfalls": [
+        "“adopt to the new environment” 错误，适应是 adapt to。",
+        "“sensible skin” 错误，敏感的皮肤是 sensitive skin。"
+      ],
+      "keywords": [
+        "adapt/adopt",
+        "principal/principle",
+        "economic/economical",
+        "sensible/sensitive"
+      ]
+    },
+    {
+      "id": "tense-sequence",
+      "category": "exam",
+      "title": "时态一致",
+      "level": "高频",
+      "summary": "主从复合句中的时态要相互呼应，但客观真理除外。",
+      "rules": [
+        "主句是过去时，宾语从句通常用相应的过去时态。",
+        "宾语从句表示客观真理时仍用一般现在时。",
+        "时间、条件状语从句遵循“主将从现”。",
+        "直接引语变间接引语时，时态一般向过去推一格。"
+      ],
+      "examples": [
+        {
+          "en": "He said that he was busy.",
+          "zh": "他说他很忙。"
+        },
+        {
+          "en": "The teacher told us that the earth moves around the sun.",
+          "zh": "老师告诉我们地球绕太阳转。"
+        }
+      ],
+      "pitfalls": [
+        "“He said he is busy” 在普通转述中不自然，除非现在仍属实且强调现状。",
+        "主将从现只适用于时间和条件状语从句，不适用于宾语从句。"
+      ],
+      "keywords": [
+        "时态一致",
+        "主将从现",
+        "间接引语",
+        "客观真理"
+      ]
+    },
+    {
+      "id": "parallel",
+      "category": "exam",
+      "title": "平行结构",
+      "level": "高频",
+      "summary": "平行结构要求并列成分在语法形式、词性和逻辑层级上保持一致。",
+      "rules": [
+        "由 and/or/but 连接的成分形式要一致：名词对名词、动词对动词。",
+        "常见结构：not only...but also..., either...or..., both...and...。",
+        "比较结构和列举中也要求平行。",
+        "平行结构中的冠词、介词、助动词可共享，但不要破坏对称。"
+      ],
+      "examples": [
+        {
+          "en": "She likes reading, swimming and hiking.",
+          "zh": "她喜欢阅读、游泳和徒步。"
+        },
+        {
+          "en": "The plan is practical, affordable and effective.",
+          "zh": "这个计划实用、负担得起且有效。"
+        }
+      ],
+      "pitfalls": [
+        "“reading, swimming and to hike” 形式不一致。",
+        "not only 置于句首时，后面的分句要部分倒装。"
+      ],
+      "keywords": [
+        "平行结构",
+        "并列",
+        "not only...but also",
+        "对称"
+      ]
+    },
+    {
+      "id": "long-sentence",
+      "category": "exam",
+      "title": "长难句拆解",
+      "level": "高频",
+      "summary": "长难句拆解的关键是先找主谓宾，再处理从句、非谓语和插入语。",
+      "rules": [
+        "第一步找主句谓语动词，再确定主语和宾语。",
+        "第二步识别连接词，划分从句边界。",
+        "第三步剥离非谓语短语、介词短语和插入语。",
+        "最后按中文逻辑重组，先主干后修饰。"
+      ],
+      "examples": [
+        {
+          "en": "The study, which was conducted over ten years, shows that regular exercise improves memory.",
+          "zh": "这项历时十年的研究表明，规律运动能改善记忆。"
+        },
+        {
+          "en": "What matters most is not how fast you read but how much you understand.",
+          "zh": "最重要的不是读得多快，而是理解了多少。"
+        }
+      ],
+      "pitfalls": [
+        "不要逐词翻译，先确定句子主干。",
+        "注意 that 既可能引导从句，也可能是代词或强调结构的一部分。"
+      ],
+      "keywords": [
+        "长难句",
+        "主干",
+        "从句边界",
+        "非谓语",
+        "重组"
+      ]
+    },
+    {
+      "id": "chinglish",
+      "category": "exam",
+      "title": "常见中式语法错误",
+      "level": "高频",
+      "summary": "中式英语多来自逐字翻译、搭配错误和句子结构缺失。",
+      "rules": [
+        "先确定英语句子的主谓结构，再补充修饰成分。",
+        "注意冠词、单复数和时态，这些是中文里没有的语法标记。",
+        "使用英语固定搭配，不按中文逐字对应。",
+        "避免一个逗号连接两个完整句子（逗号粘连）。"
+      ],
+      "examples": [
+        {
+          "en": "I like it very much.",
+          "zh": "我非常喜欢它。"
+        },
+        {
+          "en": "Many people think so.",
+          "zh": "很多人这样认为。"
+        }
+      ],
+      "pitfalls": [
+        "“open the light” 应为 turn on the light。",
+        "不要把“因为……所以……”直译成 because...so...。"
+      ],
+      "keywords": [
+        "中式英语",
+        "搭配",
+        "主谓结构",
+        "逗号粘连",
+        "时态"
+      ]
+    },
+    {
+      "id": "grammar-fill",
+      "category": "exam",
+      "title": "语法填空",
+      "level": "高频",
+      "summary": "语法填空先判断空格成分，再根据提示词或无提示词选择对应的语法项目。",
+      "rules": [
+        "有提示词且是动词：考虑时态、语态、主谓一致、非谓语和词性转换。",
+        "有提示词且是名词：考虑单复数、所有格和词性转换。",
+        "有提示词且是形容词/副词：考虑比较级、最高级和词性转换。",
+        "无提示词：优先考虑冠词、介词、连词、代词和关系词。",
+        "先通读全文确定时态基调，再用固定搭配和句意校验。"
+      ],
+      "examples": [
+        {
+          "en": "He has been working (work) here since 2010.",
+          "zh": "自 2010 年以来他一直在这里工作。"
+        },
+        {
+          "en": "The book was written by a famous writer.",
+          "zh": "这本书由一位著名作家所写。"
+        }
+      ],
+      "pitfalls": [
+        "看到过去时间就填过去式，忽略被动语态和非谓语。",
+        "无提示词只想到介词，漏掉连词、冠词和关系词。"
+      ],
+      "keywords": [
+        "提示词",
+        "无提示词",
+        "时态",
+        "非谓语",
+        "固定搭配"
+      ]
+    },
+    {
+      "id": "error-correction",
+      "category": "exam",
+      "title": "短文改错",
+      "level": "高频",
+      "summary": "改错按“主谓一致、时态、语态、非谓语、冠词、介词、连词、代词、平行结构”逐项排查。",
+      "rules": [
+        "先划分句子成分，确认主语和谓语是否匹配。",
+        "检查时态基调是否统一，被动语态是否遗漏 be 动词。",
+        "检查非谓语形式：主动/被动、完成/一般、to do/doing。",
+        "检查冠词、介词、连词和代词指代是否符合上下文。",
+        "改错以最小改动为原则，一行通常只改一处。"
+      ],
+      "examples": [
+        {
+          "en": "Although he was tired, but he kept working.",
+          "zh": "错误：although 与 but 不能连用，应删去 but。"
+        },
+        {
+          "en": "She suggested to go out.",
+          "zh": "错误：suggest 后接动名词，应改为 She suggested going out。"
+        }
+      ],
+      "pitfalls": [
+        "把改错当成重写，改动过大反而不符合要求。",
+        "只改明显错误，漏掉多词、缺词和词性错误。"
+      ],
+      "keywords": [
+        "主谓一致",
+        "时态",
+        "非谓语",
+        "多词缺词",
+        "最小改动"
+      ]
+    },
+    {
+      "id": "translation-grammar",
+      "category": "exam",
+      "title": "翻译中的语法",
+      "level": "高频",
+      "summary": "翻译先搭英语主干，再处理定语、状语和逻辑关系，避免逐字对应。",
+      "rules": [
+        "先确定主谓宾，再安排定语、状语和从句；中文流水句可拆成主从结构。",
+        "中文无主句要补主语，可用 we、one、it 或被动结构。",
+        "“的”字结构可译为定语从句、分词短语或介词短语。",
+        "注意时态一致、单复数、冠词和固定搭配。",
+        "数字、比较和否定要按英语习惯表达，不能逐字硬译。"
+      ],
+      "examples": [
+        {
+          "en": "With economic development, people's living standards have improved.",
+          "zh": "随着经济发展，人们的生活水平提高了。"
+        },
+        {
+          "en": "This book is worth reading.",
+          "zh": "这本书值得一读。"
+        }
+      ],
+      "pitfalls": [
+        "逐字翻译容易产生中式英语，如“learn knowledge”应为 acquire knowledge。",
+        "中文多个动词并列时，英语要确定谓语，其余动词转为非谓语或从句。"
+      ],
+      "keywords": [
+        "主干",
+        "拆句",
+        "补主语",
+        "非谓语",
+        "固定搭配"
+      ]
+    },
+    {
+      "id": "writing-grammar",
+      "category": "exam",
+      "title": "写作中的语法",
+      "level": "高频",
+      "summary": "写作语法追求准确、连贯和句式多样，先保证正确，再追求复杂。",
+      "rules": [
+        "保证主谓一致、时态统一和单复数正确，这是扣分重灾区。",
+        "用从句、非谓语和连接词提升连贯性：however、therefore、moreover、as a result。",
+        "避免 run-on、comma splice 和悬垂修饰。",
+        "句式交替使用简单句、并列句和复合句，不要通篇短句或长句。",
+        "正式写作少用缩略形式、口语词和感叹号。"
+      ],
+      "examples": [
+        {
+          "en": "Not only does exercise improve health, but it also reduces stress.",
+          "zh": "运动不仅改善健康，还能减轻压力。"
+        },
+        {
+          "en": "Given the limited time, we should focus on key points.",
+          "zh": "鉴于时间有限，我们应聚焦重点。"
+        }
+      ],
+      "pitfalls": [
+        "两个完整句只用逗号连接，形成 comma splice。",
+        "为了复杂而堆砌从句，导致主干不清、逻辑混乱。"
+      ],
+      "keywords": [
+        "主谓一致",
+        "时态统一",
+        "连接词",
+        "句式多样",
+        "comma splice"
+      ]
+    }
+  ]
+}

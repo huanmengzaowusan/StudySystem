@@ -1,0 +1,697 @@
+{
+  "id": "cpp-library",
+  "title": "C++ 标准库速查",
+  "description": "按标准头文件分类整理常用 C++ 类型、容器、算法、智能指针与文件流。",
+  "headers": [
+    {
+      "id": "iostream",
+      "name": "<iostream>",
+      "summary": "标准输入输出流：cin / cout / cerr / getline 与流状态。",
+      "functions": [
+        {
+          "name": "std::cin",
+          "prototype": "std::istream& std::cin;",
+          "category": "输入",
+          "desc": "标准输入流，默认关联键盘，operator>> 按类型读取并自动跳过空白。",
+          "params": "通过 >> 读取目标变量；读取失败时流状态变为 fail。",
+          "returns": "返回流本身，支持 cin >> a >> b 链式读取。",
+          "example": [
+            "int n = 0;",
+            "if (!(std::cin >> n)) return 1;"
+          ],
+          "notes": "读取字符串时遇到空白停止；读取整行应使用 std::getline。"
+        },
+        {
+          "name": "std::cout",
+          "prototype": "std::ostream& std::cout;",
+          "category": "输出",
+          "desc": "标准输出流，按类型自动格式化，避免手写 printf 格式串。",
+          "params": "通过 << 依次写入任意可输出类型。",
+          "returns": "返回流本身，支持链式输出。",
+          "example": [
+            "std::cout << \"n = \" << 42 << '\\n';"
+          ],
+          "notes": "需要保留小数位时配合 <iomanip> 的 fixed 与 setprecision。"
+        },
+        {
+          "name": "std::cerr",
+          "prototype": "std::ostream& std::cerr;",
+          "category": "输出",
+          "desc": "标准错误流，默认不缓冲，适合输出诊断信息。",
+          "params": "用法与 std::cout 相同。",
+          "returns": "返回流本身。",
+          "example": [
+            "std::cerr << \"打开文件失败\\n\";"
+          ],
+          "notes": "错误信息写 cerr，正常结果写 cout，便于重定向时区分。"
+        },
+        {
+          "name": "std::endl",
+          "prototype": "template<class CharT, class Traits> std::basic_ostream<CharT, Traits>& std::endl(...);",
+          "category": "控制",
+          "desc": "输出换行符并立即刷新缓冲区。",
+          "params": "作为流操纵符插入：std::cout << std::endl。",
+          "returns": "返回流本身。",
+          "example": [
+            "std::cout << \"done\" << std::endl;"
+          ],
+          "notes": "频繁使用 endl 会反复刷新缓冲区；普通换行优先写 '\\n'。"
+        },
+        {
+          "name": "std::getline",
+          "prototype": "std::istream& std::getline(std::istream& input, std::string& line, char delim = '\\n');",
+          "category": "输入",
+          "desc": "从流中读取一整行到 std::string，默认以换行符结束。",
+          "params": "input：输入流；line：目标字符串；delim：分隔符。",
+          "returns": "返回 input；读取失败时流状态变为 fail。",
+          "example": [
+            "std::string line;",
+            "while (std::getline(std::cin, line)) {",
+            "    std::cout << line << '\\n';",
+            "}"
+          ],
+          "notes": "cin >> n 后残留的换行需要先 ignore，否则 getline 会读到空行。"
+        },
+        {
+          "name": "std::ios::sync_with_stdio",
+          "prototype": "static bool std::ios::sync_with_stdio(bool sync = true);",
+          "category": "性能",
+          "desc": "控制 C 与 C++ 标准流是否同步，关闭同步可提升大量 I/O 的速度。",
+          "params": "sync：true 表示同步，false 表示不同步。",
+          "returns": "返回此前的同步状态。",
+          "example": [
+            "std::ios::sync_with_stdio(false);",
+            "std::cin.tie(nullptr);"
+          ],
+          "notes": "关闭同步后不要混用 printf / scanf 与 cin / cout。"
+        }
+      ]
+    },
+    {
+      "id": "string",
+      "name": "<string>",
+      "summary": "std::string 与 std::string_view：动态字符串、查找、截取与数值转换。",
+      "functions": [
+        {
+          "name": "std::string",
+          "prototype": "using std::string = std::basic_string<char>;",
+          "category": "类型",
+          "desc": "动态长度的字符序列，自动管理内存，支持拼接、比较和迭代。",
+          "params": "可用字面量、C 字符串、长度与字符构造。",
+          "returns": "对象本身，按值返回时通常利用移动语义避免深拷贝。",
+          "example": [
+            "std::string name = \"C++\";",
+            "name += \"17\";"
+          ],
+          "notes": "size() 返回 size_t，与 int 比较时要避免有符号/无符号混用。"
+        },
+        {
+          "name": "std::string::find",
+          "prototype": "size_type std::string::find(const std::string& needle, size_type pos = 0) const;",
+          "category": "查找",
+          "desc": "从位置 pos 开始查找子串或字符，返回第一次出现的下标。",
+          "params": "needle：要查找的内容；pos：起始下标。",
+          "returns": "找到返回下标，找不到返回 std::string::npos。",
+          "example": [
+            "std::string text = \"hello world\";",
+            "auto pos = text.find(\"world\");",
+            "if (pos != std::string::npos) std::cout << pos;"
+          ],
+          "notes": "npos 是 size_type 的最大值，不能用 int 保存后与 -1 比较。"
+        },
+        {
+          "name": "std::string::substr",
+          "prototype": "std::string std::string::substr(size_type pos = 0, size_type count = npos) const;",
+          "category": "截取",
+          "desc": "返回从 pos 开始、长度最多为 count 的子串。",
+          "params": "pos：起始下标；count：最多截取的字符数。",
+          "returns": "一个新的 std::string 对象。",
+          "example": [
+            "std::string text = \"abcdef\";",
+            "std::string part = text.substr(2, 3);   // \"cde\""
+          ],
+          "notes": "pos 越界会抛出 std::out_of_range；截取会复制字符。"
+        },
+        {
+          "name": "std::string::replace",
+          "prototype": "std::string& std::string::replace(size_type pos, size_type count, const std::string& str);",
+          "category": "修改",
+          "desc": "用新内容替换从 pos 开始的 count 个字符。",
+          "params": "pos：起始位置；count：被替换的长度；str：替换内容。",
+          "returns": "返回 *this 的引用，支持链式调用。",
+          "example": [
+            "std::string text = \"hello world\";",
+            "text.replace(0, 5, \"HI\");   // \"HI world\""
+          ],
+          "notes": "替换后字符串长度可能变化，原有迭代器和引用可能失效。"
+        },
+        {
+          "name": "std::stoi",
+          "prototype": "int std::stoi(const std::string& str, std::size_t* pos = nullptr, int base = 10);",
+          "category": "转换",
+          "desc": "把字符串开头的整数转换为 int。",
+          "params": "str：源字符串；pos：接收解析结束位置；base：进制。",
+          "returns": "转换后的 int。",
+          "example": [
+            "int value = std::stoi(\"123abc\");   // 123",
+            "std::size_t used = 0;",
+            "int strict = std::stoi(\"42\", &used);"
+          ],
+          "notes": "无法转换或溢出时抛出 std::invalid_argument / std::out_of_range。"
+        },
+        {
+          "name": "std::to_string",
+          "prototype": "std::string std::to_string(int value);  // 以及 long / double 等重载",
+          "category": "转换",
+          "desc": "把数值转换为 std::string。",
+          "params": "value：要转换的数值。",
+          "returns": "转换后的字符串。",
+          "example": [
+            "std::string text = std::to_string(42) + \"!\";"
+          ],
+          "notes": "浮点数默认保留 6 位小数，需要精确格式时改用 ostringstream。"
+        }
+      ]
+    },
+    {
+      "id": "vector",
+      "name": "<vector>",
+      "summary": "动态数组：连续存储、随机访问、扩容策略与 erase-remove 惯用法。",
+      "functions": [
+        {
+          "name": "std::vector::push_back",
+          "prototype": "void std::vector<T>::push_back(const T& value);",
+          "category": "追加",
+          "desc": "在末尾追加一个元素，必要时重新分配更大的连续内存。",
+          "params": "value：要追加的元素。",
+          "returns": "无返回值。",
+          "example": [
+            "std::vector<int> values;",
+            "values.push_back(3);",
+            "values.push_back(1);"
+          ],
+          "notes": "扩容后原有指针、引用和迭代器都会失效；提前 reserve 可减少扩容。"
+        },
+        {
+          "name": "std::vector::emplace_back",
+          "prototype": "template<class... Args> T& std::vector<T>::emplace_back(Args&&... args);",
+          "category": "追加",
+          "desc": "直接在容器内存中构造元素，避免创建临时对象。",
+          "params": "args：传给元素构造函数的参数。",
+          "returns": "返回新元素的引用（C++17）。",
+          "example": [
+            "struct Point { int x; int y; };",
+            "std::vector<Point> points;",
+            "points.emplace_back(1, 2);"
+          ],
+          "notes": "参数必须能直接构造元素，否则应使用 push_back。"
+        },
+        {
+          "name": "std::vector::reserve",
+          "prototype": "void std::vector<T>::reserve(size_type new_capacity);",
+          "category": "容量",
+          "desc": "预分配至少能容纳 new_capacity 个元素的存储空间，不改变 size。",
+          "params": "new_capacity：期望容量。",
+          "returns": "无返回值。",
+          "example": [
+            "std::vector<int> values;",
+            "values.reserve(1000);",
+            "for (int i = 0; i < 1000; ++i) values.push_back(i);"
+          ],
+          "notes": "reserve 只改容量，不创建元素；需要创建元素用 resize。"
+        },
+        {
+          "name": "std::vector::resize",
+          "prototype": "void std::vector<T>::resize(size_type count);",
+          "category": "容量",
+          "desc": "把元素个数调整为 count，变大时补默认值，变小时删除尾部元素。",
+          "params": "count：新的元素个数。",
+          "returns": "无返回值。",
+          "example": [
+            "std::vector<int> values(3, 7);",
+            "values.resize(5);   // 末尾补 0"
+          ],
+          "notes": "resize 可能触发扩容并使迭代器失效。"
+        },
+        {
+          "name": "std::vector::erase",
+          "prototype": "iterator std::vector<T>::erase(iterator pos);",
+          "category": "删除",
+          "desc": "删除指定位置的元素，返回被删除元素之后的位置。",
+          "params": "pos：要删除元素的位置。",
+          "returns": "指向下一个元素的迭代器。",
+          "example": [
+            "std::vector<int> values{1, 2, 3};",
+            "values.erase(values.begin() + 1);"
+          ],
+          "notes": "连续的 erase 是 O(n)；按值批量删除用 erase-remove 惯用法。"
+        },
+        {
+          "name": "std::vector::at",
+          "prototype": "reference std::vector<T>::at(size_type pos);",
+          "category": "访问",
+          "desc": "带边界检查地访问元素。",
+          "params": "pos：下标。",
+          "returns": "元素的引用。",
+          "example": [
+            "std::vector<int> values{10, 20};",
+            "std::cout << values.at(1);"
+          ],
+          "notes": "越界时抛出 std::out_of_range；operator[] 不检查边界。"
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "name": "<map>",
+      "summary": "有序键值容器：红黑树、按键排序、查找与插入。",
+      "functions": [
+        {
+          "name": "std::map::operator[]",
+          "prototype": "T& std::map<Key, T>::operator[](const Key& key);",
+          "category": "访问",
+          "desc": "按键访问值；键不存在时插入值初始化的元素。",
+          "params": "key：查找或插入的键。",
+          "returns": "对应值的引用。",
+          "example": [
+            "std::map<std::string, int> counts;",
+            "++counts[\"apple\"];"
+          ],
+          "notes": "只查询时用 find 或 at，避免意外插入新键。"
+        },
+        {
+          "name": "std::map::find",
+          "prototype": "iterator std::map<Key, T>::find(const Key& key);",
+          "category": "查找",
+          "desc": "查找指定键，返回指向键值对的迭代器。",
+          "params": "key：要查找的键。",
+          "returns": "找到返回迭代器，否则返回 end()。",
+          "example": [
+            "auto it = counts.find(\"apple\");",
+            "if (it != counts.end()) std::cout << it->second;"
+          ],
+          "notes": "find 不会插入元素，是只读查询的首选。"
+        },
+        {
+          "name": "std::map::count",
+          "prototype": "size_type std::map<Key, T>::count(const Key& key) const;",
+          "category": "查找",
+          "desc": "返回指定键出现的次数，map 中只可能是 0 或 1。",
+          "params": "key：要检查的键。",
+          "returns": "0 或 1。",
+          "example": [
+            "if (counts.count(\"apple\")) std::cout << \"exists\";"
+          ],
+          "notes": "需要值本身时仍要再 find 一次，直接使用 find 更高效。"
+        },
+        {
+          "name": "std::map::insert",
+          "prototype": "std::pair<iterator, bool> std::map<Key, T>::insert(const value_type& value);",
+          "category": "插入",
+          "desc": "插入键值对，若键已存在则不覆盖。",
+          "params": "value：std::pair<const Key, T> 形式的键值对。",
+          "returns": "迭代器和是否插入成功的布尔值。",
+          "example": [
+            "auto [it, inserted] = counts.insert({\"apple\", 1});",
+            "if (!inserted) ++it->second;"
+          ],
+          "notes": "需要覆盖旧值时用 insert_or_assign（C++17）。"
+        },
+        {
+          "name": "std::map::erase",
+          "prototype": "size_type std::map<Key, T>::erase(const Key& key);",
+          "category": "删除",
+          "desc": "删除指定键的元素。",
+          "params": "key：要删除的键。",
+          "returns": "被删除的元素个数（0 或 1）。",
+          "example": [
+            "counts.erase(\"apple\");"
+          ],
+          "notes": "遍历中删除当前元素应使用 it = map.erase(it)，不要把 it 自增两次。"
+        },
+        {
+          "name": "std::map::at",
+          "prototype": "T& std::map<Key, T>::at(const Key& key);",
+          "category": "访问",
+          "desc": "按键访问值，键不存在时抛出异常。",
+          "params": "key：要查找的键。",
+          "returns": "对应值的引用。",
+          "example": [
+            "try {",
+            "    std::cout << counts.at(\"apple\");",
+            "} catch (const std::out_of_range&) {",
+            "    std::cout << \"missing\";",
+            "}"
+          ],
+          "notes": "at 不会插入元素，适合确定键存在或需要异常处理的场景。"
+        }
+      ]
+    },
+    {
+      "id": "set",
+      "name": "<set>",
+      "summary": "有序集合：自动去重、按值排序与范围查询。",
+      "functions": [
+        {
+          "name": "std::set::insert",
+          "prototype": "std::pair<iterator, bool> std::set<T>::insert(const T& value);",
+          "category": "插入",
+          "desc": "插入元素，集合中已存在相同值时不会重复插入。",
+          "params": "value：要插入的值。",
+          "returns": "迭代器和是否插入成功的布尔值。",
+          "example": [
+            "std::set<int> values;",
+            "auto [it, inserted] = values.insert(3);"
+          ],
+          "notes": "insert 的复杂度是 O(log n)。"
+        },
+        {
+          "name": "std::set::find",
+          "prototype": "iterator std::set<T>::find(const T& value);",
+          "category": "查找",
+          "desc": "查找指定值，返回指向该元素的迭代器。",
+          "params": "value：要查找的值。",
+          "returns": "找到返回迭代器，否则返回 end()。",
+          "example": [
+            "if (values.find(3) != values.end()) std::cout << \"found\";"
+          ],
+          "notes": "find 是对数复杂度；unordered_set 平均 O(1) 但无序。"
+        },
+        {
+          "name": "std::set::count",
+          "prototype": "size_type std::set<T>::count(const T& value) const;",
+          "category": "查找",
+          "desc": "返回指定值出现的次数，set 中只可能是 0 或 1。",
+          "params": "value：要检查的值。",
+          "returns": "0 或 1。",
+          "example": [
+            "if (values.count(3)) std::cout << \"exists\";"
+          ],
+          "notes": "只判断存在性时 count 足够，需要元素本身时用 find。"
+        },
+        {
+          "name": "std::set::erase",
+          "prototype": "size_type std::set<T>::erase(const T& value);",
+          "category": "删除",
+          "desc": "删除指定值的元素。",
+          "params": "value：要删除的值。",
+          "returns": "被删除的元素个数。",
+          "example": [
+            "values.erase(3);"
+          ],
+          "notes": "遍历中删除要接收 erase 返回的迭代器。"
+        },
+        {
+          "name": "std::set::lower_bound",
+          "prototype": "iterator std::set<T>::lower_bound(const T& value);",
+          "category": "范围查询",
+          "desc": "返回第一个不小于 value 的元素的迭代器。",
+          "params": "value：比较基准。",
+          "returns": "满足条件的第一个位置，否则返回 end()。",
+          "example": [
+            "std::set<int> values{1, 3, 5, 7};",
+            "auto it = values.lower_bound(4);   // 指向 5"
+          ],
+          "notes": "set 有序，因此可以高效进行范围查询。"
+        },
+        {
+          "name": "std::set::size",
+          "prototype": "size_type std::set<T>::size() const noexcept;",
+          "category": "容量",
+          "desc": "返回集合中元素个数。",
+          "params": "无。",
+          "returns": "元素个数，类型为 size_type。",
+          "example": [
+            "std::cout << values.size();"
+          ],
+          "notes": "empty() 通常比 size() == 0 更直观。"
+        }
+      ]
+    },
+    {
+      "id": "algorithm",
+      "name": "<algorithm>",
+      "summary": "通用算法：排序、查找、比较与范围操作，配合迭代器区间使用。",
+      "functions": [
+        {
+          "name": "std::sort",
+          "prototype": "template<class RandomIt> void std::sort(RandomIt first, RandomIt last);",
+          "category": "排序",
+          "desc": "对左闭右开区间 [first, last) 进行升序排序，不稳定。",
+          "params": "first / last：迭代器区间；可选的比较器。",
+          "returns": "无返回值。",
+          "example": [
+            "std::vector<int> values{3, 1, 2};",
+            "std::sort(values.begin(), values.end());"
+          ],
+          "notes": "要求随机访问迭代器；需要稳定排序用 stable_sort。"
+        },
+        {
+          "name": "std::stable_sort",
+          "prototype": "template<class RandomIt> void std::stable_sort(RandomIt first, RandomIt last);",
+          "category": "排序",
+          "desc": "稳定排序，相等元素的相对顺序保持不变。",
+          "params": "first / last：迭代器区间；可选的比较器。",
+          "returns": "无返回值。",
+          "example": [
+            "std::stable_sort(students.begin(), students.end(),",
+            "                 [](const Student& a, const Student& b) {",
+            "                     return a.score > b.score;",
+            "                 });"
+          ],
+          "notes": "需要额外内存，复杂度接近 O(n log n)。"
+        },
+        {
+          "name": "std::find",
+          "prototype": "template<class InputIt, class T> InputIt std::find(InputIt first, InputIt last, const T& value);",
+          "category": "查找",
+          "desc": "在区间中线性查找第一个等于 value 的元素。",
+          "params": "first / last：区间；value：目标值。",
+          "returns": "找到返回迭代器，否则返回 last。",
+          "example": [
+            "auto it = std::find(values.begin(), values.end(), 3);",
+            "if (it != values.end()) std::cout << *it;"
+          ],
+          "notes": "无序数据用 find 是 O(n)；有序数据可先用 lower_bound。"
+        },
+        {
+          "name": "std::count",
+          "prototype": "template<class InputIt, class T> difference_type std::count(InputIt first, InputIt last, const T& value);",
+          "category": "统计",
+          "desc": "统计区间中等于 value 的元素个数。",
+          "params": "first / last：区间；value：目标值。",
+          "returns": "匹配的元素个数。",
+          "example": [
+            "long long total = std::count(values.begin(), values.end(), 3);"
+          ],
+          "notes": "条件计数使用 std::count_if。"
+        },
+        {
+          "name": "std::lower_bound",
+          "prototype": "template<class ForwardIt, class T> ForwardIt std::lower_bound(ForwardIt first, ForwardIt last, const T& value);",
+          "category": "二分",
+          "desc": "在有序区间中返回第一个不小于 value 的位置。",
+          "params": "first / last：已排序区间；value：目标值。",
+          "returns": "满足条件的第一个迭代器，否则返回 last。",
+          "example": [
+            "std::sort(values.begin(), values.end());",
+            "auto it = std::lower_bound(values.begin(), values.end(), 3);"
+          ],
+          "notes": "区间必须已按同一比较规则排序，否则结果未定义。"
+        },
+        {
+          "name": "std::max_element",
+          "prototype": "template<class ForwardIt> ForwardIt std::max_element(ForwardIt first, ForwardIt last);",
+          "category": "比较",
+          "desc": "返回区间中最大元素的迭代器。",
+          "params": "first / last：区间；可选的比较器。",
+          "returns": "最大元素的位置；空区间返回 last。",
+          "example": [
+            "auto it = std::max_element(values.begin(), values.end());",
+            "if (it != values.end()) std::cout << *it;"
+          ],
+          "notes": "多个相同最大值时返回第一个；空区间必须先判断。"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "name": "<memory>",
+      "summary": "智能指针与所有权：unique_ptr、shared_ptr、weak_ptr 与 make_* 工厂。",
+      "functions": [
+        {
+          "name": "std::unique_ptr",
+          "prototype": "template<class T, class Deleter = std::default_delete<T>> class std::unique_ptr;",
+          "category": "独占所有权",
+          "desc": "独占管理一个对象，不能拷贝，只能移动，析构时自动释放。",
+          "params": "通常通过 make_unique 创建，或直接接收 new 的返回值。",
+          "returns": "对象本身；get() 取裸指针，release() 放弃所有权。",
+          "example": [
+            "auto value = std::make_unique<int>(42);",
+            "std::cout << *value;"
+          ],
+          "notes": "不要用同一个裸指针构造两个 unique_ptr，否则会重复释放。"
+        },
+        {
+          "name": "std::make_unique",
+          "prototype": "template<class T, class... Args> std::unique_ptr<T> std::make_unique(Args&&... args);",
+          "category": "工厂",
+          "desc": "创建并返回 unique_ptr，直接构造对象。",
+          "params": "args：传给 T 构造函数的参数。",
+          "returns": "指向新对象的 unique_ptr。",
+          "example": [
+            "struct Point { int x; int y; };",
+            "auto point = std::make_unique<Point>(Point{1, 2});"
+          ],
+          "notes": "C++14 起可用；数组形式为 make_unique<T[]>(n)。"
+        },
+        {
+          "name": "std::shared_ptr",
+          "prototype": "template<class T> class std::shared_ptr;",
+          "category": "共享所有权",
+          "desc": "通过引用计数共享所有权，最后一个持有者销毁时释放对象。",
+          "params": "可由 make_shared 创建，或从 unique_ptr 移动构造。",
+          "returns": "对象本身；use_count() 查看引用计数。",
+          "example": [
+            "auto shared = std::make_shared<int>(7);",
+            "auto copy = shared;",
+            "std::cout << shared.use_count();   // 2"
+          ],
+          "notes": "引用计数有原子操作开销；不要用同一个裸指针构造多个 shared_ptr。"
+        },
+        {
+          "name": "std::make_shared",
+          "prototype": "template<class T, class... Args> std::shared_ptr<T> std::make_shared(Args&&... args);",
+          "category": "工厂",
+          "desc": "一次分配同时创建对象和控制块，返回 shared_ptr。",
+          "params": "args：传给 T 构造函数的参数。",
+          "returns": "指向新对象的 shared_ptr。",
+          "example": [
+            "auto shared = std::make_shared<std::string>(\"cpp\");"
+          ],
+          "notes": "比 shared_ptr<T>(new T(...)) 少一次分配，且异常安全。"
+        },
+        {
+          "name": "std::weak_ptr",
+          "prototype": "template<class T> class std::weak_ptr;",
+          "category": "弱引用",
+          "desc": "观察 shared_ptr 管理的对象，不增加引用计数。",
+          "params": "由 shared_ptr 或另一个 weak_ptr 构造。",
+          "returns": "lock() 返回临时 shared_ptr；expired() 判断对象是否已释放。",
+          "example": [
+            "std::weak_ptr<int> weak = shared;",
+            "if (auto locked = weak.lock()) std::cout << *locked;"
+          ],
+          "notes": "用于打破循环引用；访问对象前必须 lock()。"
+        },
+        {
+          "name": "std::enable_shared_from_this",
+          "prototype": "template<class T> class std::enable_shared_from_this;",
+          "category": "共享所有权",
+          "desc": "让对象在内部安全地获得指向自身的 shared_ptr。",
+          "params": "作为基类继承，对象必须已由 shared_ptr 管理。",
+          "returns": "shared_from_this() 返回共享所有权的 shared_ptr。",
+          "example": [
+            "class Node : public std::enable_shared_from_this<Node> {",
+            "public:",
+            "    std::shared_ptr<Node> self() { return shared_from_this(); }",
+            "};"
+          ],
+          "notes": "对象未由 shared_ptr 管理时调用会抛出 std::bad_weak_ptr。"
+        }
+      ]
+    },
+    {
+      "id": "fstream",
+      "name": "<fstream>",
+      "summary": "文件流：ifstream / ofstream / fstream 的打开、读写与状态检查。",
+      "functions": [
+        {
+          "name": "std::ifstream",
+          "prototype": "class std::basic_ifstream<char>;",
+          "category": "输入文件",
+          "desc": "从文件读取数据的输入流。",
+          "params": "构造时传入路径和打开模式，也可以稍后调用 open。",
+          "returns": "流对象；用 is_open() 或布尔转换检查是否成功。",
+          "example": [
+            "std::ifstream input(\"data.txt\");",
+            "if (!input) return 1;",
+            "std::string line;",
+            "while (std::getline(input, line)) std::cout << line << '\\n';"
+          ],
+          "notes": "默认模式是 ios::in；读取二进制文件加 ios::binary。"
+        },
+        {
+          "name": "std::ofstream",
+          "prototype": "class std::basic_ofstream<char>;",
+          "category": "输出文件",
+          "desc": "向文件写入数据的输出流。",
+          "params": "构造时传入路径和打开模式。",
+          "returns": "流对象；用 is_open() 或布尔转换检查是否成功。",
+          "example": [
+            "std::ofstream output(\"out.txt\");",
+            "if (!output) return 1;",
+            "output << \"hello\\n\";"
+          ],
+          "notes": "默认会截断已有文件；追加写入使用 ios::app。"
+        },
+        {
+          "name": "std::fstream",
+          "prototype": "class std::basic_fstream<char>;",
+          "category": "读写文件",
+          "desc": "同时支持读写操作的文件流。",
+          "params": "需要显式指定打开模式，如 ios::in | ios::out。",
+          "returns": "流对象；用 is_open() 检查状态。",
+          "example": [
+            "std::fstream file(\"data.txt\", std::ios::in | std::ios::out);",
+            "if (!file) return 1;"
+          ],
+          "notes": "默认模式不会自动创建文件；需要时加 ios::trunc 或 ios::app。"
+        },
+        {
+          "name": "std::basic_ios::is_open",
+          "prototype": "bool std::basic_ios<CharT, Traits>::is_open() const;",
+          "category": "状态",
+          "desc": "判断文件流是否成功关联到打开的文件。",
+          "params": "无。",
+          "returns": "已打开返回 true，否则返回 false。",
+          "example": [
+            "std::ifstream input(\"data.txt\");",
+            "if (!input.is_open()) std::cerr << \"无法打开文件\\n\";"
+          ],
+          "notes": "打开失败后不要继续读写，否则后续操作都会失败。"
+        },
+        {
+          "name": "std::basic_fstream::open",
+          "prototype": "void std::basic_fstream<CharT, Traits>::open(const char* filename, ios_base::openmode mode);",
+          "category": "打开",
+          "desc": "为已经构造的流对象打开文件。",
+          "params": "filename：路径；mode：打开模式。",
+          "returns": "无返回值。",
+          "example": [
+            "std::ifstream input;",
+            "input.open(\"data.txt\");",
+            "if (!input) return 1;"
+          ],
+          "notes": "对已打开的流再次 open 会设置 failbit，需要先 close。"
+        },
+        {
+          "name": "std::getline（文件流）",
+          "prototype": "std::istream& std::getline(std::istream& input, std::string& line, char delim = '\\n');",
+          "category": "读取",
+          "desc": "从文件流按行读取到 std::string。",
+          "params": "input：文件流；line：目标字符串；delim：分隔符。",
+          "returns": "返回 input；到达文件末尾或失败时流状态改变。",
+          "example": [
+            "std::ifstream input(\"data.txt\");",
+            "std::string line;",
+            "while (std::getline(input, line)) {",
+            "    std::cout << line.size() << '\\n';",
+            "}"
+          ],
+          "notes": "文本模式会处理平台换行符；二进制文件不要用 getline 解析。"
+        }
+      ]
+    }
+  ]
+}

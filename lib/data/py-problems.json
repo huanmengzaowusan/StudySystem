@@ -1,0 +1,834 @@
+{
+  "id": "py-problems",
+  "title": "Python 题目",
+  "description": "覆盖输入输出、容器、函数、类与对象、继承、dataclass、魔术方法、生成器、装饰器、JSON 与动态规划的 Python 练习。",
+  "difficulties": [
+    "入门",
+    "简单",
+    "中等"
+  ],
+  "problems": [
+    {
+      "id": "py-hello",
+      "title": "Hello, Python!",
+      "difficulty": "入门",
+      "tags": [
+        "输入输出",
+        "f-string"
+      ],
+      "statement": "读入一个名字，输出 Hello, 名字!，熟悉 input 与 print。",
+      "input": "一行一个不含空格的字符串。",
+      "output": "Hello, 名字!",
+      "sample": [
+        "输入：Python",
+        "输出：Hello, Python!"
+      ],
+      "hint": "input() 返回字符串，f-string 用 {name} 插值。",
+      "code": [
+        "name = input()",
+        "print(f\"Hello, {name}!\")"
+      ],
+      "explain": [
+        "input() 读取一行并去掉行尾换行。",
+        "f-string 用 f 前缀和花括号插入变量或表达式。",
+        "print() 默认追加换行，不需要手动写换行符。"
+      ]
+    },
+    {
+      "id": "py-sum",
+      "title": "两数之和",
+      "difficulty": "入门",
+      "tags": [
+        "输入输出",
+        "map"
+      ],
+      "statement": "读入两个整数，输出它们的和。",
+      "input": "一行两个整数 a 和 b。",
+      "output": "一个整数 a + b。",
+      "sample": [
+        "输入：3 5",
+        "输出：8"
+      ],
+      "hint": "用 input().split() 切分，再 map(int, ...) 转成整数。",
+      "code": [
+        "a, b = map(int, input().split())",
+        "print(a + b)"
+      ],
+      "explain": [
+        "split() 按任意空白切分，默认去掉多余空格。",
+        "map(int, ...) 对每个片段应用 int。",
+        "Python 的整数没有固定上限，不会像 C 一样溢出。"
+      ]
+    },
+    {
+      "id": "py-max3",
+      "title": "三个数的最大值",
+      "difficulty": "入门",
+      "tags": [
+        "内置函数",
+        "列表"
+      ],
+      "statement": "读入三个整数，输出其中的最大值。",
+      "input": "一行三个整数。",
+      "output": "最大值。",
+      "sample": [
+        "输入：4 9 2",
+        "输出：9"
+      ],
+      "hint": "把输入转成列表后调用 max。",
+      "code": [
+        "values = list(map(int, input().split()))",
+        "print(max(values))"
+      ],
+      "explain": [
+        "max 可以接收可迭代对象，也可以接收多个位置参数。",
+        "list(map(...)) 把迭代器物化为列表。",
+        "输入数量不固定时，这种写法比逐个赋变量更稳。"
+      ]
+    },
+    {
+      "id": "py-reverse",
+      "title": "反转字符串",
+      "difficulty": "入门",
+      "tags": [
+        "字符串",
+        "切片"
+      ],
+      "statement": "读入一整行文本，原样反转后输出。",
+      "input": "一行文本，可能包含空格。",
+      "output": "反转后的文本。",
+      "sample": [
+        "输入：hello world",
+        "输出：dlrow olleh"
+      ],
+      "hint": "切片 [::-1] 表示从头到尾、步长为 -1。",
+      "code": [
+        "text = input()",
+        "print(text[::-1])"
+      ],
+      "explain": [
+        "切片不会修改原字符串，而是返回新字符串。",
+        "三个参数分别是起点、终点和步长，省略起点终点表示全范围。",
+        "步长为 -1 时从末尾向开头遍历。"
+      ]
+    },
+    {
+      "id": "py-list-sum",
+      "title": "数组求和",
+      "difficulty": "入门",
+      "tags": [
+        "list",
+        "sum"
+      ],
+      "statement": "读入 n 个整数，输出它们的和。",
+      "input": "第一行整数 n，第二行 n 个整数。",
+      "output": "一个整数，表示总和。",
+      "sample": [
+        "输入：5",
+        "1 2 3 4 5",
+        "输出：15"
+      ],
+      "hint": "先读 n，再读第二行并求和。",
+      "code": [
+        "n = int(input())",
+        "values = list(map(int, input().split()))",
+        "print(sum(values))"
+      ],
+      "explain": [
+        "int(input()) 把整行转换为整数。",
+        "sum 对可迭代对象求和，初始值为 0。",
+        "题目保证第二行恰好有 n 个整数；需要校验时比较 len(values)。"
+      ]
+    },
+    {
+      "id": "py-sort",
+      "title": "数组排序",
+      "difficulty": "入门",
+      "tags": [
+        "list",
+        "sorted"
+      ],
+      "statement": "读入 n 个整数，按从小到大排序后输出。",
+      "input": "第一行整数 n，第二行 n 个整数。",
+      "output": "排序后的一行整数，用空格分隔。",
+      "sample": [
+        "输入：5",
+        "5 1 4 2 3",
+        "输出：1 2 3 4 5"
+      ],
+      "hint": "sorted 返回新列表，list.sort 原地排序。",
+      "code": [
+        "n = int(input())",
+        "values = list(map(int, input().split()))",
+        "print(*sorted(values))"
+      ],
+      "explain": [
+        "sorted 返回新列表，不修改原列表。",
+        "print(*values) 把列表元素作为多个参数输出，默认用空格分隔。",
+        "排序是稳定的，比较规则可以用 key 参数自定义。"
+      ]
+    },
+    {
+      "id": "py-word-count",
+      "title": "统计单词数",
+      "difficulty": "简单",
+      "tags": [
+        "字符串",
+        "split"
+      ],
+      "statement": "读入一整行英文句子，统计其中单词的个数（以空白分隔）。",
+      "input": "一行文本。",
+      "output": "单词个数。",
+      "sample": [
+        "输入：Python is fun to learn",
+        "输出：5"
+      ],
+      "hint": "split() 不传参数时会按任意空白切分，并忽略多余空格。",
+      "code": [
+        "text = input()",
+        "print(len(text.split()))"
+      ],
+      "explain": [
+        "split() 无参数时连续空白只算一个分隔符。",
+        "split(\" \") 则会把连续空格切出空字符串，通常不是想要的结果。",
+        "len 返回字符串、列表等对象的长度。"
+      ]
+    },
+    {
+      "id": "py-frequency",
+      "title": "单词频次",
+      "difficulty": "简单",
+      "tags": [
+        "Counter",
+        "字典"
+      ],
+      "statement": "读入 n 个单词，按字典序输出每个单词及其出现次数。",
+      "input": "第一行整数 n，接下来 n 行每行一个单词。",
+      "output": "每行 \"单词 次数\"，按单词字典序排列。",
+      "sample": [
+        "输入：4",
+        "apple",
+        "banana",
+        "apple",
+        "cherry",
+        "输出：apple 2",
+        "banana 1",
+        "cherry 1"
+      ],
+      "hint": "Counter 统计频次，sorted(counter.items()) 按键排序。",
+      "code": [
+        "from collections import Counter",
+        "",
+        "n = int(input())",
+        "words = [input().strip() for _ in range(n)]",
+        "",
+        "for word, count in sorted(Counter(words).items()):",
+        "    print(word, count)"
+      ],
+      "explain": [
+        "Counter 是 dict 的子类，键为元素，值为出现次数。",
+        "items() 返回键值对视图，sorted 默认按键排序。",
+        "列表推导式配合 range(n) 可以连续读取 n 行。"
+      ]
+    },
+    {
+      "id": "py-unique",
+      "title": "去重排序",
+      "difficulty": "简单",
+      "tags": [
+        "set",
+        "sorted"
+      ],
+      "statement": "读入 n 个整数，输出去重并升序排列后的结果。",
+      "input": "第一行整数 n，第二行 n 个整数。",
+      "output": "一行去重升序的整数，用空格分隔。",
+      "sample": [
+        "输入：6",
+        "3 1 3 2 1 2",
+        "输出：1 2 3"
+      ],
+      "hint": "set 自动去重，再排序。",
+      "code": [
+        "n = int(input())",
+        "values = list(map(int, input().split()))",
+        "print(*sorted(set(values)))"
+      ],
+      "explain": [
+        "set(values) 去掉重复元素。",
+        "set 本身无序，需要排序后才能稳定输出。",
+        "集合查找平均 O(1)，适合判断元素是否存在。"
+      ]
+    },
+    {
+      "id": "py-palindrome",
+      "title": "回文判断",
+      "difficulty": "简单",
+      "tags": [
+        "字符串",
+        "双指针"
+      ],
+      "statement": "判断一个只含小写字母的字符串是否为回文。",
+      "input": "一行字符串。",
+      "output": "是回文输出 yes，否则输出 no。",
+      "sample": [
+        "输入：level",
+        "输出：yes"
+      ],
+      "hint": "反转字符串后与原串比较即可。",
+      "code": [
+        "text = input().strip()",
+        "print(\"yes\" if text == text[::-1] else \"no\")"
+      ],
+      "explain": [
+        "条件表达式把 if / else 压缩成一行。",
+        "切片反转会创建新字符串，时间复杂度 O(n)、空间复杂度 O(n)。",
+        "需要原地判断时可以用双指针，额外空间 O(1)。"
+      ]
+    },
+    {
+      "id": "py-struct-sort",
+      "title": "学生成绩排序",
+      "difficulty": "简单",
+      "tags": [
+        "排序",
+        "lambda",
+        "元组"
+      ],
+      "statement": "读入 n 个学生的姓名和成绩，按成绩从高到低排序；成绩相同按姓名字典序升序。",
+      "input": "第一行整数 n，接下来 n 行每行一个姓名和一个整数成绩。",
+      "output": "排序后每行输出 \"姓名 成绩\"。",
+      "sample": [
+        "输入：3",
+        "Bob 90",
+        "Ada 95",
+        "Cara 90",
+        "输出：Ada 95",
+        "Bob 90",
+        "Cara 90"
+      ],
+      "hint": "key 返回元组 (-score, name)，负号实现降序。",
+      "code": [
+        "n = int(input())",
+        "students = []",
+        "for _ in range(n):",
+        "    name, score = input().split()",
+        "    students.append((name, int(score)))",
+        "",
+        "students.sort(key=lambda item: (-item[1], item[0]))",
+        "",
+        "for name, score in students:",
+        "    print(name, score)"
+      ],
+      "explain": [
+        "元组比较按元素依次进行，key 返回元组即可实现多级排序。",
+        "成绩降序用 -score，姓名升序保持原样。",
+        "list.sort 原地排序，sorted 返回新列表。"
+      ]
+    },
+    {
+      "id": "py-list-remove",
+      "title": "删除指定元素",
+      "difficulty": "简单",
+      "tags": [
+        "列表推导式",
+        "过滤"
+      ],
+      "statement": "读入 n 个整数和一个目标值 x，删除所有等于 x 的元素后输出。",
+      "input": "第一行整数 n，第二行 n 个整数，第三行整数 x。",
+      "output": "删除后的一行整数；若为空则输出空行。",
+      "sample": [
+        "输入：5",
+        "1 2 3 2 4",
+        "2",
+        "输出：1 3 4"
+      ],
+      "hint": "列表推导式过滤掉目标值。",
+      "code": [
+        "n = int(input())",
+        "values = list(map(int, input().split()))",
+        "target = int(input())",
+        "",
+        "result = [value for value in values if value != target]",
+        "print(*result)"
+      ],
+      "explain": [
+        "列表推导式会创建新列表，不修改原列表。",
+        "需要原地删除时可以用 while 循环反复 remove，但效率较低。",
+        "print(*[]) 输出空行，符合题目要求。"
+      ]
+    },
+    {
+      "id": "py-find-count",
+      "title": "查找与计数",
+      "difficulty": "简单",
+      "tags": [
+        "list",
+        "count",
+        "index"
+      ],
+      "statement": "读入 n 个整数和目标值 x，输出 x 出现的次数以及第一次出现的下标（从 0 开始）。不存在输出 -1。",
+      "input": "第一行整数 n，第二行 n 个整数，第三行整数 x。",
+      "output": "两个整数：出现次数和首次下标。",
+      "sample": [
+        "输入：6",
+        "4 7 4 2 4 9",
+        "4",
+        "输出：3 0"
+      ],
+      "hint": "count 计数，index 找首次位置；先判断是否存在。",
+      "code": [
+        "n = int(input())",
+        "values = list(map(int, input().split()))",
+        "target = int(input())",
+        "",
+        "total = values.count(target)",
+        "index = values.index(target) if target in values else -1",
+        "print(total, index)"
+      ],
+      "explain": [
+        "count 和 index 都只遍历列表一次。",
+        "index 找不到时会抛出 ValueError，因此先判断存在性。",
+        "target in values 同样是线性查找。"
+      ]
+    },
+    {
+      "id": "py-matrix",
+      "title": "矩阵转置",
+      "difficulty": "简单",
+      "tags": [
+        "列表",
+        "二维数组"
+      ],
+      "statement": "读入 r 行 c 列的整数矩阵，输出它的转置（c 行 r 列）。",
+      "input": "第一行 r 和 c，接下来 r 行每行 c 个整数。",
+      "output": "转置后的矩阵。",
+      "sample": [
+        "输入：2 3",
+        "1 2 3",
+        "4 5 6",
+        "输出：1 4",
+        "2 5",
+        "3 6"
+      ],
+      "hint": "按列遍历，用生成器表达式取出每一列的元素。",
+      "code": [
+        "rows, cols = map(int, input().split())",
+        "matrix = [list(map(int, input().split())) for _ in range(rows)]",
+        "",
+        "for j in range(cols):",
+        "    print(*(matrix[i][j] for i in range(rows)))"
+      ],
+      "explain": [
+        "外层列表推导式读取每一行，内层 map 转换列数据。",
+        "转置不需要额外矩阵，直接按列输出即可。",
+        "生成器表达式按需产生元素，print(*...) 自动用空格分隔。"
+      ]
+    },
+    {
+      "id": "py-brackets",
+      "title": "括号匹配",
+      "difficulty": "简单",
+      "tags": [
+        "栈",
+        "字典"
+      ],
+      "statement": "判断只包含 () [] {} 的字符串中的括号是否合法配对。",
+      "input": "一行括号字符串。",
+      "output": "合法输出 yes，否则输出 no。",
+      "sample": [
+        "输入：{[()]}",
+        "输出：yes"
+      ],
+      "hint": "遇到左括号入栈，遇到右括号检查栈顶。",
+      "code": [
+        "text = input().strip()",
+        "pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}",
+        "stack = []",
+        "ok = True",
+        "",
+        "for ch in text:",
+        "    if ch in \"([{\":",
+        "        stack.append(ch)",
+        "    else:",
+        "        if not stack or stack.pop() != pairs.get(ch):",
+        "            ok = False",
+        "            break",
+        "",
+        "print(\"yes\" if ok and not stack else \"no\")"
+      ],
+      "explain": [
+        "栈的后进先出特性适合处理嵌套结构。",
+        "右括号出现时栈不能为空，且栈顶必须是同类型左括号。",
+        "扫描结束后栈必须为空，否则还有未闭合的左括号。"
+      ]
+    },
+    {
+      "id": "py-queue",
+      "title": "队列模拟",
+      "difficulty": "简单",
+      "tags": [
+        "deque",
+        "模拟"
+      ],
+      "statement": "维护一个整数队列，支持 push x、pop、front、size 四种操作。pop 或 front 遇到空队列时输出 empty。",
+      "input": "第一行操作数 q，接下来 q 行每行一个操作。",
+      "output": "对 front 和 size 输出结果；pop 空队列输出 empty。",
+      "sample": [
+        "输入：4",
+        "push 3",
+        "push 5",
+        "front",
+        "size",
+        "输出：3",
+        "2"
+      ],
+      "hint": "collections.deque 的 popleft 是 O(1)。",
+      "code": [
+        "from collections import deque",
+        "",
+        "q = int(input())",
+        "queue = deque()",
+        "",
+        "for _ in range(q):",
+        "    parts = input().split()",
+        "    op = parts[0]",
+        "    if op == \"push\":",
+        "        queue.append(int(parts[1]))",
+        "    elif op == \"pop\":",
+        "        if queue:",
+        "            queue.popleft()",
+        "        else:",
+        "            print(\"empty\")",
+        "    elif op == \"front\":",
+        "        print(queue[0] if queue else \"empty\")",
+        "    elif op == \"size\":",
+        "        print(len(queue))"
+      ],
+      "explain": [
+        "deque 两端插入删除都是 O(1)，比 list.pop(0) 更合适。",
+        "判断队列是否为空再访问，避免 IndexError。",
+        "操作名用字符串比较，未识别的操作直接忽略。"
+      ]
+    },
+    {
+      "id": "py-class-student",
+      "title": "学生类",
+      "difficulty": "中等",
+      "tags": [
+        "class",
+        "property",
+        "f-string"
+      ],
+      "statement": "设计 Student 类保存姓名和三门课成绩，提供平均分方法。读入 n 个学生后，按输入顺序输出姓名和平均分（保留两位小数）。",
+      "input": "第一行整数 n，接下来 n 行每行一个姓名和三个整数成绩。",
+      "output": "每行 \"姓名 平均分\"，平均分保留两位小数。",
+      "sample": [
+        "输入：1",
+        "Ada 90 80 100",
+        "输出：Ada 90.00"
+      ],
+      "hint": "用 @property 或普通方法返回 average，格式化用 f\"{value:.2f}\"。",
+      "code": [
+        "class Student:",
+        "    def __init__(self, name, scores):",
+        "        self.name = name",
+        "        self.scores = scores",
+        "",
+        "    @property",
+        "    def average(self):",
+        "        return sum(self.scores) / len(self.scores)",
+        "",
+        "n = int(input())",
+        "students = []",
+        "for _ in range(n):",
+        "    parts = input().split()",
+        "    students.append(Student(parts[0], list(map(int, parts[1:]))))",
+        "",
+        "for student in students:",
+        "    print(f\"{student.name} {student.average:.2f}\")"
+      ],
+      "explain": [
+        "__init__ 负责初始化实例属性。",
+        "@property 让 average 像字段一样访问，同时保留计算逻辑。",
+        "parts[1:] 取出成绩片段，map 转换为整数列表。"
+      ]
+    },
+    {
+      "id": "py-inherit-shape",
+      "title": "形状面积",
+      "difficulty": "中等",
+      "tags": [
+        "继承",
+        "多态",
+        "ABC"
+      ],
+      "statement": "定义抽象基类 Shape，派生 Circle 和 Rectangle。读入形状类型和参数，输出面积（保留两位小数）。",
+      "input": "第一行字符 c 或 r；c 后面跟半径，r 后面跟宽和高。",
+      "output": "面积，保留两位小数。",
+      "sample": [
+        "输入：c 2",
+        "输出：12.57"
+      ],
+      "hint": "abc.ABC 加 @abstractmethod 定义抽象接口。",
+      "code": [
+        "import math",
+        "from abc import ABC, abstractmethod",
+        "",
+        "class Shape(ABC):",
+        "    @abstractmethod",
+        "    def area(self) -> float:",
+        "        ...",
+        "",
+        "class Circle(Shape):",
+        "    def __init__(self, radius):",
+        "        self.radius = radius",
+        "",
+        "    def area(self):",
+        "        return math.pi * self.radius ** 2",
+        "",
+        "class Rectangle(Shape):",
+        "    def __init__(self, width, height):",
+        "        self.width = width",
+        "        self.height = height",
+        "",
+        "    def area(self):",
+        "        return self.width * self.height",
+        "",
+        "parts = input().split()",
+        "if parts[0] == \"c\":",
+        "    shape = Circle(float(parts[1]))",
+        "else:",
+        "    shape = Rectangle(float(parts[1]), float(parts[2]))",
+        "",
+        "print(f\"{shape.area():.2f}\")"
+      ],
+      "explain": [
+        "抽象基类不能直接实例化，子类必须实现抽象方法。",
+        "多态让调用方只依赖 Shape.area，不关心具体形状。",
+        "math.pi 提供双精度圆周率，格式说明符控制小数位。"
+      ]
+    },
+    {
+      "id": "py-dataclass",
+      "title": "按距离排序",
+      "difficulty": "中等",
+      "tags": [
+        "dataclass",
+        "排序"
+      ],
+      "statement": "读入 n 个点的坐标，按到原点的距离从小到大排序；距离相同按 x 升序，再按 y 升序。",
+      "input": "第一行整数 n，接下来 n 行每行两个整数 x 和 y。",
+      "output": "排序后每行一个点 \"x y\"。",
+      "sample": [
+        "输入：3",
+        "3 4",
+        "0 0",
+        "1 1",
+        "输出：0 0",
+        "1 1",
+        "3 4"
+      ],
+      "hint": "dataclass 保存坐标，sort 的 key 返回 (x*x + y*y, x, y)。",
+      "code": [
+        "from dataclasses import dataclass",
+        "",
+        "@dataclass",
+        "class Point:",
+        "    x: int",
+        "    y: int",
+        "",
+        "n = int(input())",
+        "points = [Point(*map(int, input().split())) for _ in range(n)]",
+        "points.sort(key=lambda p: (p.x * p.x + p.y * p.y, p.x, p.y))",
+        "",
+        "for point in points:",
+        "    print(point.x, point.y)"
+      ],
+      "explain": [
+        "@dataclass 自动生成初始化方法。",
+        "距离比较用平方和，避免开方带来的浮点误差。",
+        "key 返回元组，实现距离、x、y 三级排序。"
+      ]
+    },
+    {
+      "id": "py-operator-complex",
+      "title": "复数相加",
+      "difficulty": "中等",
+      "tags": [
+        "魔术方法",
+        "__add__",
+        "__str__"
+      ],
+      "statement": "实现 Complex 类并重载 + 运算符，读入两个复数，输出它们的和，格式 a+bi。",
+      "input": "两行，每行两个整数，分别表示实部和虚部。",
+      "output": "形如 a+bi 的结果；虚部为负时输出 a-bi。",
+      "sample": [
+        "输入：1 2",
+        "3 -5",
+        "输出：4-3i"
+      ],
+      "hint": "实现 __add__ 和 __str__，str 中根据虚部正负选择符号。",
+      "code": [
+        "class Complex:",
+        "    def __init__(self, real, imag):",
+        "        self.real = real",
+        "        self.imag = imag",
+        "",
+        "    def __add__(self, other):",
+        "        return Complex(self.real + other.real, self.imag + other.imag)",
+        "",
+        "    def __str__(self):",
+        "        sign = \"+\" if self.imag >= 0 else \"-\"",
+        "        return f\"{self.real}{sign}{abs(self.imag)}i\"",
+        "",
+        "ar, ai = map(int, input().split())",
+        "br, bi = map(int, input().split())",
+        "print(Complex(ar, ai) + Complex(br, bi))"
+      ],
+      "explain": [
+        "__add__ 让对象支持 + 运算符，返回新对象。",
+        "__str__ 定义 print 和 str() 使用的人类可读格式。",
+        "abs 保证虚部的数字部分非负，符号单独输出。"
+      ]
+    },
+    {
+      "id": "py-generator",
+      "title": "斐波那契生成器",
+      "difficulty": "中等",
+      "tags": [
+        "生成器",
+        "yield"
+      ],
+      "statement": "实现生成器函数，依次产生前 n 个斐波那契数并输出。",
+      "input": "一个整数 n。",
+      "output": "一行 n 个整数，用空格分隔。",
+      "sample": [
+        "输入：5",
+        "输出：0 1 1 2 3"
+      ],
+      "hint": "用 yield 逐个产生结果，避免一次性构造大列表。",
+      "code": [
+        "def fibonacci(n):",
+        "    a, b = 0, 1",
+        "    for _ in range(n):",
+        "        yield a",
+        "        a, b = b, a + b",
+        "",
+        "n = int(input())",
+        "print(*fibonacci(n))"
+      ],
+      "explain": [
+        "含 yield 的函数返回生成器，调用时不会立即执行函数体。",
+        "每次 next 或迭代时执行到下一个 yield。",
+        "print(*生成器) 会依次消费全部元素。"
+      ]
+    },
+    {
+      "id": "py-decorator",
+      "title": "爬楼梯",
+      "difficulty": "中等",
+      "tags": [
+        "装饰器",
+        "lru_cache",
+        "递归"
+      ],
+      "statement": "每次可以爬 1 或 2 级台阶，求爬到第 n 级的方法数。用记忆化递归实现。",
+      "input": "一个整数 n（1 ≤ n ≤ 40）。",
+      "output": "方法数。",
+      "sample": [
+        "输入：5",
+        "输出：8"
+      ],
+      "hint": "functools.lru_cache 可以缓存函数结果，避免重复计算。",
+      "code": [
+        "from functools import lru_cache",
+        "",
+        "@lru_cache(maxsize=None)",
+        "def climb(n):",
+        "    if n <= 2:",
+        "        return n",
+        "    return climb(n - 1) + climb(n - 2)",
+        "",
+        "n = int(input())",
+        "print(climb(n))"
+      ],
+      "explain": [
+        "lru_cache 自动缓存参数组合与返回值。",
+        "状态转移为 f(n) = f(n-1) + f(n-2)。",
+        "记忆化后时间复杂度降为 O(n)。"
+      ]
+    },
+    {
+      "id": "py-json",
+      "title": "JSON 成绩求和",
+      "difficulty": "中等",
+      "tags": [
+        "json",
+        "解析"
+      ],
+      "statement": "读入 n 行 JSON，每个对象包含 name 和 score 字段，输出所有 score 的总和。",
+      "input": "第一行整数 n，接下来 n 行每行一个 JSON 对象。",
+      "output": "分数总和。",
+      "sample": [
+        "输入：2",
+        "{\"name\": \"Ada\", \"score\": 10}",
+        "{\"name\": \"Bob\", \"score\": 20}",
+        "输出：30"
+      ],
+      "hint": "json.loads 把一行文本解析成字典。",
+      "code": [
+        "import json",
+        "",
+        "n = int(input())",
+        "total = 0",
+        "",
+        "for _ in range(n):",
+        "    data = json.loads(input())",
+        "    total += data[\"score\"]",
+        "",
+        "print(total)"
+      ],
+      "explain": [
+        "json.loads 解析字符串，json.load 从文件对象读取。",
+        "解析结果是 dict，字段用键访问。",
+        "真实项目中应处理 JSONDecodeError 和缺失字段。"
+      ]
+    },
+    {
+      "id": "py-dp-knapsack",
+      "title": "0/1 背包",
+      "difficulty": "中等",
+      "tags": [
+        "动态规划",
+        "列表"
+      ],
+      "statement": "有 n 件物品，每件有重量和价值。背包容量为 W，每件物品最多选一次，求能获得的最大价值。",
+      "input": "第一行 n 和 W，接下来 n 行每行重量和价值。",
+      "output": "最大总价值。",
+      "sample": [
+        "输入：3 5",
+        "2 3",
+        "3 4",
+        "4 5",
+        "输出：7"
+      ],
+      "hint": "dp[j] 表示容量 j 的最大价值，内层循环倒序。",
+      "code": [
+        "n, capacity = map(int, input().split())",
+        "dp = [0] * (capacity + 1)",
+        "",
+        "for _ in range(n):",
+        "    weight, value = map(int, input().split())",
+        "    for j in range(capacity, weight - 1, -1):",
+        "        dp[j] = max(dp[j], dp[j - weight] + value)",
+        "",
+        "print(dp[capacity])"
+      ],
+      "explain": [
+        "一维 dp 把空间复杂度降到 O(W)。",
+        "内层倒序保证每件物品只使用一次。",
+        "range 的终点是开区间，所以写 weight - 1。"
+      ]
+    }
+  ]
+}

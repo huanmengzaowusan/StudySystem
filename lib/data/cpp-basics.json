@@ -1,0 +1,1272 @@
+{
+  "id": "cpp-basics",
+  "title": "C++ 系统学习",
+  "description": "从 C 过渡到现代 C++：类型、函数、类、RAII、继承、模板、STL、智能指针与现代标准。",
+  "chapters": [
+    {
+      "id": "start",
+      "title": "第 1 章 · 从 C 到 C++",
+      "level": "入门",
+      "summary": "从第一个 C++ 程序开始，理解命名空间、输入输出、引用与多文件编译。",
+      "sections": [
+        {
+          "title": "1.1 第一个 C++ 程序",
+          "body": [
+            "C++ 使用 <iostream> 中的 std::cin / std::cout 完成输入输出，不再依赖 printf / scanf。",
+            "标准库类型和函数大多位于 std 命名空间，日常代码可用 using 声明，但头文件中不要写 using namespace std。",
+            "用 g++ -std=c++17 main.cpp -o main 编译，建议始终显式指定标准版本并打开警告 -Wall -Wextra。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <string>",
+            "",
+            "int main() {",
+            "    std::string name;",
+            "    std::cout << \"请输入名字：\";",
+            "    if (!(std::cin >> name)) return 1;",
+            "    std::cout << \"Hello, \" << name << \"!\\n\";",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "1.2 引用与 const",
+          "body": [
+            "引用是变量的别名，必须在定义时初始化，之后不能改为引用另一个对象。",
+            "const T& 可以绑定临时对象并且不拷贝，是传递只读大对象的标准方式。",
+            "范围 for（for (const auto& x : container)）能避免下标越界，同时不产生拷贝。",
+            "引用必须绑定到有效对象且不能改绑；返回局部变量的引用是悬垂引用，返回成员引用时要注意对象生命周期。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "",
+            "int main() {",
+            "    int value = 10;",
+            "    int& ref = value;",
+            "    ref += 5;",
+            "",
+            "    const int& cref = value;",
+            "    std::cout << value << ' ' << cref << '\\n';",
+            "",
+            "    for (int x : {1, 2, 3}) {",
+            "        std::cout << x << ' ';",
+            "    }",
+            "    std::cout << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "1.3 声明、定义与多文件编译",
+          "body": [
+            "头文件只放声明、类型定义和 inline 函数，源文件放实现，避免多处定义导致链接错误。",
+            "头文件使用 #pragma once 或 include guard，防止同一个编译单元重复包含。",
+            "多文件项目把所有 .cpp 一起交给编译器，例如 g++ main.cpp math.cpp -std=c++17 -o app。"
+          ],
+          "code": [
+            "// math_utils.h",
+            "#pragma once",
+            "",
+            "int add(int a, int b);",
+            "",
+            "// math_utils.cpp",
+            "#include \"math_utils.h\"",
+            "",
+            "int add(int a, int b) {",
+            "    return a + b;",
+            "}",
+            "",
+            "// main.cpp",
+            "#include <iostream>",
+            "#include \"math_utils.h\"",
+            "",
+            "int main() {",
+            "    std::cout << add(2, 3) << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "title": "第 2 章 · 类型、初始化与转换",
+      "level": "入门",
+      "summary": "掌握 auto、统一初始化、nullptr 与四种显式类型转换，减少隐式转换带来的错误。",
+      "sections": [
+        {
+          "title": "2.1 auto 与类型推导",
+          "body": [
+            "auto 让编译器根据初始化表达式推导类型，但必须初始化，且默认会丢弃顶层 const 和引用。",
+            "遍历容器时用 const auto& 避免拷贝；需要修改元素时用 auto&。",
+            "auto 不是动态类型，推导结果在编译期固定，不会带来运行时开销。",
+            "auto 会丢弃顶层 const 和引用（除非写 auto& / const auto&）；结构化绑定配合 auto& 可以避免容器元素拷贝。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <string>",
+            "#include <vector>",
+            "",
+            "int main() {",
+            "    auto count = 42;",
+            "    auto pi = 3.14159;",
+            "    auto name = std::string(\"C++\");",
+            "",
+            "    std::vector<int> numbers{1, 2, 3};",
+            "    for (const auto& value : numbers) {",
+            "        std::cout << value << ' ';",
+            "    }",
+            "    std::cout << '\\n' << count << ' ' << pi << ' ' << name << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "2.2 统一初始化与 nullptr",
+          "body": [
+            "花括号初始化可以防止窄化转换，例如 int x{3.14} 会直接编译报错。",
+            "空指针统一使用 nullptr，不要再用 NULL 或 0，避免与整数重载产生歧义。",
+            "成员初始化列表与花括号初始化配合，可以保证对象创建时成员就是有效状态。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <vector>",
+            "",
+            "struct Point {",
+            "    int x;",
+            "    int y;",
+            "};",
+            "",
+            "int main() {",
+            "    int value{42};",
+            "    std::vector<int> numbers{1, 2, 3};",
+            "    Point origin{0, 0};",
+            "    int* ptr = nullptr;",
+            "",
+            "    if (ptr == nullptr) {",
+            "        std::cout << value << ' ' << numbers.size() << ' '",
+            "                  << origin.x << ',' << origin.y << '\\n';",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "2.3 显式类型转换",
+          "body": [
+            "C++ 提供 static_cast、const_cast、reinterpret_cast 和 dynamic_cast，语义比 C 风格转换更清晰。",
+            "数值转换优先使用 static_cast；指针之间的无关转换应尽量避免。",
+            "const_cast 只用于适配旧接口，修改真正 const 对象是未定义行为。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "",
+            "int main() {",
+            "    double ratio = 3.9;",
+            "    int truncated = static_cast<int>(ratio);",
+            "",
+            "    long long big = 123456789;",
+            "    int small = static_cast<int>(big);",
+            "",
+            "    const int fixed = 7;",
+            "    const int* view = &fixed;",
+            "",
+            "    std::cout << truncated << ' ' << small << ' ' << *view << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "第 3 章 · 函数与泛型入口",
+      "level": "基础",
+      "summary": "重载、默认参数、constexpr、lambda 与 std::function 是 C++ 函数设计的常用工具。",
+      "sections": [
+        {
+          "title": "3.1 重载、默认参数与引用参数",
+          "body": [
+            "函数重载根据参数类型和个数区分，返回类型不参与重载决议。",
+            "默认参数必须从右向左连续给出，且不能与重载产生二义性。",
+            "大对象用 const T& 传参，需要在函数内修改调用方变量时用 T&。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "",
+            "int maxOf(int a, int b) {",
+            "    return a > b ? a : b;",
+            "}",
+            "",
+            "double maxOf(double a, double b) {",
+            "    return a > b ? a : b;",
+            "}",
+            "",
+            "int sum(int a, int b = 0) {",
+            "    return a + b;",
+            "}",
+            "",
+            "void bump(int& value) {",
+            "    ++value;",
+            "}",
+            "",
+            "int main() {",
+            "    int value = 10;",
+            "    bump(value);",
+            "    std::cout << maxOf(3, 5) << ' ' << maxOf(2.5, 1.5) << ' '",
+            "              << sum(4) << ' ' << value << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "3.2 inline、constexpr 与命名空间",
+          "body": [
+            "constexpr 函数在编译期可求值，适合表达常量计算和模板参数。",
+            "头文件中定义的普通函数要加 inline，避免多个编译单元重复定义。",
+            "命名空间用于隔离同名符号，匿名命名空间可以让符号只在当前源文件可见。",
+            "constexpr 函数只在所有参数都是常量表达式时保证编译期求值；C++20 的 consteval 强制在编译期执行。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "",
+            "constexpr int square(int value) {",
+            "    return value * value;",
+            "}",
+            "",
+            "namespace math {",
+            "inline int twice(int value) {",
+            "    return value * 2;",
+            "}",
+            "}",
+            "",
+            "static_assert(square(3) == 9, \"square must be constexpr\");",
+            "",
+            "int main() {",
+            "    std::cout << square(5) << ' ' << math::twice(6) << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "3.3 函数指针、lambda 与 std::function",
+          "body": [
+            "lambda 是带捕获列表的匿名函数对象，适合作为算法的比较器或回调。",
+            "无捕获 lambda 可以转换为普通函数指针；需要保存不同可调用对象时用 std::function。",
+            "捕获引用时要注意生命周期，回调执行时被引用的对象必须仍然存在。"
+          ],
+          "code": [
+            "#include <functional>",
+            "#include <iostream>",
+            "",
+            "int add(int a, int b) {",
+            "    return a + b;",
+            "}",
+            "",
+            "int main() {",
+            "    int (*plain)(int, int) = add;",
+            "    std::function<int(int, int)> multiply = [](int a, int b) {",
+            "        return a * b;",
+            "    };",
+            "",
+            "    int base = 10;",
+            "    auto offset = [base](int value) {",
+            "        return value + base;",
+            "    };",
+            "",
+            "    std::cout << plain(2, 3) << ' ' << multiply(2, 3) << ' '",
+            "              << offset(5) << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "classes",
+      "title": "第 4 章 · 类与对象",
+      "level": "核心",
+      "summary": "从封装到构造、析构与拷贝控制，建立 C++ 对象模型的基础。",
+      "sections": [
+        {
+          "title": "4.1 类、访问控制与封装",
+          "body": [
+            "class 默认私有，struct 默认公有；对外接口放 public，数据成员通常放 private。",
+            "const 成员函数承诺不修改对象状态，能被 const 对象调用。",
+            "把实现细节藏在源文件中，只暴露稳定的接口，可以降低耦合。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <string>",
+            "#include <utility>",
+            "",
+            "class Student {",
+            "public:",
+            "    Student(std::string name, int score)",
+            "        : name_(std::move(name)), score_(score) {}",
+            "",
+            "    const std::string& name() const { return name_; }",
+            "    int score() const { return score_; }",
+            "",
+            "    void addBonus(int bonus) {",
+            "        if (bonus > 0) score_ += bonus;",
+            "    }",
+            "",
+            "private:",
+            "    std::string name_;",
+            "    int score_;",
+            "};",
+            "",
+            "int main() {",
+            "    Student student(\"Ada\", 90);",
+            "    student.addBonus(5);",
+            "    std::cout << student.name() << ' ' << student.score() << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "4.2 构造、析构与初始化列表",
+          "body": [
+            "成员按声明顺序初始化，初始化列表的顺序应与声明顺序一致，避免依赖未初始化成员。",
+            "析构函数负责释放对象持有的资源，通常应声明为 noexcept 并避免抛出异常。",
+            "explicit 可以阻止单参数构造函数被隐式调用，减少意外类型转换。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "",
+            "class Buffer {",
+            "public:",
+            "    explicit Buffer(std::size_t size)",
+            "        : data_(new char[size]()), size_(size) {}",
+            "",
+            "    ~Buffer() {",
+            "        delete[] data_;",
+            "    }",
+            "",
+            "    std::size_t size() const { return size_; }",
+            "",
+            "private:",
+            "    char* data_;",
+            "    std::size_t size_;",
+            "};",
+            "",
+            "int main() {",
+            "    Buffer buffer(16);",
+            "    std::cout << buffer.size() << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "4.3 拷贝构造、拷贝赋值与 Rule of Three",
+          "body": [
+            "只要类直接管理资源，就需要同时考虑析构、拷贝构造和拷贝赋值，这就是 Rule of Three。",
+            "拷贝构造创建新对象，拷贝赋值修改已有对象；赋值时要处理自赋值并释放旧资源。",
+            "优先使用标准容器和智能指针，让编译器生成正确的拷贝与移动操作。",
+            "Rule of Five：自定义析构、拷贝构造或拷贝赋值后，通常还要考虑移动构造与移动赋值；能遵循 Rule of Zero 就不要手写资源管理。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "",
+            "class Tracked {",
+            "public:",
+            "    explicit Tracked(int value) : value_(new int(value)) {}",
+            "",
+            "    Tracked(const Tracked& other) : value_(new int(*other.value_)) {}",
+            "",
+            "    Tracked& operator=(const Tracked& other) {",
+            "        if (this != &other) {",
+            "            *value_ = *other.value_;",
+            "        }",
+            "        return *this;",
+            "    }",
+            "",
+            "    ~Tracked() {",
+            "        delete value_;",
+            "    }",
+            "",
+            "    int value() const { return *value_; }",
+            "",
+            "private:",
+            "    int* value_;",
+            "};",
+            "",
+            "int main() {",
+            "    Tracked a(7);",
+            "    Tracked b = a;",
+            "    Tracked c(0);",
+            "    c = b;",
+            "    std::cout << a.value() << ' ' << b.value() << ' ' << c.value() << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raii",
+      "title": "第 5 章 · RAII 与运算符重载",
+      "level": "核心",
+      "summary": "用对象生命周期管理资源，并让自定义类型像内建类型一样自然运算和输出。",
+      "sections": [
+        {
+          "title": "5.1 RAII 与资源所有权",
+          "body": [
+            "RAII 的核心是把资源获取放在构造函数、释放放在析构函数，异常发生时也能自动清理。",
+            "文件、锁、内存、套接字都应交给 RAII 对象管理，避免手写成对的 open / close。",
+            "明确所有权：谁创建谁释放，转移所有权时优先使用移动而不是拷贝。",
+            "RAII 的核心是把资源生命周期绑定到对象生命周期；锁、文件和智能指针都应在构造时获取、析构时释放，异常路径才不会泄漏。"
+          ],
+          "code": [
+            "#include <cstdio>",
+            "#include <iostream>",
+            "",
+            "class FileHandle {",
+            "public:",
+            "    explicit FileHandle(const char* path) : file_(std::fopen(path, \"r\")) {}",
+            "    ~FileHandle() {",
+            "        if (file_) std::fclose(file_);",
+            "    }",
+            "",
+            "    FileHandle(const FileHandle&) = delete;",
+            "    FileHandle& operator=(const FileHandle&) = delete;",
+            "",
+            "    bool ok() const { return file_ != nullptr; }",
+            "",
+            "private:",
+            "    std::FILE* file_;",
+            "};",
+            "",
+            "int main() {",
+            "    FileHandle file(\"demo.txt\");",
+            "    std::cout << (file.ok() ? \"opened\" : \"missing\") << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "5.2 运算符重载",
+          "body": [
+            "运算符重载应保持直觉语义：+ 不修改操作数，== 返回 bool，<< 用于输出。",
+            "成员运算符左操作数是当前对象；对称的二元运算符通常写成非成员函数。",
+            "不要重载 &&、|| 或逗号运算符，除非确实理解求值顺序带来的影响。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "",
+            "struct Point {",
+            "    int x;",
+            "    int y;",
+            "",
+            "    Point operator+(const Point& other) const {",
+            "        return {x + other.x, y + other.y};",
+            "    }",
+            "",
+            "    bool operator==(const Point& other) const {",
+            "        return x == other.x && y == other.y;",
+            "    }",
+            "};",
+            "",
+            "std::ostream& operator<<(std::ostream& out, const Point& point) {",
+            "    return out << '(' << point.x << \", \" << point.y << ')';",
+            "}",
+            "",
+            "int main() {",
+            "    Point a{1, 2};",
+            "    Point b{3, 4};",
+            "    std::cout << (a + b) << ' ' << (a == b ? \"same\" : \"different\") << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "5.3 友元、静态成员与 const 成员函数",
+          "body": [
+            "静态成员属于类而不是某个对象，类内声明、类外定义，适合共享计数器和常量。",
+            "友元可以访问私有成员，但会破坏封装，优先通过公有接口实现功能。",
+            "const 成员函数不能修改普通成员，mutable 成员除外；重载时 const 版本可以被 const 对象调用。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "",
+            "class Counter {",
+            "public:",
+            "    Counter() : id_(++total_) {}",
+            "    static int total() { return total_; }",
+            "    int id() const { return id_; }",
+            "",
+            "private:",
+            "    static int total_;",
+            "    int id_;",
+            "};",
+            "",
+            "int Counter::total_ = 0;",
+            "",
+            "int main() {",
+            "    Counter first;",
+            "    Counter second;",
+            "    std::cout << first.id() << ' ' << second.id() << ' '",
+            "              << Counter::total() << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inheritance",
+      "title": "第 6 章 · 继承与多态",
+      "level": "核心",
+      "summary": "理解继承关系、虚函数表与动态绑定，写出可扩展的接口。",
+      "sections": [
+        {
+          "title": "6.1 继承方式与构造顺序",
+          "body": [
+            "派生类先构造基类，再按声明顺序构造成员，最后执行派生类构造函数体；析构顺序相反。",
+            "public 继承表达 is-a 关系；private / protected 继承更多是实现复用，应谨慎使用。",
+            "派生类构造时通过初始化列表把参数传给基类构造函数。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <string>",
+            "#include <utility>",
+            "",
+            "class Base {",
+            "public:",
+            "    explicit Base(std::string name) : name_(std::move(name)) {",
+            "        std::cout << \"Base(\" << name_ << \")\\n\";",
+            "    }",
+            "    ~Base() {",
+            "        std::cout << \"~Base(\" << name_ << \")\\n\";",
+            "    }",
+            "",
+            "protected:",
+            "    std::string name_;",
+            "};",
+            "",
+            "class Derived : public Base {",
+            "public:",
+            "    Derived(std::string name, int value)",
+            "        : Base(std::move(name)), value_(value) {",
+            "        std::cout << \"Derived(\" << value_ << \")\\n\";",
+            "    }",
+            "    ~Derived() {",
+            "        std::cout << \"~Derived(\" << value_ << \")\\n\";",
+            "    }",
+            "",
+            "private:",
+            "    int value_;",
+            "};",
+            "",
+            "int main() {",
+            "    Derived derived(\"item\", 42);",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "6.2 虚函数、override 与动态绑定",
+          "body": [
+            "基类中用 virtual 声明虚函数，通过基类指针或引用调用时会动态绑定到实际对象类型。",
+            "派生类重写时写 override，让编译器检查签名是否真的匹配。",
+            "非虚函数在编译期静态绑定；构造函数和析构函数中调用虚函数不会发生多态。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "",
+            "class Animal {",
+            "public:",
+            "    virtual ~Animal() = default;",
+            "    virtual void speak() const {",
+            "        std::cout << \"...\\n\";",
+            "    }",
+            "};",
+            "",
+            "class Dog : public Animal {",
+            "public:",
+            "    void speak() const override {",
+            "        std::cout << \"woof\\n\";",
+            "    }",
+            "};",
+            "",
+            "class Cat : public Animal {",
+            "public:",
+            "    void speak() const override {",
+            "        std::cout << \"meow\\n\";",
+            "    }",
+            "};",
+            "",
+            "int main() {",
+            "    Dog dog;",
+            "    Cat cat;",
+            "    const Animal* animals[] = {&dog, &cat};",
+            "    for (const Animal* animal : animals) {",
+            "        animal->speak();",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "6.3 抽象类、虚析构与接口设计",
+          "body": [
+            "含有纯虚函数的类是抽象类，不能直接实例化，只能作为接口或基类使用。",
+            "通过基类指针删除派生类对象时，基类析构函数必须是 virtual，否则行为未定义。",
+            "接口应保持小而稳定，优先组合而不是深层继承。",
+            "基类析构函数应为 virtual，否则通过基类指针 delete 派生对象是未定义行为；多继承优先用接口与组合替代菱形继承。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <memory>",
+            "#include <vector>",
+            "",
+            "class Shape {",
+            "public:",
+            "    virtual ~Shape() = default;",
+            "    virtual double area() const = 0;",
+            "};",
+            "",
+            "class Rectangle : public Shape {",
+            "public:",
+            "    Rectangle(double width, double height)",
+            "        : width_(width), height_(height) {}",
+            "",
+            "    double area() const override {",
+            "        return width_ * height_;",
+            "    }",
+            "",
+            "private:",
+            "    double width_;",
+            "    double height_;",
+            "};",
+            "",
+            "int main() {",
+            "    std::vector<std::unique_ptr<Shape>> shapes;",
+            "    shapes.push_back(std::make_unique<Rectangle>(3.0, 4.0));",
+            "    for (const auto& shape : shapes) {",
+            "        std::cout << shape->area() << '\\n';",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "title": "第 7 章 · 模板与泛型编程",
+      "level": "进阶",
+      "summary": "用函数模板、类模板和可变参数模板编写与类型无关的代码。",
+      "sections": [
+        {
+          "title": "7.1 函数模板与类型推导",
+          "body": [
+            "函数模板根据实参推导类型，同一份代码可以处理多种类型。",
+            "传值会拷贝，传 const T& 适合只读大对象；需要完美转发时使用 T&&。",
+            "模板定义通常放在头文件中，因为实例化发生在使用它的编译单元。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <string>",
+            "",
+            "template <typename T>",
+            "const T& maxOf(const T& a, const T& b) {",
+            "    return a < b ? b : a;",
+            "}",
+            "",
+            "int main() {",
+            "    std::cout << maxOf(3, 7) << ' '",
+            "              << maxOf(2.5, 1.5) << ' '",
+            "              << maxOf(std::string(\"abc\"), std::string(\"abd\")) << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "7.2 类模板与成员函数",
+          "body": [
+            "类模板把类型作为参数，标准容器都是类模板。",
+            "类内定义的成员函数天然是 inline；类外定义时要带上完整的模板参数列表。",
+            "实例化不同类型会生成不同代码，注意控制模板带来的编译体积。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <string>",
+            "#include <utility>",
+            "",
+            "template <typename T>",
+            "class Box {",
+            "public:",
+            "    explicit Box(T value) : value_(std::move(value)) {}",
+            "",
+            "    const T& get() const { return value_; }",
+            "    void set(T value) { value_ = std::move(value); }",
+            "",
+            "private:",
+            "    T value_;",
+            "};",
+            "",
+            "int main() {",
+            "    Box<int> number(42);",
+            "    Box<std::string> text(\"hello\");",
+            "    number.set(7);",
+            "    std::cout << number.get() << ' ' << text.get() << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "7.3 特化、可变参数与 concepts",
+          "body": [
+            "可变参数模板用 typename... Args 接收任意数量参数，配合 std::forward 完成完美转发。",
+            "C++20 concepts 可以为模板参数添加约束，让错误信息更清晰。",
+            "模板特化用于对特定类型提供不同实现，但优先考虑重载或 if constexpr。",
+            "C++20 concepts 用 requires 约束模板参数，错误信息更清晰且参与重载决议；优先使用标准 concepts，如 std::integral、std::ranges::range。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <memory>",
+            "#include <utility>",
+            "",
+            "template <typename T, typename... Args>",
+            "std::unique_ptr<T> makeObject(Args&&... args) {",
+            "    return std::make_unique<T>(std::forward<Args>(args)...);",
+            "}",
+            "",
+            "struct Config {",
+            "    Config(int port, bool secure)",
+            "        : port(port), secure(secure) {}",
+            "    int port;",
+            "    bool secure;",
+            "};",
+            "",
+            "int main() {",
+            "    auto config = makeObject<Config>(8080, true);",
+            "    std::cout << config->port << ' ' << config->secure << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "containers",
+      "title": "第 8 章 · STL 容器",
+      "level": "核心",
+      "summary": "按访问方式和复杂度选择 vector、array、string、map、set 与哈希容器。",
+      "sections": [
+        {
+          "title": "8.1 vector、array 与 deque",
+          "body": [
+            "vector 是连续内存的动态数组，随机访问 O(1)，尾部插入摊还 O(1)，中间插入删除 O(n)。",
+            "array 大小在编译期固定，没有堆分配；deque 支持两端高效插入。",
+            "预留容量用 reserve，避免反复扩容；不要保存扩容后可能失效的指针或迭代器。"
+          ],
+          "code": [
+            "#include <algorithm>",
+            "#include <array>",
+            "#include <iostream>",
+            "#include <vector>",
+            "",
+            "int main() {",
+            "    std::vector<int> values{3, 1, 2};",
+            "    values.push_back(4);",
+            "    values.reserve(16);",
+            "    std::sort(values.begin(), values.end());",
+            "",
+            "    std::array<int, 3> fixed{7, 8, 9};",
+            "    for (int value : values) std::cout << value << ' ';",
+            "    std::cout << '|' << fixed.size() << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "8.2 string 与 string_view",
+          "body": [
+            "std::string 管理动态字符缓冲区，支持拼接、查找、替换和数值转换。",
+            "string_view 只持有指针和长度，不拥有内存，适合只读参数，但不能返回指向临时字符串的 view。",
+            "频繁拼接时先用 reserve 预留空间，避免多次重新分配。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <string>",
+            "#include <string_view>",
+            "",
+            "void printView(std::string_view text) {",
+            "    std::cout << text << \" (\" << text.size() << \")\\n\";",
+            "}",
+            "",
+            "int main() {",
+            "    std::string text = \"hello world\";",
+            "    text.replace(0, 5, \"HI\");",
+            "    std::cout << text << ' ' << text.find(\"world\") << '\\n';",
+            "    printView(text);",
+            "    printView(\"temporary\");",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "8.3 map、set 与哈希容器",
+          "body": [
+            "map / set 基于平衡树，元素有序，查找、插入、删除 O(log n)。",
+            "unordered_map / unordered_set 基于哈希，平均 O(1)，但元素无序且需要哈希函数。",
+            "map 的 operator[] 在键不存在时会插入默认值；只查询时用 find 或 count。",
+            "vector 扩容会使迭代器和引用失效；unordered_map 的迭代顺序不稳定，需要有序遍历时用 map 或先排序。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <map>",
+            "#include <set>",
+            "#include <string>",
+            "#include <unordered_map>",
+            "",
+            "int main() {",
+            "    std::map<std::string, int> ordered;",
+            "    ordered[\"apple\"] = 3;",
+            "    ordered[\"banana\"] = 2;",
+            "",
+            "    std::set<int> unique{3, 1, 2, 3};",
+            "    std::unordered_map<std::string, int> fast;",
+            "    fast[\"x\"] = 1;",
+            "",
+            "    for (const auto& [name, count] : ordered) {",
+            "        std::cout << name << ':' << count << ' ';",
+            "    }",
+            "    std::cout << \"|\" << unique.size() << ' ' << fast[\"x\"] << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iterators",
+      "title": "第 9 章 · 迭代器与算法",
+      "level": "核心",
+      "summary": "理解迭代器区间约定，用 <algorithm> 和 lambda 替代手写循环。",
+      "sections": [
+        {
+          "title": "9.1 迭代器分类与区间",
+          "body": [
+            "STL 算法接收左闭右开区间 [begin, end)，end 指向最后一个元素之后。",
+            "迭代器分为输入、前向、双向、随机访问等类别，不同容器支持的迭代器能力不同。",
+            "修改容器结构后，原有迭代器可能失效，不能在失效迭代器上继续操作。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <iterator>",
+            "#include <vector>",
+            "",
+            "int main() {",
+            "    std::vector<int> values{10, 20, 30};",
+            "    for (auto it = values.begin(); it != values.end(); ++it) {",
+            "        std::cout << *it << ' ';",
+            "    }",
+            "    std::cout << '\\n';",
+            "",
+            "    auto it = values.begin();",
+            "    std::advance(it, 2);",
+            "    std::cout << *it << ' ' << std::distance(values.begin(), it) << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "9.2 algorithm 常用算法",
+          "body": [
+            "sort / stable_sort 排序，reverse 反转，find 查找，count / count_if 统计。",
+            "accumulate 在 <numeric> 中，用于求和与自定义累积。",
+            "lower_bound / upper_bound 要求区间有序，返回第一个不小于 / 大于目标的位置。",
+            "erase-remove 惯用法：先 std::remove 把保留元素移到前面，再 erase 截断；C++20 可直接用 std::erase / std::erase_if。"
+          ],
+          "code": [
+            "#include <algorithm>",
+            "#include <iostream>",
+            "#include <iterator>",
+            "#include <numeric>",
+            "#include <vector>",
+            "",
+            "int main() {",
+            "    std::vector<int> values{5, 1, 4, 2, 3};",
+            "    std::sort(values.begin(), values.end());",
+            "    std::reverse(values.begin(), values.end());",
+            "",
+            "    int sum = std::accumulate(values.begin(), values.end(), 0);",
+            "    auto maximum = std::max_element(values.begin(), values.end());",
+            "    auto found = std::lower_bound(values.begin(), values.end(), 3);",
+            "",
+            "    std::cout << sum << ' ' << *maximum << ' '",
+            "              << std::distance(values.begin(), found) << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "9.3 lambda 与自定义比较",
+          "body": [
+            "lambda 的捕获列表决定它能访问哪些外部变量，[&] 按引用捕获，[=] 按值捕获。",
+            "排序自定义规则必须满足严格弱序，否则 sort 的行为未定义。",
+            "需要保存状态的回调可以用 mutable lambda 或函数对象。"
+          ],
+          "code": [
+            "#include <algorithm>",
+            "#include <iostream>",
+            "#include <string>",
+            "#include <vector>",
+            "",
+            "struct Student {",
+            "    std::string name;",
+            "    int score;",
+            "};",
+            "",
+            "int main() {",
+            "    std::vector<Student> students{{\"Ada\", 90}, {\"Bob\", 90}, {\"Cara\", 85}};",
+            "    std::sort(students.begin(), students.end(), [](const Student& a, const Student& b) {",
+            "        if (a.score != b.score) return a.score > b.score;",
+            "        return a.name < b.name;",
+            "    });",
+            "",
+            "    for (const auto& student : students) {",
+            "        std::cout << student.name << ':' << student.score << ' ';",
+            "    }",
+            "    std::cout << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smartptr",
+      "title": "第 10 章 · 智能指针与移动语义",
+      "level": "进阶",
+      "summary": "用所有权模型管理堆资源，理解 unique_ptr、shared_ptr、weak_ptr 与移动。",
+      "sections": [
+        {
+          "title": "10.1 unique_ptr",
+          "body": [
+            "unique_ptr 独占所有权，不能拷贝，只能移动，离开作用域自动释放。",
+            "优先用 std::make_unique 创建对象，避免手写 new。",
+            "需要数组时使用 std::unique_ptr<T[]> 或直接使用 vector。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <memory>",
+            "#include <utility>",
+            "",
+            "int main() {",
+            "    auto number = std::make_unique<int>(42);",
+            "    auto array = std::make_unique<int[]>(3);",
+            "    array[0] = 1;",
+            "    array[1] = 2;",
+            "    array[2] = 3;",
+            "",
+            "    auto moved = std::move(number);",
+            "    std::cout << (number ? \"owned\" : \"empty\") << ' '",
+            "              << *moved << ' ' << array[0] + array[2] << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "10.2 shared_ptr 与 weak_ptr",
+          "body": [
+            "shared_ptr 通过引用计数共享所有权，最后一个持有者销毁时释放对象。",
+            "weak_ptr 不增加引用计数，用 lock() 临时获取 shared_ptr，可打破循环引用。",
+            "优先 make_shared，它把控制块和对象分配在一起，减少一次分配。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <memory>",
+            "",
+            "int main() {",
+            "    auto shared = std::make_shared<int>(7);",
+            "    std::weak_ptr<int> weak = shared;",
+            "",
+            "    if (auto locked = weak.lock()) {",
+            "        std::cout << *locked << ' ' << shared.use_count() << '\\n';",
+            "    }",
+            "",
+            "    shared.reset();",
+            "    std::cout << (weak.expired() ? \"expired\" : \"alive\") << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "10.3 右值引用、std::move 与移动构造",
+          "body": [
+            "右值引用 T&& 可以绑定临时对象，移动构造通过窃取资源避免深拷贝。",
+            "std::move 只是把表达式转换为右值引用，并不会真正移动任何东西。",
+            "移动后的对象必须处于有效但未指定的状态，通常只适合重新赋值或析构。",
+            "std::move 只是类型转换，不移动任何东西；被移动对象处于有效但未指定状态，不要继续依赖它的值。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <utility>",
+            "#include <vector>",
+            "",
+            "class Buffer {",
+            "public:",
+            "    explicit Buffer(std::size_t size) : data_(size) {}",
+            "    Buffer(Buffer&& other) noexcept = default;",
+            "    Buffer& operator=(Buffer&& other) noexcept = default;",
+            "",
+            "    std::size_t size() const { return data_.size(); }",
+            "",
+            "private:",
+            "    std::vector<int> data_;",
+            "};",
+            "",
+            "int main() {",
+            "    Buffer first(10);",
+            "    Buffer second = std::move(first);",
+            "    std::cout << second.size() << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "title": "第 11 章 · 异常与 I/O",
+      "level": "进阶",
+      "summary": "用异常处理错误、用流读写文件，并了解 optional 与错误码的取舍。",
+      "sections": [
+        {
+          "title": "11.1 异常抛出、捕获与栈展开",
+          "body": [
+            "throw 会沿调用栈向上寻找匹配的 catch，栈展开过程中局部对象会被析构。",
+            "按 const 引用捕获标准异常，避免对象切片；不要吞掉异常后继续使用无效状态。",
+            "析构函数默认 noexcept，若其中抛出异常会导致程序终止。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <stdexcept>",
+            "",
+            "int divide(int a, int b) {",
+            "    if (b == 0) {",
+            "        throw std::runtime_error(\"division by zero\");",
+            "    }",
+            "    return a / b;",
+            "}",
+            "",
+            "int main() {",
+            "    try {",
+            "        std::cout << divide(10, 2) << '\\n';",
+            "        std::cout << divide(1, 0) << '\\n';",
+            "    } catch (const std::exception& error) {",
+            "        std::cout << \"error: \" << error.what() << '\\n';",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "11.2 文件流",
+          "body": [
+            "ifstream / ofstream 分别用于读取和写入文件，构造时打开，析构时自动关闭。",
+            "文本读取优先使用 std::getline，它按行读取并自动处理换行符。",
+            "打开后要检查 is_open() 或流状态，失败时及时返回错误。",
+            "std::ifstream 打开失败要检查 is_open() 或 bool 转换；读取循环用 while (in >> x)，不要写 while (!in.eof())。"
+          ],
+          "code": [
+            "#include <fstream>",
+            "#include <iostream>",
+            "#include <string>",
+            "",
+            "int main() {",
+            "    {",
+            "        std::ofstream out(\"demo.txt\");",
+            "        out << \"first line\\nsecond line\\n\";",
+            "    }",
+            "",
+            "    std::ifstream in(\"demo.txt\");",
+            "    if (!in.is_open()) {",
+            "        std::cout << \"cannot open\\n\";",
+            "        return 1;",
+            "    }",
+            "",
+            "    std::string line;",
+            "    while (std::getline(in, line)) {",
+            "        std::cout << line << '\\n';",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "11.3 错误码、optional 与断言",
+          "body": [
+            "可预期的失败可以返回错误码或 std::optional，异常更适合无法在局部处理的错误。",
+            "optional 明确表达「可能没有值」，避免了用魔法值表示失败。",
+            "assert 只用于检查程序内部不应发生的逻辑错误，发布版本通常会被关闭。"
+          ],
+          "code": [
+            "#include <cassert>",
+            "#include <iostream>",
+            "#include <optional>",
+            "#include <string>",
+            "",
+            "std::optional<int> parse(const std::string& text) {",
+            "    try {",
+            "        return std::stoi(text);",
+            "    } catch (...) {",
+            "        return std::nullopt;",
+            "    }",
+            "}",
+            "",
+            "int main() {",
+            "    if (auto value = parse(\"42\")) {",
+            "        assert(*value == 42);",
+            "        std::cout << *value << '\\n';",
+            "    }",
+            "    if (!parse(\"abc\")) {",
+            "        std::cout << \"invalid\\n\";",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modern",
+      "title": "第 12 章 · 现代 C++ 与工程实践",
+      "level": "进阶",
+      "summary": "了解 C++11 以来的关键特性，并用结构化绑定、optional、构建与调试工具提升工程质量。",
+      "sections": [
+        {
+          "title": "12.1 C++11/14/17/20 关键特性",
+          "body": [
+            "C++11 引入 auto、范围 for、lambda、智能指针、移动语义与并发库。",
+            "C++17 带来结构化绑定、if constexpr、optional、variant、string_view 与文件系统。",
+            "C++20 增加 concepts、ranges、协程与三路比较；新项目应明确目标标准。",
+            "C++17 的 optional / variant / string_view、C++20 的 concepts / ranges / format、C++23 的 expected / print 正在逐步替代手写错误码与 printf 风格输出。"
+          ],
+          "code": [
+            "#include <algorithm>",
+            "#include <iostream>",
+            "#include <vector>",
+            "",
+            "int main() {",
+            "    std::vector<int> values{1, 2, 3, 4, 5};",
+            "    auto even = [](int value) { return value % 2 == 0; };",
+            "",
+            "    if (std::any_of(values.begin(), values.end(), even)) {",
+            "        std::cout << \"has even\\n\";",
+            "    }",
+            "",
+            "    int total = 0;",
+            "    for (int value : values) total += value;",
+            "    std::cout << total << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "12.2 结构化绑定、optional 与 variant",
+          "body": [
+            "结构化绑定可以直接解包 pair、tuple 和聚合类型，减少临时变量。",
+            "optional 表示可能有值，variant 表示多个类型中的一个，二者都要求显式处理所有情况。",
+            "std::get_if / std::holds_alternative 可用于安全访问 variant 的当前类型。"
+          ],
+          "code": [
+            "#include <iostream>",
+            "#include <optional>",
+            "#include <string>",
+            "#include <variant>",
+            "",
+            "struct Point {",
+            "    int x;",
+            "    int y;",
+            "};",
+            "",
+            "int main() {",
+            "    Point point{3, 4};",
+            "    auto [x, y] = point;",
+            "",
+            "    std::optional<int> maybe = 42;",
+            "    std::variant<int, std::string> value = std::string(\"cpp\");",
+            "",
+            "    if (maybe) std::cout << x << ',' << y << ' ' << *maybe << '\\n';",
+            "    if (auto text = std::get_if<std::string>(&value)) {",
+            "        std::cout << *text << '\\n';",
+            "    }",
+            "    return 0;",
+            "}"
+          ]
+        },
+        {
+          "title": "12.3 编译、调试与性能实践",
+          "body": [
+            "开发时打开 -Wall -Wextra -Werror，配合 AddressSanitizer / UBSan 尽早发现内存和未定义行为问题。",
+            "先用简单数据结构把问题做对，再用分析工具定位热点，避免凭感觉优化。",
+            "优先使用标准库算法和容器，减少手写循环、裸指针和手动内存管理。"
+          ],
+          "code": [
+            "#include <algorithm>",
+            "#include <iostream>",
+            "#include <vector>",
+            "",
+            "int main() {",
+            "    std::vector<int> values;",
+            "    values.reserve(1000);",
+            "    for (int i = 0; i < 1000; ++i) values.push_back(i);",
+            "",
+            "    auto middle = values.begin() + values.size() / 2;",
+            "    std::nth_element(values.begin(), middle, values.end());",
+            "    std::cout << *middle << ' ' << values.size() << '\\n';",
+            "    return 0;",
+            "}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concurrency-modern",
+      "title": "第 13 章 · 并发与 C++20/23 新特性",
+      "level": "进阶",
+      "summary": "补齐线程与同步、原子操作与内存模型，以及 ranges、协程、模块、std::expected 等现代 C++ 能力。",
+      "sections": [
+        {
+          "title": "13.1 线程、互斥与条件变量",
+          "body": [
+            "std::thread 构造即启动，必须 join() 或 detach()；析构时仍可 join 的线程会调用 std::terminate。",
+            "std::mutex 配合 std::lock_guard 或 std::unique_lock 保护共享状态；同时锁多个互斥量用 std::scoped_lock 避免死锁。",
+            "std::condition_variable 必须配合互斥量和谓词循环 wait(lock, pred)，防止虚假唤醒。",
+            "C++20 的 std::jthread 析构时自动 join，并通过 std::stop_token 支持协作式取消。",
+            "线程函数抛出的异常不会自动传播到主线程，需要在线程内捕获，再用 std::exception_ptr 交给主线程 rethrow。"
+          ],
+          "code": "#include <condition_variable>\n#include <iostream>\n#include <mutex>\n#include <queue>\n#include <thread>\n\nint main() {\n    std::mutex m;\n    std::condition_variable cv;\n    std::queue<int> q;\n    bool done = false;\n\n    std::thread producer([&] {\n        for (int i = 1; i <= 3; ++i) {\n            {\n                std::lock_guard<std::mutex> lock(m);\n                q.push(i);\n            }\n            cv.notify_one();\n        }\n        {\n            std::lock_guard<std::mutex> lock(m);\n            done = true;\n        }\n        cv.notify_one();\n    });\n\n    std::thread consumer([&] {\n        while (true) {\n            std::unique_lock<std::mutex> lock(m);\n            cv.wait(lock, [&] { return !q.empty() || done; });\n            if (q.empty() && done) break;\n            int value = q.front();\n            q.pop();\n            lock.unlock();\n            std::cout << \"got \" << value << '\\n';\n        }\n    });\n\n    producer.join();\n    consumer.join();\n    return 0;\n}"
+        },
+        {
+          "title": "13.2 原子操作与内存模型",
+          "body": [
+            "std::atomic<T> 提供无数据竞争的读改写；fetch_add、compare_exchange_weak 是构建无锁结构的基础。",
+            "默认 memory_order_seq_cst 最容易推理；acquire / release 建立 happens-before，relaxed 只保证原子性，不保证跨线程顺序。",
+            "数据竞争是未定义行为；volatile 只阻止编译器优化，不是线程同步工具。",
+            "伪共享会让不同核心写同一缓存行时互相失效，可用 alignas(64) 或填充把热点字段隔离到不同缓存行。",
+            "无锁代码难以测试，优先使用互斥量、线程池和消息传递；确实需要时用 sanitizer 与压力测试验证。"
+          ],
+          "code": "#include <atomic>\n#include <iostream>\n#include <thread>\n#include <vector>\n\nint main() {\n    std::atomic<int> counter{0};\n    std::vector<std::thread> workers;\n\n    for (int t = 0; t < 4; ++t) {\n        workers.emplace_back([&] {\n            for (int i = 0; i < 10000; ++i) {\n                counter.fetch_add(1, std::memory_order_relaxed);\n            }\n        });\n    }\n    for (auto& worker : workers) worker.join();\n    std::cout << counter.load() << '\\n';\n}"
+        },
+        {
+          "title": "13.3 Ranges、协程与 C++23 新库",
+          "body": [
+            "C++20 ranges 把算法和区间组合成管道：views::filter、views::transform、views::take 惰性求值，std::ranges::sort 可以直接接收容器。",
+            "std::span 是非拥有连续视图，传数组或 vector 片段不拷贝；std::format 提供类型安全的格式化输出（C++20）。",
+            "协程用 co_await / co_yield / co_return 编写可挂起函数；C++23 的 std::generator 让生成器写法接近 Python。",
+            "C++23 新增 std::expected<T, E> 表达可恢复错误、std::print / println、std::flat_map / flat_set 与 std::mdspan。",
+            "模块（import / export）替代文本包含，能加快编译并隔离宏；使用前要确认编译器与构建系统支持度。"
+          ],
+          "code": "#include <algorithm>\n#include <format>\n#include <iostream>\n#include <ranges>\n#include <vector>\n\nint main() {\n    std::vector<int> nums{5, 1, 4, 2, 3};\n    std::ranges::sort(nums);\n\n    auto even_squares = nums\n        | std::views::filter([](int n) { return n % 2 == 0; })\n        | std::views::transform([](int n) { return n * n; });\n\n    for (int value : even_squares) {\n        std::cout << std::format(\"{} \", value);\n    }\n    std::cout << '\\n';\n}"
+        }
+      ]
+    }
+  ]
+}

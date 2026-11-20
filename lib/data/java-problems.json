@@ -1,0 +1,1117 @@
+{
+  "id": "java",
+  "title": "Java 题目练习",
+  "description": "24 道 Java 练习，全部为单文件 Main 类，使用标准输入输出，覆盖基础语法、集合、面向对象、Stream 与动态规划。",
+  "difficulties": [
+    "入门",
+    "简单",
+    "中等"
+  ],
+  "problems": [
+    {
+      "id": "java-hello",
+      "title": "Hello, Java!",
+      "difficulty": "入门",
+      "tags": [
+        "输入输出",
+        "Scanner"
+      ],
+      "statement": "读取一行姓名，输出问候语。",
+      "input": "一行字符串 name。",
+      "output": "一行：Hello, name!",
+      "sample": [
+        "输入：Python",
+        "输出：Hello, Python!"
+      ],
+      "hint": "用 Scanner.nextLine() 读取整行，再拼接到输出里。",
+      "code": [
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        String name = sc.nextLine().trim();",
+        "        System.out.println(\"Hello, \" + name + \"!\");",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "nextLine() 读取到行尾，包含空格。",
+        "trim() 去掉首尾空白，避免注册名带空格时输出异常。",
+        "println 自动换行。"
+      ]
+    },
+    {
+      "id": "java-sum",
+      "title": "两数之和",
+      "difficulty": "入门",
+      "tags": [
+        "输入输出",
+        "Scanner"
+      ],
+      "statement": "读入两个整数，输出它们的和。",
+      "input": "一行两个整数 a 和 b。",
+      "output": "一行整数 a + b。",
+      "sample": [
+        "输入：3 5",
+        "输出：8"
+      ],
+      "hint": "nextInt() 会自动跳过空白，连续调用两次即可。",
+      "code": [
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int a = sc.nextInt();",
+        "        int b = sc.nextInt();",
+        "        System.out.println(a + b);",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "Scanner 按空白分词，nextInt 读取一个整数。",
+        "Java 的 int 是 32 位，本题范围不会溢出。",
+        "输出后 println 自动换行。"
+      ]
+    },
+    {
+      "id": "java-max3",
+      "title": "三个数的最大值",
+      "difficulty": "入门",
+      "tags": [
+        "条件",
+        "Math.max"
+      ],
+      "statement": "读入三个整数，输出其中最大的一个。",
+      "input": "一行三个整数。",
+      "output": "一行一个整数。",
+      "sample": [
+        "输入：4 9 2",
+        "输出：9"
+      ],
+      "hint": "Math.max 可以嵌套使用，也可以先假设第一个最大再逐个比较。",
+      "code": [
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int a = sc.nextInt();",
+        "        int b = sc.nextInt();",
+        "        int c = sc.nextInt();",
+        "        System.out.println(Math.max(a, Math.max(b, c)));",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "Math.max 是静态方法，直接通过类名调用。",
+        "嵌套两次即可比较三个数，继续嵌套可以比较更多。",
+        "也可以先排序后取最后一个。"
+      ]
+    },
+    {
+      "id": "java-reverse",
+      "title": "反转字符串",
+      "difficulty": "入门",
+      "tags": [
+        "字符串",
+        "StringBuilder"
+      ],
+      "statement": "读入一行文本，按字符顺序完整反转后输出。",
+      "input": "一行字符串（可能包含空格）。",
+      "output": "一行反转后的字符串。",
+      "sample": [
+        "输入：hello world",
+        "输出：dlrow olleh"
+      ],
+      "hint": "StringBuilder 的 reverse() 原地反转，再 toString 输出。",
+      "code": [
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        String text = sc.nextLine();",
+        "        System.out.println(new StringBuilder(text).reverse());",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "String 不可变，不能直接修改，所以借助 StringBuilder。",
+        "reverse() 返回自身，可以直接传给 println。",
+        "空格也会参与反转。"
+      ]
+    },
+    {
+      "id": "java-list-sum",
+      "title": "数组求和",
+      "difficulty": "入门",
+      "tags": [
+        "数组",
+        "循环"
+      ],
+      "statement": "第一行是整数个数 n，第二行是 n 个整数，输出它们的和。",
+      "input": "第一行 n；第二行 n 个整数。",
+      "output": "一行一个整数。",
+      "sample": [
+        "输入：5",
+        "1 2 3 4 5",
+        "输出：15"
+      ],
+      "hint": "用 for 循环读入并累加，注意用 long 防止大数溢出。",
+      "code": [
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt();",
+        "        long sum = 0;",
+        "        for (int i = 0; i < n; i++) {",
+        "            sum += sc.nextInt();",
+        "        }",
+        "        System.out.println(sum);",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "循环次数由 n 决定，不需要先存数组。",
+        "累加使用 long，避免多个大整数相加时溢出。",
+        "Scanner 会按空白自动分隔数据。"
+      ]
+    },
+    {
+      "id": "java-sort",
+      "title": "数组排序",
+      "difficulty": "入门",
+      "tags": [
+        "数组",
+        "Arrays.sort"
+      ],
+      "statement": "读入 n 个整数，按从小到大的顺序输出。",
+      "input": "第一行 n；第二行 n 个整数。",
+      "output": "一行 n 个整数，以空格分隔。",
+      "sample": [
+        "输入：5",
+        "5 1 4 2 3",
+        "输出：1 2 3 4 5"
+      ],
+      "hint": "Arrays.sort 原地排序，再用 StringBuilder 拼接输出。",
+      "code": [
+        "import java.util.Arrays;",
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt();",
+        "        int[] nums = new int[n];",
+        "        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();",
+        "        Arrays.sort(nums);",
+        "        StringBuilder sb = new StringBuilder();",
+        "        for (int i = 0; i < n; i++) {",
+        "            if (i > 0) sb.append(' ');",
+        "            sb.append(nums[i]);",
+        "        }",
+        "        System.out.println(sb);",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "Arrays.sort 对基本类型数组使用双轴快速排序，平均 O(n log n)。",
+        "手工拼接可以精确控制空格，避免末尾多一个空格。",
+        "也可以用 Arrays.stream(nums).mapToObj(String::valueOf).collect(joining(\" \"))。"
+      ]
+    },
+    {
+      "id": "java-word-count",
+      "title": "统计单词数",
+      "difficulty": "简单",
+      "tags": [
+        "字符串",
+        "split"
+      ],
+      "statement": "统计一行英文句子中有多少个单词（以空白分隔）。",
+      "input": "一行句子。",
+      "output": "一个整数。",
+      "sample": [
+        "输入：Python is fun to learn",
+        "输出：5"
+      ],
+      "hint": "trim 后判断是否为空，再按 \\\\s+ 切分。",
+      "code": [
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        String line = sc.nextLine().trim();",
+        "        if (line.isEmpty()) {",
+        "            System.out.println(0);",
+        "        } else {",
+        "            System.out.println(line.split(\"\\\\s+\").length);",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "连续空格要按正则 \\s+ 切分，split(\" \") 会把空串算进去。",
+        "空行需要单独判断，否则 split 会返回一个空串元素。",
+        "trim 保证首尾空白不会产生额外单词。"
+      ]
+    },
+    {
+      "id": "java-frequency",
+      "title": "单词频率",
+      "difficulty": "简单",
+      "tags": [
+        "Map",
+        "TreeMap"
+      ],
+      "statement": "统计 n 个单词各自出现的次数，按键名字典序输出。",
+      "input": "第一行 n；第二行 n 个单词。",
+      "output": "每行「单词 次数」，按单词升序。",
+      "sample": [
+        "输入：4",
+        "apple banana apple cherry",
+        "输出：apple 2",
+        "banana 1",
+        "cherry 1"
+      ],
+      "hint": "TreeMap 天然有序，merge(word, 1, Integer::sum) 计数。",
+      "code": [
+        "import java.util.Map;",
+        "import java.util.Scanner;",
+        "import java.util.TreeMap;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt();",
+        "        Map<String, Integer> count = new TreeMap<>();",
+        "        for (int i = 0; i < n; i++) {",
+        "            count.merge(sc.next(), 1, Integer::sum);",
+        "        }",
+        "        for (Map.Entry<String, Integer> e : count.entrySet()) {",
+        "            System.out.println(e.getKey() + \" \" + e.getValue());",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "TreeMap 按 String 自然顺序（字典序）遍历。",
+        "merge 在键不存在时放入 1，存在时用求和函数累加。",
+        "entrySet 遍历同时拿到键和值。"
+      ]
+    },
+    {
+      "id": "java-unique",
+      "title": "去重排序",
+      "difficulty": "简单",
+      "tags": [
+        "Set",
+        "TreeSet"
+      ],
+      "statement": "读入 n 个整数，去重后按升序输出。",
+      "input": "第一行 n；第二行 n 个整数。",
+      "output": "一行去重后的整数，空格分隔。",
+      "sample": [
+        "输入：6",
+        "3 1 3 2 1 2",
+        "输出：1 2 3"
+      ],
+      "hint": "TreeSet 自动去重并排序。",
+      "code": [
+        "import java.util.Scanner;",
+        "import java.util.TreeSet;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt();",
+        "        TreeSet<Integer> set = new TreeSet<>();",
+        "        for (int i = 0; i < n; i++) set.add(sc.nextInt());",
+        "        StringBuilder sb = new StringBuilder();",
+        "        for (int x : set) {",
+        "            if (sb.length() > 0) sb.append(' ');",
+        "            sb.append(x);",
+        "        }",
+        "        System.out.println(sb);",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "TreeSet 底层是红黑树，插入与查找都是 O(log n)。",
+        "遍历顺序即升序，无需再排序。",
+        "HashSet 去重更快但不保证顺序。"
+      ]
+    },
+    {
+      "id": "java-palindrome",
+      "title": "回文判断",
+      "difficulty": "简单",
+      "tags": [
+        "字符串",
+        "双指针"
+      ],
+      "statement": "判断一个字符串是否为回文，是输出 yes，否则输出 no。",
+      "input": "一行字符串。",
+      "output": "yes 或 no。",
+      "sample": [
+        "输入：level",
+        "输出：yes"
+      ],
+      "hint": "双指针从两端向中间比较，也可以反转后 equals。",
+      "code": [
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        String s = sc.next();",
+        "        int i = 0, j = s.length() - 1;",
+        "        boolean ok = true;",
+        "        while (i < j) {",
+        "            if (s.charAt(i) != s.charAt(j)) {",
+        "                ok = false;",
+        "                break;",
+        "            }",
+        "            i++;",
+        "            j--;",
+        "        }",
+        "        System.out.println(ok ? \"yes\" : \"no\");",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "双指针原地比较，只用到 O(1) 额外空间。",
+        "多数情况下不用比较到中间，可以提前返回。",
+        "忽略大小写时可以统一转成小写再比较。"
+      ]
+    },
+    {
+      "id": "java-struct-sort",
+      "title": "学生成绩排序",
+      "difficulty": "简单",
+      "tags": [
+        "排序",
+        "Comparator",
+        "类"
+      ],
+      "statement": "按成绩从高到低排序，成绩相同按姓名升序，输出姓名和成绩。",
+      "input": "第一行 n；随后 n 行，每行「姓名 成绩」。",
+      "output": "每行「姓名 成绩」。",
+      "sample": [
+        "输入：3",
+        "Bob 90",
+        "Ada 95",
+        "Cara 90",
+        "输出：Ada 95",
+        "Bob 90",
+        "Cara 90"
+      ],
+      "hint": "Comparator.comparingInt(...).reversed().thenComparing(...)。",
+      "code": [
+        "import java.util.ArrayList;",
+        "import java.util.Comparator;",
+        "import java.util.List;",
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    record Student(String name, int score) {}",
+        "",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt();",
+        "        List<Student> list = new ArrayList<>();",
+        "        for (int i = 0; i < n; i++) {",
+        "            list.add(new Student(sc.next(), sc.nextInt()));",
+        "        }",
+        "        list.sort(Comparator.comparingInt(Student::score).reversed()",
+        "                .thenComparing(Student::name));",
+        "        for (Student s : list) {",
+        "            System.out.println(s.name() + \" \" + s.score());",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "record 自动生成构造器、访问器和 equals / hashCode。",
+        "reversed() 只反转成绩这一级，姓名仍按升序。",
+        "List.sort 原地排序，稳定排序保证同分同名的原始顺序。"
+      ]
+    },
+    {
+      "id": "java-list-remove",
+      "title": "删除指定元素",
+      "difficulty": "简单",
+      "tags": [
+        "集合",
+        "循环"
+      ],
+      "statement": "删除数组中所有等于 target 的元素，按原顺序输出剩余元素。",
+      "input": "第一行 n；第二行 n 个整数；第三行 target。",
+      "output": "一行剩余整数，空格分隔。",
+      "sample": [
+        "输入：5",
+        "1 2 3 2 4",
+        "2",
+        "输出：1 3 4"
+      ],
+      "hint": "把不等于 target 的元素收集到新列表再输出。",
+      "code": [
+        "import java.util.ArrayList;",
+        "import java.util.List;",
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt();",
+        "        int[] nums = new int[n];",
+        "        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();",
+        "        int target = sc.nextInt();",
+        "        List<Integer> left = new ArrayList<>();",
+        "        for (int x : nums) {",
+        "            if (x != target) left.add(x);",
+        "        }",
+        "        StringBuilder sb = new StringBuilder();",
+        "        for (int x : left) {",
+        "            if (sb.length() > 0) sb.append(' ');",
+        "            sb.append(x);",
+        "        }",
+        "        System.out.println(sb);",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "用新列表保留顺序，避免边遍历边删除导致下标错乱。",
+        "如果要原地删除，应从后往前遍历或使用 Iterator.remove。",
+        "Python 的列表推导式在 Java 里通常写成循环加收集。"
+      ]
+    },
+    {
+      "id": "java-find-count",
+      "title": "查找与计数",
+      "difficulty": "简单",
+      "tags": [
+        "数组",
+        "查找"
+      ],
+      "statement": "统计 target 在数组中的出现次数，并输出第一次出现的下标（从 0 开始，找不到输出 -1）。",
+      "input": "第一行 n；第二行 n 个整数；第三行 target。",
+      "output": "一行两个整数：次数 首次下标。",
+      "sample": [
+        "输入：6",
+        "4 7 4 2 4 9",
+        "4",
+        "输出：3 0"
+      ],
+      "hint": "一次遍历同时记录次数和首次下标。",
+      "code": [
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt();",
+        "        int[] nums = new int[n];",
+        "        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();",
+        "        int target = sc.nextInt();",
+        "        int count = 0, first = -1;",
+        "        for (int i = 0; i < n; i++) {",
+        "            if (nums[i] == target) {",
+        "                if (first == -1) first = i;",
+        "                count++;",
+        "            }",
+        "        }",
+        "        System.out.println(count + \" \" + first);",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "first == -1 只在第一次命中时更新，保证记录的是最小下标。",
+        "单次遍历即可完成，时间复杂度 O(n)。",
+        "二分查找要求数组有序，本题不适用。"
+      ]
+    },
+    {
+      "id": "java-matrix",
+      "title": "矩阵转置",
+      "difficulty": "简单",
+      "tags": [
+        "二维数组",
+        "循环"
+      ],
+      "statement": "读入一个 rows × cols 的矩阵，输出它的转置。",
+      "input": "第一行 rows cols；随后 rows 行，每行 cols 个整数。",
+      "output": "cols 行，每行 rows 个整数。",
+      "sample": [
+        "输入：2 3",
+        "1 2 3",
+        "4 5 6",
+        "输出：1 4",
+        "2 5",
+        "3 6"
+      ],
+      "hint": "转置后第 i 行第 j 列等于原矩阵第 j 行第 i 列。",
+      "code": [
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int rows = sc.nextInt(), cols = sc.nextInt();",
+        "        int[][] m = new int[rows][cols];",
+        "        for (int i = 0; i < rows; i++) {",
+        "            for (int j = 0; j < cols; j++) m[i][j] = sc.nextInt();",
+        "        }",
+        "        for (int j = 0; j < cols; j++) {",
+        "            StringBuilder sb = new StringBuilder();",
+        "            for (int i = 0; i < rows; i++) {",
+        "                if (i > 0) sb.append(' ');",
+        "                sb.append(m[i][j]);",
+        "            }",
+        "            System.out.println(sb);",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "二维数组按行优先存储，行列互换后维度也互换。",
+        "输出时外层循环列、内层循环行即可。",
+        "可以在原矩阵上原地转置，但仅限方阵。"
+      ]
+    },
+    {
+      "id": "java-brackets",
+      "title": "括号匹配",
+      "difficulty": "简单",
+      "tags": [
+        "栈",
+        "Deque"
+      ],
+      "statement": "判断由 () [] {} 组成的字符串是否合法匹配。",
+      "input": "一行括号字符串。",
+      "output": "yes 或 no。",
+      "sample": [
+        "输入：{[()]}",
+        "输出：yes"
+      ],
+      "hint": "遇到左括号入栈，右括号检查栈顶是否配对。",
+      "code": [
+        "import java.util.ArrayDeque;",
+        "import java.util.Deque;",
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        String s = sc.next();",
+        "        Deque<Character> stack = new ArrayDeque<>();",
+        "        boolean ok = true;",
+        "        for (char ch : s.toCharArray()) {",
+        "            if (ch == '(' || ch == '[' || ch == '{') {",
+        "                stack.push(ch);",
+        "            } else {",
+        "                if (stack.isEmpty()) { ok = false; break; }",
+        "                char left = stack.pop();",
+        "                if ((ch == ')' && left != '(') || (ch == ']' && left != '[') || (ch == '}' && left != '{')) {",
+        "                    ok = false;",
+        "                    break;",
+        "                }",
+        "            }",
+        "        }",
+        "        if (!stack.isEmpty()) ok = false;",
+        "        System.out.println(ok ? \"yes\" : \"no\");",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "ArrayDeque 作为栈比 Stack 类更快，push / pop 在头部操作。",
+        "右括号出现时栈空，说明多了一个右括号。",
+        "扫描结束后栈必须为空，否则说明还有未闭合的左括号。"
+      ]
+    },
+    {
+      "id": "java-queue",
+      "title": "队列模拟",
+      "difficulty": "简单",
+      "tags": [
+        "队列",
+        "ArrayDeque"
+      ],
+      "statement": "依次执行 m 条操作：push x 入队、pop 出队并输出、front 输出队首、size 输出元素个数。",
+      "input": "第一行 m；随后 m 行操作。",
+      "output": "每条 pop / front / size 输出一行。",
+      "sample": [
+        "输入：5",
+        "push 3",
+        "push 5",
+        "front",
+        "size",
+        "pop",
+        "输出：3",
+        "2",
+        "3"
+      ],
+      "hint": "ArrayDeque 的 offerLast / pollFirst / peekFirst / size。",
+      "code": [
+        "import java.util.ArrayDeque;",
+        "import java.util.Deque;",
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int m = sc.nextInt();",
+        "        Deque<Integer> q = new ArrayDeque<>();",
+        "        for (int i = 0; i < m; i++) {",
+        "            String op = sc.next();",
+        "            switch (op) {",
+        "                case \"push\" -> q.offerLast(sc.nextInt());",
+        "                case \"pop\" -> System.out.println(q.pollFirst());",
+        "                case \"front\" -> System.out.println(q.peekFirst());",
+        "                case \"size\" -> System.out.println(q.size());",
+        "                default -> { }",
+        "            }",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "ArrayDeque 同时适合栈和队列，两端操作都是 O(1)。",
+        "pollFirst 在队空时返回 null，peekFirst 只是查看不移除。",
+        "switch 的 -> 写法不会贯穿，也不需要 break。"
+      ]
+    },
+    {
+      "id": "java-class-student",
+      "title": "学生类",
+      "difficulty": "中等",
+      "tags": [
+        "类",
+        "封装",
+        "格式化"
+      ],
+      "statement": "为每个学生计算三门课的平均分，输出姓名和保留两位小数的平均分。",
+      "input": "第一行 n；随后 n 行「姓名 成绩1 成绩2 成绩3」。",
+      "output": "每行「姓名 平均分」。",
+      "sample": [
+        "输入：2",
+        "Ada 90 80 100",
+        "Bob 60 70 80",
+        "输出：Ada 90.00",
+        "Bob 70.00"
+      ],
+      "hint": "定义 Student 类保存姓名和三门成绩，用 printf 格式化。",
+      "code": [
+        "import java.util.ArrayList;",
+        "import java.util.List;",
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    static class Student {",
+        "        private final String name;",
+        "        private final int[] scores;",
+        "",
+        "        Student(String name, int[] scores) {",
+        "            this.name = name;",
+        "            this.scores = scores;",
+        "        }",
+        "",
+        "        double average() {",
+        "            int total = 0;",
+        "            for (int s : scores) total += s;",
+        "            return (double) total / scores.length;",
+        "        }",
+        "",
+        "        String name() {",
+        "            return name;",
+        "        }",
+        "    }",
+        "",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt();",
+        "        List<Student> list = new ArrayList<>();",
+        "        for (int i = 0; i < n; i++) {",
+        "            int[] scores = new int[3];",
+        "            String name = sc.next();",
+        "            for (int j = 0; j < 3; j++) scores[j] = sc.nextInt();",
+        "            list.add(new Student(name, scores));",
+        "        }",
+        "        for (Student s : list) {",
+        "            System.out.printf(\"%s %.2f%n\", s.name(), s.average());",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "字段 private + 构造器初始化，对外只暴露方法，体现封装。",
+        "average 用 double 计算，避免整数除法丢小数。",
+        "printf 的 %.2f 负责保留两位小数，%n 是平台无关换行。"
+      ]
+    },
+    {
+      "id": "java-inherit-shape",
+      "title": "形状面积",
+      "difficulty": "中等",
+      "tags": [
+        "继承",
+        "多态",
+        "抽象类"
+      ],
+      "statement": "根据形状类型计算面积：输入 c r 表示圆，输入 r w h 表示矩形，结果保留两位小数。",
+      "input": "一行，c 后跟半径，或 r 后跟长和宽。",
+      "output": "一行面积，保留两位小数。",
+      "sample": [
+        "输入：c 2",
+        "输出：12.57"
+      ],
+      "hint": "抽象类 Shape 定义 area()，Circle 与 Rect 分别实现。",
+      "code": [
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    static abstract class Shape {",
+        "        abstract double area();",
+        "    }",
+        "",
+        "    static class Circle extends Shape {",
+        "        private final double r;",
+        "        Circle(double r) { this.r = r; }",
+        "        double area() { return Math.PI * r * r; }",
+        "    }",
+        "",
+        "    static class Rect extends Shape {",
+        "        private final double w, h;",
+        "        Rect(double w, double h) { this.w = w; this.h = h; }",
+        "        double area() { return w * h; }",
+        "    }",
+        "",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        String type = sc.next();",
+        "        Shape shape = type.equals(\"c\")",
+        "                ? new Circle(sc.nextDouble())",
+        "                : new Rect(sc.nextDouble(), sc.nextDouble());",
+        "        System.out.printf(\"%.2f%n\", shape.area());",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "父类引用 Shape 指向子类对象，调用 area 时动态分派。",
+        "抽象方法强制子类实现，避免漏写面积公式。",
+        "Math.PI 比 3.14 更精确，输出时再统一保留两位小数。"
+      ]
+    },
+    {
+      "id": "java-record-point",
+      "title": "坐标排序",
+      "difficulty": "中等",
+      "tags": [
+        "record",
+        "Comparator"
+      ],
+      "statement": "按到原点的距离升序输出坐标，距离相同按 x 升序，再按 y 升序。",
+      "input": "第一行 n；随后 n 行「x y」。",
+      "output": "每行「x y」。",
+      "sample": [
+        "输入：4",
+        "3 4",
+        "0 0",
+        "1 1",
+        "3 4",
+        "输出：0 0",
+        "1 1",
+        "3 4",
+        "3 4"
+      ],
+      "hint": "record Point(int x, int y)，Comparator.comparingDouble(p -> Math.hypot(...)).thenComparingInt(...)。",
+      "code": [
+        "import java.util.ArrayList;",
+        "import java.util.Comparator;",
+        "import java.util.List;",
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    record Point(int x, int y) {}",
+        "",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt();",
+        "        List<Point> points = new ArrayList<>();",
+        "        for (int i = 0; i < n; i++) {",
+        "            points.add(new Point(sc.nextInt(), sc.nextInt()));",
+        "        }",
+        "        points.sort(Comparator",
+        "                .comparingDouble((Point p) -> Math.hypot(p.x(), p.y()))",
+        "                .thenComparingInt(Point::x)",
+        "                .thenComparingInt(Point::y));",
+        "        for (Point p : points) {",
+        "            System.out.println(p.x() + \" \" + p.y());",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "record 的访问器是 x() 和 y()，不是 getX()。",
+        "Math.hypot 内部处理了下溢与上溢，比 sqrt(x*x + y*y) 更稳。",
+        "Comparator 链式 thenComparing 描述多级排序。"
+      ]
+    },
+    {
+      "id": "java-comparator-sort",
+      "title": "多级排序",
+      "difficulty": "中等",
+      "tags": [
+        "Comparator",
+        "链式调用"
+      ],
+      "statement": "按成绩降序、年龄升序、姓名升序输出姓名。",
+      "input": "第一行 n；随后 n 行「姓名 年龄 成绩」。",
+      "output": "每行一个姓名。",
+      "sample": [
+        "输入：3",
+        "Bob 20 80",
+        "Ada 20 90",
+        "Cara 19 80",
+        "输出：Ada",
+        "Cara",
+        "Bob"
+      ],
+      "hint": "Comparator.comparingInt(P::score).reversed().thenComparingInt(P::age).thenComparing(P::name)。",
+      "code": [
+        "import java.util.ArrayList;",
+        "import java.util.Comparator;",
+        "import java.util.List;",
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    record Person(String name, int age, int score) {}",
+        "",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt();",
+        "        List<Person> people = new ArrayList<>();",
+        "        for (int i = 0; i < n; i++) {",
+        "            people.add(new Person(sc.next(), sc.nextInt(), sc.nextInt()));",
+        "        }",
+        "        people.sort(Comparator.comparingInt(Person::score).reversed()",
+        "                .thenComparingInt(Person::age)",
+        "                .thenComparing(Person::name));",
+        "        for (Person p : people) System.out.println(p.name());",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "reversed() 只作用于它前面那一级：成绩降序，年龄和姓名仍升序。",
+        "thenComparingInt 避免了对 int 的装箱。",
+        "排序是稳定的，全部键相同时保留输入顺序。"
+      ]
+    },
+    {
+      "id": "java-iterator-primes",
+      "title": "素数迭代器",
+      "difficulty": "中等",
+      "tags": [
+        "迭代器",
+        "Iterable",
+        "算法"
+      ],
+      "statement": "输出前 n 个素数，以空格分隔。",
+      "input": "一个整数 n。",
+      "output": "一行 n 个素数。",
+      "sample": [
+        "输入：5",
+        "输出：2 3 5 7 11"
+      ],
+      "hint": "实现 Iterable<Integer> + Iterator<Integer>，next 中不断寻找下一个素数。",
+      "code": [
+        "import java.util.Iterator;",
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    static class PrimeIterable implements Iterable<Integer> {",
+        "        private final int count;",
+        "        PrimeIterable(int count) { this.count = count; }",
+        "",
+        "        public Iterator<Integer> iterator() {",
+        "            return new Iterator<>() {",
+        "                private int found = 0;",
+        "                private int n = 2;",
+        "",
+        "                public boolean hasNext() {",
+        "                    return found < count;",
+        "                }",
+        "",
+        "                public Integer next() {",
+        "                    while (!isPrime(n)) n++;",
+        "                    found++;",
+        "                    return n++;",
+        "                }",
+        "            };",
+        "        }",
+        "    }",
+        "",
+        "    static boolean isPrime(int n) {",
+        "        if (n < 2) return false;",
+        "        for (int d = 2; d * d <= n; d++) {",
+        "            if (n % d == 0) return false;",
+        "        }",
+        "        return true;",
+        "    }",
+        "",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt();",
+        "        StringBuilder sb = new StringBuilder();",
+        "        for (int p : new PrimeIterable(n)) {",
+        "            if (sb.length() > 0) sb.append(' ');",
+        "            sb.append(p);",
+        "        }",
+        "        System.out.println(sb);",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "Iterable 让对象可以直接用于增强 for，Iterator 负责维护遍历状态。",
+        "匿名内部类捕获的是 PrimeIterable 的字段，线程不安全但单个迭代器内正确。",
+        "判断素数只需试除到 sqrt(n)，即 d * d <= n。"
+      ]
+    },
+    {
+      "id": "java-lambda-pipeline",
+      "title": "流水线计算",
+      "difficulty": "中等",
+      "tags": [
+        "Stream",
+        "lambda",
+        "聚合"
+      ],
+      "statement": "给定 n 个整数和 k，取其中偶数，平方后按降序排列，取前 k 个求和。",
+      "input": "第一行 n k；第二行 n 个整数。",
+      "output": "一个整数。",
+      "sample": [
+        "输入：6 2",
+        "1 2 3 4 5 6",
+        "输出：52"
+      ],
+      "hint": "filter → map → boxed → sorted(reverseOrder) → limit → mapToInt.sum。",
+      "code": [
+        "import java.util.Arrays;",
+        "import java.util.Comparator;",
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt(), k = sc.nextInt();",
+        "        int[] nums = new int[n];",
+        "        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();",
+        "        int sum = Arrays.stream(nums)",
+        "                .filter(x -> x % 2 == 0)",
+        "                .map(x -> x * x)",
+        "                .boxed()",
+        "                .sorted(Comparator.reverseOrder())",
+        "                .limit(k)",
+        "                .mapToInt(Integer::intValue)",
+        "                .sum();",
+        "        System.out.println(sum);",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "IntStream 的 sorted() 只能升序，降序要先 boxed 再传 Comparator。",
+        "中间操作是惰性的，直到 sum 才真正执行。",
+        "limit 放在 sorted 之后，先整体排序再截取前 k 个。"
+      ]
+    },
+    {
+      "id": "java-regex-extract",
+      "title": "提取整数求和",
+      "difficulty": "中等",
+      "tags": [
+        "正则",
+        "Pattern",
+        "Matcher"
+      ],
+      "statement": "从一行文本中提取所有整数（支持负号）并求和。",
+      "input": "一行文本。",
+      "output": "一个整数。",
+      "sample": [
+        "输入：abc12def3x40",
+        "输出：55"
+      ],
+      "hint": "Pattern.compile(\"-?\\\\d+\")，Matcher.find 循环累加。",
+      "code": [
+        "import java.util.Scanner;",
+        "import java.util.regex.Matcher;",
+        "import java.util.regex.Pattern;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        String text = sc.nextLine();",
+        "        Matcher m = Pattern.compile(\"-?\\\\d+\").matcher(text);",
+        "        long sum = 0;",
+        "        while (m.find()) {",
+        "            sum += Long.parseLong(m.group());",
+        "        }",
+        "        System.out.println(sum);",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "\\d+ 匹配连续数字，-? 允许可选的负号。",
+        "find 每次定位下一个匹配，group 返回匹配到的文本。",
+        "用 long 累加，避免大量数字或大数时溢出。"
+      ]
+    },
+    {
+      "id": "java-dp-knapsack",
+      "title": "0/1 背包",
+      "difficulty": "中等",
+      "tags": [
+        "动态规划",
+        "数组"
+      ],
+      "statement": "有 n 件物品，每件有重量和价值，背包容量为 capacity，每件最多选一次，求最大总价值。",
+      "input": "第一行 n capacity；随后 n 行「重量 价值」。",
+      "output": "一个整数。",
+      "sample": [
+        "输入：3 5",
+        "2 3",
+        "3 4",
+        "4 5",
+        "输出：7"
+      ],
+      "hint": "一维 dp，容量从大到小遍历，避免同一件物品被重复选取。",
+      "code": [
+        "import java.util.Scanner;",
+        "",
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        int n = sc.nextInt(), capacity = sc.nextInt();",
+        "        int[] dp = new int[capacity + 1];",
+        "        for (int i = 0; i < n; i++) {",
+        "            int weight = sc.nextInt(), value = sc.nextInt();",
+        "            for (int c = capacity; c >= weight; c--) {",
+        "                dp[c] = Math.max(dp[c], dp[c - weight] + value);",
+        "            }",
+        "        }",
+        "        System.out.println(dp[capacity]);",
+        "    }",
+        "}"
+      ],
+      "explain": [
+        "dp[c] 表示容量为 c 时的最大价值。",
+        "容量倒序遍历保证每件物品只被使用一次。",
+        "时间复杂度 O(n × capacity)，空间复杂度 O(capacity)。"
+      ]
+    }
+  ]
+}
