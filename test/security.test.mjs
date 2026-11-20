@@ -161,6 +161,13 @@ test('默认端口与 IPv6 的同源判断正确', () => {
     host: '[::1]:1234',
   }))
   assert.equal(ipv6.rejected, false)
+
+  const httpsDefaultPort = run(makeReq({
+    method: 'GET',
+    origin: 'https://localhost',
+    host: 'localhost:443',
+  }))
+  assert.equal(httpsDefaultPort.rejected, false)
 })
 
 test('非回环 Host 且 connection 不信任时拒绝', () => {
