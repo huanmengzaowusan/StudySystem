@@ -131,11 +131,17 @@ test('已知站点与自定义难度不发起网络请求', async () => {
   assert.deepEqual(custom.site.tiers.map((tier) => tier.label), ['A', 'B'])
 })
 
-test('带用户名密码的网址被拒绝', async () => {
+test('网址里的用户名密码会被剥离', async () => {
+  let fetched = ''
   const result = await detectSite('https://user:pass@example.com/', {
-    fetchImpl: failFetch,
+    fetchImpl: async (url) => {
+      fetched = String(url)
+      return html('<title>Example</title>')
+    },
     lookupImpl: publicLookup,
   })
-  assert.equal(result.ok, false)
-  assert.match(result.error, /用户名或密码/)
+  assert.equal(result.ok, true)
+  assert.equal(result.site.url, 'https://example.com/')
+  assert.equal(fetched.includes('user'), false)
+  assert.equal(fetched.includes('pass'), false)
 })

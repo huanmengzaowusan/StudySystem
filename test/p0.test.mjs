@@ -118,6 +118,51 @@ test('任务进度可勾选、取消并汇总', () => {
   assert.throws(() => store.setProgress('english', 'vocabulary', 'not-a-task', true), /未知任务/)
 })
 
+test('笔记文件名拒绝非法字符、保留名与超长名称', () => {
+  const base = { title: '文件名校验', content: '正文' }
+  assert.throws(() => store.saveNote(cfg, 'english', 'vocabulary', { ...base, name: 'bad?.md' }), /非法字符/)
+  assert.throws(() => store.saveNote(cfg, 'english', 'vocabulary', { ...base, name: 'CON.md' }), /保留名/)
+  assert.throws(() => store.saveNote(cfg, 'english', 'vocabulary', { ...base, name: 'name.md.' }), /结尾/)
+
+  const note = store.saveNote(cfg, 'english', 'vocabulary', {
+    ...base,
+    title: '长'.repeat(200),
+  })
+  assert.ok(Buffer.byteLength(note.name, 'utf8') <= 255, '文件名应按 UTF-8 字节截断')
+})
+
+test('覆盖笔记时检测版本冲突并保留 .bak', () => {
+  const first = store.saveNote(cfg, 'english', 'grammar', {
+    title: '覆盖测试',
+    content: '第一版',
+    name: 'conflict.md',
+  })
+  const file = path.join(cfg.notebookDir, 'english', 'grammar', 'conflict.md')
+
+  fs.writeFileSync(file, '# 覆盖测试\n\n被外部修改\n', 'utf8')
+  const later = new Date(Date.now() + 2000)
+  fs.utimesSync(file, later, later)
+
+  assert.throws(
+    () => store.saveNote(cfg, 'english', 'grammar', {
+      title: '覆盖测试',
+      content: '第二版',
+      name: 'conflict.md',
+      expectedUpdatedAt: first.updatedAt,
+    }),
+    /已被修改/,
+  )
+
+  const updated = store.saveNote(cfg, 'english', 'grammar', {
+    title: '覆盖测试',
+    content: '第二版',
+    name: 'conflict.md',
+  })
+  assert.ok(updated.content.includes('第二版'))
+  assert.ok(fs.existsSync(file + '.bak'), '覆盖前应保留 .bak')
+  assert.match(fs.readFileSync(file + '.bak', 'utf8'), /被外部修改/)
+})
+
 test('countNotes 与 listNotes 数量一致，进度快照可复用', () => {
   const listed = store.listNotes(cfg, 'english', 'grammar')
   assert.equal(store.countNotes(cfg, 'english', 'grammar'), listed.notes.length)

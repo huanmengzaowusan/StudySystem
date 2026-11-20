@@ -245,8 +245,12 @@ test('客户端提供独立习题页签和做题交互', () => {
   assert.ok(code.includes('上一题'))
   assert.ok(code.includes('标记已做'))
   assert.ok(code.includes('HigherMathPanel'))
-  assert.ok(code.includes('288 题 · 章节练习 + 教材参考题'))
-  assert.ok(code.includes('180 题 · 章节练习 + 教材参考题'))
+  assert.ok(code.includes("problemHint: '章节练习 + 教材参考题'"), '习题页签不应硬编码题量')
+  assert.equal(
+    code.split("problemHint: '章节练习 + 教材参考题'").length - 1,
+    2,
+    '高数与线代都应提供习题页签',
+  )
 })
 
 test('客户端可渲染行列式与矩阵，而不是裸文本', () => {
