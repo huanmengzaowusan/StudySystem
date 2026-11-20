@@ -1,0 +1,542 @@
+{
+  "id": "papers",
+  "name": "英语套题",
+  "notice": "内置套题为原创模拟试题，按四级 / 六级 / 考研分类组合阅读文章，并附写作与翻译练习。历年真题原文受版权保护，不随插件内置；如需练习自己合法获取的真题，可用 paper-import 导入本地 JSON，或用 paper-import --dir 一次批量导入多份真题。",
+  "categories": [
+    {
+      "id": "cet4",
+      "name": "四级套题",
+      "description": "四级难度套题：3 篇阅读 + 写作 + 翻译，适合整卷限时训练。"
+    },
+    {
+      "id": "cet6",
+      "name": "六级套题",
+      "description": "六级难度套题：3 篇阅读 + 写作 + 翻译，侧重观点与论证。"
+    },
+    {
+      "id": "kaoyan",
+      "name": "考研套题",
+      "description": "考研难度套题：3 篇阅读 + 写作 + 翻译，侧重推理与学术表达。"
+    }
+  ],
+  "papers": [
+    {
+      "id": "cet4-set-a",
+      "category": "cet4",
+      "title": "四级套题 A · 校园与成长",
+      "subtitle": "图书馆 / 会议 / 拒绝",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "description": "以校园学习、会议效率和自我管理为主题，训练快速定位与主旨判断。",
+      "passageIds": [
+        "cet4-library",
+        "cet4-walking-meetings",
+        "cet4-say-no"
+      ],
+      "writing": {
+        "prompt": "Directions: Suppose your university is collecting proposals on how to improve students' time management. Write a proposal of about 120 words. You should state the problem, offer two or three suggestions, and explain the expected benefits.",
+        "sample": "To help students manage their time better, I propose a weekly planning workshop. Many students lose hours because they do not set clear priorities. The workshop would teach them to divide large tasks into small steps and to review their schedule every Sunday evening. In addition, the university could provide a simple online calendar that reminds students of deadlines. Finally, each class could share one effective study habit every month. These measures are low-cost and easy to organize. I believe they would reduce last-minute stress and help students balance study, rest and activities.",
+        "tips": [
+          "先写问题，再给 2–3 条建议，最后写预期效果。",
+          "建议部分用 First / In addition / Finally 串联，避免只罗列。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：中国是茶的故乡。几千年来，饮茶不仅是一种日常习惯，也成为一种重要的社交方式。人们常常在客人来访时泡茶，并通过敬茶表达尊重。不同地区形成了各具特色的茶文化。如今，越来越多的年轻人开始了解传统制茶技艺，这有助于这一文化遗产的传承。",
+        "reference": "China is the home of tea. For thousands of years, drinking tea has been not only a daily habit but also an important way of socializing. People often make tea when guests visit and show respect by offering it. Different regions have developed their own tea cultures. Today, more and more young people are learning about traditional tea-making techniques, which helps pass on this cultural heritage.",
+        "tips": [
+          "「茶的故乡」可译为 the home of tea，避免逐字直译。",
+          "「敬茶」用 offering tea 表达，比 giving tea 更自然。"
+        ]
+      }
+    },
+    {
+      "id": "cet4-set-b",
+      "category": "cet4",
+      "title": "四级套题 B · 健康与城市",
+      "subtitle": "维修 / 睡眠 / 骑行",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "description": "围绕健康习惯、社区行动与城市交通，练习细节题和词义猜测。",
+      "passageIds": [
+        "cet4-repair-cafe",
+        "cet4-sleep",
+        "cet4-bike-city"
+      ],
+      "writing": {
+        "prompt": "Directions: Write a short essay on the importance of hands-on learning. You should write about 120 words, using examples to support your view.",
+        "sample": "Hands-on learning helps students turn abstract knowledge into real ability. In a laboratory, a student who builds a simple circuit understands current and resistance far better than one who only reads formulas. The same is true of language learning: speaking with a partner reveals problems that grammar exercises cannot. Hands-on activities also teach patience, because results rarely come at once. Of course, practice should be guided by clear goals and timely feedback. When it is well organized, learning by doing makes knowledge more memorable and more useful.",
+        "tips": [
+          "开门见山给出观点，再用一个具体例子支撑。",
+          "结尾补一句限定条件，避免观点绝对化。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：中国高铁的发展改变了人们的出行方式。高铁网络连接了许多城市，使长途旅行更加快捷舒适。乘客可以通过手机购票，并在车站快速办理进站手续。高铁还促进了沿线地区的经济发展和文化交流。对于许多中国人来说，乘坐高铁已经成为日常出行的重要选择。",
+        "reference": "The development of China's high-speed rail has changed the way people travel. The network connects many cities and makes long-distance journeys faster and more comfortable. Passengers can buy tickets on their phones and complete the station procedures quickly. High-speed rail has also promoted economic development and cultural exchange along the routes. For many Chinese people, taking a high-speed train has become an important choice for daily travel.",
+        "tips": [
+          "「高铁」统一译为 high-speed rail，首次出现后可简写为 high-speed trains。",
+          "「沿线地区」用 along the routes，比 along the line 更自然。"
+        ]
+      }
+    },
+    {
+      "id": "cet6-set-a",
+      "category": "cet6",
+      "title": "六级套题 A · 技术与判断",
+      "subtitle": "便利 / 算法编辑 / 慢科学",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "description": "讨论技术便利、算法推荐与科研节奏，训练态度题和篇章结构题。",
+      "passageIds": [
+        "cet6-convenience",
+        "cet6-algorithm-editors",
+        "cet6-slow-science"
+      ],
+      "writing": {
+        "prompt": "Directions: Write an essay on the impact of artificial intelligence on higher education. You should write at least 150 words but no more than 200 words.",
+        "sample": "Artificial intelligence is reshaping higher education, but its impact depends on how universities use it. AI tools can grade routine exercises, answer common questions and help students review materials at their own pace. This frees teachers to spend more time on discussion and individual guidance. However, easy access to generated answers may encourage superficial learning. Universities therefore need clear rules about when AI assistance is acceptable and when students must work independently. They should also teach students to check sources and question confident-sounding output. Used with care, AI can make learning more efficient; used without judgment, it may weaken the very skills education is meant to build.",
+        "tips": [
+          "避免只写好处或只写坏处，用 however 转到风险。",
+          "结尾给出条件式判断，比简单总结更有力。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：非物质文化遗产是民族文化的重要组成部分。它不仅包括传统技艺和表演艺术，也包括节日习俗和口头传统。近年来，许多地方通过建立传习所、举办展览和鼓励年轻人学习，来保护这些珍贵的文化资源。数字化记录也为非遗的保存和传播提供了新的可能。保护非遗，既要保留其传统特色，也要让它在当代生活中继续发挥作用。",
+        "reference": "Intangible cultural heritage is an important part of a nation's culture. It includes not only traditional skills and performing arts but also festival customs and oral traditions. In recent years, many places have protected these valuable cultural resources by setting up training centers, holding exhibitions and encouraging young people to learn them. Digital records have also created new possibilities for preserving and spreading this heritage. To protect intangible cultural heritage, we should keep its traditional features while allowing it to play a role in contemporary life.",
+        "tips": [
+          "「非物质文化遗产」固定译法为 intangible cultural heritage。",
+          "「传习所」可译为 training centers，不必逐字翻译。"
+        ]
+      }
+    },
+    {
+      "id": "cet6-set-b",
+      "category": "cet6",
+      "title": "六级套题 B · 环境与公共空间",
+      "subtitle": "再野化 / 注意力 / 博物馆",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "description": "围绕生态修复、注意力经济与公共文化空间，训练推理和细节判断。",
+      "passageIds": [
+        "cet6-rewilding",
+        "cet6-attention-coin",
+        "cet6-museums"
+      ],
+      "writing": {
+        "prompt": "Directions: Write an essay on why public spaces matter in modern cities. You should write at least 150 words but no more than 200 words.",
+        "sample": "Public spaces are more than empty land in a crowded city. A park, a square or a library gives people a place to meet without spending money, which makes urban life less unequal. Such places also support health: children run, older people walk, and strangers learn to share a small piece of common ground. In addition, public spaces can protect local identity. A market or an old street may carry memories that shopping centers cannot replace. Cities therefore need to plan these spaces carefully, keeping them accessible, safe and open to different groups. A city that invests only in private comfort will eventually become less livable for everyone.",
+        "tips": [
+          "从社会公平、健康、地方认同三个角度展开，结构清晰。",
+          "结尾用反面对比强化论点。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：乡村振兴不仅关系到农业的发展，也关系到城乡之间的平衡。近年来，一些乡村通过改善基础设施、发展特色产业和保护传统村落，吸引了更多年轻人返乡创业。与此同时，乡村旅游的兴起为当地居民提供了新的收入来源。乡村振兴需要在发展经济与保护环境之间找到平衡，让乡村既有活力，又保留自己的特色。",
+        "reference": "Rural revitalization concerns not only agricultural development but also the balance between urban and rural areas. In recent years, some villages have attracted more young people to return and start businesses by improving infrastructure, developing distinctive industries and protecting traditional villages. Meanwhile, the rise of rural tourism has provided local residents with new sources of income. Rural revitalization requires a balance between economic development and environmental protection, so that villages can be both dynamic and distinctive.",
+        "tips": [
+          "「乡村振兴」常用 rural revitalization。",
+          "「既有活力，又保留特色」用 both dynamic and distinctive 保持对称。"
+        ]
+      }
+    },
+    {
+      "id": "kaoyan-set-a",
+      "category": "kaoyan",
+      "title": "考研套题 A · 效率与治理",
+      "subtitle": "生产力 / 数据治理 / 反弹",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "description": "聚焦效率观念、数据治理与系统反弹，训练长难句和作者态度判断。",
+      "passageIds": [
+        "kaoyan-productivity",
+        "kaoyan-data-governance",
+        "kaoyan-rebound"
+      ],
+      "writing": {
+        "prompt": "Directions: Write an essay of about 160–200 words based on the following idea: in the age of information, expertise matters more, not less.",
+        "sample": "It is often assumed that easy access to information makes expertise less important. The opposite is closer to the truth. Information is abundant, but judgment is scarce. A patient can read about a symptom online, yet only a trained doctor can distinguish a harmless pattern from a dangerous one. The same applies to law, engineering and public policy: facts do not interpret themselves. Experts are valuable not because they remember more, but because they know which questions to ask, which evidence to trust and where uncertainty remains. This does not mean ordinary people should defer blindly. Rather, a well-informed society needs both broad access to information and respect for deep, accountable knowledge.",
+        "tips": [
+          "先反驳常见观点，再建立自己的论点。",
+          "用具体领域（医学、法律）支撑，避免空泛说理。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：数据已经成为现代社会的重要资源。如何在促进数据流通的同时保护个人隐私，是各国共同面临的挑战。有效的治理需要明确的数据分类规则、透明的使用流程以及独立的外部监督。企业应当对其收集和使用数据的行为负责，个人也应当了解自己的权利。只有在安全与效率之间取得平衡，数据才能真正服务于社会公共利益。",
+        "reference": "Data has become an important resource in modern society. How to protect personal privacy while promoting the flow of data is a challenge shared by all countries. Effective governance requires clear rules for data classification, transparent procedures for use and independent external supervision. Companies should be responsible for how they collect and use data, and individuals should understand their own rights. Only by balancing security and efficiency can data truly serve the public interest.",
+        "tips": [
+          "「数据流通」可译为 the flow of data。",
+          "「在安全与效率之间取得平衡」用 balancing security and efficiency 作状语。"
+        ]
+      }
+    },
+    {
+      "id": "kaoyan-set-b",
+      "category": "kaoyan",
+      "title": "考研套题 B · 大学与劳动",
+      "subtitle": "大学 / 专业能力 / 夜班",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "description": "讨论大学教育的目的、专业能力的价值与夜间劳动，训练结构和推理题。",
+      "passageIds": [
+        "kaoyan-university",
+        "kaoyan-expertise",
+        "kaoyan-night-workers"
+      ],
+      "writing": {
+        "prompt": "Directions: Write an essay of about 160–200 words on the purpose of university education. You may focus on one or two purposes and support your view with examples.",
+        "sample": "University education serves several purposes, but its most important task is to teach students how to think. A graduate may forget most of the formulas learned in class, yet the habit of asking precise questions and testing claims will remain. This habit is what allows people to adapt when jobs change and information becomes unreliable. Universities also provide a rare environment where students meet people from different backgrounds and learn to disagree without hostility. That experience is difficult to replace online. Career preparation certainly matters, but it should not crowd out these broader aims. A university that trains only useful workers may produce graduates who are useful for a while and lost afterwards.",
+        "tips": [
+          "明确选择一个核心目的，再补充次要目的。",
+          "用「毕业后遗忘公式」的对比增强说服力。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：在知识更新速度不断加快的今天，终身学习不再是一种选择，而是每个人适应社会变化的必要条件。学校教育应当帮助学生掌握学习方法，而不仅是记忆知识。工作之后的继续教育、在线课程和社区学习，也为人们提供了灵活的学习机会。一个愿意持续学习的人，更容易在职业变化中保持竞争力，也更能理解不断变化的世界。",
+        "reference": "In a world where knowledge is updated faster and faster, lifelong learning is no longer a choice but a necessity for everyone to adapt to social change. Schools should help students learn how to learn, not merely memorize facts. Continuing education, online courses and community learning after work also provide people with flexible opportunities to learn. Those who are willing to keep learning are more likely to remain competitive when careers change and to understand a changing world.",
+        "tips": [
+          "「终身学习」固定译法为 lifelong learning。",
+          "「掌握学习方法」可译为 learn how to learn，简洁自然。"
+        ]
+      }
+    },
+    {
+      "category": "cet4",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "id": "cet4-set-c",
+      "title": "四级套题 C · 学习与修复",
+      "subtitle": "图书馆 / 维修 / 睡眠",
+      "description": "以图书馆使用、旧物维修和睡眠习惯为主题，训练细节定位与词义判断。",
+      "passageIds": [
+        "cet4-library",
+        "cet4-repair-cafe",
+        "cet4-sleep"
+      ],
+      "writing": {
+        "prompt": "Directions: Suppose your university library is planning to open a 24-hour study area during the exam period. Write a proposal of about 120 words. State the need, offer two or three practical suggestions, and explain the benefits.",
+        "sample": "During the exam period, many students need a quiet place to study late, but the library closes early. I propose opening a 24-hour study area on the first floor. First, the area should be divided into silent and discussion zones so that different needs can be met. Second, the library could borrow a simple booking system to prevent seats from being occupied for hours. Third, volunteers could help check lights and safety at night. These steps would give students more flexibility and reduce the pressure on crowded reading rooms. I believe the plan is worth trying for one semester.",
+        "tips": [
+          "按“说明需求 → 分点建议 → 预期收益”组织。",
+          "建议部分用 First / Second / Third 串联，避免只罗列。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：如今，越来越多的图书馆开始延长开放时间，为读者提供更灵活的学习空间。有些图书馆还设置了安静区、讨论区和休息区，以满足不同需求。工作人员表示，良好的环境不仅能提高学习效率，也能让读者更愿意走进图书馆。",
+        "reference": "Today, more and more libraries are extending their opening hours to provide readers with more flexible study spaces. Some libraries have also set up quiet areas, discussion areas and rest areas to meet different needs. Staff say that a good environment can not only improve learning efficiency but also encourage more people to visit the library.",
+        "tips": [
+          "「延长开放时间」可译为 extend opening hours。",
+          "「满足不同需求」用 meet different needs。"
+        ]
+      }
+    },
+    {
+      "category": "cet4",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "id": "cet4-set-d",
+      "title": "四级套题 D · 城市与表达",
+      "subtitle": "会议 / 骑行 / 拒绝",
+      "description": "围绕步行会议、城市骑行和礼貌拒绝，训练主旨与推理判断。",
+      "passageIds": [
+        "cet4-walking-meetings",
+        "cet4-bike-city",
+        "cet4-say-no"
+      ],
+      "writing": {
+        "prompt": "Directions: Write an essay of about 120 words on how walking or cycling can improve life in a city. You may discuss health, traffic or community.",
+        "sample": "Walking and cycling can make city life healthier and more pleasant. First, they are simple forms of exercise that fit into a daily routine. People who walk to work or cycle to school get regular movement without going to a gym. Second, these habits reduce traffic and air pollution, especially for short trips. Third, they create chances to meet neighbours and notice small details of the city. Of course, cities need safe paths and clear signs before more people will choose these ways. If governments and residents work together, walking and cycling can become a normal and enjoyable part of urban life.",
+        "tips": [
+          "选择 2–3 个角度展开，每段一个中心。",
+          "结尾可以补充一个现实条件，让论证更完整。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：越来越多的城市正在修建自行车道，并鼓励市民步行或骑车出行。这样做不仅能缓解交通拥堵，还能减少空气污染。一些城市还为骑行者提供公共自行车和维修点，让短途出行更加方便。专家认为，安全、连续的道路网络是推广绿色出行的关键。",
+        "reference": "More and more cities are building bicycle lanes and encouraging residents to walk or cycle. This can not only ease traffic congestion but also reduce air pollution. Some cities also provide public bicycles and repair stations for cyclists, making short trips more convenient. Experts believe that a safe and continuous road network is the key to promoting green travel.",
+        "tips": [
+          "「缓解交通拥堵」用 ease traffic congestion。",
+          "「绿色出行」可译为 green travel。"
+        ]
+      }
+    },
+    {
+      "category": "cet4",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "id": "cet4-set-e",
+      "title": "四级套题 E · 城市与健康",
+      "subtitle": "图书馆 / 骑行 / 睡眠",
+      "description": "以学习空间、骑行习惯和睡眠质量为主题，练习细节与推理题。",
+      "passageIds": [
+        "cet4-library",
+        "cet4-bike-city",
+        "cet4-sleep"
+      ],
+      "writing": {
+        "prompt": "Directions: Write an essay of about 120 words on the importance of sleep for college students. You should explain the problem and offer some advice.",
+        "sample": "Sleep is often the first thing college students give up when they are busy. However, losing sleep can make it harder to concentrate, remember information and control emotions. Students who stay up late may feel tired in class and need more time to finish the same task. To improve sleep, students should keep a regular schedule and avoid using phones in bed. They can also plan their work earlier instead of leaving everything to the last night. Universities can help by reducing late-night noise in dormitories. Good sleep is not a waste of time; it is part of effective learning.",
+        "tips": [
+          "先写问题与后果，再给个人和学校层面的建议。",
+          "结尾用一句话回扣“睡眠也是学习的一部分”。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：睡眠对大学生的学习和健康非常重要。长期睡眠不足会影响注意力和记忆力，也容易让人情绪低落。专家建议，学生应尽量保持规律的作息，睡前减少使用手机，并在白天安排适当的运动。学校也可以通过减少宿舍夜间的噪音来帮助学生休息。",
+        "reference": "Sleep is very important for college students' learning and health. Long-term lack of sleep affects attention and memory, and it can easily make people feel low. Experts suggest that students should try to keep a regular schedule, use their phones less before bed, and take proper exercise during the day. Schools can also help students rest by reducing noise in dormitories at night.",
+        "tips": [
+          "「作息」可用 schedule 或 daily routine。",
+          "「情绪低落」可译为 feel low 或 feel depressed。"
+        ]
+      }
+    },
+    {
+      "category": "cet4",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "id": "cet4-set-f",
+      "title": "四级套题 F · 社区与边界",
+      "subtitle": "会议 / 维修 / 拒绝",
+      "description": "围绕高效会议、社区维修和学会拒绝，训练态度与推理判断。",
+      "passageIds": [
+        "cet4-walking-meetings",
+        "cet4-repair-cafe",
+        "cet4-say-no"
+      ],
+      "writing": {
+        "prompt": "Directions: Suppose your friend often asks you to help with tasks at the last minute. Write a letter of about 120 words to explain how to decline politely without hurting the friendship.",
+        "sample": "Dear Li Ming, I know you are busy, but I want to share a few thoughts about saying no. When a request comes at the last minute, it is fine to pause and check your own schedule first. You can then explain your situation clearly and offer a smaller form of help if possible. For example, you might say, \"I cannot finish this today, but I can look at it tomorrow morning.\" A polite refusal is not a sign of coldness; it protects both your time and the friendship. I hope this helps. Yours, Wang Wei.",
+        "tips": [
+          "注意书信格式，开头称呼、结尾署名。",
+          "拒绝时先表达理解，再说明安排，最后给替代方案。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：学会礼貌地拒绝别人是一项重要的能力。很多年轻人因为害怕伤害朋友而勉强答应请求，结果让自己更加疲惫。其实，清楚的解释和真诚的态度往往比勉强答应更能维护关系。如果条件允许，也可以提供另一种形式的帮助。",
+        "reference": "Learning to decline requests politely is an important skill. Many young people agree to requests because they are afraid of hurting their friends, but this only makes them more tired. In fact, a clear explanation and an honest attitude often protect relationships better than unwilling agreement. If possible, they can also offer another form of help.",
+        "tips": [
+          "「勉强答应」可用 agree unwillingly 或 reluctantly agree。",
+          "「维护关系」用 maintain relationships。"
+        ]
+      }
+    },
+    {
+      "category": "cet4",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "id": "cet4-set-g",
+      "title": "四级套题 G · 自我管理",
+      "subtitle": "拒绝 / 睡眠 / 图书馆",
+      "description": "聚焦时间边界、睡眠习惯与专注学习，训练主旨和态度题。",
+      "passageIds": [
+        "cet4-say-no",
+        "cet4-sleep",
+        "cet4-library"
+      ],
+      "writing": {
+        "prompt": "Directions: Write an essay of about 120 words on how students can manage their time and say no to distractions.",
+        "sample": "Managing time well begins with knowing what matters most. Students can write down three main tasks each morning and finish the most difficult one first. They should also protect blocks of time without messages or social media. Saying no is part of this plan: not every invitation or request deserves an immediate yes. A simple sentence such as \"I have another commitment tonight\" can be polite and clear. Finally, students need enough sleep, because a tired mind cannot focus for long. With clear priorities and firm boundaries, students can do more without feeling constantly busy.",
+        "tips": [
+          "按“优先级 → 专注时间 → 拒绝干扰 → 睡眠”四步展开。",
+          "用具体做法支撑观点，避免只写空泛口号。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：有效的时间管理并不只是把日程排满，而是知道什么最重要。学生可以每天列出最重要的三件事，并先完成最困难的一项。同时，他们需要为自己保留不被打扰的专注时间。学会拒绝不必要的邀约，也是一种重要的能力。",
+        "reference": "Effective time management is not just about filling the schedule; it is about knowing what matters most. Students can list the three most important tasks each day and finish the hardest one first. At the same time, they need to keep some distraction-free time for focused work. Learning to say no to unnecessary invitations is also an important skill.",
+        "tips": [
+          "「排满日程」可用 fill the schedule。",
+          "「不被打扰的专注时间」可译为 distraction-free time。"
+        ]
+      }
+    },
+    {
+      "category": "cet4",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "id": "cet4-set-h",
+      "title": "四级套题 H · 社区与出行",
+      "subtitle": "维修 / 骑行 / 会议",
+      "description": "围绕社区维修、城市骑行和步行会议，训练细节与篇章结构。",
+      "passageIds": [
+        "cet4-repair-cafe",
+        "cet4-bike-city",
+        "cet4-walking-meetings"
+      ],
+      "writing": {
+        "prompt": "Directions: Suppose your neighbourhood is planning to improve a shared public space. Write a proposal of about 120 words. Describe the space, suggest two or three changes, and explain the benefits.",
+        "sample": "Our neighbourhood has a small square beside the bus stop, but it is often empty because there are few places to sit. I propose turning it into a simple community space. First, we could add several benches and a few trees to provide shade. Second, a small notice board could share local events and repair information. Third, residents could hold a monthly market or repair day there. These changes are not expensive, but they would make the square more useful and bring neighbours together. I hope the committee will consider this plan.",
+        "tips": [
+          "先描述现状，再给 2–3 条具体改动，最后写收益。",
+          "语气保持礼貌，结尾可用 I hope the committee will consider this plan。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：社区公共空间对居民的生活质量有重要影响。一个安全的广场、几条长椅和一片树荫，都能让人们更愿意走出家门。一些社区还会定期举办旧物维修活动，既减少了浪费，也增进了邻里之间的交流。",
+        "reference": "Community public spaces have an important effect on residents' quality of life. A safe square, a few benches and some shade can all encourage people to leave their homes. Some communities also hold regular repair events for old items, which reduces waste and improves communication among neighbours.",
+        "tips": [
+          "「生活质量」用 quality of life。",
+          "「邻里之间的交流」可译为 communication among neighbours。"
+        ]
+      }
+    },
+    {
+      "category": "cet4",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "id": "cet4-set-i",
+      "title": "四级套题 I · 校园与健康",
+      "subtitle": "睡眠 / 图书馆 / 会议",
+      "description": "以睡眠、图书馆学习和会议效率为主题，训练推理与主旨判断。",
+      "passageIds": [
+        "cet4-sleep",
+        "cet4-library",
+        "cet4-walking-meetings"
+      ],
+      "writing": {
+        "prompt": "Directions: Write an essay of about 120 words on how to balance study and rest at university.",
+        "sample": "University life offers many opportunities, but it can also make students feel that they never have enough time. To balance study and rest, students should first build a realistic schedule. They can divide the day into focused study blocks and short breaks instead of working for hours without stopping. Second, they should protect their sleep, because rest is part of learning, not a reward for finishing work. Third, they can choose a few activities they truly enjoy rather than joining everything. A balanced life does not mean doing less; it means using time and energy in a sustainable way.",
+        "tips": [
+          "给出具体安排方法，避免空泛。",
+          "结尾点明“可持续”，让文章有收束。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：大学生活既充满机会，也容易让人感到时间不够用。要平衡学习和休息，学生首先应制定切实可行的计划，把任务分成较小的部分。其次，他们要保证充足的睡眠，因为休息本身就是学习的一部分。参加活动时也应有所选择，而不是把所有时间都排满。",
+        "reference": "University life is full of opportunities, but it can also make people feel that there is never enough time. To balance study and rest, students should first make a realistic plan and divide tasks into smaller parts. Second, they should make sure they get enough sleep, because rest is itself part of learning. They should also choose activities carefully instead of filling every hour.",
+        "tips": [
+          "「切实可行的计划」用 a realistic plan。",
+          "「有所选择」可译为 be selective。"
+        ]
+      }
+    },
+    {
+      "category": "cet4",
+      "kind": "mock",
+      "source": "原创模拟",
+      "license": "原创内容，随插件离线分发",
+      "duration": 80,
+      "minutes": {
+        "writing": 30,
+        "reading": 40,
+        "translation": 10
+      },
+      "id": "cet4-set-j",
+      "title": "四级套题 J · 学习与社区",
+      "subtitle": "图书馆 / 维修 / 骑行",
+      "description": "结合图书馆学习、旧物维修和城市骑行，训练细节定位与词义猜测。",
+      "passageIds": [
+        "cet4-library",
+        "cet4-repair-cafe",
+        "cet4-bike-city"
+      ],
+      "writing": {
+        "prompt": "Directions: Write an essay of about 120 words on how small repair habits can reduce waste.",
+        "sample": "Many people throw away broken objects without thinking, but small repair habits can make a real difference. First, repairing a lamp, a chair or a piece of clothing saves money and keeps useful materials out of the rubbish. Second, repair skills help people understand how everyday objects work and make them more careful consumers. Third, community repair events can bring neighbours together and share practical knowledge. Not everything can be fixed, but trying first is a simple step. If more people choose repair before replacement, cities can reduce waste and build a more sustainable culture.",
+        "tips": [
+          "三条理由分别从金钱、能力和社区展开。",
+          "结尾回到“减少浪费”，形成呼应。"
+        ]
+      },
+      "translation": {
+        "prompt": "将下面一段话译成英文：修理旧物不仅能节省开支，也能减少浪费。很多人发现，一件看似坏掉的东西，只要更换一个小零件就能继续使用。一些社区会定期举办维修活动，居民可以带着损坏的物品前来，在志愿者的帮助下学习简单的修理方法。",
+        "reference": "Repairing old items can not only save money but also reduce waste. Many people find that something that seems broken can keep working after a small part is replaced. Some communities hold regular repair events where residents can bring damaged objects and learn simple repair methods with the help of volunteers.",
+        "tips": [
+          "「更换一个小零件」用 replace a small part。",
+          "「在志愿者的帮助下」用 with the help of volunteers。"
+        ]
+      }
+    }
+  ]
+}

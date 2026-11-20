@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+*.log
+*.tmp
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 本地会话记忆与写作过程文件，不随仓库分发
+.ai-memory/
+.writing/

@@ -1,0 +1,1199 @@
+{
+  "id": "cpp-problems",
+  "title": "C++ 题目",
+  "description": "覆盖输入输出、STL、类与对象、继承、模板、运算符重载、智能指针与动态规划的 C++ 练习。",
+  "difficulties": [
+    "入门",
+    "简单",
+    "中等"
+  ],
+  "problems": [
+    {
+      "id": "cpp-hello",
+      "title": "Hello, C++!",
+      "difficulty": "入门",
+      "tags": [
+        "输入输出",
+        "程序结构"
+      ],
+      "statement": "读入一个名字，输出 Hello, 名字!，熟悉 iostream 与 std::string。",
+      "input": "一行一个不含空格的字符串。",
+      "output": "Hello, 名字!",
+      "sample": [
+        "输入：Cpp",
+        "输出：Hello, Cpp!"
+      ],
+      "hint": "std::cin >> name 读取到空白字符为止。",
+      "code": [
+        "#include <iostream>",
+        "#include <string>",
+        "",
+        "int main() {",
+        "    std::string name;",
+        "    if (!(std::cin >> name)) return 1;",
+        "    std::cout << \"Hello, \" << name << \"!\\n\";",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "<iostream> 提供 std::cin 和 std::cout。",
+        "std::string 会自动管理字符缓冲区，不需要手动分配内存。",
+        "检查输入流状态可以避免在读取失败时继续使用未初始化的变量。"
+      ]
+    },
+    {
+      "id": "cpp-sum",
+      "title": "两数之和",
+      "difficulty": "入门",
+      "tags": [
+        "输入输出",
+        "基础类型"
+      ],
+      "statement": "读入两个整数，输出它们的和。",
+      "input": "一行两个整数 a 和 b。",
+      "output": "一个整数 a + b。",
+      "sample": [
+        "输入：3 5",
+        "输出：8"
+      ],
+      "hint": "流式输入用 std::cin >> a >> b，不需要格式串。",
+      "code": [
+        "#include <iostream>",
+        "",
+        "int main() {",
+        "    long long a = 0;",
+        "    long long b = 0;",
+        "    if (!(std::cin >> a >> b)) return 1;",
+        "    std::cout << a + b << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "long long 至少 64 位，能容纳更大的和。",
+        "cin >> 连续使用时按顺序读取，空白字符会被自动跳过。",
+        "std::cout 会根据类型自动选择输出格式。"
+      ]
+    },
+    {
+      "id": "cpp-max3",
+      "title": "三个数的最大值",
+      "difficulty": "入门",
+      "tags": [
+        "算法头文件",
+        "initializer_list"
+      ],
+      "statement": "读入三个整数，输出其中的最大值。",
+      "input": "一行三个整数。",
+      "output": "最大值。",
+      "sample": [
+        "输入：4 9 2",
+        "输出：9"
+      ],
+      "hint": "std::max 支持 initializer_list 形式。",
+      "code": [
+        "#include <algorithm>",
+        "#include <iostream>",
+        "",
+        "int main() {",
+        "    int a = 0;",
+        "    int b = 0;",
+        "    int c = 0;",
+        "    if (!(std::cin >> a >> b >> c)) return 1;",
+        "    std::cout << std::max({a, b, c}) << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "std::max({a, b, c}) 会在初始化列表中选出最大值。",
+        "std::max 定义在 <algorithm> 中。",
+        "花括号初始化列表让调用形式更简洁。"
+      ]
+    },
+    {
+      "id": "cpp-string-reverse",
+      "title": "反转字符串",
+      "difficulty": "入门",
+      "tags": [
+        "string",
+        "algorithm"
+      ],
+      "statement": "读入一整行文本，原样反转后输出。",
+      "input": "一行文本，可能包含空格。",
+      "output": "反转后的文本。",
+      "sample": [
+        "输入：hello world",
+        "输出：dlrow olleh"
+      ],
+      "hint": "用 getline 读取整行，再调用 std::reverse。",
+      "code": [
+        "#include <algorithm>",
+        "#include <iostream>",
+        "#include <string>",
+        "",
+        "int main() {",
+        "    std::string line;",
+        "    if (!std::getline(std::cin, line)) return 1;",
+        "    std::reverse(line.begin(), line.end());",
+        "    std::cout << line << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "std::getline 会读取整行，包括空格。",
+        "std::reverse 接收左闭右开迭代器区间。",
+        "字符串本身就是字符容器，可以直接使用算法。"
+      ]
+    },
+    {
+      "id": "cpp-vector-sum",
+      "title": "数组求和",
+      "difficulty": "入门",
+      "tags": [
+        "vector",
+        "numeric"
+      ],
+      "statement": "读入 n 个整数，输出它们的和。",
+      "input": "第一行整数 n，第二行 n 个整数。",
+      "output": "一个整数，表示总和。",
+      "sample": [
+        "输入：5",
+        "1 2 3 4 5",
+        "输出：15"
+      ],
+      "hint": "vector 配合 std::accumulate 可以一行求和。",
+      "code": [
+        "#include <iostream>",
+        "#include <numeric>",
+        "#include <vector>",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    if (!(std::cin >> n)) return 1;",
+        "",
+        "    std::vector<long long> values;",
+        "    values.reserve(static_cast<std::size_t>(n));",
+        "    for (int i = 0; i < n; ++i) {",
+        "        long long value = 0;",
+        "        std::cin >> value;",
+        "        values.push_back(value);",
+        "    }",
+        "",
+        "    long long sum = std::accumulate(values.begin(), values.end(), 0LL);",
+        "    std::cout << sum << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "reserve 预留容量，避免 push_back 反复扩容。",
+        "accumulate 的初始值写成 0LL，保证以 long long 累加。",
+        "vector 的 size 返回 size_t，与 int 比较时注意类型转换。"
+      ]
+    },
+    {
+      "id": "cpp-sort-array",
+      "title": "数组排序",
+      "difficulty": "入门",
+      "tags": [
+        "vector",
+        "sort"
+      ],
+      "statement": "读入 n 个整数，按从小到大排序后输出。",
+      "input": "第一行整数 n，第二行 n 个整数。",
+      "output": "排序后的一行整数，用空格分隔。",
+      "sample": [
+        "输入：5",
+        "5 1 4 2 3",
+        "输出：1 2 3 4 5"
+      ],
+      "hint": "std::sort 默认使用 operator<，即升序。",
+      "code": [
+        "#include <algorithm>",
+        "#include <iostream>",
+        "#include <vector>",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    if (!(std::cin >> n)) return 1;",
+        "",
+        "    std::vector<int> values(static_cast<std::size_t>(n));",
+        "    for (int& value : values) std::cin >> value;",
+        "",
+        "    std::sort(values.begin(), values.end());",
+        "",
+        "    for (std::size_t i = 0; i < values.size(); ++i) {",
+        "        if (i > 0) std::cout << ' ';",
+        "        std::cout << values[i];",
+        "    }",
+        "    std::cout << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "vector 可以直接用大小构造，元素默认初始化为 0。",
+        "范围 for 配合引用 int& 可以直接修改容器元素。",
+        "sort 平均时间复杂度 O(n log n)，通常使用内省排序。"
+      ]
+    },
+    {
+      "id": "cpp-word-count",
+      "title": "统计单词数",
+      "difficulty": "简单",
+      "tags": [
+        "stringstream",
+        "string"
+      ],
+      "statement": "读入一整行英文句子，统计其中单词的个数（以空白分隔）。",
+      "input": "一行文本。",
+      "output": "单词个数。",
+      "sample": [
+        "输入：C++ is fun to learn",
+        "输出：5"
+      ],
+      "hint": "把整行放进 std::istringstream，再逐个 >> 到 string。",
+      "code": [
+        "#include <iostream>",
+        "#include <sstream>",
+        "#include <string>",
+        "",
+        "int main() {",
+        "    std::string line;",
+        "    if (!std::getline(std::cin, line)) return 1;",
+        "",
+        "    std::istringstream input(line);",
+        "    std::string word;",
+        "    int count = 0;",
+        "    while (input >> word) ++count;",
+        "",
+        "    std::cout << count << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "istringstream 把字符串当作输入流，operator>> 自动跳过空白。",
+        "while (input >> word) 在读取失败时结束循环。",
+        "连续多个空格不会产生空单词。"
+      ]
+    },
+    {
+      "id": "cpp-frequency",
+      "title": "单词频次",
+      "difficulty": "简单",
+      "tags": [
+        "map",
+        "string"
+      ],
+      "statement": "读入 n 个单词，按字典序输出每个单词及其出现次数。",
+      "input": "第一行整数 n，接下来 n 行每行一个单词。",
+      "output": "每行 \"单词 次数\"，按单词字典序排列。",
+      "sample": [
+        "输入：4",
+        "apple",
+        "banana",
+        "apple",
+        "cherry",
+        "输出：apple 2",
+        "banana 1",
+        "cherry 1"
+      ],
+      "hint": "std::map 自带有序遍历，用 ++counts[word] 计数。",
+      "code": [
+        "#include <iostream>",
+        "#include <map>",
+        "#include <string>",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    if (!(std::cin >> n)) return 1;",
+        "",
+        "    std::map<std::string, int> counts;",
+        "    for (int i = 0; i < n; ++i) {",
+        "        std::string word;",
+        "        std::cin >> word;",
+        "        ++counts[word];",
+        "    }",
+        "",
+        "    for (const auto& [word, count] : counts) {",
+        "        std::cout << word << ' ' << count << '\\n';",
+        "    }",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "map 的 operator[] 在键不存在时插入值初始化的元素。",
+        "结构化绑定让遍历键值对更清晰。",
+        "map 按 key 排序，因此输出天然是字典序。"
+      ]
+    },
+    {
+      "id": "cpp-set-unique",
+      "title": "去重排序",
+      "difficulty": "简单",
+      "tags": [
+        "set"
+      ],
+      "statement": "读入 n 个整数，输出去重并升序排列后的结果。",
+      "input": "第一行整数 n，第二行 n 个整数。",
+      "output": "一行去重升序的整数，用空格分隔。",
+      "sample": [
+        "输入：6",
+        "3 1 3 2 1 2",
+        "输出：1 2 3"
+      ],
+      "hint": "std::set 插入时自动去重并保持有序。",
+      "code": [
+        "#include <iostream>",
+        "#include <set>",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    if (!(std::cin >> n)) return 1;",
+        "",
+        "    std::set<int> values;",
+        "    for (int i = 0; i < n; ++i) {",
+        "        int value = 0;",
+        "        std::cin >> value;",
+        "        values.insert(value);",
+        "    }",
+        "",
+        "    bool first = true;",
+        "    for (int value : values) {",
+        "        if (!first) std::cout << ' ';",
+        "        first = false;",
+        "        std::cout << value;",
+        "    }",
+        "    std::cout << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "set 的插入是 O(log n)，重复元素不会改变集合。",
+        "范围 for 按升序遍历 set。",
+        "也可以用 sort + unique 处理 vector，但 set 更直接。"
+      ]
+    },
+    {
+      "id": "cpp-palindrome",
+      "title": "回文判断",
+      "difficulty": "简单",
+      "tags": [
+        "string",
+        "双指针"
+      ],
+      "statement": "判断一个只含小写字母的字符串是否为回文。",
+      "input": "一行字符串。",
+      "output": "是回文输出 yes，否则输出 no。",
+      "sample": [
+        "输入：level",
+        "输出：yes"
+      ],
+      "hint": "左右两个下标向中间移动，逐字符比较。",
+      "code": [
+        "#include <iostream>",
+        "#include <string>",
+        "",
+        "int main() {",
+        "    std::string text;",
+        "    if (!(std::cin >> text)) return 1;",
+        "",
+        "    std::size_t left = 0;",
+        "    std::size_t right = text.size();",
+        "    bool ok = true;",
+        "    while (left + 1 < right) {",
+        "        --right;",
+        "        if (text[left] != text[right]) {",
+        "            ok = false;",
+        "            break;",
+        "        }",
+        "        ++left;",
+        "    }",
+        "",
+        "    std::cout << (ok ? \"yes\" : \"no\") << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "right 初始为 size()，先自减再比较，对应最后一个字符。",
+        "条件 left + 1 < right 保证两个指针不会交叉。",
+        "提前 break 可以在发现不匹配时立即结束。"
+      ]
+    },
+    {
+      "id": "cpp-struct-sort",
+      "title": "学生成绩排序",
+      "difficulty": "简单",
+      "tags": [
+        "struct",
+        "sort",
+        "lambda"
+      ],
+      "statement": "读入 n 个学生的姓名和成绩，按成绩从高到低排序；成绩相同按姓名字典序升序。",
+      "input": "第一行整数 n，接下来 n 行每行一个姓名和一个整数成绩。",
+      "output": "排序后每行输出 \"姓名 成绩\"。",
+      "sample": [
+        "输入：3",
+        "Bob 90",
+        "Ada 95",
+        "Cara 90",
+        "输出：Ada 95",
+        "Bob 90",
+        "Cara 90"
+      ],
+      "hint": "sort 的第三个参数传入 lambda 比较器。",
+      "code": [
+        "#include <algorithm>",
+        "#include <iostream>",
+        "#include <string>",
+        "#include <vector>",
+        "",
+        "struct Student {",
+        "    std::string name;",
+        "    int score;",
+        "};",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    if (!(std::cin >> n)) return 1;",
+        "",
+        "    std::vector<Student> students;",
+        "    for (int i = 0; i < n; ++i) {",
+        "        std::string name;",
+        "        int score = 0;",
+        "        std::cin >> name >> score;",
+        "        students.push_back({name, score});",
+        "    }",
+        "",
+        "    std::sort(students.begin(), students.end(), [](const Student& a, const Student& b) {",
+        "        if (a.score != b.score) return a.score > b.score;",
+        "        return a.name < b.name;",
+        "    });",
+        "",
+        "    for (const Student& student : students) {",
+        "        std::cout << student.name << ' ' << student.score << '\\n';",
+        "    }",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "比较器必须满足严格弱序，否则 sort 行为未定义。",
+        "先比较成绩再比较姓名，保证所有情况都有确定顺序。",
+        "push_back({name, score}) 利用聚合初始化构造 Student。"
+      ]
+    },
+    {
+      "id": "cpp-vector-erase",
+      "title": "删除指定元素",
+      "difficulty": "简单",
+      "tags": [
+        "vector",
+        "erase-remove"
+      ],
+      "statement": "读入 n 个整数和一个目标值 x，删除所有等于 x 的元素后输出。",
+      "input": "第一行整数 n，第二行 n 个整数，第三行整数 x。",
+      "output": "删除后的一行整数；若为空则输出空行。",
+      "sample": [
+        "输入：5",
+        "1 2 3 2 4",
+        "2",
+        "输出：1 3 4"
+      ],
+      "hint": "使用 erase-remove 惯用法。",
+      "code": [
+        "#include <algorithm>",
+        "#include <iostream>",
+        "#include <vector>",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    if (!(std::cin >> n)) return 1;",
+        "",
+        "    std::vector<int> values(static_cast<std::size_t>(n));",
+        "    for (int& value : values) std::cin >> value;",
+        "",
+        "    int target = 0;",
+        "    std::cin >> target;",
+        "",
+        "    values.erase(std::remove(values.begin(), values.end(), target), values.end());",
+        "",
+        "    for (std::size_t i = 0; i < values.size(); ++i) {",
+        "        if (i > 0) std::cout << ' ';",
+        "        std::cout << values[i];",
+        "    }",
+        "    std::cout << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "remove 只是把保留的元素移到前面，并返回新的逻辑结尾。",
+        "erase 再删除尾部多余的元素，两者组合是标准做法。",
+        "直接边遍历边 erase 会导致迭代器失效。"
+      ]
+    },
+    {
+      "id": "cpp-find-count",
+      "title": "查找与计数",
+      "difficulty": "简单",
+      "tags": [
+        "algorithm",
+        "vector"
+      ],
+      "statement": "读入 n 个整数和目标值 x，输出 x 出现的次数以及第一次出现的下标（从 0 开始）。不存在输出 -1。",
+      "input": "第一行整数 n，第二行 n 个整数，第三行整数 x。",
+      "output": "两个整数：出现次数和首次下标。",
+      "sample": [
+        "输入：6",
+        "4 7 4 2 4 9",
+        "4",
+        "输出：3 0"
+      ],
+      "hint": "std::count 计数，std::find 找首次位置。",
+      "code": [
+        "#include <algorithm>",
+        "#include <iostream>",
+        "#include <vector>",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    if (!(std::cin >> n)) return 1;",
+        "",
+        "    std::vector<int> values(static_cast<std::size_t>(n));",
+        "    for (int& value : values) std::cin >> value;",
+        "",
+        "    int target = 0;",
+        "    std::cin >> target;",
+        "",
+        "    long long total = std::count(values.begin(), values.end(), target);",
+        "    auto it = std::find(values.begin(), values.end(), target);",
+        "    long long index = it == values.end() ? -1 : std::distance(values.begin(), it);",
+        "",
+        "    std::cout << total << ' ' << index << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "count 返回 difference_type，用 long long 接收更直观。",
+        "find 找不到时返回 end()，必须显式判断。",
+        "distance 计算两个迭代器之间的元素个数。"
+      ]
+    },
+    {
+      "id": "cpp-matrix",
+      "title": "矩阵转置",
+      "difficulty": "简单",
+      "tags": [
+        "vector",
+        "二维数组"
+      ],
+      "statement": "读入 r 行 c 列的整数矩阵，输出它的转置（c 行 r 列）。",
+      "input": "第一行 r 和 c，接下来 r 行每行 c 个整数。",
+      "output": "转置后的矩阵。",
+      "sample": [
+        "输入：2 3",
+        "1 2 3",
+        "4 5 6",
+        "输出：1 4",
+        "2 5",
+        "3 6"
+      ],
+      "hint": "用 vector<vector<int>> 保存，输出时交换行列下标。",
+      "code": [
+        "#include <iostream>",
+        "#include <vector>",
+        "",
+        "int main() {",
+        "    int rows = 0;",
+        "    int cols = 0;",
+        "    if (!(std::cin >> rows >> cols)) return 1;",
+        "",
+        "    std::vector<std::vector<int>> matrix(",
+        "        static_cast<std::size_t>(rows),",
+        "        std::vector<int>(static_cast<std::size_t>(cols)));",
+        "    for (int i = 0; i < rows; ++i) {",
+        "        for (int j = 0; j < cols; ++j) std::cin >> matrix[i][j];",
+        "    }",
+        "",
+        "    for (int j = 0; j < cols; ++j) {",
+        "        for (int i = 0; i < rows; ++i) {",
+        "            if (i > 0) std::cout << ' ';",
+        "            std::cout << matrix[i][j];",
+        "        }",
+        "        std::cout << '\\n';",
+        "    }",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "vector 的嵌套构造形式是 (行数, 每行的初始值)。",
+        "转置不需要额外空间，直接按列遍历输出即可。",
+        "下标转换时保持 int，避免无符号数相减出错。"
+      ]
+    },
+    {
+      "id": "cpp-stack-brackets",
+      "title": "括号匹配",
+      "difficulty": "简单",
+      "tags": [
+        "stack",
+        "string"
+      ],
+      "statement": "判断只包含 () [] {} 的字符串中的括号是否合法配对。",
+      "input": "一行括号字符串。",
+      "output": "合法输出 yes，否则输出 no。",
+      "sample": [
+        "输入：{[()]}",
+        "输出：yes"
+      ],
+      "hint": "遇到左括号入栈，遇到右括号检查栈顶是否配对。",
+      "code": [
+        "#include <iostream>",
+        "#include <stack>",
+        "#include <string>",
+        "",
+        "int main() {",
+        "    std::string text;",
+        "    if (!(std::cin >> text)) return 1;",
+        "",
+        "    std::stack<char> open;",
+        "    bool ok = true;",
+        "    for (char ch : text) {",
+        "        if (ch == '(' || ch == '[' || ch == '{') {",
+        "            open.push(ch);",
+        "        } else {",
+        "            char expected = ch == ')' ? '(' : (ch == ']' ? '[' : '{');",
+        "            if (open.empty() || open.top() != expected) {",
+        "                ok = false;",
+        "                break;",
+        "            }",
+        "            open.pop();",
+        "        }",
+        "    }",
+        "",
+        "    if (!open.empty()) ok = false;",
+        "    std::cout << (ok ? \"yes\" : \"no\") << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "栈的后进先出特性天然适合括号匹配。",
+        "右括号出现时栈必须非空，并且栈顶必须是同类型的左括号。",
+        "扫描结束后栈必须为空，否则说明还有未闭合的左括号。"
+      ]
+    },
+    {
+      "id": "cpp-queue-sim",
+      "title": "队列模拟",
+      "difficulty": "简单",
+      "tags": [
+        "queue",
+        "模拟"
+      ],
+      "statement": "维护一个整数队列，支持 push x、pop、front、size 四种操作。pop 或 front 遇到空队列时输出 empty。",
+      "input": "第一行操作数 q，接下来 q 行每行一个操作。",
+      "output": "对 front 和 size 输出结果；pop 空队列输出 empty。",
+      "sample": [
+        "输入：4",
+        "push 3",
+        "push 5",
+        "front",
+        "size",
+        "输出：3",
+        "2"
+      ],
+      "hint": "std::queue 提供 push / pop / front / size / empty。",
+      "code": [
+        "#include <iostream>",
+        "#include <queue>",
+        "#include <string>",
+        "",
+        "int main() {",
+        "    int q = 0;",
+        "    if (!(std::cin >> q)) return 1;",
+        "",
+        "    std::queue<int> values;",
+        "    for (int i = 0; i < q; ++i) {",
+        "        std::string op;",
+        "        std::cin >> op;",
+        "        if (op == \"push\") {",
+        "            int value = 0;",
+        "            std::cin >> value;",
+        "            values.push(value);",
+        "        } else if (op == \"pop\") {",
+        "            if (values.empty()) {",
+        "                std::cout << \"empty\\n\";",
+        "            } else {",
+        "                values.pop();",
+        "            }",
+        "        } else if (op == \"front\") {",
+        "            if (values.empty()) {",
+        "                std::cout << \"empty\\n\";",
+        "            } else {",
+        "                std::cout << values.front() << '\\n';",
+        "            }",
+        "        } else if (op == \"size\") {",
+        "            std::cout << values.size() << '\\n';",
+        "        }",
+        "    }",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "queue 的 pop 不返回元素，需要先 front 再 pop。",
+        "size 返回 size_t，直接输出即可。",
+        "所有操作在 O(1) 时间内完成。"
+      ]
+    },
+    {
+      "id": "cpp-class-student",
+      "title": "学生类",
+      "difficulty": "中等",
+      "tags": [
+        "class",
+        "封装",
+        "vector"
+      ],
+      "statement": "设计 Student 类保存姓名和三门课成绩，提供平均分方法。读入 n 个学生后，按输入顺序输出姓名和平均分（保留两位小数）。",
+      "input": "第一行整数 n，接下来 n 行每行一个姓名和三个整数成绩。",
+      "output": "每行 \"姓名 平均分\"，平均分保留两位小数。",
+      "sample": [
+        "输入：1",
+        "Ada 90 80 100",
+        "输出：Ada 90.00"
+      ],
+      "hint": "成员函数 average 返回 double，输出时用 fixed 和 setprecision。",
+      "code": [
+        "#include <iomanip>",
+        "#include <iostream>",
+        "#include <string>",
+        "#include <utility>",
+        "#include <vector>",
+        "",
+        "class Student {",
+        "public:",
+        "    Student(std::string name, int a, int b, int c)",
+        "        : name_(std::move(name)), scores_{a, b, c} {}",
+        "",
+        "    double average() const {",
+        "        int sum = 0;",
+        "        for (int score : scores_) sum += score;",
+        "        return static_cast<double>(sum) / scores_.size();",
+        "    }",
+        "",
+        "    const std::string& name() const { return name_; }",
+        "",
+        "private:",
+        "    std::string name_;",
+        "    int scores_[3];",
+        "};",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    if (!(std::cin >> n)) return 1;",
+        "",
+        "    std::vector<Student> students;",
+        "    for (int i = 0; i < n; ++i) {",
+        "        std::string name;",
+        "        int a = 0;",
+        "        int b = 0;",
+        "        int c = 0;",
+        "        std::cin >> name >> a >> b >> c;",
+        "        students.emplace_back(name, a, b, c);",
+        "    }",
+        "",
+        "    std::cout << std::fixed << std::setprecision(2);",
+        "    for (const Student& student : students) {",
+        "        std::cout << student.name() << ' ' << student.average() << '\\n';",
+        "    }",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "构造函数初始化列表直接初始化成员，避免先默认构造再赋值。",
+        "average 声明为 const 成员函数，不修改对象状态。",
+        "emplace_back 直接在容器内存中构造对象，减少一次临时对象。"
+      ]
+    },
+    {
+      "id": "cpp-inherit-shape",
+      "title": "形状面积",
+      "difficulty": "中等",
+      "tags": [
+        "继承",
+        "多态",
+        "虚函数"
+      ],
+      "statement": "定义抽象基类 Shape，派生 Circle 和 Rectangle。读入形状类型和参数，输出面积（保留两位小数）。",
+      "input": "第一行字符 c 或 r；c 后面跟半径，r 后面跟宽和高。",
+      "output": "面积，保留两位小数。",
+      "sample": [
+        "输入：c 2",
+        "输出：12.57"
+      ],
+      "hint": "基类声明 virtual double area() const = 0。",
+      "code": [
+        "#include <cmath>",
+        "#include <iomanip>",
+        "#include <iostream>",
+        "#include <memory>",
+        "",
+        "class Shape {",
+        "public:",
+        "    virtual ~Shape() = default;",
+        "    virtual double area() const = 0;",
+        "};",
+        "",
+        "class Circle : public Shape {",
+        "public:",
+        "    explicit Circle(double radius) : radius_(radius) {}",
+        "    double area() const override { return 3.141592653589793 * radius_ * radius_; }",
+        "",
+        "private:",
+        "    double radius_;",
+        "};",
+        "",
+        "class Rectangle : public Shape {",
+        "public:",
+        "    Rectangle(double width, double height) : width_(width), height_(height) {}",
+        "    double area() const override { return width_ * height_; }",
+        "",
+        "private:",
+        "    double width_;",
+        "    double height_;",
+        "};",
+        "",
+        "int main() {",
+        "    char type = 0;",
+        "    if (!(std::cin >> type)) return 1;",
+        "",
+        "    std::unique_ptr<Shape> shape;",
+        "    if (type == 'c') {",
+        "        double radius = 0;",
+        "        std::cin >> radius;",
+        "        shape = std::make_unique<Circle>(radius);",
+        "    } else {",
+        "        double width = 0;",
+        "        double height = 0;",
+        "        std::cin >> width >> height;",
+        "        shape = std::make_unique<Rectangle>(width, height);",
+        "    }",
+        "",
+        "    std::cout << std::fixed << std::setprecision(2) << shape->area() << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "纯虚函数让 Shape 成为抽象类，不能直接实例化。",
+        "基类析构函数必须是 virtual，否则通过基类指针删除派生对象会泄漏。",
+        "override 让编译器检查函数签名是否真的覆盖了基类虚函数。",
+        "unique_ptr<Shape> 可以安全地持有多态对象并自动释放。"
+      ]
+    },
+    {
+      "id": "cpp-template-max",
+      "title": "模板最大值",
+      "difficulty": "中等",
+      "tags": [
+        "template",
+        "泛型"
+      ],
+      "statement": "实现函数模板 maxOf，读入类型标记 i 或 d 以及两个值，输出较大者。",
+      "input": "第一行字符 i 或 d，第二行两个对应类型的值。",
+      "output": "较大的值；整数原样输出，小数保留两位。",
+      "sample": [
+        "输入：d",
+        "2.5 3.1",
+        "输出：3.10"
+      ],
+      "hint": "模板参数 T 由调用时的实参类型推导。",
+      "code": [
+        "#include <iomanip>",
+        "#include <iostream>",
+        "",
+        "template <typename T>",
+        "T maxOf(const T& a, const T& b) {",
+        "    return a < b ? b : a;",
+        "}",
+        "",
+        "int main() {",
+        "    char type = 0;",
+        "    if (!(std::cin >> type)) return 1;",
+        "",
+        "    if (type == 'i') {",
+        "        int a = 0;",
+        "        int b = 0;",
+        "        std::cin >> a >> b;",
+        "        std::cout << maxOf(a, b) << '\\n';",
+        "    } else {",
+        "        double a = 0;",
+        "        double b = 0;",
+        "        std::cin >> a >> b;",
+        "        std::cout << std::fixed << std::setprecision(2) << maxOf(a, b) << '\\n';",
+        "    }",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "模板在编译期为每种实参类型生成独立函数。",
+        "const T& 避免拷贝，同时能接受临时对象。",
+        "模板定义通常放在头文件中，让每个使用它的翻译单元都能看到。"
+      ]
+    },
+    {
+      "id": "cpp-operator-complex",
+      "title": "复数相加",
+      "difficulty": "中等",
+      "tags": [
+        "运算符重载",
+        "class"
+      ],
+      "statement": "实现 Complex 类并重载 + 运算符，读入两个复数，输出它们的和，格式 a+bi。",
+      "input": "两行，每行两个整数，分别表示实部和虚部。",
+      "output": "形如 a+bi 的结果；虚部为负时输出 a-bi。",
+      "sample": [
+        "输入：1 2",
+        "3 -5",
+        "输出：4-3i"
+      ],
+      "hint": "重载 operator+ 返回新对象，operator<< 负责格式化输出。",
+      "code": [
+        "#include <iostream>",
+        "",
+        "class Complex {",
+        "public:",
+        "    Complex(int real, int imag) : real_(real), imag_(imag) {}",
+        "",
+        "    Complex operator+(const Complex& other) const {",
+        "        return Complex(real_ + other.real_, imag_ + other.imag_);",
+        "    }",
+        "",
+        "    int real() const { return real_; }",
+        "    int imag() const { return imag_; }",
+        "",
+        "private:",
+        "    int real_;",
+        "    int imag_;",
+        "};",
+        "",
+        "std::ostream& operator<<(std::ostream& out, const Complex& value) {",
+        "    out << value.real();",
+        "    if (value.imag() >= 0) out << '+' << value.imag();",
+        "    else out << value.imag();",
+        "    return out << 'i';",
+        "}",
+        "",
+        "int main() {",
+        "    int ar = 0;",
+        "    int ai = 0;",
+        "    int br = 0;",
+        "    int bi = 0;",
+        "    if (!(std::cin >> ar >> ai >> br >> bi)) return 1;",
+        "",
+        "    Complex sum = Complex(ar, ai) + Complex(br, bi);",
+        "    std::cout << sum << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "成员 operator+ 的隐含参数是 *this，显式参数是右操作数。",
+        "返回新对象而不是引用，避免悬垂引用。",
+        "operator<< 返回 ostream&，支持链式输出。",
+        "虚部为 0 时输出 +0i，符合约定的固定格式。"
+      ]
+    },
+    {
+      "id": "cpp-smart-pointer",
+      "title": "智能指针求和",
+      "difficulty": "中等",
+      "tags": [
+        "unique_ptr",
+        "memory"
+      ],
+      "statement": "用 std::unique_ptr<int[]> 管理动态数组，读入 n 个整数并输出总和与最大值。",
+      "input": "第一行整数 n，第二行 n 个整数。",
+      "output": "两个整数：总和与最大值。",
+      "sample": [
+        "输入：4",
+        "3 9 2 7",
+        "输出：21 9"
+      ],
+      "hint": "make_unique<int[]>(n) 创建数组，数组大小需要单独保存。",
+      "code": [
+        "#include <algorithm>",
+        "#include <iostream>",
+        "#include <memory>",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    if (!(std::cin >> n) || n <= 0) return 1;",
+        "",
+        "    auto values = std::make_unique<int[]>(static_cast<std::size_t>(n));",
+        "    for (int i = 0; i < n; ++i) std::cin >> values[i];",
+        "",
+        "    long long sum = 0;",
+        "    int maximum = values[0];",
+        "    for (int i = 0; i < n; ++i) {",
+        "        sum += values[i];",
+        "        maximum = std::max(maximum, values[i]);",
+        "    }",
+        "",
+        "    std::cout << sum << ' ' << maximum << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "unique_ptr<int[]> 在析构时调用 delete[]，避免内存泄漏。",
+        "数组的 unique_ptr 不支持算术运算，需要保存长度并自行下标访问。",
+        "实际业务中优先使用 vector，只有在需要指针语义时才用智能指针。"
+      ]
+    },
+    {
+      "id": "cpp-lambda-sort",
+      "title": "按距离排序",
+      "difficulty": "中等",
+      "tags": [
+        "lambda",
+        "sort",
+        "捕获"
+      ],
+      "statement": "读入 n 个整数和基准值 k，按与 k 的绝对差从小到大排序；差值相同按数值升序。",
+      "input": "第一行整数 n 和 k，第二行 n 个整数。",
+      "output": "排序后的一行整数。",
+      "sample": [
+        "输入：5 10",
+        "12 7 10 9 15",
+        "输出：10 9 12 7 15"
+      ],
+      "hint": "lambda 用 [k] 捕获基准值，比较时先算绝对差。",
+      "code": [
+        "#include <algorithm>",
+        "#include <cstdlib>",
+        "#include <iostream>",
+        "#include <vector>",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    int k = 0;",
+        "    if (!(std::cin >> n >> k)) return 1;",
+        "",
+        "    std::vector<int> values(static_cast<std::size_t>(n));",
+        "    for (int& value : values) std::cin >> value;",
+        "",
+        "    std::sort(values.begin(), values.end(), [k](int a, int b) {",
+        "        int da = std::abs(a - k);",
+        "        int db = std::abs(b - k);",
+        "        if (da != db) return da < db;",
+        "        return a < b;",
+        "    });",
+        "",
+        "    for (std::size_t i = 0; i < values.size(); ++i) {",
+        "        if (i > 0) std::cout << ' ';",
+        "        std::cout << values[i];",
+        "    }",
+        "    std::cout << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "[k] 按值捕获基准值，lambda 内部可以直接使用。",
+        "比较器必须满足严格弱序，差值相同时用数值兜底。",
+        "std::abs 对 int 重载位于 <cstdlib>，也可以包含 <cmath>。"
+      ]
+    },
+    {
+      "id": "cpp-word-lines",
+      "title": "逐行统计",
+      "difficulty": "中等",
+      "tags": [
+        "getline",
+        "string",
+        "流状态"
+      ],
+      "statement": "读入 n 行文本，输出每行的编号（从 1 开始）和非空字符个数。",
+      "input": "第一行整数 n，随后 n 行文本。",
+      "output": "每行 \"编号:长度\"。",
+      "sample": [
+        "输入：2",
+        "hello",
+        "c++ 17",
+        "输出：1:5",
+        "2:4"
+      ],
+      "hint": "读入 n 后先用 cin.ignore() 吃掉行尾换行，再循环 getline。",
+      "code": [
+        "#include <cctype>",
+        "#include <iostream>",
+        "#include <string>",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    if (!(std::cin >> n)) return 1;",
+        "    std::cin.ignore();",
+        "",
+        "    for (int i = 1; i <= n; ++i) {",
+        "        std::string line;",
+        "        if (!std::getline(std::cin, line)) break;",
+        "",
+        "        int length = 0;",
+        "        for (char ch : line) {",
+        "            if (!std::isspace(static_cast<unsigned char>(ch))) ++length;",
+        "        }",
+        "        std::cout << i << ':' << length << '\\n';",
+        "    }",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "operator>> 会留下行尾换行，直接 getline 会读到空行。",
+        "isspace 的参数需要转换为 unsigned char，避免负值导致未定义行为。",
+        "输入行数不足时提前跳出，避免输出多余编号。"
+      ]
+    },
+    {
+      "id": "cpp-dp-knapsack",
+      "title": "0/1 背包",
+      "difficulty": "中等",
+      "tags": [
+        "动态规划",
+        "vector"
+      ],
+      "statement": "有 n 件物品，每件有重量和价值。背包容量为 W，每件物品最多选一次，求能获得的最大价值。",
+      "input": "第一行 n 和 W，接下来 n 行每行重量和价值。",
+      "output": "最大总价值。",
+      "sample": [
+        "输入：3 5",
+        "2 3",
+        "3 4",
+        "4 5",
+        "输出：7"
+      ],
+      "hint": "dp[j] 表示容量 j 的最大价值，内层循环从 W 倒序到 weight。",
+      "code": [
+        "#include <algorithm>",
+        "#include <iostream>",
+        "#include <vector>",
+        "",
+        "int main() {",
+        "    int n = 0;",
+        "    int capacity = 0;",
+        "    if (!(std::cin >> n >> capacity)) return 1;",
+        "",
+        "    std::vector<int> dp(static_cast<std::size_t>(capacity + 1), 0);",
+        "    for (int i = 0; i < n; ++i) {",
+        "        int weight = 0;",
+        "        int value = 0;",
+        "        std::cin >> weight >> value;",
+        "        for (int j = capacity; j >= weight; --j) {",
+        "            dp[j] = std::max(dp[j], dp[j - weight] + value);",
+        "        }",
+        "    }",
+        "",
+        "    std::cout << dp[capacity] << '\\n';",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "一维 dp 把空间复杂度从 O(nW) 降到 O(W)。",
+        "内层必须倒序，保证每件物品只被使用一次。",
+        "j 从 weight 开始，避免访问负下标。"
+      ]
+    }
+  ]
+}

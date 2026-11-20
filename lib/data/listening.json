@@ -1,0 +1,2452 @@
+{
+  "id": "listening",
+  "name": "英语听力",
+  "description": "按短对话、长对话、短文、新闻、讲座、听写和 VOA 真人原声组织的听力材料库，配套原文、译文、词汇、技巧与理解题。",
+  "categories": [
+    {
+      "id": "short",
+      "name": "短对话",
+      "description": "校园、生活、旅行、工作场景的一问一答，训练关键信息抓取。"
+    },
+    {
+      "id": "long",
+      "name": "长对话",
+      "description": "课程、项目、租房、实习等多人对话，训练上下文和细节记录。"
+    },
+    {
+      "id": "passage",
+      "name": "短文理解",
+      "description": "健康、环境、科技、社会主题的说明文，训练主旨与细节。"
+    },
+    {
+      "id": "news",
+      "name": "新闻听力",
+      "description": "气候、科技、教育、交通新闻，训练数字、地点和事件关系。"
+    },
+    {
+      "id": "lecture",
+      "name": "讲座与演讲",
+      "description": "心理学、经济学、语言学 mini-lecture，训练结构和观点。"
+    },
+    {
+      "id": "dictation",
+      "name": "听写训练",
+      "description": "短句听写材料，配有原文、译文和理解题。"
+    },
+    {
+      "id": "voa",
+      "name": "真人原声",
+      "description": "VOA Learning English 公有领域情景剧原声，真实语速与连读，适合盲听、精听和跟读。"
+    }
+  ],
+  "materials": [
+    {
+      "id": "voa-lesson-1",
+      "category": "voa",
+      "title": "VOA 第1课：欢迎",
+      "level": "基础",
+      "scene": "VOA · 公寓门口",
+      "accent": "us",
+      "summary": "Anna 搬到华盛顿的新公寓，在门口遇到 Pete。两人互相自我介绍，Pete 还确认了她名字的拼写。",
+      "duration": 230,
+      "wordCount": 88,
+      "audio": {
+        "kind": "human",
+        "file": "voa-lesson-1.mp3",
+        "duration": 230,
+        "source": "VOA Learning English",
+        "credit": "VOA Learning English",
+        "license": "Public Domain",
+        "sourceUrl": "https://learningenglish.voanews.com/",
+        "note": "VOA 完整课程原声，含情景对话与发音练习；下方原文为对话部分。"
+      },
+      "transcript": [
+        {
+          "speaker": "Pete",
+          "en": "Hi! Are you Anna?",
+          "zh": "嗨！你是 Anna 吗？"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Yes! Hi there! Are you Pete?",
+          "zh": "是的！你好！你是 Pete 吗？"
+        },
+        {
+          "speaker": "Pete",
+          "en": "I am Pete.",
+          "zh": "我是 Pete。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Nice to meet you.",
+          "zh": "很高兴认识你。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Let's try that again. I'm Anna.",
+          "zh": "我们再来一次。我是 Anna。"
+        },
+        {
+          "speaker": "Pete",
+          "en": "I'm Pete. \"Anna\" Is that A-N-A?",
+          "zh": "我是 Pete。“Anna”是 A-N-A 吗？"
+        },
+        {
+          "speaker": "Anna",
+          "en": "No. A-N-N-A.",
+          "zh": "不，是 A-N-N-A。"
+        },
+        {
+          "speaker": "Pete",
+          "en": "Well, Anna with two \"n's\" ... Welcome to ... 1400 Irving Street!",
+          "zh": "哦，两个 n 的 Anna……欢迎来到……欧文街 1400 号！"
+        },
+        {
+          "speaker": "Anna",
+          "en": "My new apartment! Yes!",
+          "zh": "我的新公寓！对！"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Where does Anna live?",
+          "options": [
+            "1400 Irving Street",
+            "Apartment C2",
+            "A small town",
+            "Washington Hospital"
+          ],
+          "answer": 0,
+          "explain": "Pete 在对话最后说 “Welcome to ... 1400 Irving Street!”，Anna 回应 “My new apartment!”。"
+        },
+        {
+          "q": "How does Anna spell her name?",
+          "options": [
+            "A-N-A",
+            "A-N-N-A",
+            "A-N-N-E",
+            "A-M-N-A"
+          ],
+          "answer": 1,
+          "explain": "Pete 问是不是 A-N-A，Anna 纠正为 A-N-N-A，也就是两个 n。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "apartment",
+          "zh": "公寓"
+        },
+        {
+          "w": "welcome",
+          "zh": "欢迎"
+        },
+        {
+          "w": "try that again",
+          "zh": "再试一次"
+        },
+        {
+          "w": "spell",
+          "zh": "拼写"
+        }
+      ],
+      "tips": [
+        "这是 VOA 完整课程录音，开头和结尾还有课程片头与发音练习，对话原文对应中间的情景表演。",
+        "注意 Nice to meet you 中 meet 与 you 的连读，以及 A-N-N-A 的字母节奏。"
+      ]
+    },
+    {
+      "id": "voa-lesson-2",
+      "category": "voa",
+      "title": "VOA 第2课：你好，我是 Anna",
+      "level": "基础",
+      "scene": "VOA · 公寓楼道",
+      "accent": "us",
+      "summary": "Pete 把新邻居 Anna 介绍给 Jonathan。三人聊到各自的公寓号和室友 Marsha。",
+      "duration": 240,
+      "wordCount": 112,
+      "audio": {
+        "kind": "human",
+        "file": "voa-lesson-2.mp3",
+        "duration": 240,
+        "source": "VOA Learning English",
+        "credit": "VOA Learning English",
+        "license": "Public Domain",
+        "sourceUrl": "https://learningenglish.voanews.com/",
+        "note": "VOA 完整课程原声，含情景对话与发音练习；下方原文为对话部分。"
+      },
+      "transcript": [
+        {
+          "speaker": "Jonathan",
+          "en": "Hey, Pete! Who's your friend?",
+          "zh": "嘿，Pete！你的朋友是谁？"
+        },
+        {
+          "speaker": "Pete",
+          "en": "She is Anna. She is new to D.C.",
+          "zh": "她是 Anna。她刚到华盛顿。"
+        },
+        {
+          "speaker": "Jonathan",
+          "en": "Where are you from?",
+          "zh": "你来自哪里？"
+        },
+        {
+          "speaker": "Anna",
+          "en": "I am from a small town.",
+          "zh": "我来自一个小镇。"
+        },
+        {
+          "speaker": "Jonathan",
+          "en": "Well, welcome to D.C.",
+          "zh": "那么，欢迎来到华盛顿。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Thank you.",
+          "zh": "谢谢。"
+        },
+        {
+          "speaker": "Jonathan",
+          "en": "I am Jonathan. I am in apartment B4.",
+          "zh": "我是 Jonathan，住在 B4 公寓。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "I am in apartment C2. Marsha is my roommate.",
+          "zh": "我住 C2 公寓。Marsha 是我的室友。"
+        },
+        {
+          "speaker": "Jonathan",
+          "en": "I know Marsha. She is nice.",
+          "zh": "我认识 Marsha，她人很好。"
+        },
+        {
+          "speaker": "Pete",
+          "en": "I have to go now.",
+          "zh": "我得走了。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Oh!",
+          "zh": "哦！"
+        },
+        {
+          "speaker": "Pete",
+          "en": "Remember to call Marsha at work. Tell her you're here.",
+          "zh": "记得给上班的 Marsha 打电话，告诉她你到了。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Right, thanks, Pete. Nice to meet you!",
+          "zh": "对，谢谢 Pete。很高兴认识你！"
+        },
+        {
+          "speaker": "Jonathan",
+          "en": "You too, Bye.",
+          "zh": "我也很高兴认识你，再见。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Apartment C2, here I come!",
+          "zh": "C2 公寓，我来啦！"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Which apartment is Anna's?",
+          "options": [
+            "B4",
+            "C2",
+            "A2",
+            "D4"
+          ],
+          "answer": 1,
+          "explain": "Anna 说 “I am in apartment C2”，B4 是 Jonathan 的公寓。"
+        },
+        {
+          "q": "Who is Anna's roommate?",
+          "options": [
+            "Marsha",
+            "Jonathan",
+            "Pete",
+            "Anna's sister"
+          ],
+          "answer": 0,
+          "explain": "Anna 明确说 “Marsha is my roommate”。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "roommate",
+          "zh": "室友"
+        },
+        {
+          "w": "small town",
+          "zh": "小镇"
+        },
+        {
+          "w": "be new to",
+          "zh": "刚来到……"
+        },
+        {
+          "w": "at work",
+          "zh": "在上班、在工作单位"
+        }
+      ],
+      "tips": [
+        "Who’s your friend 中 who’s 读得很轻，注意先抓住人物关系再记细节。",
+        "B4 和 C2 这类公寓号是听力常考细节，边听边在草稿上写数字和字母。"
+      ]
+    },
+    {
+      "id": "voa-lesson-3",
+      "category": "voa",
+      "title": "VOA 第3课：我在这里",
+      "level": "基础",
+      "scene": "VOA · 公寓 / 电话",
+      "accent": "us",
+      "summary": "Anna 想做饭，打电话找室友 Marsha 问超市在哪里。她第一次拨错号码，第二次才接通。",
+      "duration": 300,
+      "wordCount": 158,
+      "audio": {
+        "kind": "human",
+        "file": "voa-lesson-3.mp3",
+        "duration": 300,
+        "source": "VOA Learning English",
+        "credit": "VOA Learning English",
+        "license": "Public Domain",
+        "sourceUrl": "https://learningenglish.voanews.com/",
+        "note": "VOA 完整课程原声，含情景对话与发音练习；下方原文为对话部分。"
+      },
+      "transcript": [
+        {
+          "speaker": "Anna",
+          "en": "I am in my new apartment! Great!",
+          "zh": "我在我的新公寓里！太好了！"
+        },
+        {
+          "speaker": "Anna",
+          "en": "I live with Marsha. We're roommates.",
+          "zh": "我和 Marsha 住在一起，我们是室友。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "I want to cook dinner. Oh! Hmmm. Is there a supermarket near here?",
+          "zh": "我想做晚饭。哦！嗯……这附近有超市吗？"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Marsha knows. Marsha's work number is 555-8986.",
+          "zh": "Marsha 知道。她单位的电话是 555-8986。"
+        },
+        {
+          "speaker": "Man",
+          "en": "Hello.",
+          "zh": "你好。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Hello. Is this Marsha? It is Anna.",
+          "zh": "你好。请问是 Marsha 吗？我是 Anna。"
+        },
+        {
+          "speaker": "Man",
+          "en": "I am sorry. You have the wrong number.",
+          "zh": "抱歉，你打错电话了。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Oh. Is this 555-8986?",
+          "zh": "哦，这不是 555-8986 吗？"
+        },
+        {
+          "speaker": "Man",
+          "en": "No. This is 555-8689.",
+          "zh": "不是，这里是 555-8689。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Oh. Excuse me!",
+          "zh": "哦，抱歉！"
+        },
+        {
+          "speaker": "Man",
+          "en": "Okay. 'Bye.",
+          "zh": "没关系，再见。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "One more time. 555-8986. Please be Marsha.",
+          "zh": "再试一次。555-8986，拜托是 Marsha。"
+        },
+        {
+          "speaker": "Marsha",
+          "en": "Hello. This is Marsha.",
+          "zh": "你好，我是 Marsha。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Yes, Marsha. I want to cook dinner.",
+          "zh": "太好了，Marsha。我想做晚饭。"
+        },
+        {
+          "speaker": "Marsha",
+          "en": "Excuse me? Anna? Is that you?",
+          "zh": "什么？Anna？是你吗？"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Oh, yes. I am here!",
+          "zh": "哦，对，我在这儿！"
+        },
+        {
+          "speaker": "Marsha",
+          "en": "Good. You are there.",
+          "zh": "好，你在那儿。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "I want to find a supermarket.",
+          "zh": "我想找一家超市。"
+        },
+        {
+          "speaker": "Marsha",
+          "en": "Oh, okay. The supermarket is at 1500 Irving Street. It is near the apartment.",
+          "zh": "哦，好。超市在欧文街 1500 号，离公寓很近。"
+        },
+        {
+          "speaker": "Anna",
+          "en": "Great! Goodbye!",
+          "zh": "太好了！再见！"
+        },
+        {
+          "speaker": "Marsha",
+          "en": "Goodbye, Anna.",
+          "zh": "再见，Anna。"
+        },
+        {
+          "speaker": "",
+          "en": "(Later)",
+          "zh": "（稍后）"
+        },
+        {
+          "speaker": "Anna",
+          "en": "There is a big supermarket on our street. And Marsha says I am a good cook! Until next time! Bye!",
+          "zh": "我们这条街上有一家大超市。Marsha 还说我是个不错的厨师！下次见！拜拜！"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why does Anna call Marsha?",
+          "options": [
+            "To ask about a supermarket",
+            "To invite her to dinner",
+            "To ask for a pen",
+            "To say goodbye"
+          ],
+          "answer": 0,
+          "explain": "Anna 说 “I want to find a supermarket”，打电话是为了问超市的位置。"
+        },
+        {
+          "q": "What is Marsha's work number?",
+          "options": [
+            "555-8689",
+            "555-8986",
+            "555-8896",
+            "555-9868"
+          ],
+          "answer": 1,
+          "explain": "Anna 重复了 “Marsha's work number is 555-8986”，555-8689 是她拨错的号码。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "supermarket",
+          "zh": "超市"
+        },
+        {
+          "w": "wrong number",
+          "zh": "打错的电话号码"
+        },
+        {
+          "w": "one more time",
+          "zh": "再来一次"
+        },
+        {
+          "w": "cook dinner",
+          "zh": "做晚饭"
+        }
+      ],
+      "tips": [
+        "电话号码是典型的数字听力考点，注意 8986 与 8689 的尾号区别。",
+        "This is Marsha / It is Anna 是电话里的固定说法，不要说成 I am Anna。"
+      ]
+    },
+    {
+      "id": "short-library",
+      "category": "short",
+      "title": "图书馆借书",
+      "level": "基础",
+      "scene": "校园 · 图书馆",
+      "accent": "us",
+      "summary": "学生想借一本环境经济学教材，发现已被预约，管理员帮她登记等待名单。",
+      "transcript": [
+        {
+          "speaker": "W",
+          "en": "Excuse me, I'm looking for a book on environmental economics. The catalog says it's available, but I couldn't find it on the shelf.",
+          "zh": "打扰一下，我在找一本环境经济学的书。目录显示可借，但我在书架上没找到。"
+        },
+        {
+          "speaker": "M",
+          "en": "Let me check. Ah, it's currently on hold for another student. It should be back by Friday.",
+          "zh": "我查一下。啊，它现在被另一位学生预约了，周五应该会还回来。"
+        },
+        {
+          "speaker": "W",
+          "en": "Is there another copy?",
+          "zh": "还有另一本吗？"
+        },
+        {
+          "speaker": "M",
+          "en": "Yes, but it's in the reference section. You can read it there, though you can't take it home.",
+          "zh": "有，但在参考阅览区。你可以在那里看，但不能带回家。"
+        },
+        {
+          "speaker": "W",
+          "en": "That works. Could I reserve the copy that’s coming back?",
+          "zh": "那也行。我能预约那本将要还回来的吗？"
+        },
+        {
+          "speaker": "M",
+          "en": "Sure. I'll put your name on the waiting list. You'll get an email when it arrives.",
+          "zh": "当然。我把你加到等待名单，书到了会给你发邮件。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why could the woman not find the book on the shelf?",
+          "options": [
+            "It was in the reference section.",
+            "It was on hold for another student.",
+            "It had been removed from the catalog."
+          ],
+          "answer": 1,
+          "explain": "管理员明确说 it’s currently on hold for another student。"
+        },
+        {
+          "q": "What does the man offer to do?",
+          "options": [
+            "Buy another copy for her.",
+            "Let her take the reference copy home.",
+            "Reserve the returning copy for her."
+          ],
+          "answer": 2,
+          "explain": "管理员把她的名字加入等待名单，书还回来后通知她。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "on hold",
+          "zh": "被预约、暂借保留"
+        },
+        {
+          "w": "reference section",
+          "zh": "参考阅览区"
+        },
+        {
+          "w": "waiting list",
+          "zh": "等待名单"
+        }
+      ],
+      "tips": [
+        "注意 on hold 和 reference section 这类图书馆高频表达。",
+        "先听清“书在哪里”，再判断能不能借走。"
+      ],
+      "duration": 37,
+      "wordCount": 88
+    },
+    {
+      "id": "short-cafe",
+      "category": "short",
+      "title": "咖啡馆点单",
+      "level": "基础",
+      "scene": "生活 · 咖啡馆",
+      "accent": "us",
+      "summary": "顾客点了一杯中杯燕麦奶拿铁，要求热的并加一份浓缩，最后要了收据。",
+      "transcript": [
+        {
+          "speaker": "M",
+          "en": "Hi, could I get a medium latte with oat milk?",
+          "zh": "你好，我可以要一杯中杯燕麦奶拿铁吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "Sure. Would you like it hot or iced?",
+          "zh": "好的。你要热的还是冰的？"
+        },
+        {
+          "speaker": "M",
+          "en": "Hot, please. And could you add an extra shot?",
+          "zh": "热的。能再加一份浓缩吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "Of course. That'll be four dollars sixty.",
+          "zh": "当然。一共四美元六十美分。"
+        },
+        {
+          "speaker": "M",
+          "en": "Here you go. Could I also get a receipt?",
+          "zh": "给你。我还能要一张收据吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "No problem. It'll be ready at the counter in a minute.",
+          "zh": "没问题。一分钟后就放在柜台。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What did the man order?",
+          "options": [
+            "A medium iced latte with oat milk.",
+            "A medium hot latte with oat milk and an extra shot.",
+            "A large hot coffee with regular milk."
+          ],
+          "answer": 1,
+          "explain": "中杯、热的、燕麦奶，并额外加一份浓缩。"
+        },
+        {
+          "q": "How much did the drink cost?",
+          "options": [
+            "Four dollars sixteen.",
+            "Four dollars sixty.",
+            "Six dollars forty."
+          ],
+          "answer": 1,
+          "explain": "店员说 four dollars sixty，注意 sixty 和 sixteen 的发音区别。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "oat milk",
+          "zh": "燕麦奶"
+        },
+        {
+          "w": "extra shot",
+          "zh": "额外一份浓缩咖啡"
+        },
+        {
+          "w": "receipt",
+          "zh": "收据"
+        }
+      ],
+      "tips": [
+        "数字题重点区分 -teen 和 -ty 的读音。",
+        "点单场景常考饮品、温度、规格和附加要求。"
+      ],
+      "duration": 30,
+      "wordCount": 54
+    },
+    {
+      "id": "short-interview",
+      "category": "short",
+      "title": "面试改期",
+      "level": "高频",
+      "scene": "工作 · 招聘",
+      "accent": "us",
+      "summary": "HR 来电把周四上午十点的面试改到周五下午两点，并提醒携带证件。",
+      "transcript": [
+        {
+          "speaker": "W",
+          "en": "Hello, this is Anna from the HR office. I'm calling about your interview on Thursday.",
+          "zh": "你好，我是人事部的 Anna，打电话是想确认你周四的面试。"
+        },
+        {
+          "speaker": "M",
+          "en": "Oh, hi. Is there a problem?",
+          "zh": "你好。有什么问题吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "The manager has a conflict at ten. Could you come at two on Friday instead?",
+          "zh": "经理十点有冲突。你能改成周五两点吗？"
+        },
+        {
+          "speaker": "M",
+          "en": "Friday at two works for me. Should I bring anything else?",
+          "zh": "周五两点可以。我还需要带别的东西吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "Just your ID. We'll email you a confirmation this afternoon.",
+          "zh": "带上身份证件就行。我们今天下午会给你发确认邮件。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why is Anna calling the man?",
+          "options": [
+            "To offer him a job.",
+            "To reschedule his interview.",
+            "To ask him to submit a form."
+          ],
+          "answer": 1,
+          "explain": "经理时间冲突，面试从周四十点改到周五两点。"
+        },
+        {
+          "q": "What does Anna ask the man to bring?",
+          "options": [
+            "His ID.",
+            "His university transcript.",
+            "A reference letter."
+          ],
+          "answer": 0,
+          "explain": "她明确说 Just your ID。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "HR office",
+          "zh": "人事部"
+        },
+        {
+          "w": "have a conflict",
+          "zh": "时间冲突"
+        },
+        {
+          "w": "confirmation",
+          "zh": "确认（邮件 / 信息）"
+        }
+      ],
+      "tips": [
+        "改期题要同时听清原时间、新时间和改期原因。",
+        "工作场景常出现 ID、transcript、reference letter 等词。"
+      ],
+      "duration": 30,
+      "wordCount": 57
+    },
+    {
+      "id": "short-travel",
+      "category": "short",
+      "title": "火车票与站台",
+      "level": "基础",
+      "scene": "旅行 · 火车站",
+      "accent": "uk",
+      "summary": "去 Bristol 的列车更换站台并晚点二十分钟，乘客庆幸自己提前问了工作人员。",
+      "transcript": [
+        {
+          "speaker": "M",
+          "en": "Excuse me, is this the platform for the 9:15 train to Bristol?",
+          "zh": "打扰一下，这是 9:15 去布里斯托尔的站台吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "It was, but there's been a platform change. You need platform six now.",
+          "zh": "原来是，但站台改了。你现在要去六号站台。"
+        },
+        {
+          "speaker": "M",
+          "en": "Thanks. Has the train been delayed?",
+          "zh": "谢谢。列车晚点了吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "About twenty minutes. It'll leave at 9:35.",
+          "zh": "大约晚点二十分钟，9:35 发车。"
+        },
+        {
+          "speaker": "M",
+          "en": "Good thing I asked. I would have waited here.",
+          "zh": "幸好我问了，不然我还会一直在这里等。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Which platform should the man go to?",
+          "options": [
+            "Platform four.",
+            "Platform six.",
+            "Platform nine."
+          ],
+          "answer": 1,
+          "explain": "工作人员说 You need platform six now。"
+        },
+        {
+          "q": "How long is the train delayed?",
+          "options": [
+            "About ten minutes.",
+            "About twenty minutes.",
+            "About thirty-five minutes."
+          ],
+          "answer": 1,
+          "explain": "列车晚点约二十分钟，9:15 推迟到 9:35。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "platform",
+          "zh": "站台"
+        },
+        {
+          "w": "delay",
+          "zh": "延误、晚点"
+        },
+        {
+          "w": "Good thing I asked",
+          "zh": "幸好我问了"
+        }
+      ],
+      "tips": [
+        "车站广播常同时出现站台变更和晚点信息，要分别记录。",
+        "注意 9:15 与 9:35 的时间差。"
+      ],
+      "duration": 30,
+      "wordCount": 47
+    },
+    {
+      "id": "short-health",
+      "category": "short",
+      "title": "校医院预约",
+      "level": "进阶",
+      "scene": "健康 · 校医院",
+      "accent": "us",
+      "summary": "学生喉咙痛三天，上午号满，改约下午三点，并被提醒带学生证、提前十分钟到。",
+      "transcript": [
+        {
+          "speaker": "W",
+          "en": "I'd like to make an appointment with a doctor. I've had a sore throat for three days.",
+          "zh": "我想预约看医生。我喉咙痛三天了。"
+        },
+        {
+          "speaker": "M",
+          "en": "Dr. Lee is fully booked this morning, but she has a slot at three this afternoon.",
+          "zh": "李医生今天上午排满了，但下午三点有一个空档。"
+        },
+        {
+          "speaker": "W",
+          "en": "That's fine. Do I need to fill in any forms?",
+          "zh": "可以。我需要填表吗？"
+        },
+        {
+          "speaker": "M",
+          "en": "Please arrive ten minutes early and bring your student card.",
+          "zh": "请提前十分钟到，并带上学生证。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "When is the woman’s appointment?",
+          "options": [
+            "At nine this morning.",
+            "At three this afternoon.",
+            "At ten tomorrow morning."
+          ],
+          "answer": 1,
+          "explain": "上午已满，预约在下午三点。"
+        },
+        {
+          "q": "What should the woman bring?",
+          "options": [
+            "Her insurance card.",
+            "Her student card.",
+            "A letter from her teacher."
+          ],
+          "answer": 1,
+          "explain": "工作人员提醒带 student card。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "sore throat",
+          "zh": "喉咙痛"
+        },
+        {
+          "w": "fully booked",
+          "zh": "预约已满"
+        },
+        {
+          "w": "slot",
+          "zh": "（时间表中的）空档"
+        }
+      ],
+      "tips": [
+        "医疗预约题常问时间、症状和需要携带的物品。",
+        "fully booked 表示“已约满”，不是“已关门”。"
+      ],
+      "duration": 30,
+      "wordCount": 53
+    },
+    {
+      "id": "long-course",
+      "category": "long",
+      "title": "选课咨询",
+      "level": "进阶",
+      "scene": "校园 · 选课",
+      "accent": "us",
+      "summary": "两名学生讨论数据科学入门课的先修要求、作业量、实验课出勤和期末小组展示。",
+      "transcript": [
+        {
+          "speaker": "M",
+          "en": "I'm thinking about taking Introduction to Data Science next term. Have you taken it?",
+          "zh": "我在考虑下学期选数据科学入门。你上过吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "Yes, last spring. It's useful, but it's more work than people expect.",
+          "zh": "上过，去年春天。课很有用，但作业比大家想的要多。"
+        },
+        {
+          "speaker": "M",
+          "en": "What's the workload like?",
+          "zh": "作业量怎么样？"
+        },
+        {
+          "speaker": "W",
+          "en": "There are weekly quizzes, two programming assignments, and a group project. You need some Python before you start.",
+          "zh": "每周有小测、两次编程作业和一个小组项目。开始前你需要会一点 Python。"
+        },
+        {
+          "speaker": "M",
+          "en": "I've done a little Python. Are the lectures recorded?",
+          "zh": "我学过一点 Python。讲座有录像吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "They are, but the labs are not. You have to attend those in person.",
+          "zh": "讲座有，但实验课没有。实验课必须到场。"
+        },
+        {
+          "speaker": "M",
+          "en": "How large is the project group?",
+          "zh": "项目小组有多大？"
+        },
+        {
+          "speaker": "W",
+          "en": "Usually four or five people. You present your results in the final week.",
+          "zh": "通常四五个人。最后一周要做成果展示。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does the woman say is required before taking the course?",
+          "options": [
+            "Some knowledge of Python.",
+            "A statistics textbook.",
+            "Previous experience with data science."
+          ],
+          "answer": 0,
+          "explain": "她说 You need some Python before you start。"
+        },
+        {
+          "q": "What must students attend in person?",
+          "options": [
+            "The weekly quizzes.",
+            "The lectures.",
+            "The labs."
+          ],
+          "answer": 2,
+          "explain": "讲座有录像，实验课没有，必须到场。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "workload",
+          "zh": "工作量、课业负担"
+        },
+        {
+          "w": "assignment",
+          "zh": "作业"
+        },
+        {
+          "w": "in person",
+          "zh": "亲自、到场"
+        },
+        {
+          "w": "present",
+          "zh": "展示、陈述"
+        }
+      ],
+      "tips": [
+        "长对话先抓课程结构：先修、作业、出勤、考核。",
+        "注意 but 后面的信息通常是考点。"
+      ],
+      "duration": 38,
+      "wordCount": 90
+    },
+    {
+      "id": "long-project",
+      "category": "long",
+      "title": "小组项目分工",
+      "level": "高频",
+      "scene": "学习 · 小组作业",
+      "accent": "us",
+      "summary": "小组要在下周三前完成营销报告：一人做数据图表，一人写引言结论，Tom 做竞品分析，周一三点开会。",
+      "transcript": [
+        {
+          "speaker": "W",
+          "en": "Okay, we need to finish the marketing report by next Wednesday. How should we divide the work?",
+          "zh": "好，我们需要在下周三前完成营销报告。怎么分工？"
+        },
+        {
+          "speaker": "M",
+          "en": "I can handle the market data and charts. You're better at writing, so maybe you take the introduction and conclusion.",
+          "zh": "我可以负责市场数据和图表。你更擅长写作，也许你写引言和结论。"
+        },
+        {
+          "speaker": "W",
+          "en": "Fine. Who's going to do the competitor analysis?",
+          "zh": "好。谁来做竞品分析？"
+        },
+        {
+          "speaker": "M",
+          "en": "Let's ask Tom. He already collected some sources last week.",
+          "zh": "问问 Tom 吧。他上周已经收集了一些资料。"
+        },
+        {
+          "speaker": "W",
+          "en": "Good. We should meet on Monday to review the draft.",
+          "zh": "好。我们周一应该碰面 review 草稿。"
+        },
+        {
+          "speaker": "M",
+          "en": "I'll book a room in the library. Does two o'clock work?",
+          "zh": "我去图书馆订个房间。两点可以吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "Make it three. I have a class until two thirty.",
+          "zh": "改成三点吧。我上课到两点半。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Who will do the competitor analysis?",
+          "options": [
+            "The woman.",
+            "The man.",
+            "Tom."
+          ],
+          "answer": 2,
+          "explain": "两人决定让 Tom 做竞品分析，因为他已经收集了资料。"
+        },
+        {
+          "q": "When will the group meet?",
+          "options": [
+            "At two on Monday.",
+            "At three on Monday.",
+            "At three on Wednesday."
+          ],
+          "answer": 1,
+          "explain": "原定两点，因女生有课改到周一三点。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "divide the work",
+          "zh": "分工"
+        },
+        {
+          "w": "competitor analysis",
+          "zh": "竞品分析"
+        },
+        {
+          "w": "draft",
+          "zh": "草稿"
+        },
+        {
+          "w": "review",
+          "zh": "审阅、复核"
+        }
+      ],
+      "tips": [
+        "分工题用表格记“谁负责什么”。",
+        "时间改动题注意 Make it... 这种口语表达。"
+      ],
+      "duration": 36,
+      "wordCount": 86
+    },
+    {
+      "id": "long-housing",
+      "category": "long",
+      "title": "租房看房",
+      "level": "进阶",
+      "scene": "生活 · 租房",
+      "accent": "uk",
+      "summary": "租客询问房租包含哪些费用、押金、夜间噪音和交通，房东说明月一号可入住。",
+      "transcript": [
+        {
+          "speaker": "M",
+          "en": "Thanks for showing me the apartment. Is the rent really eight hundred a month?",
+          "zh": "谢谢带我看房。房租真的是每月八百吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "Yes, and that includes water and internet. Electricity is separate.",
+          "zh": "是的，包含水费和网费。电费另算。"
+        },
+        {
+          "speaker": "M",
+          "en": "How much is the deposit?",
+          "zh": "押金是多少？"
+        },
+        {
+          "speaker": "W",
+          "en": "One month's rent. It's returned when you move out.",
+          "zh": "一个月房租。搬走时会退还。"
+        },
+        {
+          "speaker": "M",
+          "en": "I noticed the street outside is quite busy. Is it noisy at night?",
+          "zh": "我注意到外面街道挺忙的。晚上吵吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "The bedroom faces the back, so it's usually quiet. The bus stop is a five-minute walk.",
+          "zh": "卧室朝后面，所以通常很安静。公交站步行五分钟。"
+        },
+        {
+          "speaker": "M",
+          "en": "That sounds good. When could I move in?",
+          "zh": "听起来不错。我什么时候能入住？"
+        },
+        {
+          "speaker": "W",
+          "en": "The first of next month.",
+          "zh": "下个月一号。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Which cost is NOT included in the rent?",
+          "options": [
+            "Water.",
+            "Internet.",
+            "Electricity."
+          ],
+          "answer": 2,
+          "explain": "房租包含水和网，电费另算。"
+        },
+        {
+          "q": "How much is the deposit?",
+          "options": [
+            "Half a month’s rent.",
+            "One month’s rent.",
+            "Two months’ rent."
+          ],
+          "answer": 1,
+          "explain": "押金是一个月房租。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "deposit",
+          "zh": "押金"
+        },
+        {
+          "w": "utilities",
+          "zh": "水电等公用事业费"
+        },
+        {
+          "w": "move in",
+          "zh": "搬入、入住"
+        },
+        {
+          "w": "face the back",
+          "zh": "朝向背面"
+        }
+      ],
+      "tips": [
+        "租房题重点记 rent、deposit、utilities、move-in date。",
+        "注意 separate 表示“另算”，不是“包含”。"
+      ],
+      "duration": 33,
+      "wordCount": 80
+    },
+    {
+      "id": "long-internship",
+      "category": "long",
+      "title": "实习安排",
+      "level": "高频",
+      "scene": "工作 · 实习",
+      "accent": "us",
+      "summary": "学生收到市场实习 offer，七月开始、共十二周，每周三天到岗两天远程，导师是 Sarah。",
+      "transcript": [
+        {
+          "speaker": "W",
+          "en": "Congratulations! We'd like to offer you the marketing internship.",
+          "zh": "恭喜！我们想给你市场实习的 offer。"
+        },
+        {
+          "speaker": "M",
+          "en": "Thank you. When would I start?",
+          "zh": "谢谢。我什么时候开始？"
+        },
+        {
+          "speaker": "W",
+          "en": "The first Monday of July, for twelve weeks. You'd work three days in the office and two days from home.",
+          "zh": "七月第一个周一，共十二周。每周三天到办公室，两天在家。"
+        },
+        {
+          "speaker": "M",
+          "en": "That sounds flexible. Who would I report to?",
+          "zh": "听起来很灵活。我向谁汇报？"
+        },
+        {
+          "speaker": "W",
+          "en": "You'll be working with our content team. Sarah will be your mentor.",
+          "zh": "你会和市场内容团队合作。Sarah 是你的导师。"
+        },
+        {
+          "speaker": "M",
+          "en": "Great. Is there any training in the first week?",
+          "zh": "很好。第一周有培训吗？"
+        },
+        {
+          "speaker": "W",
+          "en": "Yes, a two-day orientation, and then you'll join a live campaign.",
+          "zh": "有，两天入职培训，然后你会加入一个正在进行的项目。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How will the internship be organized?",
+          "options": [
+            "Five days in the office.",
+            "Three days in the office and two days from home.",
+            "Fully remote."
+          ],
+          "answer": 1,
+          "explain": "每周三天到岗、两天远程。"
+        },
+        {
+          "q": "Who will be the man’s mentor?",
+          "options": [
+            "Sarah.",
+            "The marketing manager.",
+            "A member of the content team."
+          ],
+          "answer": 0,
+          "explain": "Sarah will be your mentor。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "internship",
+          "zh": "实习"
+        },
+        {
+          "w": "orientation",
+          "zh": "入职培训、迎新说明"
+        },
+        {
+          "w": "mentor",
+          "zh": "导师"
+        },
+        {
+          "w": "campaign",
+          "zh": "营销活动、项目"
+        }
+      ],
+      "tips": [
+        "实习题常问开始时间、时长、工作方式和导师。",
+        "report to 表示“向谁汇报”，不是“报告内容”。"
+      ],
+      "duration": 31,
+      "wordCount": 75
+    },
+    {
+      "id": "passage-sleep",
+      "category": "passage",
+      "title": "睡眠与学习",
+      "level": "基础",
+      "scene": "健康 · 学习方法",
+      "accent": "us",
+      "summary": "深度睡眠会重放并巩固白天学到的信息，规律作息比熬夜更有利于记忆。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "Sleep plays an important role in learning.",
+          "zh": "睡眠在学习中起着重要作用。"
+        },
+        {
+          "speaker": "N",
+          "en": "During deep sleep, the brain replays information from the day and strengthens new memories.",
+          "zh": "在深度睡眠中，大脑会重放白天的信息并强化新记忆。"
+        },
+        {
+          "speaker": "N",
+          "en": "Students who sleep well after studying are often better at recalling facts than those who stay up late.",
+          "zh": "学习后睡得好的学生，往往比熬夜的学生更能回忆起知识点。"
+        },
+        {
+          "speaker": "N",
+          "en": "A short nap can also improve attention, but it should not replace a full night's sleep.",
+          "zh": "短暂午睡也能提高注意力，但不能替代整晚睡眠。"
+        },
+        {
+          "speaker": "N",
+          "en": "Experts recommend keeping a regular schedule and avoiding screens before bed.",
+          "zh": "专家建议保持规律作息，并在睡前避免使用屏幕。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main idea of the passage?",
+          "options": [
+            "Sleep supports memory and learning.",
+            "Students should study late at night.",
+            "Naps are more important than night sleep."
+          ],
+          "answer": 0,
+          "explain": "全文围绕睡眠对记忆和学习的促进作用。"
+        },
+        {
+          "q": "What do experts recommend?",
+          "options": [
+            "Sleeping fewer hours during exams.",
+            "Keeping a regular schedule and avoiding screens before bed.",
+            "Replacing night sleep with short naps."
+          ],
+          "answer": 1,
+          "explain": "最后一句给出建议：规律作息、睡前远离屏幕。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "replay",
+          "zh": "重放、回放"
+        },
+        {
+          "w": "strengthen",
+          "zh": "强化"
+        },
+        {
+          "w": "recall",
+          "zh": "回忆起"
+        },
+        {
+          "w": "nap",
+          "zh": "小睡、午睡"
+        }
+      ],
+      "tips": [
+        "短文主旨题看首句和反复出现的关键词。",
+        "建议类信息通常出现在最后一句，注意 recommend、should。"
+      ],
+      "duration": 30,
+      "wordCount": 66
+    },
+    {
+      "id": "passage-plastic",
+      "category": "passage",
+      "title": "塑料回收的真相",
+      "level": "进阶",
+      "scene": "环境 · 回收",
+      "accent": "uk",
+      "summary": "不同塑料混合会毁掉整批回收物，食物残渣也会污染回收，最有效的办法仍是减少包装。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "Recycling is not as simple as putting everything into one bin.",
+          "zh": "回收并不等于把所有东西都扔进一个桶。"
+        },
+        {
+          "speaker": "N",
+          "en": "Plastic products carry numbers that tell workers what kind of material they are made from.",
+          "zh": "塑料制品上带有数字，告诉工作人员它们由什么材料制成。"
+        },
+        {
+          "speaker": "N",
+          "en": "If different plastics are mixed together, the whole batch may become useless.",
+          "zh": "如果不同塑料混在一起，整批材料可能都会报废。"
+        },
+        {
+          "speaker": "N",
+          "en": "Food waste can also contaminate recycling.",
+          "zh": "食物残渣也会污染回收物。"
+        },
+        {
+          "speaker": "N",
+          "en": "The most effective step, however, is to reduce the amount of packaging we use in the first place.",
+          "zh": "然而，最有效的一步是从源头减少我们使用的包装。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What can contaminate recycling?",
+          "options": [
+            "Clean paper.",
+            "Food waste.",
+            "Glass bottles."
+          ],
+          "answer": 1,
+          "explain": "文中明确说 Food waste can also contaminate recycling。"
+        },
+        {
+          "q": "What is the most effective step according to the passage?",
+          "options": [
+            "Using more plastic bins.",
+            "Mixing all plastics together.",
+            "Reducing packaging at the source."
+          ],
+          "answer": 2,
+          "explain": "最后一句强调 reduce the amount of packaging。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "batch",
+          "zh": "一批"
+        },
+        {
+          "w": "contaminate",
+          "zh": "污染"
+        },
+        {
+          "w": "packaging",
+          "zh": "包装"
+        },
+        {
+          "w": "at the source",
+          "zh": "从源头"
+        }
+      ],
+      "tips": [
+        "转折词 however 后面常是作者真正强调的观点。",
+        "注意 batch、contaminate 等环境话题高频词。"
+      ],
+      "duration": 30,
+      "wordCount": 62
+    },
+    {
+      "id": "passage-city",
+      "category": "passage",
+      "title": "城市骑行道",
+      "level": "基础",
+      "scene": "城市 · 交通",
+      "accent": "us",
+      "summary": "受保护的自行车道能鼓励更多人骑行，但连续成网的路线比零散路段更关键。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "Many cities are building more bike lanes to reduce traffic and pollution.",
+          "zh": "许多城市正在修建更多自行车道，以减少交通拥堵和污染。"
+        },
+        {
+          "speaker": "N",
+          "en": "Studies show that protected lanes encourage more people to cycle, including older riders and families.",
+          "zh": "研究表明，受保护的自行车道能鼓励更多人骑行，包括年长者和家庭。"
+        },
+        {
+          "speaker": "N",
+          "en": "Cycling also provides daily exercise, which can improve heart health.",
+          "zh": "骑行还能提供日常锻炼，有助于改善心脏健康。"
+        },
+        {
+          "speaker": "N",
+          "en": "However, winter weather and poor road maintenance remain challenges.",
+          "zh": "然而，冬季天气和道路维护不善仍是挑战。"
+        },
+        {
+          "speaker": "N",
+          "en": "City planners say that continuous routes, rather than short sections, are the key to success.",
+          "zh": "城市规划者表示，成功的关键是连续成网的路线，而不是零散短段。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What do protected bike lanes encourage?",
+          "options": [
+            "More people to cycle.",
+            "More cars to enter the city.",
+            "Fewer people to walk."
+          ],
+          "answer": 0,
+          "explain": "protected lanes encourage more people to cycle。"
+        },
+        {
+          "q": "What is the key to success according to city planners?",
+          "options": [
+            "Short sections of bike lanes.",
+            "Continuous routes.",
+            "Building more parking lots."
+          ],
+          "answer": 1,
+          "explain": "最后一句说 continuous routes 才是关键。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "bike lane",
+          "zh": "自行车道"
+        },
+        {
+          "w": "protected",
+          "zh": "受保护的（与机动车隔离）"
+        },
+        {
+          "w": "maintenance",
+          "zh": "维护"
+        },
+        {
+          "w": "continuous route",
+          "zh": "连续路线"
+        }
+      ],
+      "tips": [
+        "对比结构 rather than 前后是常考点。",
+        "注意 however 引出的挑战，不要只记优点。"
+      ],
+      "duration": 30,
+      "wordCount": 61
+    },
+    {
+      "id": "passage-ai",
+      "category": "passage",
+      "title": "AI 与写作反馈",
+      "level": "高频",
+      "scene": "科技 · 教育",
+      "accent": "us",
+      "summary": "AI 能快速指出语法问题，但建议未必准确，学生应核对事实、保留自己的声音。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "Artificial intelligence is increasingly used to give feedback on student writing.",
+          "zh": "人工智能越来越多地被用于给学生作文提供反馈。"
+        },
+        {
+          "speaker": "N",
+          "en": "It can point out grammar errors and suggest clearer sentences within seconds.",
+          "zh": "它能在几秒内指出语法错误，并建议更清晰的句子。"
+        },
+        {
+          "speaker": "N",
+          "en": "But researchers warn that AI suggestions are not always accurate.",
+          "zh": "但研究人员警告，AI 的建议并不总是准确。"
+        },
+        {
+          "speaker": "N",
+          "en": "Students should check facts, keep their own voice, and use the tool as a helper rather than a replacement.",
+          "zh": "学生应该核对事实、保留自己的表达风格，并把工具当作助手而不是替代品。"
+        },
+        {
+          "speaker": "N",
+          "en": "Teachers also need to discuss what counts as original work.",
+          "zh": "教师也需要讨论什么才算原创作品。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What do researchers warn about?",
+          "options": [
+            "AI suggestions are not always accurate.",
+            "AI cannot find grammar errors.",
+            "AI is too slow for classroom use."
+          ],
+          "answer": 0,
+          "explain": "文中明确说 AI suggestions are not always accurate。"
+        },
+        {
+          "q": "How should students use AI according to the passage?",
+          "options": [
+            "As a replacement for their own writing.",
+            "As a helper while keeping their own voice.",
+            "Only for checking spelling."
+          ],
+          "answer": 1,
+          "explain": "use the tool as a helper rather than a replacement，并保留自己的声音。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "feedback",
+          "zh": "反馈"
+        },
+        {
+          "w": "accurate",
+          "zh": "准确的"
+        },
+        {
+          "w": "keep one’s voice",
+          "zh": "保留自己的表达风格"
+        },
+        {
+          "w": "original work",
+          "zh": "原创作品"
+        }
+      ],
+      "tips": [
+        "科技类短文常出现“优点 + 但是 + 建议”的结构。",
+        "rather than 前后对比是高频考点。"
+      ],
+      "duration": 30,
+      "wordCount": 62
+    },
+    {
+      "id": "passage-volunteer",
+      "category": "passage",
+      "title": "技能型志愿服务",
+      "level": "进阶",
+      "scene": "社会 · 志愿服务",
+      "accent": "uk",
+      "summary": "专业人士用法律、医疗、技术等技能帮助公益组织，比一般体力劳动更能解决具体问题。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "Volunteering is often associated with donation drives, but skills-based volunteering is growing.",
+          "zh": "志愿服务常让人想到募捐活动，但技能型志愿服务正在增长。"
+        },
+        {
+          "speaker": "N",
+          "en": "Professionals volunteer their legal, medical, or technical skills to help non-profit organizations.",
+          "zh": "专业人士贡献法律、医疗或技术技能，帮助非营利组织。"
+        },
+        {
+          "speaker": "N",
+          "en": "This can be more valuable than general labor because it solves specific problems.",
+          "zh": "这可能比一般体力劳动更有价值，因为它能解决具体问题。"
+        },
+        {
+          "speaker": "N",
+          "en": "Volunteers also gain new experience and contacts.",
+          "zh": "志愿者也能获得新经验和人脉。"
+        },
+        {
+          "speaker": "N",
+          "en": "The main requirement is a regular time commitment, not a large one-time donation.",
+          "zh": "主要要求是定期投入时间，而不是一次性大额捐款。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why can skills-based volunteering be more valuable?",
+          "options": [
+            "It raises more money.",
+            "It solves specific problems.",
+            "It requires no commitment."
+          ],
+          "answer": 1,
+          "explain": "文中说它 solves specific problems。"
+        },
+        {
+          "q": "What is the main requirement for this kind of volunteering?",
+          "options": [
+            "A large one-time donation.",
+            "A regular time commitment.",
+            "A university degree."
+          ],
+          "answer": 1,
+          "explain": "最后一句强调 regular time commitment。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "skills-based",
+          "zh": "基于专业技能的"
+        },
+        {
+          "w": "non-profit organization",
+          "zh": "非营利组织"
+        },
+        {
+          "w": "commitment",
+          "zh": "投入、承诺"
+        },
+        {
+          "w": "one-time",
+          "zh": "一次性的"
+        }
+      ],
+      "tips": [
+        "注意 main requirement 这类信号词，后面通常直接对应题目。",
+        "区分 donation（捐款）和 commitment（时间投入）。"
+      ],
+      "duration": 30,
+      "wordCount": 57
+    },
+    {
+      "id": "news-climate",
+      "category": "news",
+      "title": "十年最暖气候报告",
+      "level": "高频",
+      "scene": "新闻 · 环境",
+      "accent": "uk",
+      "summary": "国际报告称过去十年是有记录以来最暖的十年，极端天气更频繁，贫困国家受影响最重。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "A new international report says the past decade was the warmest on record.",
+          "zh": "一份新的国际报告称，过去十年是有记录以来最暖的十年。"
+        },
+        {
+          "speaker": "N",
+          "en": "Scientists warn that extreme heat, floods, and wildfires are becoming more frequent.",
+          "zh": "科学家警告，极端高温、洪水和野火正变得更加频繁。"
+        },
+        {
+          "speaker": "N",
+          "en": "The report calls for faster cuts in greenhouse gas emissions and more investment in adaptation.",
+          "zh": "报告呼吁加快削减温室气体排放，并增加适应气候变化的投资。"
+        },
+        {
+          "speaker": "N",
+          "en": "It also notes that poorer countries are hit hardest, even though they have contributed least to the problem.",
+          "zh": "报告还指出，较贫困的国家受影响最严重，尽管它们对问题的造成贡献最小。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main finding of the report?",
+          "options": [
+            "The past decade was the warmest on record.",
+            "Floods have stopped in most regions.",
+            "Emissions have fallen sharply."
+          ],
+          "answer": 0,
+          "explain": "首句就是报告的核心结论。"
+        },
+        {
+          "q": "Which countries are hit hardest?",
+          "options": [
+            "The richest countries.",
+            "The poorest countries.",
+            "Countries with the most emissions."
+          ],
+          "answer": 1,
+          "explain": "poorer countries are hit hardest。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "on record",
+          "zh": "有记录以来"
+        },
+        {
+          "w": "emissions",
+          "zh": "排放"
+        },
+        {
+          "w": "adaptation",
+          "zh": "适应（气候变化）"
+        },
+        {
+          "w": "hit hardest",
+          "zh": "受影响最严重"
+        }
+      ],
+      "tips": [
+        "新闻首句通常是主旨，先抓主谓宾。",
+        "注意 even though 引导的让步信息，常对应“尽管……”。"
+      ],
+      "duration": 30,
+      "wordCount": 58
+    },
+    {
+      "id": "news-space",
+      "category": "news",
+      "title": "环境卫星发射",
+      "level": "进阶",
+      "scene": "新闻 · 科技",
+      "accent": "us",
+      "summary": "一颗环境卫星升空，每两天采集一次海洋与森林数据，并与三十多个国家共享。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "An environmental satellite was launched on Tuesday to monitor changes in the world's oceans and forests.",
+          "zh": "一颗环境卫星周二发射升空，用于监测全球海洋和森林的变化。"
+        },
+        {
+          "speaker": "N",
+          "en": "The satellite will collect data every two days and share it with more than thirty countries.",
+          "zh": "该卫星将每两天采集一次数据，并与三十多个国家共享。"
+        },
+        {
+          "speaker": "N",
+          "en": "Officials say the information will help track illegal logging and measure sea levels.",
+          "zh": "官员表示，这些信息将有助于追踪非法伐木并测量海平面。"
+        },
+        {
+          "speaker": "N",
+          "en": "The mission is expected to last at least seven years.",
+          "zh": "该任务预计至少持续七年。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the satellite designed to monitor?",
+          "options": [
+            "Changes in oceans and forests.",
+            "Traffic on major roads.",
+            "Weather in the desert."
+          ],
+          "answer": 0,
+          "explain": "首句说明监测海洋和森林变化。"
+        },
+        {
+          "q": "How often will the satellite collect data?",
+          "options": [
+            "Every day.",
+            "Every two days.",
+            "Every week."
+          ],
+          "answer": 1,
+          "explain": "文中说 collect data every two days。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "satellite",
+          "zh": "卫星"
+        },
+        {
+          "w": "monitor",
+          "zh": "监测"
+        },
+        {
+          "w": "illegal logging",
+          "zh": "非法伐木"
+        },
+        {
+          "w": "mission",
+          "zh": "任务、飞行任务"
+        }
+      ],
+      "tips": [
+        "新闻数字题注意 every two days、at least seven years。",
+        "先听“发射了什么”，再听“做什么、多久”。"
+      ],
+      "duration": 30,
+      "wordCount": 55
+    },
+    {
+      "id": "news-education",
+      "category": "news",
+      "title": "乡村教师培训计划",
+      "level": "高频",
+      "scene": "新闻 · 教育",
+      "accent": "us",
+      "summary": "政府启动乡村教师培训计划，五年内一万人接受免费在线课程和暑期工作坊。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "The government has announced a new program to train teachers in rural areas.",
+          "zh": "政府宣布了一项培训乡村教师的新计划。"
+        },
+        {
+          "speaker": "N",
+          "en": "Over the next five years, ten thousand teachers will receive free online courses and summer workshops.",
+          "zh": "未来五年，一万名教师将获得免费在线课程和暑期工作坊。"
+        },
+        {
+          "speaker": "N",
+          "en": "Schools that join the program will also receive new science equipment.",
+          "zh": "加入该计划的学校还将获得新的科学设备。"
+        },
+        {
+          "speaker": "N",
+          "en": "Education officials say the goal is to reduce the gap between urban and rural students.",
+          "zh": "教育官员表示，目标是缩小城乡学生之间的差距。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Who will receive free training?",
+          "options": [
+            "Ten thousand rural teachers.",
+            "All university students.",
+            "Science professors in cities."
+          ],
+          "answer": 0,
+          "explain": "一万名乡村教师将接受免费培训。"
+        },
+        {
+          "q": "What is the goal of the program?",
+          "options": [
+            "To build new universities.",
+            "To reduce the urban-rural gap.",
+            "To increase school fees."
+          ],
+          "answer": 1,
+          "explain": "最后一句说明目标是缩小城乡差距。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "rural area",
+          "zh": "农村地区"
+        },
+        {
+          "w": "workshop",
+          "zh": "工作坊、研讨班"
+        },
+        {
+          "w": "equipment",
+          "zh": "设备"
+        },
+        {
+          "w": "gap",
+          "zh": "差距"
+        }
+      ],
+      "tips": [
+        "政策新闻常按“宣布—内容—目标”展开。",
+        "注意数字 ten thousand 与 five years 的对应关系。"
+      ],
+      "duration": 30,
+      "wordCount": 55
+    },
+    {
+      "id": "news-transport",
+      "category": "news",
+      "title": "高铁新线开通",
+      "level": "基础",
+      "scene": "新闻 · 交通",
+      "accent": "uk",
+      "summary": "新高铁线把沿海城市到首都的时间从五小时缩短到两小时，预计年运送一千二百万人次。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "A new high-speed rail line opened on Sunday, connecting the coast with the capital.",
+          "zh": "一条新的高铁线路周日开通，连接沿海地区与首都。"
+        },
+        {
+          "speaker": "N",
+          "en": "The journey now takes two hours instead of five.",
+          "zh": "现在行程只需两小时，而不是五小时。"
+        },
+        {
+          "speaker": "N",
+          "en": "The line is expected to carry twelve million passengers a year and reduce road traffic.",
+          "zh": "该线路预计每年运送一千二百万名乘客，并减少公路交通。"
+        },
+        {
+          "speaker": "N",
+          "en": "Ticket prices will be lower during the first month to encourage people to try the service.",
+          "zh": "首月票价将降低，以鼓励人们体验这项服务。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How long does the journey take now?",
+          "options": [
+            "Two hours.",
+            "Five hours.",
+            "Twelve hours."
+          ],
+          "answer": 0,
+          "explain": "现在两小时，原来五小时。"
+        },
+        {
+          "q": "Why are ticket prices lower in the first month?",
+          "options": [
+            "To reduce passenger numbers.",
+            "To encourage people to try the service.",
+            "To celebrate a national holiday."
+          ],
+          "answer": 1,
+          "explain": "最后一句说明降价是为了鼓励体验。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "high-speed rail",
+          "zh": "高速铁路"
+        },
+        {
+          "w": "passenger",
+          "zh": "乘客"
+        },
+        {
+          "w": "reduce traffic",
+          "zh": "减少交通流量"
+        },
+        {
+          "w": "encourage",
+          "zh": "鼓励"
+        }
+      ],
+      "tips": [
+        "交通新闻重点记时间对比、客流量和票价政策。",
+        "instead of 前后是旧信息与新信息的对比。"
+      ],
+      "duration": 30,
+      "wordCount": 54
+    },
+    {
+      "id": "lecture-habits",
+      "category": "lecture",
+      "title": "习惯是如何形成的",
+      "level": "进阶",
+      "scene": "讲座 · 心理学",
+      "accent": "us",
+      "summary": "习惯由提示、惯常行为和奖励构成，改变环境往往比依赖意志力更有效。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "Today I want to talk about how habits are formed.",
+          "zh": "今天我想谈谈习惯是如何形成的。"
+        },
+        {
+          "speaker": "N",
+          "en": "A habit has three parts: a cue, a routine, and a reward.",
+          "zh": "一个习惯包含三个部分：提示、惯常行为和奖励。"
+        },
+        {
+          "speaker": "N",
+          "en": "The cue tells your brain to start, the routine is the behavior itself, and the reward makes you want to repeat it.",
+          "zh": "提示告诉大脑开始，惯常行为是行为本身，奖励让你想重复它。"
+        },
+        {
+          "speaker": "N",
+          "en": "Many people try to change habits by relying on willpower, but changing the environment is often more effective.",
+          "zh": "很多人试图靠意志力改变习惯，但改变环境往往更有效。"
+        },
+        {
+          "speaker": "N",
+          "en": "For example, if you want to read more, put a book where you usually sit.",
+          "zh": "例如，如果你想多读书，就把书放在你常坐的地方。"
+        },
+        {
+          "speaker": "N",
+          "en": "Small changes, repeated consistently, matter more than one big effort.",
+          "zh": "持续重复的小改变，比一次大的努力更重要。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What are the three parts of a habit?",
+          "options": [
+            "Goal, plan, and result.",
+            "Cue, routine, and reward.",
+            "Attention, memory, and practice."
+          ],
+          "answer": 1,
+          "explain": "讲座明确说 cue, routine, reward。"
+        },
+        {
+          "q": "What is often more effective than relying on willpower?",
+          "options": [
+            "Changing the environment.",
+            "Setting a bigger goal.",
+            "Rewarding yourself with money."
+          ],
+          "answer": 0,
+          "explain": "changing the environment is often more effective。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "cue",
+          "zh": "提示、触发信号"
+        },
+        {
+          "w": "routine",
+          "zh": "惯常行为"
+        },
+        {
+          "w": "willpower",
+          "zh": "意志力"
+        },
+        {
+          "w": "consistently",
+          "zh": "持续地"
+        }
+      ],
+      "tips": [
+        "讲座开头常给出结构，听到 three parts 要立刻记编号。",
+        "转折词 but 后常是核心建议。"
+      ],
+      "duration": 36,
+      "wordCount": 87
+    },
+    {
+      "id": "lecture-economics",
+      "category": "lecture",
+      "title": "行为经济学与默认选项",
+      "level": "高频",
+      "scene": "讲座 · 经济学",
+      "accent": "uk",
+      "summary": "损失厌恶和默认选项会影响决策，政府可用“助推”引导更好的选择而不禁止替代方案。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "Behavioral economics studies how people make decisions in the real world.",
+          "zh": "行为经济学研究人们在现实世界中如何做决策。"
+        },
+        {
+          "speaker": "N",
+          "en": "One key idea is loss aversion: people feel the pain of losing ten dollars more strongly than the pleasure of gaining ten dollars.",
+          "zh": "一个关键概念是损失厌恶：人们对失去十美元的痛苦，强于获得十美元的快乐。"
+        },
+        {
+          "speaker": "N",
+          "en": "Another is the power of defaults.",
+          "zh": "另一个是默认选项的力量。"
+        },
+        {
+          "speaker": "N",
+          "en": "When employees are automatically enrolled in a savings plan, participation rises sharply.",
+          "zh": "当员工被自动纳入储蓄计划时，参与率会大幅上升。"
+        },
+        {
+          "speaker": "N",
+          "en": "These findings have led governments to design policies that nudge people toward better choices without banning alternatives.",
+          "zh": "这些发现促使政府设计政策，在不禁止其他选择的情况下，引导人们做出更好的选择。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does loss aversion mean?",
+          "options": [
+            "People prefer losing money to gaining money.",
+            "Losses feel more painful than equivalent gains feel pleasant.",
+            "People always avoid taking risks."
+          ],
+          "answer": 1,
+          "explain": "失去十美元的痛苦强于获得十美元的快乐。"
+        },
+        {
+          "q": "What happens when employees are automatically enrolled in a savings plan?",
+          "options": [
+            "Participation rises sharply.",
+            "Savings plans are banned.",
+            "Employees lose money."
+          ],
+          "answer": 0,
+          "explain": "自动纳入后 participation rises sharply。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "loss aversion",
+          "zh": "损失厌恶"
+        },
+        {
+          "w": "default",
+          "zh": "默认选项"
+        },
+        {
+          "w": "enroll",
+          "zh": "加入、登记"
+        },
+        {
+          "w": "nudge",
+          "zh": "轻推、助推"
+        }
+      ],
+      "tips": [
+        "学术讲座先记术语定义，再记例子。",
+        "数字对比（losing ten vs gaining ten）常对应概念解释题。"
+      ],
+      "duration": 30,
+      "wordCount": 69
+    },
+    {
+      "id": "lecture-language",
+      "category": "lecture",
+      "title": "语言与思维",
+      "level": "进阶",
+      "scene": "讲座 · 语言学",
+      "accent": "us",
+      "summary": "语言会影响人们对颜色和空间的注意方式，但证据不支持“语言完全决定思维”。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "Does the language we speak shape the way we think?",
+          "zh": "我们所说的语言会塑造我们的思维方式吗？"
+        },
+        {
+          "speaker": "N",
+          "en": "Researchers have found interesting differences in how people describe color and space.",
+          "zh": "研究人员发现，人们在描述颜色和空间时存在有趣差异。"
+        },
+        {
+          "speaker": "N",
+          "en": "Some languages use absolute directions such as north and south, while others use left and right.",
+          "zh": "有些语言使用东南西北这样的绝对方向，另一些则使用左右。"
+        },
+        {
+          "speaker": "N",
+          "en": "Speakers may remember scenes differently depending on these habits.",
+          "zh": "说话者可能因这些习惯而以不同方式记忆场景。"
+        },
+        {
+          "speaker": "N",
+          "en": "However, the evidence does not support the idea that language completely determines thought.",
+          "zh": "然而，证据并不支持语言完全决定思维这一观点。"
+        },
+        {
+          "speaker": "N",
+          "en": "It is better to say that language influences certain kinds of attention.",
+          "zh": "更准确的说法是，语言会影响某些类型的注意力。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does the lecture say about language and thought?",
+          "options": [
+            "Language completely determines thought.",
+            "Language has no effect on thought.",
+            "Language influences certain kinds of attention."
+          ],
+          "answer": 2,
+          "explain": "讲座明确反驳“完全决定”，结论是影响某些注意力。"
+        },
+        {
+          "q": "What difference in spatial language is mentioned?",
+          "options": [
+            "Some languages use north and south; others use left and right.",
+            "Some languages have no words for space.",
+            "All languages use the same direction system."
+          ],
+          "answer": 0,
+          "explain": "讲座对比了绝对方向和左右方向。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "shape",
+          "zh": "塑造、影响"
+        },
+        {
+          "w": "absolute direction",
+          "zh": "绝对方向"
+        },
+        {
+          "w": "determine",
+          "zh": "决定"
+        },
+        {
+          "w": "attention",
+          "zh": "注意力"
+        }
+      ],
+      "tips": [
+        "注意 however 后的限定，考试常考“语言影响但不完全决定”。",
+        "对比句 some... while others... 要分别记两侧。"
+      ],
+      "duration": 30,
+      "wordCount": 72
+    },
+    {
+      "id": "dictation-campus",
+      "category": "dictation",
+      "title": "校园通知听写",
+      "level": "基础",
+      "scene": "听写 · 校园通知",
+      "accent": "us",
+      "summary": "图书馆考试周延长开放时间，工作日到午夜，晚十点后需带学生证，研讨间可提前两天预约。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "The library will extend its opening hours during the exam period.",
+          "zh": "图书馆将在考试期间延长开放时间。"
+        },
+        {
+          "speaker": "N",
+          "en": "From next Monday, it will remain open until midnight on weekdays.",
+          "zh": "从下周一开始，工作日将开放到午夜。"
+        },
+        {
+          "speaker": "N",
+          "en": "Students must bring their ID cards after ten p.m.",
+          "zh": "晚上十点以后，学生必须携带学生证。"
+        },
+        {
+          "speaker": "N",
+          "en": "Group study rooms can be booked online two days in advance.",
+          "zh": "小组研讨间可提前两天在线预约。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "When does the library close on weekdays during the exam period?",
+          "options": [
+            "At ten p.m.",
+            "At midnight.",
+            "At two a.m."
+          ],
+          "answer": 1,
+          "explain": "工作日开放到午夜。"
+        },
+        {
+          "q": "How far in advance can group study rooms be booked?",
+          "options": [
+            "One day.",
+            "Two days.",
+            "One week."
+          ],
+          "answer": 1,
+          "explain": "two days in advance。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "extend",
+          "zh": "延长"
+        },
+        {
+          "w": "exam period",
+          "zh": "考试周"
+        },
+        {
+          "w": "in advance",
+          "zh": "提前"
+        }
+      ],
+      "tips": [
+        "听写时先记主干，再补介词和数字。",
+        "注意 midnight、ten p.m.、two days 等时间信息。"
+      ],
+      "duration": 30,
+      "wordCount": 42
+    },
+    {
+      "id": "dictation-weather",
+      "category": "dictation",
+      "title": "天气播报听写",
+      "level": "基础",
+      "scene": "听写 · 天气",
+      "accent": "uk",
+      "summary": "明日早晨多云可能有小雨，下午升至十八度，沿海风大，周末晴干。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "Tomorrow will start cloudy with a chance of light rain in the morning.",
+          "zh": "明天早晨多云，可能有小雨。"
+        },
+        {
+          "speaker": "N",
+          "en": "Temperatures will rise to eighteen degrees by the afternoon.",
+          "zh": "到下午气温将升至十八度。"
+        },
+        {
+          "speaker": "N",
+          "en": "The wind will be strong near the coast, so cyclists should take care.",
+          "zh": "沿海地区风大，骑行者应注意安全。"
+        },
+        {
+          "speaker": "N",
+          "en": "The weekend is expected to be sunny and dry.",
+          "zh": "预计周末晴朗干燥。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What will the temperature be by the afternoon?",
+          "options": [
+            "Eight degrees.",
+            "Eighteen degrees.",
+            "Eighty degrees."
+          ],
+          "answer": 1,
+          "explain": "下午升至十八度。"
+        },
+        {
+          "q": "What will the weekend be like?",
+          "options": [
+            "Rainy and cold.",
+            "Sunny and dry.",
+            "Windy and snowy."
+          ],
+          "answer": 1,
+          "explain": "周末预计晴朗干燥。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "cloudy",
+          "zh": "多云的"
+        },
+        {
+          "w": "chance of rain",
+          "zh": "降雨概率"
+        },
+        {
+          "w": "coast",
+          "zh": "海岸"
+        }
+      ],
+      "tips": [
+        "天气听写的数字和温度要快速记下。",
+        "注意 sunny and dry 这类并列形容词。"
+      ],
+      "duration": 30,
+      "wordCount": 44
+    },
+    {
+      "id": "dictation-study",
+      "category": "dictation",
+      "title": "学习建议听写",
+      "level": "进阶",
+      "scene": "听写 · 学习方法",
+      "accent": "us",
+      "summary": "短时段学习比长时间连续学习更有效，间隔五分钟复习，自测优于重读，尝试向他人讲解。",
+      "transcript": [
+        {
+          "speaker": "N",
+          "en": "Researchers suggest studying in short sessions rather than one long block.",
+          "zh": "研究人员建议分短时段学习，而不是一次长时间连续学习。"
+        },
+        {
+          "speaker": "N",
+          "en": "After each session, take a five-minute break and review the key points.",
+          "zh": "每次学习后休息五分钟，并复习要点。"
+        },
+        {
+          "speaker": "N",
+          "en": "Testing yourself is more effective than simply rereading notes.",
+          "zh": "自我测试比单纯重读笔记更有效。"
+        },
+        {
+          "speaker": "N",
+          "en": "Finally, try to explain what you have learned to someone else.",
+          "zh": "最后，尝试把你学到的东西讲给别人听。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How long should the break be after each session?",
+          "options": [
+            "Two minutes.",
+            "Five minutes.",
+            "Fifteen minutes."
+          ],
+          "answer": 1,
+          "explain": "take a five-minute break。"
+        },
+        {
+          "q": "What is more effective than rereading notes?",
+          "options": [
+            "Testing yourself.",
+            "Studying for a longer block.",
+            "Reading more notes."
+          ],
+          "answer": 0,
+          "explain": "Testing yourself is more effective than simply rereading notes。"
+        }
+      ],
+      "vocab": [
+        {
+          "w": "session",
+          "zh": "一段时间的学习"
+        },
+        {
+          "w": "block",
+          "zh": "连续的一段时间"
+        },
+        {
+          "w": "key point",
+          "zh": "要点"
+        }
+      ],
+      "tips": [
+        "听写时注意 rather than、more effective than 等比较结构。",
+        "数字 five-minute 要写成复合形容词形式。"
+      ],
+      "duration": 30,
+      "wordCount": 43
+    }
+  ]
+}

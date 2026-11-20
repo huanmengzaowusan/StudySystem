@@ -1,0 +1,1057 @@
+{
+  "id": "c-library",
+  "title": "C 标准库速查",
+  "description": "按头文件分类的 C 标准库速查：函数原型、参数、返回值、示例与易错点。",
+  "headers": [
+    {
+      "id": "stdio",
+      "name": "stdio.h",
+      "summary": "标准输入输出：控制台、文件、格式化读写与文件定位。",
+      "functions": [
+        {
+          "name": "printf",
+          "prototype": "int printf(const char *format, ...);",
+          "category": "格式化输出",
+          "desc": "按格式串把数据写到标准输出。",
+          "params": "format：格式串；...：与格式说明符对应的参数。",
+          "returns": "成功返回写出的字符数，失败返回负数。",
+          "example": ["printf(\"x = %d, y = %.2f\\n\", 10, 3.14);"],
+          "notes": "格式说明符必须与参数类型匹配，否则是未定义行为。"
+        },
+        {
+          "name": "fprintf",
+          "prototype": "int fprintf(FILE *stream, const char *format, ...);",
+          "category": "格式化输出",
+          "desc": "按格式串把数据写到指定文件流。",
+          "params": "stream：目标文件流，stderr 常用于错误输出；其余同 printf。",
+          "returns": "成功返回写出的字符数，失败返回负数。",
+          "example": ["fprintf(stderr, \"error code = %d\\n\", 1);"],
+          "notes": "写文件后要检查返回值，必要时用 ferror 判断。"
+        },
+        {
+          "name": "sprintf",
+          "prototype": "int sprintf(char *str, const char *format, ...);",
+          "category": "格式化输出",
+          "desc": "把格式化结果写进字符串缓冲区。",
+          "params": "str：目标缓冲区；format 与后续参数同 printf。",
+          "returns": "成功返回写出的字符数，失败返回负数。",
+          "example": ["char buf[32];", "sprintf(buf, \"%s-%d\", \"id\", 7);"],
+          "notes": "无法限制写入长度，容易溢出；优先使用 snprintf。"
+        },
+        {
+          "name": "snprintf",
+          "prototype": "int snprintf(char *str, size_t size, const char *format, ...);",
+          "category": "格式化输出",
+          "desc": "带长度限制的格式化输出，最多写入 size - 1 个字符并补 '\\0'。",
+          "params": "str：目标缓冲区；size：缓冲区大小；format 与后续参数同 printf。",
+          "returns": "若空间足够，返回本应写出的字符数；否则返回需要的长度。",
+          "example": ["char buf[8];", "snprintf(buf, sizeof(buf), \"%d\", 123456);"],
+          "notes": "返回值可能大于缓冲区长度，不能直接当作实际写入长度。"
+        },
+        {
+          "name": "scanf",
+          "prototype": "int scanf(const char *format, ...);",
+          "category": "格式化输入",
+          "desc": "按格式串从标准输入读取数据。",
+          "params": "format：格式串；...：接收变量的地址。",
+          "returns": "成功读入并赋值的项数；输入失败或到达 EOF 时返回 EOF。",
+          "example": ["int a, b;", "if (scanf(\"%d %d\", &a, &b) != 2) return 1;"],
+          "notes": "普通变量前必须加 &；字符串数组名本身是地址。"
+        },
+        {
+          "name": "fscanf",
+          "prototype": "int fscanf(FILE *stream, const char *format, ...);",
+          "category": "格式化输入",
+          "desc": "按格式串从指定文件流读取数据。",
+          "params": "stream：输入文件流；其余同 scanf。",
+          "returns": "成功读入并赋值的项数，失败或 EOF 时返回 EOF。",
+          "example": ["int id;", "fscanf(fp, \"%d\", &id);"],
+          "notes": "格式串中的空白会匹配任意数量的空白字符。"
+        },
+        {
+          "name": "sscanf",
+          "prototype": "int sscanf(const char *str, const char *format, ...);",
+          "category": "格式化输入",
+          "desc": "从字符串中按格式解析数据。",
+          "params": "str：源字符串；format 与后续参数同 scanf。",
+          "returns": "成功解析的项数。",
+          "example": ["int y, m, d;", "sscanf(\"2026-11-19\", \"%d-%d-%d\", &y, &m, &d);"],
+          "notes": "常用于解析一行文本中的多个字段。"
+        },
+        {
+          "name": "fopen",
+          "prototype": "FILE *fopen(const char *filename, const char *mode);",
+          "category": "文件操作",
+          "desc": "打开文件并返回文件流。",
+          "params": "filename：路径；mode：r / w / a / r+ / w+ / a+，可加 b 表示二进制。",
+          "returns": "成功返回 FILE *，失败返回 NULL。",
+          "example": ["FILE *fp = fopen(\"data.txt\", \"r\");", "if (fp == NULL) perror(\"fopen\");"],
+          "notes": "w 会截断已有文件，a 总是追加；不要对 NULL 调用文件函数。"
+        },
+        {
+          "name": "fclose",
+          "prototype": "int fclose(FILE *stream);",
+          "category": "文件操作",
+          "desc": "刷新缓冲区并关闭文件流。",
+          "params": "stream：要关闭的文件流。",
+          "returns": "成功返回 0，失败返回 EOF。",
+          "example": ["fclose(fp);", "fp = NULL;"],
+          "notes": "程序结束前应关闭所有打开的文件；重复关闭是错误。"
+        },
+        {
+          "name": "fread",
+          "prototype": "size_t fread(void *ptr, size_t size, size_t count, FILE *stream);",
+          "category": "二进制读写",
+          "desc": "从文件流读取 count 个大小为 size 的块。",
+          "params": "ptr：目标缓冲区；size：单块字节数；count：块数；stream：文件流。",
+          "returns": "实际读到的完整块数，可能小于 count。",
+          "example": ["int a[10];", "size_t n = fread(a, sizeof(int), 10, fp);"],
+          "notes": "到达文件末尾或出错时返回值会变小，用 feof / ferror 区分。"
+        },
+        {
+          "name": "fwrite",
+          "prototype": "size_t fwrite(const void *ptr, size_t size, size_t count, FILE *stream);",
+          "category": "二进制读写",
+          "desc": "把内存中的 count 个块写入文件流。",
+          "params": "ptr：数据缓冲区；size：单块字节数；count：块数；stream：文件流。",
+          "returns": "实际写出的完整块数。",
+          "example": ["int a[3] = {1, 2, 3};", "fwrite(a, sizeof(int), 3, fp);"],
+          "notes": "二进制文件应以 wb / rb 模式打开，避免换行转换。"
+        },
+        {
+          "name": "fgets",
+          "prototype": "char *fgets(char *str, int n, FILE *stream);",
+          "category": "字符串读写",
+          "desc": "最多读取 n - 1 个字符，遇到换行或 EOF 停止，并自动补 '\\0'。",
+          "params": "str：目标缓冲区；n：缓冲区大小；stream：文件流。",
+          "returns": "成功返回 str，失败或到达 EOF 返回 NULL。",
+          "example": ["char line[256];", "while (fgets(line, sizeof(line), fp) != NULL) {", "    fputs(line, stdout);", "}"],
+          "notes": "缓冲区足够大时换行符会保留在字符串末尾。"
+        },
+        {
+          "name": "fputs",
+          "prototype": "int fputs(const char *str, FILE *stream);",
+          "category": "字符串读写",
+          "desc": "把字符串写到文件流，不自动追加换行。",
+          "params": "str：要写的字符串；stream：目标文件流。",
+          "returns": "成功返回非负值，失败返回 EOF。",
+          "example": ["fputs(\"hello\\n\", stdout);"],
+          "notes": "与 puts 的区别是 puts 会自动追加换行且只能写 stdout。"
+        },
+        {
+          "name": "fgetc",
+          "prototype": "int fgetc(FILE *stream);",
+          "category": "字符读写",
+          "desc": "从文件流读取一个字符。",
+          "params": "stream：输入文件流。",
+          "returns": "成功返回字符的 unsigned char 值，失败或 EOF 返回 EOF。",
+          "example": ["int ch;", "while ((ch = fgetc(fp)) != EOF) {", "    putchar(ch);", "}"],
+          "notes": "必须用 int 接收，才能与 EOF 正确比较。"
+        },
+        {
+          "name": "fputc",
+          "prototype": "int fputc(int ch, FILE *stream);",
+          "category": "字符读写",
+          "desc": "把一个字符写到文件流。",
+          "params": "ch：字符；stream：目标文件流。",
+          "returns": "成功返回写出的字符，失败返回 EOF。",
+          "example": ["fputc('A', stdout);"],
+          "notes": "putchar(c) 等价于 fputc(c, stdout)。"
+        },
+        {
+          "name": "feof",
+          "prototype": "int feof(FILE *stream);",
+          "category": "文件状态",
+          "desc": "判断文件流是否已经到达末尾。",
+          "params": "stream：文件流。",
+          "returns": "已到达末尾返回非 0，否则返回 0。",
+          "example": ["while (!feof(fp)) {", "    int ch = fgetc(fp);", "    if (ch == EOF) break;", "}"],
+          "notes": "feof 只有在一次读取失败后才变为真，不建议直接作为循环条件。"
+        },
+        {
+          "name": "ferror",
+          "prototype": "int ferror(FILE *stream);",
+          "category": "文件状态",
+          "desc": "检查文件流是否发生过读写错误。",
+          "params": "stream：文件流。",
+          "returns": "有错误返回非 0，否则返回 0。",
+          "example": ["if (ferror(fp)) {", "    perror(\"read error\");", "}"],
+          "notes": "clearerr 可以清除错误标志和 EOF 标志。"
+        },
+        {
+          "name": "fseek",
+          "prototype": "int fseek(FILE *stream, long offset, int origin);",
+          "category": "文件定位",
+          "desc": "把文件位置指针移动到指定位置。",
+          "params": "stream：文件流；offset：偏移量；origin：SEEK_SET / SEEK_CUR / SEEK_END。",
+          "returns": "成功返回 0，失败返回非 0。",
+          "example": ["fseek(fp, 0, SEEK_END);", "long size = ftell(fp);", "fseek(fp, 0, SEEK_SET);"],
+          "notes": "文本文件中的偏移量不一定等于字符数，二进制文件更可靠。"
+        },
+        {
+          "name": "ftell",
+          "prototype": "long ftell(FILE *stream);",
+          "category": "文件定位",
+          "desc": "返回当前文件位置指针相对文件开头的偏移。",
+          "params": "stream：文件流。",
+          "returns": "成功返回偏移量，失败返回 -1L。",
+          "example": ["long pos = ftell(fp);", "printf(\"position = %ld\\n\", pos);"],
+          "notes": "配合 fseek(fp, 0, SEEK_END) 可以求文件大小。"
+        },
+        {
+          "name": "rewind",
+          "prototype": "void rewind(FILE *stream);",
+          "category": "文件定位",
+          "desc": "把文件位置指针移回开头，并清除错误标志。",
+          "params": "stream：文件流。",
+          "returns": "无返回值。",
+          "example": ["rewind(fp);", "fgets(line, sizeof(line), fp);"],
+          "notes": "等价于 fseek(stream, 0, SEEK_SET); clearerr(stream);"
+        },
+        {
+          "name": "fflush",
+          "prototype": "int fflush(FILE *stream);",
+          "category": "缓冲区",
+          "desc": "把输出缓冲区中的内容立即写入文件。",
+          "params": "stream：文件流；传 NULL 会刷新所有输出流。",
+          "returns": "成功返回 0，失败返回 EOF。",
+          "example": ["printf(\"loading...\");", "fflush(stdout);"],
+          "notes": "对输入流使用 fflush 是未定义行为。"
+        },
+        {
+          "name": "perror",
+          "prototype": "void perror(const char *s);",
+          "category": "错误处理",
+          "desc": "根据当前 errno 输出一条系统错误信息。",
+          "params": "s：自定义前缀，可为 NULL。",
+          "returns": "无返回值。",
+          "example": ["FILE *fp = fopen(\"missing.txt\", \"r\");", "if (fp == NULL) perror(\"fopen\");"],
+          "notes": "输出格式为“前缀: 错误描述”，比只打印错误码更容易定位问题。"
+        },
+        {
+          "name": "remove",
+          "prototype": "int remove(const char *filename);",
+          "category": "文件管理",
+          "desc": "删除文件。",
+          "params": "filename：文件路径。",
+          "returns": "成功返回 0，失败返回非 0。",
+          "example": ["if (remove(\"tmp.txt\") != 0) perror(\"remove\");"],
+          "notes": "删除前应确认路径，程序内不要对用户数据做无条件删除。"
+        },
+        {
+          "name": "rename",
+          "prototype": "int rename(const char *oldname, const char *newname);",
+          "category": "文件管理",
+          "desc": "重命名或移动文件。",
+          "params": "oldname：原路径；newname：新路径。",
+          "returns": "成功返回 0，失败返回非 0。",
+          "example": ["rename(\"a.txt\", \"b.txt\");"],
+          "notes": "目标文件已存在时行为由实现决定，跨磁盘移动可能失败。"
+        }
+      ]
+    },
+    {
+      "id": "stdlib",
+      "name": "stdlib.h",
+      "summary": "通用工具：内存分配、数值转换、随机数、排序查找与程序控制。",
+      "functions": [
+        {
+          "name": "malloc",
+          "prototype": "void *malloc(size_t size);",
+          "category": "内存管理",
+          "desc": "在堆上申请 size 字节的未初始化内存。",
+          "params": "size：字节数。",
+          "returns": "成功返回指向内存的指针，失败返回 NULL。",
+          "example": ["int *a = malloc(10 * sizeof(int));", "if (a == NULL) return 1;", "free(a);"],
+          "notes": "返回的 void * 会隐式转换为目标指针类型；使用后必须 free。"
+        },
+        {
+          "name": "calloc",
+          "prototype": "void *calloc(size_t count, size_t size);",
+          "category": "内存管理",
+          "desc": "申请 count 个大小为 size 的块，并全部初始化为 0。",
+          "params": "count：元素个数；size：单个元素字节数。",
+          "returns": "成功返回指针，失败返回 NULL。",
+          "example": ["int *a = calloc(10, sizeof(int));", "free(a);"],
+          "notes": "适合需要零初始化的数组；乘法溢出时可能申请到过小的块。"
+        },
+        {
+          "name": "realloc",
+          "prototype": "void *realloc(void *ptr, size_t size);",
+          "category": "内存管理",
+          "desc": "调整已分配内存块的大小。",
+          "params": "ptr：原指针，可为 NULL；size：新字节数。",
+          "returns": "成功返回新指针，失败返回 NULL 且原内存保持不变。",
+          "example": ["int *tmp = realloc(a, 20 * sizeof(int));", "if (tmp != NULL) a = tmp;"],
+          "notes": "不要把返回值直接赋给原指针，否则失败时会丢失原地址。"
+        },
+        {
+          "name": "free",
+          "prototype": "void free(void *ptr);",
+          "category": "内存管理",
+          "desc": "释放 malloc / calloc / realloc 申请的堆内存。",
+          "params": "ptr：要释放的指针，可为 NULL。",
+          "returns": "无返回值。",
+          "example": ["free(a);", "a = NULL;"],
+          "notes": "只能释放堆上申请的指针；重复释放和释放栈地址都是未定义行为。"
+        },
+        {
+          "name": "atoi",
+          "prototype": "int atoi(const char *str);",
+          "category": "字符串转数值",
+          "desc": "把字符串开头的十进制整数转换为 int。",
+          "params": "str：以数字开头的字符串。",
+          "returns": "转换结果；无法转换时返回 0。",
+          "example": ["int n = atoi(\"42abc\");   // 42"],
+          "notes": "无法区分“字符串是 0”和“转换失败”，需要错误处理时用 strtol。"
+        },
+        {
+          "name": "atol",
+          "prototype": "long atol(const char *str);",
+          "category": "字符串转数值",
+          "desc": "把字符串转换为 long。",
+          "params": "str：数字字符串。",
+          "returns": "转换结果，无法转换时返回 0。",
+          "example": ["long v = atol(\"123456\");"],
+          "notes": "同样没有错误反馈，溢出行为未定义。"
+        },
+        {
+          "name": "atoll",
+          "prototype": "long long atoll(const char *str);",
+          "category": "字符串转数值",
+          "desc": "把字符串转换为 long long（C99）。",
+          "params": "str：数字字符串。",
+          "returns": "转换结果，无法转换时返回 0。",
+          "example": ["long long v = atoll(\"9000000000\");"],
+          "notes": "需要判断非法输入时使用 strtoll。"
+        },
+        {
+          "name": "atof",
+          "prototype": "double atof(const char *str);",
+          "category": "字符串转数值",
+          "desc": "把字符串转换为 double。",
+          "params": "str：浮点数字符串。",
+          "returns": "转换结果，无法转换时返回 0.0。",
+          "example": ["double x = atof(\"3.14\");"],
+          "notes": "等价于 strtod(str, NULL)，但无法获得结束位置。"
+        },
+        {
+          "name": "strtol",
+          "prototype": "long strtol(const char *str, char **endptr, int base);",
+          "category": "字符串转数值",
+          "desc": "按指定进制把字符串转换为 long，并返回解析结束位置。",
+          "params": "str：源字符串；endptr：接收结束位置的指针，可为 NULL；base：2 到 36，0 表示自动识别。",
+          "returns": "转换结果；溢出时返回 LONG_MAX 或 LONG_MIN 并设置 errno。",
+          "example": ["char *end;", "long v = strtol(\"123abc\", &end, 10);", "if (*end != '\\0') { /* 有剩余字符 */ }"],
+          "notes": "比 atoi 更适合需要校验输入的场景。"
+        },
+        {
+          "name": "rand",
+          "prototype": "int rand(void);",
+          "category": "随机数",
+          "desc": "返回一个伪随机整数。",
+          "params": "无。",
+          "returns": "0 到 RAND_MAX 之间的整数。",
+          "example": ["int x = rand() % 100;   // 0 到 99"],
+          "notes": "直接取模会有轻微偏差；高质量随机数应使用其他算法或库。"
+        },
+        {
+          "name": "srand",
+          "prototype": "void srand(unsigned int seed);",
+          "category": "随机数",
+          "desc": "设置随机数生成器的种子。",
+          "params": "seed：种子值。",
+          "returns": "无返回值。",
+          "example": ["srand((unsigned int)time(NULL));"],
+          "notes": "不调用 srand 时等价于 srand(1)，每次运行序列相同。"
+        },
+        {
+          "name": "qsort",
+          "prototype": "void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *));",
+          "category": "排序查找",
+          "desc": "对数组进行快速排序。",
+          "params": "base：数组首地址；count：元素个数；size：单元素字节数；compare：比较函数。",
+          "returns": "无返回值。",
+          "example": [
+            "int cmp(const void *a, const void *b) {",
+            "    int x = *(const int *)a, y = *(const int *)b;",
+            "    return (x > y) - (x < y);",
+            "}",
+            "qsort(a, n, sizeof(int), cmp);"
+          ],
+          "notes": "比较函数返回负数、0、正数分别表示 a < b、a == b、a > b。"
+        },
+        {
+          "name": "bsearch",
+          "prototype": "void *bsearch(const void *key, const void *base, size_t count, size_t size, int (*compare)(const void *, const void *));",
+          "category": "排序查找",
+          "desc": "在已排序数组中二分查找元素。",
+          "params": "key：目标值地址；base：数组首地址；count：元素个数；size：单元素字节数；compare：比较函数。",
+          "returns": "找到返回元素地址，否则返回 NULL。",
+          "example": ["int key = 7;", "int *p = bsearch(&key, a, n, sizeof(int), cmp);"],
+          "notes": "数组必须先按同一个比较规则排好序。"
+        },
+        {
+          "name": "abs",
+          "prototype": "int abs(int n);",
+          "category": "数值",
+          "desc": "返回 int 的绝对值。",
+          "params": "n：整数。",
+          "returns": "绝对值。",
+          "example": ["printf(\"%d\\n\", abs(-5));"],
+          "notes": "对 INT_MIN 取绝对值会溢出，是未定义行为。"
+        },
+        {
+          "name": "labs",
+          "prototype": "long labs(long n);",
+          "category": "数值",
+          "desc": "返回 long 的绝对值。",
+          "params": "n：长整数。",
+          "returns": "绝对值。",
+          "example": ["long v = labs(-123456L);"],
+          "notes": "浮点数绝对值用 math.h 的 fabs。"
+        },
+        {
+          "name": "exit",
+          "prototype": "void exit(int status);",
+          "category": "程序控制",
+          "desc": "终止程序，返回状态码给操作系统。",
+          "params": "status：0 表示成功，非 0 表示异常。",
+          "returns": "不返回。",
+          "example": ["if (fp == NULL) exit(1);"],
+          "notes": "exit 会刷新并关闭所有打开的文件，但不会释放手动申请的堆内存。"
+        },
+        {
+          "name": "system",
+          "prototype": "int system(const char *command);",
+          "category": "程序控制",
+          "desc": "把命令交给系统的命令解释器执行。",
+          "params": "command：命令字符串，NULL 用于检测解释器是否存在。",
+          "returns": "命令的退出状态；失败返回 -1。",
+          "example": ["system(\"dir\");   // Windows", "system(\"ls\");    // Linux / macOS"],
+          "notes": "可移植性差且存在命令注入风险，不要拼接未经验证的输入。"
+        }
+      ]
+    },
+    {
+      "id": "string",
+      "name": "string.h",
+      "summary": "字符串与内存块操作：长度、复制、拼接、比较、查找与填充。",
+      "functions": [
+        {
+          "name": "strlen",
+          "prototype": "size_t strlen(const char *str);",
+          "category": "长度",
+          "desc": "返回字符串长度，不包括结尾的 '\\0'。",
+          "params": "str：以 '\\0' 结尾的字符串。",
+          "returns": "字符个数，类型为 size_t。",
+          "example": ["size_t n = strlen(\"hello\");   // 5"],
+          "notes": "字符串必须正确终止，否则会越界扫描。"
+        },
+        {
+          "name": "strcpy",
+          "prototype": "char *strcpy(char *dest, const char *src);",
+          "category": "复制",
+          "desc": "把 src 连同结尾的 '\\0' 复制到 dest。",
+          "params": "dest：目标缓冲区；src：源字符串。",
+          "returns": "返回 dest。",
+          "example": ["char dst[16];", "strcpy(dst, \"hello\");"],
+          "notes": "不检查目标容量，源串比目标长时会溢出。"
+        },
+        {
+          "name": "strncpy",
+          "prototype": "char *strncpy(char *dest, const char *src, size_t n);",
+          "category": "复制",
+          "desc": "最多复制 n 个字符到 dest。",
+          "params": "dest：目标缓冲区；src：源字符串；n：最大字符数。",
+          "returns": "返回 dest。",
+          "example": ["char dst[8];", "strncpy(dst, \"hello\", sizeof(dst) - 1);", "dst[sizeof(dst) - 1] = '\\0';"],
+          "notes": "src 长度不小于 n 时不会补 '\\0'，必须手动终止。"
+        },
+        {
+          "name": "strcat",
+          "prototype": "char *strcat(char *dest, const char *src);",
+          "category": "拼接",
+          "desc": "把 src 追加到 dest 末尾。",
+          "params": "dest：目标字符串；src：要追加的字符串。",
+          "returns": "返回 dest。",
+          "example": ["char dst[32] = \"hello\";", "strcat(dst, \" world\");"],
+          "notes": "dest 必须有足够剩余空间，且本身已正确终止。"
+        },
+        {
+          "name": "strncat",
+          "prototype": "char *strncat(char *dest, const char *src, size_t n);",
+          "category": "拼接",
+          "desc": "最多追加 n 个字符，并自动补 '\\0'。",
+          "params": "dest：目标字符串；src：源字符串；n：最大追加字符数。",
+          "returns": "返回 dest。",
+          "example": ["char dst[16] = \"hello\";", "strncat(dst, \" world\", 3);"],
+          "notes": "n 是追加字符数，不是目标缓冲区总容量，仍需自行保证空间。"
+        },
+        {
+          "name": "strcmp",
+          "prototype": "int strcmp(const char *lhs, const char *rhs);",
+          "category": "比较",
+          "desc": "按字典序比较两个字符串。",
+          "params": "lhs、rhs：待比较的字符串。",
+          "returns": "小于、等于、大于时分别返回负数、0、正数。",
+          "example": ["if (strcmp(a, b) == 0) { /* 相等 */ }"],
+          "notes": "不要用 == 比较字符串内容，那比较的是地址。"
+        },
+        {
+          "name": "strncmp",
+          "prototype": "int strncmp(const char *lhs, const char *rhs, size_t n);",
+          "category": "比较",
+          "desc": "最多比较前 n 个字符。",
+          "params": "lhs、rhs：待比较字符串；n：最大比较长度。",
+          "returns": "同 strcmp 的返回值约定。",
+          "example": ["if (strncmp(a, \"http://\", 7) == 0) { /* 前缀匹配 */ }"],
+          "notes": "常用于判断前缀。"
+        },
+        {
+          "name": "strchr",
+          "prototype": "char *strchr(const char *str, int ch);",
+          "category": "查找",
+          "desc": "查找字符第一次出现的位置。",
+          "params": "str：源字符串；ch：目标字符（按 int 传入）。",
+          "returns": "找到返回指向该字符的指针，否则返回 NULL。",
+          "example": ["char *p = strchr(\"a,b,c\", ',');"],
+          "notes": "查找 '\\0' 会返回指向结尾空字符的指针。"
+        },
+        {
+          "name": "strrchr",
+          "prototype": "char *strrchr(const char *str, int ch);",
+          "category": "查找",
+          "desc": "查找字符最后一次出现的位置。",
+          "params": "str：源字符串；ch：目标字符。",
+          "returns": "找到返回指针，否则返回 NULL。",
+          "example": ["char *p = strrchr(\"a/b/c\", '/');   // 指向最后一个 /"],
+          "notes": "常用于从路径中取文件名。"
+        },
+        {
+          "name": "strstr",
+          "prototype": "char *strstr(const char *haystack, const char *needle);",
+          "category": "查找",
+          "desc": "查找子串第一次出现的位置。",
+          "params": "haystack：主串；needle：子串。",
+          "returns": "找到返回指向子串起点的指针，否则返回 NULL。",
+          "example": ["char *p = strstr(\"hello world\", \"world\");"],
+          "notes": "needle 为空串时返回 haystack 本身。"
+        },
+        {
+          "name": "strtok",
+          "prototype": "char *strtok(char *str, const char *delim);",
+          "category": "切分",
+          "desc": "按分隔符把字符串切成多个片段。",
+          "params": "str：首次传原字符串，之后传 NULL；delim：分隔符集合。",
+          "returns": "返回当前片段指针，没有更多片段时返回 NULL。",
+          "example": ["char s[] = \"a,b,c\";", "for (char *p = strtok(s, \",\"); p != NULL; p = strtok(NULL, \",\")) {", "    puts(p);", "}"],
+          "notes": "strtok 会修改原字符串，且不可重入；多线程场景用 strtok_r。"
+        },
+        {
+          "name": "memset",
+          "prototype": "void *memset(void *dest, int ch, size_t count);",
+          "category": "内存块",
+          "desc": "把 dest 的前 count 个字节都设置为 ch 的低 8 位。",
+          "params": "dest：目标内存；ch：填充值；count：字节数。",
+          "returns": "返回 dest。",
+          "example": ["int a[10];", "memset(a, 0, sizeof(a));"],
+          "notes": "按字节填充，不能用来把 int 数组设置为 1（会得到 0x01010101）。"
+        },
+        {
+          "name": "memcpy",
+          "prototype": "void *memcpy(void *dest, const void *src, size_t count);",
+          "category": "内存块",
+          "desc": "复制 count 个字节，源和目标不能重叠。",
+          "params": "dest：目标；src：源；count：字节数。",
+          "returns": "返回 dest。",
+          "example": ["int b[5];", "memcpy(b, a, sizeof(a));"],
+          "notes": "重叠内存必须用 memmove。"
+        },
+        {
+          "name": "memmove",
+          "prototype": "void *memmove(void *dest, const void *src, size_t count);",
+          "category": "内存块",
+          "desc": "复制 count 个字节，允许源和目标重叠。",
+          "params": "dest：目标；src：源；count：字节数。",
+          "returns": "返回 dest。",
+          "example": ["memmove(buf + 1, buf, 5);"],
+          "notes": "内部会处理重叠方向，比 memcpy 略慢但更安全。"
+        },
+        {
+          "name": "memcmp",
+          "prototype": "int memcmp(const void *lhs, const void *rhs, size_t count);",
+          "category": "内存块",
+          "desc": "按字节比较两块内存。",
+          "params": "lhs、rhs：待比较内存；count：比较字节数。",
+          "returns": "第一个不同字节的大小关系，或 0 表示完全相同。",
+          "example": ["if (memcmp(a, b, sizeof(a)) == 0) { /* 相同 */ }"],
+          "notes": "结构体比较会受填充字节影响，不建议直接用 memcmp 比较结构体。"
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "name": "math.h",
+      "summary": "数学函数：幂、根、绝对值、取整、三角函数与对数。",
+      "functions": [
+        {
+          "name": "sqrt",
+          "prototype": "double sqrt(double x);",
+          "category": "幂与根",
+          "desc": "计算平方根。",
+          "params": "x：非负数。",
+          "returns": "x 的平方根；x 为负数时返回 NaN。",
+          "example": ["double r = sqrt(2.0);"],
+          "notes": "GCC 链接时需要 -lm。"
+        },
+        {
+          "name": "pow",
+          "prototype": "double pow(double base, double exp);",
+          "category": "幂与根",
+          "desc": "计算 base 的 exp 次幂。",
+          "params": "base：底数；exp：指数。",
+          "returns": "幂运算结果。",
+          "example": ["double v = pow(2.0, 10.0);   // 1024"],
+          "notes": "整数幂自己循环乘通常更快，也避免浮点误差。"
+        },
+        {
+          "name": "fabs",
+          "prototype": "double fabs(double x);",
+          "category": "绝对值",
+          "desc": "返回浮点数的绝对值。",
+          "params": "x：浮点数。",
+          "returns": "|x|。",
+          "example": ["if (fabs(a - b) < 1e-9) { /* 近似相等 */ }"],
+          "notes": "整数绝对值用 stdlib.h 的 abs / labs。"
+        },
+        {
+          "name": "floor",
+          "prototype": "double floor(double x);",
+          "category": "取整",
+          "desc": "向下取整，返回不大于 x 的最大整数。",
+          "params": "x：浮点数。",
+          "returns": "取整后的浮点值。",
+          "example": ["double v = floor(-1.2);   // -2.0"],
+          "notes": "结果是 double，需要整数时再转换。"
+        },
+        {
+          "name": "ceil",
+          "prototype": "double ceil(double x);",
+          "category": "取整",
+          "desc": "向上取整，返回不小于 x 的最小整数。",
+          "params": "x：浮点数。",
+          "returns": "取整后的浮点值。",
+          "example": ["double v = ceil(1.2);   // 2.0"],
+          "notes": "负数向上取整会靠近 0，例如 ceil(-1.2) = -1.0。"
+        },
+        {
+          "name": "round",
+          "prototype": "double round(double x);",
+          "category": "取整",
+          "desc": "四舍五入到最接近的整数，半数远离 0。",
+          "params": "x：浮点数。",
+          "returns": "舍入后的浮点值。",
+          "example": ["double v = round(2.5);   // 3.0", "double w = round(-2.5);  // -3.0"],
+          "notes": "printf 的 %.0f 使用银行家舍入，可能与 round 结果不同。"
+        },
+        {
+          "name": "fmod",
+          "prototype": "double fmod(double x, double y);",
+          "category": "其他",
+          "desc": "计算浮点数除法的余数。",
+          "params": "x：被除数；y：除数。",
+          "returns": "x - n * y，其中 n 向 0 截断。",
+          "example": ["double r = fmod(5.5, 2.0);   // 1.5"],
+          "notes": "整数取余用 %，浮点取余用 fmod。"
+        },
+        {
+          "name": "sin",
+          "prototype": "double sin(double x);",
+          "category": "三角函数",
+          "desc": "计算正弦值。",
+          "params": "x：弧度。",
+          "returns": "-1 到 1 之间的正弦值。",
+          "example": ["double v = sin(3.1415926 / 2);"],
+          "notes": "角度需要先转换为弧度：rad = deg * PI / 180。"
+        },
+        {
+          "name": "cos",
+          "prototype": "double cos(double x);",
+          "category": "三角函数",
+          "desc": "计算余弦值。",
+          "params": "x：弧度。",
+          "returns": "余弦值。",
+          "example": ["double v = cos(0.0);   // 1.0"],
+          "notes": "参数单位是弧度，不是角度。"
+        },
+        {
+          "name": "tan",
+          "prototype": "double tan(double x);",
+          "category": "三角函数",
+          "desc": "计算正切值。",
+          "params": "x：弧度。",
+          "returns": "正切值。",
+          "example": ["double v = tan(3.1415926 / 4);"],
+          "notes": "接近 π/2 时结果会非常大，注意浮点误差。"
+        },
+        {
+          "name": "log",
+          "prototype": "double log(double x);",
+          "category": "对数",
+          "desc": "计算自然对数（以 e 为底）。",
+          "params": "x：正数。",
+          "returns": "ln(x)；x 不大于 0 时返回 -inf 或 NaN。",
+          "example": ["double v = log(2.7182818);   // 约 1"],
+          "notes": "以 10 为底用 log10，以 2 为底可用 log(x) / log(2)。"
+        },
+        {
+          "name": "log10",
+          "prototype": "double log10(double x);",
+          "category": "对数",
+          "desc": "计算以 10 为底的对数。",
+          "params": "x：正数。",
+          "returns": "log10(x)。",
+          "example": ["double digits = floor(log10(n)) + 1;"],
+          "notes": "求整数位数时要注意 n 为 0 的情况。"
+        },
+        {
+          "name": "exp",
+          "prototype": "double exp(double x);",
+          "category": "指数",
+          "desc": "计算 e 的 x 次幂。",
+          "params": "x：指数。",
+          "returns": "e^x。",
+          "example": ["double v = exp(1.0);   // 约 2.71828"],
+          "notes": "x 很大时会溢出为 inf。"
+        }
+      ]
+    },
+    {
+      "id": "ctype",
+      "name": "ctype.h",
+      "summary": "字符分类与大小写转换，参数必须是 unsigned char 可表示的值或 EOF。",
+      "functions": [
+        {
+          "name": "isalpha",
+          "prototype": "int isalpha(int ch);",
+          "category": "字符分类",
+          "desc": "判断字符是否为英文字母。",
+          "params": "ch：字符值或 EOF。",
+          "returns": "是字母返回非 0，否则返回 0。",
+          "example": ["if (isalpha((unsigned char)c)) { /* 字母 */ }"],
+          "notes": "直接传入负的 char 可能导致越界访问，先转 unsigned char。"
+        },
+        {
+          "name": "isdigit",
+          "prototype": "int isdigit(int ch);",
+          "category": "字符分类",
+          "desc": "判断字符是否为十进制数字。",
+          "params": "ch：字符值或 EOF。",
+          "returns": "是数字返回非 0，否则返回 0。",
+          "example": ["if (isdigit((unsigned char)c)) { /* '0' 到 '9' */ }"],
+          "notes": "只认 0-9，不认全角数字或其他数字字符。"
+        },
+        {
+          "name": "isalnum",
+          "prototype": "int isalnum(int ch);",
+          "category": "字符分类",
+          "desc": "判断字符是否为字母或数字。",
+          "params": "ch：字符值或 EOF。",
+          "returns": "是字母或数字返回非 0，否则返回 0。",
+          "example": ["if (isalnum((unsigned char)c)) { /* 可用于用户名校验 */ }"],
+          "notes": "等价于 isalpha(ch) || isdigit(ch)。"
+        },
+        {
+          "name": "isspace",
+          "prototype": "int isspace(int ch);",
+          "category": "字符分类",
+          "desc": "判断字符是否为空白字符。",
+          "params": "ch：字符值或 EOF。",
+          "returns": "是空白返回非 0，否则返回 0。",
+          "example": ["if (isspace((unsigned char)c)) { /* 空格、换行、制表符等 */ }"],
+          "notes": "空白包括空格、\\f、\\n、\\r、\\t、\\v。"
+        },
+        {
+          "name": "isupper",
+          "prototype": "int isupper(int ch);",
+          "category": "字符分类",
+          "desc": "判断字符是否为大写字母。",
+          "params": "ch：字符值或 EOF。",
+          "returns": "是大写字母返回非 0，否则返回 0。",
+          "example": ["if (isupper((unsigned char)c)) { /* A-Z */ }"],
+          "notes": "只对当前 C 区域设置下的大写字母有效。"
+        },
+        {
+          "name": "islower",
+          "prototype": "int islower(int ch);",
+          "category": "字符分类",
+          "desc": "判断字符是否为小写字母。",
+          "params": "ch：字符值或 EOF。",
+          "returns": "是小写字母返回非 0，否则返回 0。",
+          "example": ["if (islower((unsigned char)c)) { /* a-z */ }"],
+          "notes": "与 isupper 配对使用可以实现大小写统计。"
+        },
+        {
+          "name": "toupper",
+          "prototype": "int toupper(int ch);",
+          "category": "大小写转换",
+          "desc": "把小写字母转换为大写。",
+          "params": "ch：字符值或 EOF。",
+          "returns": "转换后的字符；非小写字母原样返回。",
+          "example": ["char c = (char)toupper('a');   // 'A'"],
+          "notes": "返回 int，赋给 char 时要转换。"
+        },
+        {
+          "name": "tolower",
+          "prototype": "int tolower(int ch);",
+          "category": "大小写转换",
+          "desc": "把大写字母转换为小写。",
+          "params": "ch：字符值或 EOF。",
+          "returns": "转换后的字符；非大写字母原样返回。",
+          "example": ["char c = (char)tolower('A');   // 'a'"],
+          "notes": "比较字符串时统一下大小写可以避免漏匹配。"
+        },
+        {
+          "name": "ispunct",
+          "prototype": "int ispunct(int ch);",
+          "category": "字符分类",
+          "desc": "判断字符是否为标点符号。",
+          "params": "ch：字符值或 EOF。",
+          "returns": "是标点返回非 0，否则返回 0。",
+          "example": ["if (ispunct((unsigned char)c)) { /* , . ! ? 等 */ }"],
+          "notes": "标点是除字母、数字、空白和不可打印字符之外的可见字符。"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": "time.h",
+      "summary": "时间获取、时间差、日历转换与格式化。",
+      "functions": [
+        {
+          "name": "time",
+          "prototype": "time_t time(time_t *timer);",
+          "category": "时间获取",
+          "desc": "返回当前日历时间（自纪元的秒数）。",
+          "params": "timer：可接收结果的指针，可为 NULL。",
+          "returns": "当前时间；失败返回 (time_t)-1。",
+          "example": ["time_t now = time(NULL);", "srand((unsigned int)now);"],
+          "notes": "常用来设置随机数种子或记录程序开始时间。"
+        },
+        {
+          "name": "clock",
+          "prototype": "clock_t clock(void);",
+          "category": "时间获取",
+          "desc": "返回程序消耗的处理器时间。",
+          "params": "无。",
+          "returns": "处理器时间刻度，失败返回 (clock_t)-1。",
+          "example": ["clock_t start = clock();", "// work", "double sec = (double)(clock() - start) / CLOCKS_PER_SEC;"],
+          "notes": "测的是 CPU 时间，不是墙上时间。"
+        },
+        {
+          "name": "difftime",
+          "prototype": "double difftime(time_t end, time_t begin);",
+          "category": "时间差",
+          "desc": "计算两个时间点之间的秒数。",
+          "params": "end：结束时间；begin：开始时间。",
+          "returns": "end - begin，单位为秒。",
+          "example": ["double sec = difftime(time(NULL), start);"],
+          "notes": "不要在 time_t 上直接做减法，不同平台类型可能不同。"
+        },
+        {
+          "name": "localtime",
+          "prototype": "struct tm *localtime(const time_t *timer);",
+          "category": "日历转换",
+          "desc": "把时间戳转换为本地时间的结构体。",
+          "params": "timer：时间戳指针。",
+          "returns": "指向静态 struct tm 的指针，失败返回 NULL。",
+          "example": ["time_t now = time(NULL);", "struct tm *t = localtime(&now);", "printf(\"%d-%02d-%02d\\n\", t->tm_year + 1900, t->tm_mon + 1, t->tm_mday);"],
+          "notes": "返回的是静态内存，下一次调用会被覆盖；多线程用 localtime_r。"
+        },
+        {
+          "name": "strftime",
+          "prototype": "size_t strftime(char *str, size_t maxsize, const char *format, const struct tm *timeptr);",
+          "category": "格式化",
+          "desc": "按格式把 struct tm 格式化为字符串。",
+          "params": "str：目标缓冲区；maxsize：缓冲区大小；format：格式串；timeptr：时间结构体。",
+          "returns": "写出的字符数；结果放不下时返回 0。",
+          "example": ["char buf[32];", "strftime(buf, sizeof(buf), \"%Y-%m-%d %H:%M\", t);"],
+          "notes": "常用格式：%Y 年、%m 月、%d 日、%H 时、%M 分、%S 秒。"
+        }
+      ]
+    },
+    {
+      "id": "assert",
+      "name": "assert.h",
+      "summary": "断言：在调试阶段检查不可能发生的情况。",
+      "functions": [
+        {
+          "name": "assert",
+          "prototype": "void assert(int expression);",
+          "category": "调试",
+          "desc": "表达式为假时输出诊断信息并终止程序。",
+          "params": "expression：要检查的条件。",
+          "returns": "无返回值；条件为真时什么也不做。",
+          "example": ["assert(p != NULL);", "assert(n > 0);"],
+          "notes": "定义 NDEBUG 后 assert 会被编译掉，不要用它做有副作用的操作。"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "name": "limits.h",
+      "summary": "整数类型的取值范围宏。",
+      "functions": [
+        {
+          "name": "INT_MAX",
+          "prototype": "宏：int 能表示的最大值",
+          "category": "整数极值",
+          "desc": "int 的最大值，通常为 2147483647。",
+          "params": "无。",
+          "returns": "编译期常量。",
+          "example": ["if (x > INT_MAX - y) { /* 加法会溢出 */ }"],
+          "notes": "与 INT_MIN 一起用于溢出检查。"
+        },
+        {
+          "name": "INT_MIN",
+          "prototype": "宏：int 能表示的最小值",
+          "category": "整数极值",
+          "desc": "int 的最小值，通常为 -2147483648。",
+          "params": "无。",
+          "returns": "编译期常量。",
+          "example": ["printf(\"%d\\n\", INT_MIN);"],
+          "notes": "对 INT_MIN 取负或取绝对值会溢出。"
+        },
+        {
+          "name": "UINT_MAX",
+          "prototype": "宏：unsigned int 能表示的最大值",
+          "category": "整数极值",
+          "desc": "无符号 int 的最大值。",
+          "params": "无。",
+          "returns": "编译期常量。",
+          "example": ["printf(\"%u\\n\", UINT_MAX);"],
+          "notes": "无符号数减到 0 以下会按模回绕到这个值。"
+        },
+        {
+          "name": "LLONG_MAX",
+          "prototype": "宏：long long 能表示的最大值",
+          "category": "整数极值",
+          "desc": "long long 的最大值，至少为 9223372036854775807。",
+          "params": "无。",
+          "returns": "编译期常量。",
+          "example": ["printf(\"%lld\\n\", LLONG_MAX);"],
+          "notes": "需要 64 位累加时，用这个宏判断是否接近上限。"
+        }
+      ]
+    },
+    {
+      "id": "stdint",
+      "name": "stdint.h",
+      "summary": "定宽整数类型，明确指定位数，便于跨平台和底层处理。",
+      "functions": [
+        {
+          "name": "int8_t / uint8_t",
+          "prototype": "typedef ... int8_t; / typedef ... uint8_t;",
+          "category": "定宽整数",
+          "desc": "8 位有符号 / 无符号整数类型。",
+          "params": "无。",
+          "returns": "类型定义。",
+          "example": ["int8_t a = -1;", "uint8_t b = 255;"],
+          "notes": "适合表示字节数据，打印时注意使用正确的格式说明符。"
+        },
+        {
+          "name": "int32_t / uint32_t",
+          "prototype": "typedef ... int32_t; / typedef ... uint32_t;",
+          "category": "定宽整数",
+          "desc": "32 位有符号 / 无符号整数类型。",
+          "params": "无。",
+          "returns": "类型定义。",
+          "example": ["int32_t x = 100000;", "uint32_t y = 4000000000U;"],
+          "notes": "跨平台协议和二进制文件读写时比 int 更明确。"
+        },
+        {
+          "name": "int64_t / uint64_t",
+          "prototype": "typedef ... int64_t; / typedef ... uint64_t;",
+          "category": "定宽整数",
+          "desc": "64 位有符号 / 无符号整数类型。",
+          "params": "无。",
+          "returns": "类型定义。",
+          "example": ["int64_t total = 0;", "printf(\"%lld\\n\", (long long)total);"],
+          "notes": "打印时先转换为 long long 再配合 %lld，避免平台格式差异。"
+        },
+        {
+          "name": "SIZE_MAX",
+          "prototype": "宏：size_t 能表示的最大值",
+          "category": "尺寸宏",
+          "desc": "size_t 的最大值。",
+          "params": "无。",
+          "returns": "编译期常量。",
+          "example": ["if (n > SIZE_MAX / sizeof(int)) { /* 申请会溢出 */ }"],
+          "notes": "计算 malloc 字节数前用它做溢出检查。"
+        }
+      ]
+    },
+    {
+      "id": "stdbool",
+      "name": "stdbool.h",
+      "summary": "布尔类型与 true / false 宏（C99）。",
+      "functions": [
+        {
+          "name": "bool / true / false",
+          "prototype": "宏：bool 展开为 _Bool，true 为 1，false 为 0",
+          "category": "布尔类型",
+          "desc": "提供更易读的布尔类型和常量。",
+          "params": "无。",
+          "returns": "类型与常量定义。",
+          "example": ["#include <stdbool.h>", "bool ok = true;", "if (!ok) { /* ... */ }"],
+          "notes": "C 语言原生用 int 表示真假，stdbool.h 只是让代码更直观。"
+        }
+      ]
+    },
+    {
+      "id": "errno",
+      "name": "errno.h",
+      "summary": "错误码：库函数失败时通过 errno 提供原因。",
+      "functions": [
+        {
+          "name": "errno",
+          "prototype": "宏：展开为可修改的 int 左值",
+          "category": "错误码",
+          "desc": "保存最近一次库函数失败的错误码。",
+          "params": "无。",
+          "returns": "当前错误码。",
+          "example": ["errno = 0;", "FILE *fp = fopen(\"a.txt\", \"r\");", "if (fp == NULL) printf(\"errno = %d\\n\", errno);"],
+          "notes": "成功调用不会自动清零 errno，检查前应先手动置 0。"
+        }
+      ]
+    },
+    {
+      "id": "stdarg",
+      "name": "stdarg.h",
+      "summary": "可变参数：编写参数个数不固定的函数。",
+      "functions": [
+        {
+          "name": "va_list / va_start / va_arg / va_end",
+          "prototype": "void va_start(va_list ap, last); type va_arg(va_list ap, type); void va_end(va_list ap);",
+          "category": "可变参数",
+          "desc": "遍历可变参数列表。",
+          "params": "ap：参数列表；last：最后一个固定参数；type：要读取的参数类型。",
+          "returns": "va_arg 返回下一个参数。",
+          "example": [
+            "#include <stdarg.h>",
+            "int sum(int n, ...) {",
+            "    va_list ap;",
+            "    va_start(ap, n);",
+            "    int total = 0;",
+            "    for (int i = 0; i < n; i += 1) total += va_arg(ap, int);",
+            "    va_end(ap);",
+            "    return total;",
+            "}"
+          ],
+          "notes": "调用者必须保证参数个数和类型与函数约定一致，编译器无法检查。"
+        }
+      ]
+    }
+  ]
+}

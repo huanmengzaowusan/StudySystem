@@ -1,0 +1,875 @@
+{
+  "id": "py-basics",
+  "title": "Python 系统学习",
+  "description": "从语法基础到标准库、类型注解、并发与工程实践的系统 Python 学习路径。",
+  "chapters": [
+    {
+      "id": "start",
+      "title": "第 1 章 · 开始使用 Python",
+      "level": "入门",
+      "summary": "运行第一个程序，理解解释器、脚本、动态类型与命名规范。",
+      "sections": [
+        {
+          "title": "1.1 第一个 Python 程序",
+          "body": [
+            "Python 用缩进表示代码块，不需要分号，也不写类型声明。",
+            "input() 读取一行字符串，print() 默认输出并换行，f-string 用于插值。",
+            "用 python main.py 运行脚本，用 python -i main.py 运行后进入交互环境。"
+          ],
+          "code": [
+            "name = input(\"请输入名字：\")",
+            "print(f\"Hello, {name}!\")"
+          ]
+        },
+        {
+          "title": "1.2 解释器、脚本与模块",
+          "body": [
+            "Python 是解释型语言，源码由解释器编译成字节码后执行。",
+            "import this 可以查看 Python 之禅；sys.argv 保存命令行参数。",
+            "脚本入口通常写成 if __name__ == \"__main__\":，避免导入时执行主逻辑。"
+          ],
+          "code": [
+            "import sys",
+            "",
+            "def main():",
+            "    print(\"Python\", sys.version.split()[0])",
+            "    print(\"参数：\", sys.argv[1:])",
+            "",
+            "if __name__ == \"__main__\":",
+            "    main()"
+          ]
+        },
+        {
+          "title": "1.3 变量、动态类型与命名",
+          "body": [
+            "变量是对象的引用，赋值不会复制对象，而是让名字指向另一个对象。",
+            "同一个名字可以先后绑定不同类型的对象，类型由运行时决定。",
+            "变量名使用小写字母和下划线，常量习惯全大写，类名使用大驼峰。",
+            "名字只是对象的引用，赋值不会复制对象；is 比较身份，== 比较值，判断 None 用 is None。"
+          ],
+          "code": [
+            "count = 3",
+            "print(count, type(count).__name__)",
+            "",
+            "count = \"three\"",
+            "print(count, type(count).__name__)",
+            "",
+            "items = [1, 2, 3]",
+            "alias = items",
+            "alias.append(4)",
+            "print(items)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "title": "第 2 章 · 内置类型与数据结构",
+      "level": "入门",
+      "summary": "数字、字符串、列表、元组、字典与集合的常用操作和选择依据。",
+      "sections": [
+        {
+          "title": "2.1 数字与运算",
+          "body": [
+            "int 支持任意精度整数，float 为双精度浮点数，除法 / 总是返回 float。",
+            "// 是向下取整除法，% 取余，** 是幂运算，注意负数取整的方向。",
+            "浮点数存在精度误差，需要精确小数时使用 decimal 或 fractions。"
+          ],
+          "code": [
+            "a = 7",
+            "b = 2",
+            "print(a / b, a // b, a % b, a ** b)",
+            "print(round(3.14159, 2))",
+            "print(0.1 + 0.2 == 0.3)"
+          ]
+        },
+        {
+          "title": "2.2 字符串与切片",
+          "body": [
+            "字符串不可变，所有“修改”方法都会返回新字符串。",
+            "切片使用 [start:stop:step]，左闭右开，负下标从末尾计数。",
+            "f-string 是最常用的格式化方式，支持表达式、格式说明符和调试输出。"
+          ],
+          "code": [
+            "text = \"Python\"",
+            "print(text.upper(), text.lower(), text[0], text[-1])",
+            "print(text[1:4], text[::-1])",
+            "print(f\"{text} has {len(text)} chars\")"
+          ]
+        },
+        {
+          "title": "2.3 列表、元组、字典与集合",
+          "body": [
+            "list 可变、有序；tuple 不可变，适合固定结构和小型记录。",
+            "dict 保存键值映射，键必须可哈希；set 用于去重和集合运算。",
+            "需要频繁按位置访问用 list，需要快速按键查找用 dict。",
+            "列表可变，元组不可变但可以包含可变元素；字典的键和集合的元素都必须是可哈希对象。"
+          ],
+          "code": [
+            "items = [3, 1, 2]",
+            "pair = (10, 20)",
+            "scores = {\"Ada\": 95, \"Bob\": 88}",
+            "tags = {\"py\", \"data\", \"py\"}",
+            "",
+            "print(items, pair, scores[\"Ada\"], sorted(tags))",
+            "print(items[1:], pair[0])",
+            "print(\"Ada\" in scores, 95 in scores.values())"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "title": "第 3 章 · 流程控制",
+      "level": "基础",
+      "summary": "条件分支、循环与推导式，写出清晰且 Pythonic 的控制流。",
+      "sections": [
+        {
+          "title": "3.1 条件分支",
+          "body": [
+            "if / elif / else 按顺序判断，命中一个分支后不再继续。",
+            "空列表、空字符串、0、None 在条件中视为假，其余对象通常为真。",
+            "条件表达式 a if cond else b 适合简短选择，复杂逻辑仍用 if。"
+          ],
+          "code": [
+            "score = int(input())",
+            "if score >= 90:",
+            "    level = \"A\"",
+            "elif score >= 60:",
+            "    level = \"B\"",
+            "else:",
+            "    level = \"C\"",
+            "",
+            "print(level, \"通过\" if score >= 60 else \"未通过\")"
+          ]
+        },
+        {
+          "title": "3.2 for 与 while",
+          "body": [
+            "for 遍历可迭代对象，range 生成整数序列，不需要手写下标。",
+            "while 适合次数未知、依赖状态的循环，务必保证条件会终止。",
+            "break 结束整个循环，continue 跳过本轮，循环也可以带 else 分支。"
+          ],
+          "code": [
+            "total = 0",
+            "for value in range(1, 6):",
+            "    if value == 4:",
+            "        continue",
+            "    total += value",
+            "",
+            "n = 3",
+            "while n > 0:",
+            "    n -= 1",
+            "",
+            "print(total, n)"
+          ]
+        },
+        {
+          "title": "3.3 推导式与生成器表达式",
+          "body": [
+            "列表推导式把“映射 + 过滤”写成一行，可读性通常优于手写 append。",
+            "字典推导式和集合推导式遵循同样的结构。",
+            "把方括号换成圆括号得到生成器表达式，惰性求值，适合大数据流。",
+            "推导式适合简单表达式；嵌套过深时改用普通循环，生成器表达式用 () 而不是 [] 可以避免一次性占用内存。"
+          ],
+          "code": [
+            "nums = [1, 2, 3, 4, 5]",
+            "squares = [x * x for x in nums if x % 2 == 1]",
+            "lookup = {x: x ** 2 for x in nums}",
+            "total = sum(x * x for x in nums)",
+            "",
+            "print(squares, lookup[4], total)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "第 4 章 · 函数与作用域",
+      "level": "基础",
+      "summary": "参数、返回值、作用域、闭包与 lambda 的使用边界。",
+      "sections": [
+        {
+          "title": "4.1 定义、参数与返回值",
+          "body": [
+            "函数用 def 定义，return 返回结果；没有 return 时返回 None。",
+            "默认参数只在定义时求值一次，不要用可变对象作默认值。",
+            "位置参数、关键字参数可以混用，关键字参数必须写在位置参数之后。"
+          ],
+          "code": [
+            "def greet(name, prefix=\"Hello\"):",
+            "    return f\"{prefix}, {name}!\"",
+            "",
+            "print(greet(\"Ada\"))",
+            "print(greet(\"Bob\", prefix=\"Hi\"))",
+            "print(greet(name=\"Cara\", prefix=\"Hey\"))"
+          ]
+        },
+        {
+          "title": "4.2 可变参数与解包",
+          "body": [
+            "*args 收集多余的位置参数为元组，**kwargs 收集关键字参数为字典。",
+            "调用时用 * 解包序列、** 解包字典，把参数原样传给函数。",
+            "参数顺序固定为：位置参数、*args、关键字参数、**kwargs。"
+          ],
+          "code": [
+            "def total(*values, scale=1):",
+            "    return sum(values) * scale",
+            "",
+            "print(total(1, 2, 3))",
+            "print(total(*[4, 5], scale=2))",
+            "",
+            "def show(**options):",
+            "    print(sorted(options.items()))",
+            "",
+            "show(name=\"Ada\", score=95)"
+          ]
+        },
+        {
+          "title": "4.3 作用域、闭包与 lambda",
+          "body": [
+            "函数内部赋值会创建局部变量；读取外层变量先找局部，再找闭包，最后找全局。",
+            "nonlocal 修改外层函数变量，global 修改模块级变量，应尽量少用。",
+            "lambda 适合一次性的简单回调，复杂逻辑应定义具名函数。",
+            "默认参数在函数定义时只求值一次，可变默认值（[]、{}）会跨调用共享；需要时用 None 作为哨兵。"
+          ],
+          "code": [
+            "def make_counter():",
+            "    count = 0",
+            "",
+            "    def step():",
+            "        nonlocal count",
+            "        count += 1",
+            "        return count",
+            "",
+            "    return step",
+            "",
+            "counter = make_counter()",
+            "print(counter(), counter())",
+            "print((lambda x, y: x + y)(2, 3))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oop",
+      "title": "第 5 章 · 类与对象",
+      "level": "核心",
+      "summary": "封装、继承、多态、魔术方法与 dataclass。",
+      "sections": [
+        {
+          "title": "5.1 类、实例与封装",
+          "body": [
+            "class 定义类型，__init__ 负责初始化实例，self 指向当前实例。",
+            "以单下划线开头的属性表示内部使用，双下划线触发名称改写，但不是真正的私有。",
+            "用 @property 把计算属性暴露为只读字段，保持接口简洁。"
+          ],
+          "code": [
+            "class Student:",
+            "    def __init__(self, name, scores):",
+            "        self.name = name",
+            "        self.scores = scores",
+            "",
+            "    @property",
+            "    def average(self):",
+            "        return sum(self.scores) / len(self.scores)",
+            "",
+            "student = Student(\"Ada\", [90, 80, 100])",
+            "print(student.name, f\"{student.average:.2f}\")"
+          ]
+        },
+        {
+          "title": "5.2 继承与多态",
+          "body": [
+            "子类继承父类的属性和方法，通过 super() 调用父类实现。",
+            "多态依赖“鸭子类型”：只要对象实现了相同方法，就能统一处理。",
+            "抽象基类可以用 abc.ABC 和 @abstractmethod 强制子类实现接口。"
+          ],
+          "code": [
+            "from abc import ABC, abstractmethod",
+            "",
+            "class Shape(ABC):",
+            "    @abstractmethod",
+            "    def area(self) -> float:",
+            "        ...",
+            "",
+            "class Circle(Shape):",
+            "    def __init__(self, radius):",
+            "        self.radius = radius",
+            "",
+            "    def area(self):",
+            "        return 3.14159 * self.radius ** 2",
+            "",
+            "class Rectangle(Shape):",
+            "    def __init__(self, width, height):",
+            "        self.width = width",
+            "        self.height = height",
+            "",
+            "    def area(self):",
+            "        return self.width * self.height",
+            "",
+            "for shape in (Circle(2), Rectangle(3, 4)):",
+            "    print(f\"{shape.area():.2f}\")"
+          ]
+        },
+        {
+          "title": "5.3 魔术方法与 dataclass",
+          "body": [
+            "__str__、__repr__、__eq__、__add__ 等魔术方法让自定义对象融入 Python 语法。",
+            "@dataclass 自动生成 __init__、__repr__ 和 __eq__，适合以数据为主的类。",
+            "frozen=True 生成不可变对象，order=True 自动生成比较方法。",
+            "dataclass 默认生成 __init__ / __repr__ / __eq__，frozen=True 生成不可变对象，slots=True 能减少实例内存。"
+          ],
+          "code": [
+            "from dataclasses import dataclass",
+            "",
+            "@dataclass",
+            "class Point:",
+            "    x: int",
+            "    y: int",
+            "",
+            "    def __add__(self, other):",
+            "        return Point(self.x + other.x, self.y + other.y)",
+            "",
+            "point = Point(1, 2) + Point(3, 4)",
+            "print(point)",
+            "print(point == Point(4, 6))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "title": "第 6 章 · 异常与资源管理",
+      "level": "核心",
+      "summary": "捕获异常、定义异常类型，用 with 管理文件、锁和连接。",
+      "sections": [
+        {
+          "title": "6.1 try / except / else / finally",
+          "body": [
+            "只捕获预期内的异常，避免裸 except 吞掉所有错误。",
+            "else 在没有异常时执行，finally 无论是否异常都会执行。",
+            "用 raise ... from ... 保留异常链，便于定位根因。"
+          ],
+          "code": [
+            "try:",
+            "    value = int(input(\"整数：\"))",
+            "except ValueError as error:",
+            "    print(\"不是整数：\", error)",
+            "else:",
+            "    print(value * 2)",
+            "finally:",
+            "    print(\"done\")"
+          ]
+        },
+        {
+          "title": "6.2 自定义异常",
+          "body": [
+            "业务异常继承 Exception，按错误类型建立清晰的异常层次。",
+            "自定义异常可以携带结构化字段，而不只是错误文本。",
+            "不要用异常控制正常流程；可预期的分支优先用条件判断。"
+          ],
+          "code": [
+            "class BalanceError(Exception):",
+            "    def __init__(self, balance, amount):",
+            "        super().__init__(f\"余额 {balance} 不足以取出 {amount}\")",
+            "        self.balance = balance",
+            "        self.amount = amount",
+            "",
+            "def withdraw(balance, amount):",
+            "    if amount > balance:",
+            "        raise BalanceError(balance, amount)",
+            "    return balance - amount",
+            "",
+            "try:",
+            "    withdraw(100, 150)",
+            "except BalanceError as error:",
+            "    print(error)"
+          ]
+        },
+        {
+          "title": "6.3 with 与上下文管理器",
+          "body": [
+            "with 保证离开代码块时执行清理逻辑，即使中途抛出异常。",
+            "文件、线程锁、数据库连接都实现了上下文管理协议。",
+            "自己实现时提供 __enter__ 和 __exit__，或用 @contextmanager 简化。",
+            "上下文管理器的 __exit__ 返回 True 会吞掉异常；多个资源用 with A() as a, B() as b 或 contextlib.ExitStack 管理。"
+          ],
+          "code": [
+            "from contextlib import contextmanager",
+            "",
+            "@contextmanager",
+            "def timer(label):",
+            "    print(f\"{label} start\")",
+            "    try:",
+            "        yield",
+            "    finally:",
+            "        print(f\"{label} end\")",
+            "",
+            "with timer(\"work\"):",
+            "    print(\"working\")"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "title": "第 7 章 · 文件与数据格式",
+      "level": "基础",
+      "summary": "文本文件、JSON、路径操作与编码处理。",
+      "sections": [
+        {
+          "title": "7.1 文本文件读写",
+          "body": [
+            "用 open(..., encoding=\"utf-8\") 打开文本文件，with 会自动关闭。",
+            "read() 一次读完，readline() 读一行，直接迭代文件对象按行读取。",
+            "写入模式 w 会截断文件，a 追加，x 在文件已存在时失败。",
+            "读写文本要显式指定 encoding=\"utf-8\"；大文件逐行迭代，不要一次 read() 全部内容。"
+          ],
+          "code": [
+            "from pathlib import Path",
+            "",
+            "path = Path(\"sample.txt\")",
+            "path.write_text(\"line1\\nline2\\n\", encoding=\"utf-8\")",
+            "print(path.read_text(encoding=\"utf-8\").splitlines())",
+            "",
+            "with path.open(encoding=\"utf-8\") as file:",
+            "    for index, line in enumerate(file, start=1):",
+            "        print(index, line.rstrip())"
+          ]
+        },
+        {
+          "title": "7.2 JSON 与结构化数据",
+          "body": [
+            "json.dumps / json.loads 在对象与字符串之间转换。",
+            "ensure_ascii=False 保留中文，indent 控制缩进，便于阅读。",
+            "需要读写文件时使用 json.dump / json.load，避免手动处理编码。"
+          ],
+          "code": [
+            "import json",
+            "",
+            "data = {\"name\": \"Ada\", \"scores\": [90, 80], \"active\": True}",
+            "text = json.dumps(data, ensure_ascii=False)",
+            "restored = json.loads(text)",
+            "",
+            "print(text)",
+            "print(restored[\"name\"], restored[\"scores\"])"
+          ]
+        },
+        {
+          "title": "7.3 pathlib 与目录操作",
+          "body": [
+            "Path 用 / 拼接路径，提供 exists、is_file、suffix、stem 等属性。",
+            "iterdir() 列出目录，glob() 按模式匹配，mkdir(parents=True) 创建多级目录。",
+            "路径操作优先使用 pathlib，避免手写字符串拼接导致跨平台问题。"
+          ],
+          "code": [
+            "from pathlib import Path",
+            "",
+            "root = Path(\".\")",
+            "files = sorted(item.name for item in root.iterdir() if item.is_file())",
+            "print(files[:3])",
+            "",
+            "path = Path(\"data\") / \"report.csv\"",
+            "print(path.suffix, path.stem, path.parent)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modules",
+      "title": "第 8 章 · 模块、包与依赖",
+      "level": "基础",
+      "summary": "import 机制、包结构、虚拟环境与依赖管理。",
+      "sections": [
+        {
+          "title": "8.1 import 与模块搜索",
+          "body": [
+            "import 会先查内置模块，再按 sys.path 顺序查找，最后查已安装的第三方包。",
+            "from module import name 导入指定对象，as 可以起别名。",
+            "模块只在第一次导入时执行顶层代码，之后复用缓存。"
+          ],
+          "code": [
+            "import math",
+            "from collections import Counter",
+            "",
+            "print(math.sqrt(16))",
+            "print(Counter(\"banana\").most_common(1))",
+            "print(math is __import__(\"math\"))"
+          ]
+        },
+        {
+          "title": "8.2 包与 __init__.py",
+          "body": [
+            "包是带 __init__.py 的目录（命名空间包可以没有），用于组织多个模块。",
+            "__init__.py 可以定义包的公开接口，也可以在内部保持为空。",
+            "入口文件常写 if __name__ == \"__main__\":，被导入时不会自动执行。"
+          ],
+          "code": [
+            "# 目录结构：",
+            "# project/",
+            "#   app/__init__.py",
+            "#   app/utils.py",
+            "#   main.py",
+            "",
+            "# app/utils.py",
+            "def normalize(text):",
+            "    return text.strip().lower()",
+            "",
+            "# main.py",
+            "from app.utils import normalize",
+            "",
+            "print(normalize(\"  Hello  \"))"
+          ]
+        },
+        {
+          "title": "8.3 虚拟环境与依赖",
+          "body": [
+            "每个项目使用独立虚拟环境，避免全局包版本冲突。",
+            "python -m venv .venv 创建环境，激活后 pip install 安装依赖。",
+            "pip freeze > requirements.txt 固化版本；新项目也可以用 pyproject.toml 管理。",
+            "虚拟环境只隔离第三方包，不隔离标准库；用 python -m venv .venv 创建，并用 pip freeze > requirements.txt 固化依赖。"
+          ],
+          "code": [
+            "# 终端命令：",
+            "# python -m venv .venv",
+            "# .venv\\Scripts\\activate        (Windows)",
+            "# source .venv/bin/activate     (macOS / Linux)",
+            "# pip install requests",
+            "# pip freeze > requirements.txt",
+            "",
+            "import sys",
+            "",
+            "print(sys.prefix)",
+            "print(sys.executable)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stdlib",
+      "title": "第 9 章 · 常用标准库",
+      "level": "核心",
+      "summary": "collections、itertools、functools、datetime 与 re 的高频用法。",
+      "sections": [
+        {
+          "title": "9.1 collections",
+          "body": [
+            "Counter 统计频次，defaultdict 自动提供默认值，deque 支持两端高效操作。",
+            "namedtuple 创建轻量记录类型，OrderedDict 保留插入顺序（普通 dict 也已有序）。",
+            "需要队列时优先用 deque，而不是在 list 头部反复 pop(0)。"
+          ],
+          "code": [
+            "from collections import Counter, defaultdict, deque",
+            "",
+            "counter = Counter(\"hello\")",
+            "groups = defaultdict(list)",
+            "for word in [\"a\", \"b\", \"a\"]:",
+            "    groups[word].append(word.upper())",
+            "",
+            "queue = deque([1, 2, 3])",
+            "queue.append(4)",
+            "",
+            "print(counter[\"l\"], dict(groups), queue.popleft())"
+          ]
+        },
+        {
+          "title": "9.2 itertools 与 functools",
+          "body": [
+            "itertools 提供组合、排列、笛卡尔积、分组、切片等惰性迭代工具。",
+            "functools.lru_cache / cache 缓存纯函数结果，partial 固定部分参数。",
+            "组合工具返回迭代器，需要列表时显式 list()，注意数据量。",
+            "functools.lru_cache 适合纯函数缓存，参数必须可哈希；itertools 返回迭代器，只能消费一次。"
+          ],
+          "code": [
+            "from functools import lru_cache",
+            "from itertools import combinations, islice",
+            "",
+            "print(list(combinations([1, 2, 3], 2)))",
+            "print(list(islice(range(10), 3)))",
+            "",
+            "@lru_cache(maxsize=None)",
+            "def fib(n):",
+            "    return n if n < 2 else fib(n - 1) + fib(n - 2)",
+            "",
+            "print(fib(10))"
+          ]
+        },
+        {
+          "title": "9.3 datetime 与 re",
+          "body": [
+            "datetime.date / datetime / timedelta 分别表示日期、日期时间和时间差。",
+            "strftime 格式化输出，strptime 解析字符串，注意时区问题。",
+            "re.search 找第一个匹配，findall 找全部，分组用括号提取。"
+          ],
+          "code": [
+            "import re",
+            "from datetime import date, timedelta",
+            "",
+            "today = date(2026, 11, 19)",
+            "print(today + timedelta(days=7))",
+            "",
+            "match = re.search(r\"(\\d{4})-(\\d{2})\", \"2026-11\")",
+            "if match:",
+            "    print(match.group(1), match.group(2))",
+            "",
+            "print(re.findall(r\"\\d+\", \"a1 b22 c333\"))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "typing",
+      "title": "第 10 章 · 类型注解与现代写法",
+      "level": "进阶",
+      "summary": "类型注解、Optional、TypedDict、泛型与 Protocol。",
+      "sections": [
+        {
+          "title": "10.1 函数与变量注解",
+          "body": [
+            "类型注解不会被强制检查，但能帮助编辑器、静态检查工具和阅读者。",
+            "Python 3.9+ 可以直接写 list[int]、dict[str, int]，不再需要 typing.List。",
+            "返回值注解配合 ->，无返回值写 -> None。"
+          ],
+          "code": [
+            "def average(values: list[float]) -> float:",
+            "    return sum(values) / len(values)",
+            "",
+            "scores: dict[str, int] = {\"Ada\": 95, \"Bob\": 88}",
+            "print(f\"{average([90, 80, 100]):.2f}\", scores)"
+          ]
+        },
+        {
+          "title": "10.2 Optional、Union 与 TypedDict",
+          "body": [
+            "Optional[T] 等价于 T | None，表示值可能缺失。",
+            "Union[A, B] 或 A | B 表示多种类型之一。",
+            "TypedDict 为字典的固定键提供类型提示，适合配置和 JSON 结构。"
+          ],
+          "code": [
+            "from typing import Optional, TypedDict",
+            "",
+            "class User(TypedDict):",
+            "    name: str",
+            "    age: int",
+            "",
+            "def find(users: list[User], name: str) -> Optional[User]:",
+            "    return next((user for user in users if user[\"name\"] == name), None)",
+            "",
+            "print(find([{\"name\": \"Ada\", \"age\": 20}], \"Ada\"))",
+            "print(find([], \"Bob\"))"
+          ]
+        },
+        {
+          "title": "10.3 泛型与 Protocol",
+          "body": [
+            "TypeVar 定义类型变量，让函数在调用时保持参数与返回值的类型关系。",
+            "Protocol 描述结构化接口，实现鸭子类型的静态检查。",
+            "运行时不会检查注解，接口约束靠类型检查器和测试保证。",
+            "Python 3.10+ 可用 X | None 代替 Optional[X]；Protocol 实现结构化子类型，不要求显式继承。"
+          ],
+          "code": [
+            "from typing import Protocol, TypeVar",
+            "",
+            "T = TypeVar(\"T\")",
+            "",
+            "class Sized(Protocol):",
+            "    def __len__(self) -> int: ...",
+            "",
+            "def first(items: list[T]) -> T:",
+            "    return items[0]",
+            "",
+            "def size_of(value: Sized) -> int:",
+            "    return len(value)",
+            "",
+            "print(first([3, 1, 2]), size_of(\"python\"))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concurrency",
+      "title": "第 11 章 · 并发与异步",
+      "level": "进阶",
+      "summary": "线程、进程与 asyncio 的适用场景和基本写法。",
+      "sections": [
+        {
+          "title": "11.1 线程与 ThreadPoolExecutor",
+          "body": [
+            "线程适合 I/O 密集型任务，受 GIL 影响，纯计算任务不会真正并行。",
+            "ThreadPoolExecutor 提供 map / submit 接口，自动管理线程池。",
+            "共享可变状态需要锁保护，优先使用队列或不可变数据减少共享。"
+          ],
+          "code": [
+            "from concurrent.futures import ThreadPoolExecutor",
+            "",
+            "def square(value):",
+            "    return value * value",
+            "",
+            "with ThreadPoolExecutor(max_workers=2) as pool:",
+            "    print(list(pool.map(square, range(5))))"
+          ]
+        },
+        {
+          "title": "11.2 进程与 ProcessPoolExecutor",
+          "body": [
+            "进程拥有独立内存，能绕过 GIL，适合 CPU 密集型任务。",
+            "进程间通信需要序列化，传入和返回的对象必须可 pickle。",
+            "Windows 上创建进程会重新导入模块，入口必须放在 if __name__ == \"__main__\" 下。"
+          ],
+          "code": [
+            "from concurrent.futures import ProcessPoolExecutor",
+            "",
+            "def double(value):",
+            "    return value * 2",
+            "",
+            "if __name__ == \"__main__\":",
+            "    with ProcessPoolExecutor(max_workers=2) as pool:",
+            "        print(list(pool.map(double, range(4))))"
+          ]
+        },
+        {
+          "title": "11.3 asyncio 基础",
+          "body": [
+            "async def 定义协程，await 挂起当前协程，把控制权交还事件循环。",
+            "asyncio.gather 并发等待多个协程，asyncio.run 启动事件循环。",
+            "协程中不要调用阻塞函数，否则会卡住整个事件循环。",
+            "asyncio 适合 I/O 密集任务，CPU 密集用多进程；Python 3.11+ 用 asyncio.TaskGroup 和 asyncio.timeout 管理并发与超时。"
+          ],
+          "code": [
+            "import asyncio",
+            "",
+            "async def work(name, delay):",
+            "    await asyncio.sleep(delay)",
+            "    return f\"{name} done\"",
+            "",
+            "async def main():",
+            "    results = await asyncio.gather(work(\"a\", 0.01), work(\"b\", 0.02))",
+            "    print(results)",
+            "",
+            "asyncio.run(main())"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "第 12 章 · 测试、调试与工程实践",
+      "level": "进阶",
+      "summary": "单元测试、性能分析、项目结构与打包发布。",
+      "sections": [
+        {
+          "title": "12.1 单元测试",
+          "body": [
+            "unittest 是标准库测试框架，pytest 提供更简洁的断言和夹具。",
+            "测试应覆盖正常路径、边界值和异常路径，保持独立、可重复。",
+            "用 python -m unittest 或 pytest 运行测试，CI 中同样适用。",
+            "pytest 用 assert 即可，fixture 管理测试资源；单元测试要隔离网络、时间和随机数，保证可重复。"
+          ],
+          "code": [
+            "import unittest",
+            "",
+            "def add(a, b):",
+            "    return a + b",
+            "",
+            "class AddTest(unittest.TestCase):",
+            "    def test_add(self):",
+            "        self.assertEqual(add(2, 3), 5)",
+            "",
+            "    def test_negative(self):",
+            "        self.assertEqual(add(-1, 1), 0)",
+            "",
+            "if __name__ == \"__main__\":",
+            "    unittest.main()"
+          ]
+        },
+        {
+          "title": "12.2 调试与性能分析",
+          "body": [
+            "print / logging 适合快速定位，pdb 支持断点、单步和变量查看。",
+            "cProfile 找出耗时函数，timeit 适合比较小段代码的性能。",
+            "先保证正确性，再用数据定位热点，避免凭直觉优化。"
+          ],
+          "code": [
+            "import cProfile",
+            "import logging",
+            "",
+            "logging.basicConfig(level=logging.INFO)",
+            "",
+            "def work():",
+            "    total = sum(i * i for i in range(10000))",
+            "    logging.info(\"total=%s\", total)",
+            "    return total",
+            "",
+            "if __name__ == \"__main__\":",
+            "    cProfile.run(\"work()\")"
+          ]
+        },
+        {
+          "title": "12.3 项目结构与打包",
+          "body": [
+            "典型项目包含 pyproject.toml、src/ 包目录、tests/ 和 README。",
+            "pyproject.toml 统一定义依赖、构建后端、脚本入口和工具配置。",
+            "发布前检查版本号、许可证、README 和构建产物，再上传到包索引。"
+          ],
+          "code": [
+            "# 推荐结构：",
+            "# project/",
+            "#   pyproject.toml",
+            "#   src/app/__init__.py",
+            "#   src/app/main.py",
+            "#   tests/test_main.py",
+            "#   README.md",
+            "",
+            "from pathlib import Path",
+            "",
+            "root = Path(\"project\")",
+            "print(root / \"src\" / \"app\" / \"main.py\")",
+            "print(root / \"tests\" / \"test_main.py\")"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "第 13 章 · 迭代器、装饰器与模式匹配",
+      "level": "进阶",
+      "summary": "补齐迭代器协议、生成器、装饰器、上下文管理器、match 模式匹配、海象运算符与异常组等现代 Python 写法。",
+      "sections": [
+        {
+          "title": "13.1 迭代器、生成器与惰性计算",
+          "body": [
+            "可迭代对象实现 __iter__，迭代器同时实现 __iter__ 和 __next__，耗尽后持续抛 StopIteration。",
+            "生成器函数用 yield 逐个产出值，调用时不会立即执行函数体；适合处理大文件、无限序列和流式管道。",
+            "yield from 委托给子生成器并透传 send() / throw()；send() 可以向生成器传值，首次必须先 next() 或 send(None)。",
+            "生成器只能消费一次；需要重复遍历时缓存成列表，或者每次重新创建生成器。",
+            "itertools 与生成器表达式可以组合成惰性流水线，避免一次性构造大列表。"
+          ],
+          "code": "def numbers():\n    for i in range(5):\n        yield i\n\n\ndef squares(values):\n    for value in values:\n        yield value * value\n\n\npipeline = squares(numbers())\nprint(list(pipeline))\nprint(list(pipeline))  # 第二次为空"
+        },
+        {
+          "title": "13.2 装饰器、上下文管理器与 contextlib",
+          "body": [
+            "装饰器是接收函数并返回新函数的高阶函数；用 functools.wraps 保留原函数的 __name__、__doc__ 和签名。",
+            "带参数的装饰器需要三层结构：外层接收参数，中层接收函数，内层实现包装逻辑。",
+            "上下文管理器实现 __enter__ / __exit__；contextlib.contextmanager 可以把生成器函数变成上下文管理器。",
+            "@lru_cache 缓存纯函数结果，@cached_property 缓存实例属性；缓存键必须可哈希。",
+            "ExitStack 可以动态管理数量不定的资源，并按逆序关闭。"
+          ],
+          "code": "from contextlib import contextmanager\nfrom functools import lru_cache, wraps\n\n\ndef logged(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        print(f\"call {fn.__name__}\")\n        return fn(*args, **kwargs)\n    return wrapper\n\n\n@lru_cache(maxsize=None)\n@logged\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\n\n@contextmanager\ndef section(name):\n    print(f\"<{name}>\")\n    try:\n        yield\n    finally:\n        print(f\"</{name}>\")\n\n\nprint(fib(10))\nwith section(\"main\"):\n    print(\"working\")"
+        },
+        {
+          "title": "13.3 模式匹配、海象运算符与异常组",
+          "body": [
+            "match / case（3.10+）支持字面量、序列、映射、类模式、守卫 if 和捕获；case _ 是通配模式。",
+            "模式匹配不是 switch：它按结构解构并绑定变量，从上到下匹配，第一个成功的分支执行。",
+            "海象运算符 := 在表达式内赋值，常用于 while (line := f.readline()) 和推导式过滤，减少重复计算。",
+            "Python 3.11 引入 ExceptionGroup / BaseExceptionGroup 与 except*，可以同时处理多个不相关异常。",
+            "asyncio.TaskGroup 和 asyncio.timeout（3.11+）让并发任务与超时管理更结构化。"
+          ],
+          "code": "def describe(value):\n    match value:\n        case {\"type\": \"point\", \"x\": x, \"y\": y}:\n            return f\"point {x},{y}\"\n        case [first, *rest]:\n            return f\"list {first} + {len(rest)}\"\n        case str() as text if text:\n            return text.upper()\n        case _:\n            return \"unknown\"\n\n\nprint(describe({\"type\": \"point\", \"x\": 1, \"y\": 2}))\nprint(describe([1, 2, 3]))\nprint(describe(\"ok\"))\n\nvalues = [1, 2, 3, 4]\nif (total := sum(values)) > 5:\n    print(f\"total={total}\")\n\ntry:\n    raise ExceptionGroup(\"batch\", [ValueError(\"bad\"), TypeError(\"type\")])\nexcept* ValueError as e:\n    print(\"value\", len(e.exceptions))\nexcept* TypeError as e:\n    print(\"type\", len(e.exceptions))"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,721 @@
+{
+  "id": "python",
+  "title": "Python 标准库速查",
+  "description": "按常用模块分组整理 Python 内置函数、字符串 / 列表 / 字典 / 集合方法与 collections、itertools、functools 的高频用法。原型以 CPython 3.12 为准，示例均为可直接运行的片段。",
+  "headers": [
+    {
+      "id": "builtins",
+      "name": "内置函数",
+      "summary": "无需 import、解释器直接提供的高频函数：输出、长度、区间、枚举、打包与排序。",
+      "functions": [
+        {
+          "name": "print",
+          "prototype": "print(*objects, sep=' ', end='\\n', file=None, flush=False)",
+          "category": "输出",
+          "desc": "把任意数量的对象转成字符串并按 sep 连接，末尾追加 end 后写入 file。",
+          "params": "objects：任意对象；sep：分隔符，默认一个空格；end：结束符，默认换行；file：输出流，默认 sys.stdout。",
+          "returns": "返回 None。",
+          "example": [
+            "print('a', 'b', sep='-')",
+            "print('done', end='')"
+          ],
+          "notes": "sep 和 end 必须是字符串；用 ','.join(...) 拼接大列表比 print 逐个输出更快。"
+        },
+        {
+          "name": "len",
+          "prototype": "len(obj)",
+          "category": "序列",
+          "desc": "返回容器或序列的元素个数，等价于调用对象的 __len__。",
+          "params": "obj：支持 __len__ 的对象，如 str、list、tuple、dict、set。",
+          "returns": "非负整数。",
+          "example": [
+            "print(len('Python'))",
+            "print(len({'a': 1, 'b': 2}))"
+          ],
+          "notes": "生成器和迭代器没有长度，调用 len 会抛 TypeError，需要先转成 list。"
+        },
+        {
+          "name": "range",
+          "prototype": "range(stop) / range(start, stop[, step])",
+          "category": "序列",
+          "desc": "生成惰性的整数序列，常用于 for 循环和构造列表。",
+          "params": "start：起始值，默认 0；stop：结束值，不含；step：步长，可为负数，不能为 0。",
+          "returns": "range 对象，支持索引、切片和 len。",
+          "example": [
+            "print(list(range(3)))",
+            "print(list(range(5, 0, -2)))"
+          ],
+          "notes": "range 不占内存，range(10**9) 也是常数空间；需要列表时才用 list() 物化。"
+        },
+        {
+          "name": "enumerate",
+          "prototype": "enumerate(iterable, start=0)",
+          "category": "迭代",
+          "desc": "在迭代时同时给出下标和元素，避免手动维护计数器。",
+          "params": "iterable：可迭代对象；start：下标起始值，默认 0。",
+          "returns": "产出 (index, item) 二元组的迭代器。",
+          "example": [
+            "for i, ch in enumerate('abc', start=1):",
+            "    print(i, ch)"
+          ],
+          "notes": "用 enumerate 而不是 range(len(seq))，代码更短、对任意可迭代对象都成立。"
+        },
+        {
+          "name": "zip",
+          "prototype": "zip(*iterables, strict=False)",
+          "category": "迭代",
+          "desc": "把多个可迭代对象按位置对齐，产出元组。",
+          "params": "*iterables：任意个可迭代对象；strict=True 时长度不一致会抛 ValueError。",
+          "returns": "长度等于最短输入（strict=True 时要求等长）的迭代器。",
+          "example": [
+            "names = ['Ada', 'Bob']",
+            "scores = [95, 88]",
+            "print(list(zip(names, scores)))"
+          ],
+          "notes": "默认在最短序列耗尽时停止，容易悄悄丢数据；长度应相等时加 strict=True。"
+        },
+        {
+          "name": "sorted",
+          "prototype": "sorted(iterable, *, key=None, reverse=False)",
+          "category": "排序",
+          "desc": "返回新的已排序列表，不修改原对象。",
+          "params": "iterable：任意可迭代对象；key：单参数函数，用于提取比较键；reverse：是否降序。",
+          "returns": "新的 list。",
+          "example": [
+            "words = ['bb', 'a', 'ccc']",
+            "print(sorted(words, key=len))"
+          ],
+          "notes": "排序是稳定的，相同 key 保持原有顺序；list.sort() 原地排序并返回 None。"
+        }
+      ]
+    },
+    {
+      "id": "str",
+      "name": "str 字符串方法",
+      "summary": "字符串不可变，所有方法都返回新字符串；分割、拼接、清洗与查找最常用。",
+      "functions": [
+        {
+          "name": "str.split",
+          "prototype": "str.split(sep=None, maxsplit=-1)",
+          "category": "分割",
+          "desc": "按分隔符切分成列表；不传 sep 时按任意空白切分并丢弃空串。",
+          "params": "sep：分隔符；maxsplit：最多切分次数，-1 表示不限制。",
+          "returns": "字符串列表。",
+          "example": [
+            "print('a,b,,c'.split(','))",
+            "print('  1   2  '.split())"
+          ],
+          "notes": "不传 sep 时会自动合并连续空白，读取输入时最常用；传 sep 时保留空字段。"
+        },
+        {
+          "name": "str.join",
+          "prototype": "str.join(iterable)",
+          "category": "拼接",
+          "desc": "用当前字符串作为分隔符，把可迭代对象中的字符串拼接成一个新字符串。",
+          "params": "iterable：元素必须都是 str。",
+          "returns": "拼接后的字符串。",
+          "example": [
+            "print('-'.join(['a', 'b', 'c']))",
+            "print(''.join(['Py', 'thon']))"
+          ],
+          "notes": "元素含非字符串会抛 TypeError，先用 map(str, seq) 或生成式转换。"
+        },
+        {
+          "name": "str.strip",
+          "prototype": "str.strip(chars=None)",
+          "category": "清洗",
+          "desc": "去掉首尾指定字符，默认去掉空白（空格、换行、制表符）。",
+          "params": "chars：要删除的字符集合，不是前缀字符串。",
+          "returns": "新字符串。",
+          "example": [
+            "print(repr('  hi \\n'.strip()))",
+            "print('xxabcxx'.strip('x'))"
+          ],
+          "notes": "strip('ab') 会删掉首尾所有 a 和 b，而不是删除子串 'ab'；只删一侧用 lstrip / rstrip。"
+        },
+        {
+          "name": "str.replace",
+          "prototype": "str.replace(old, new, count=-1)",
+          "category": "替换",
+          "desc": "把 old 子串替换为 new，返回新字符串。",
+          "params": "old：被替换内容；new：替换内容；count：最多替换次数，-1 表示全部。",
+          "returns": "新字符串。",
+          "example": [
+            "print('a-b-c'.replace('-', '+'))",
+            "print('a-b-c'.replace('-', '+', 1))"
+          ],
+          "notes": "replace 不认识正则；复杂模式用 re.sub。"
+        },
+        {
+          "name": "str.find",
+          "prototype": "str.find(sub[, start[, end]])",
+          "category": "查找",
+          "desc": "返回子串第一次出现的下标，找不到返回 -1。",
+          "params": "sub：子串；start / end：限定查找区间，左闭右开。",
+          "returns": "整数下标或 -1。",
+          "example": [
+            "print('hello'.find('l'))",
+            "print('hello'.find('z'))"
+          ],
+          "notes": "想让它找不到时报错用 str.index；判断包含关系直接用 'in' 更可读。"
+        },
+        {
+          "name": "str.format",
+          "prototype": "str.format(*args, **kwargs)",
+          "category": "格式化",
+          "desc": "用位置或关键字占位符格式化字符串，是 f-string 之外最灵活的写法。",
+          "params": "args / kwargs：与 {} 占位符一一对应，可加格式说明符。",
+          "returns": "格式化后的字符串。",
+          "example": [
+            "print('{0}-{1}'.format('a', 'b'))",
+            "print('{:.2f}'.format(3.14159))"
+          ],
+          "notes": "新代码优先用 f-string；需要模板复用时才保留 format 或模板字符串。"
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "name": "list 列表",
+      "summary": "有序可变序列，支持增删、切片与原地排序；注意原地方法与返回新列表的方法区别。",
+      "functions": [
+        {
+          "name": "list.append",
+          "prototype": "list.append(item)",
+          "category": "增删",
+          "desc": "在列表末尾追加一个元素，原地修改。",
+          "params": "item：任意对象，整体作为一个元素加入。",
+          "returns": "None。",
+          "example": [
+            "nums = [1, 2]",
+            "nums.append(3)",
+            "print(nums)"
+          ],
+          "notes": "append 不会展开可迭代对象，要追加多个元素用 extend 或 +=。"
+        },
+        {
+          "name": "list.extend",
+          "prototype": "list.extend(iterable)",
+          "category": "增删",
+          "desc": "把可迭代对象中的元素逐个追加到列表末尾。",
+          "params": "iterable：任意可迭代对象。",
+          "returns": "None。",
+          "example": [
+            "nums = [1]",
+            "nums.extend([2, 3])",
+            "print(nums)"
+          ],
+          "notes": "扩展字符串时会按字符逐个加入；只加一个整体元素要用 append。"
+        },
+        {
+          "name": "list.insert",
+          "prototype": "list.insert(index, item)",
+          "category": "增删",
+          "desc": "在指定下标前插入元素，原有元素后移。",
+          "params": "index：插入位置，越界时自动夹到首尾；item：待插入对象。",
+          "returns": "None。",
+          "example": [
+            "nums = [1, 3]",
+            "nums.insert(1, 2)",
+            "print(nums)"
+          ],
+          "notes": "头部插入是 O(n)；频繁在两端操作应改用 collections.deque。"
+        },
+        {
+          "name": "list.pop",
+          "prototype": "list.pop(index=-1)",
+          "category": "增删",
+          "desc": "删除并返回指定下标的元素。",
+          "params": "index：下标，默认弹出最后一个。",
+          "returns": "被删除的元素。",
+          "example": [
+            "nums = [1, 2, 3]",
+            "print(nums.pop())",
+            "print(nums)"
+          ],
+          "notes": "下标越界抛 IndexError；只删不取值可以用 del nums[i] 或 remove。"
+        },
+        {
+          "name": "list.sort",
+          "prototype": "list.sort(*, key=None, reverse=False)",
+          "category": "排序",
+          "desc": "原地排序，返回 None。",
+          "params": "key：比较键函数；reverse：是否降序。",
+          "returns": "None。",
+          "example": [
+            "nums = [3, 1, 2]",
+            "nums.sort(reverse=True)",
+            "print(nums)"
+          ],
+          "notes": "写成 nums = nums.sort() 会得到 None，这是常见错误；需要新列表用 sorted。"
+        },
+        {
+          "name": "list[开始:结束:步长]",
+          "prototype": "list[start:stop:step]",
+          "category": "切片",
+          "desc": "截取子列表或生成副本，支持负下标和负步长。",
+          "params": "start：起始下标；stop：结束下标，不含；step：步长，不能为 0。",
+          "returns": "新的 list。",
+          "example": [
+            "nums = [0, 1, 2, 3, 4]",
+            "print(nums[1:4])",
+            "print(nums[::-1])"
+          ],
+          "notes": "切片越界不会报错，会自动夹到合法范围；nums[:] 是最常用的浅拷贝写法。"
+        }
+      ]
+    },
+    {
+      "id": "dict",
+      "name": "dict 字典",
+      "summary": "键值映射，Python 3.7 起保持插入顺序；get、setdefault 与 items 是高频操作。",
+      "functions": [
+        {
+          "name": "dict.get",
+          "prototype": "dict.get(key, default=None)",
+          "category": "读取",
+          "desc": "按键取值，键不存在时返回默认值而不抛异常。",
+          "params": "key：待查键；default：缺失时的返回值。",
+          "returns": "键对应的值或 default。",
+          "example": [
+            "scores = {'Ada': 95}",
+            "print(scores.get('Bob', 0))"
+          ],
+          "notes": "d[key] 在键缺失时抛 KeyError；计数场景常写 d[k] = d.get(k, 0) + 1。"
+        },
+        {
+          "name": "dict.setdefault",
+          "prototype": "dict.setdefault(key, default=None)",
+          "category": "写入",
+          "desc": "键存在时返回其值，不存在时先写入 default 再返回。",
+          "params": "key：键；default：缺失时写入的值。",
+          "returns": "最终与 key 关联的值。",
+          "example": [
+            "groups = {}",
+            "groups.setdefault('a', []).append(1)",
+            "print(groups)"
+          ],
+          "notes": "适合一键多值；要注意 default 是可变对象时每次调用都会新建，不会共享。"
+        },
+        {
+          "name": "dict.items",
+          "prototype": "dict.items()",
+          "category": "遍历",
+          "desc": "返回键值对的动态视图，可用于遍历或转成列表。",
+          "params": "无参数。",
+          "returns": "dict_items 视图。",
+          "example": [
+            "for k, v in {'a': 1, 'b': 2}.items():",
+            "    print(k, v)"
+          ],
+          "notes": "视图会跟随字典变化；遍历字典时不能增删键，需要先 list(...) 固定。"
+        },
+        {
+          "name": "dict.update",
+          "prototype": "dict.update(other, **kwargs)",
+          "category": "写入",
+          "desc": "用另一个字典或键值对批量覆盖当前字典。",
+          "params": "other：字典或可迭代的 (k, v)；kwargs：额外键值对。",
+          "returns": "None。",
+          "example": [
+            "d = {'a': 1}",
+            "d.update({'b': 2}, c=3)",
+            "print(d)"
+          ],
+          "notes": "同名键会被覆盖；需要合并出新字典用 {**a, **b} 或 a | b。"
+        },
+        {
+          "name": "dict.pop",
+          "prototype": "dict.pop(key[, default])",
+          "category": "删除",
+          "desc": "删除键并返回对应值；键不存在且未给 default 时抛 KeyError。",
+          "params": "key：待删键；default：缺失时的返回值。",
+          "returns": "被删除的值或 default。",
+          "example": [
+            "d = {'a': 1, 'b': 2}",
+            "print(d.pop('a'))",
+            "print(d)"
+          ],
+          "notes": "popitem() 按 LIFO 删除并返回最后一个键值对，适合从字典里逐个取出。"
+        },
+        {
+          "name": "dict.fromkeys",
+          "prototype": "dict.fromkeys(iterable, value=None)",
+          "category": "构造",
+          "desc": "用一组键快速构造字典，值为同一个默认值。",
+          "params": "iterable：键集合；value：所有键共享的值。",
+          "returns": "新字典。",
+          "example": [
+            "print(dict.fromkeys(['a', 'b'], 0))"
+          ],
+          "notes": "value 是可变对象时所有键会共享同一个列表，需要独立对象时改用字典推导式。"
+        }
+      ]
+    },
+    {
+      "id": "set",
+      "name": "set 集合",
+      "summary": "无序去重容器，基于哈希实现，成员判断平均 O(1)；擅长交并差运算。",
+      "functions": [
+        {
+          "name": "set.add",
+          "prototype": "set.add(elem)",
+          "category": "增删",
+          "desc": "加入一个元素；已存在时什么也不做。",
+          "params": "elem：可哈希对象。",
+          "returns": "None。",
+          "example": [
+            "s = {1, 2}",
+            "s.add(2)",
+            "s.add(3)",
+            "print(sorted(s))"
+          ],
+          "notes": "列表、字典不可哈希，不能放进集合；需要存组合时转成 tuple。"
+        },
+        {
+          "name": "set.discard",
+          "prototype": "set.discard(elem)",
+          "category": "增删",
+          "desc": "删除元素，元素不存在时不报错。",
+          "params": "elem：待删除元素。",
+          "returns": "None。",
+          "example": [
+            "s = {1, 2}",
+            "s.discard(9)",
+            "print(sorted(s))"
+          ],
+          "notes": "remove 在元素缺失时抛 KeyError；不确定是否存在就用 discard。"
+        },
+        {
+          "name": "set.union",
+          "prototype": "set.union(*others)",
+          "category": "运算",
+          "desc": "返回并集，也可以用 | 运算符。",
+          "params": "*others：任意个可迭代对象。",
+          "returns": "新集合。",
+          "example": [
+            "print(sorted({1, 2}.union({2, 3})))"
+          ],
+          "notes": "|= 是原地更新；union 接受任意可迭代对象，| 要求两边都是集合。"
+        },
+        {
+          "name": "set.intersection",
+          "prototype": "set.intersection(*others)",
+          "category": "运算",
+          "desc": "返回交集，也可以用 & 运算符。",
+          "params": "*others：任意个可迭代对象。",
+          "returns": "新集合。",
+          "example": [
+            "print(sorted({1, 2, 3}.intersection({2, 3, 4})))"
+          ],
+          "notes": "求多个集合的公共部分可以直接传入多个参数。"
+        },
+        {
+          "name": "set.difference",
+          "prototype": "set.difference(*others)",
+          "category": "运算",
+          "desc": "返回差集，即只属于当前集合的元素，也可以用 - 运算符。",
+          "params": "*others：要排除的元素来源。",
+          "returns": "新集合。",
+          "example": [
+            "print(sorted({1, 2, 3}.difference({2})))"
+          ],
+          "notes": "差集不满足交换律，a - b 与 b - a 含义不同。"
+        },
+        {
+          "name": "set.issubset",
+          "prototype": "set.issubset(other)",
+          "category": "判断",
+          "desc": "判断当前集合是否被 other 包含，也可以用 <= 运算符。",
+          "params": "other：集合或可迭代对象。",
+          "returns": "bool。",
+          "example": [
+            "print({1, 2}.issubset({1, 2, 3}))",
+            "print({1, 4}.issubset({1, 2, 3}))"
+          ],
+          "notes": "真子集用 <；issuperset 是反向判断。"
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "name": "collections 容器",
+      "summary": "在 list / dict 之外的专用容器：计数、默认值字典、双端队列、具名元组与链式映射。",
+      "functions": [
+        {
+          "name": "collections.Counter",
+          "prototype": "Counter(iterable=None, **kwds)",
+          "category": "计数",
+          "desc": "统计元素出现次数，返回以元素为键、次数为值的字典子类。",
+          "params": "iterable：待统计的可迭代对象；kwds：额外初始计数。",
+          "returns": "Counter 对象。",
+          "example": [
+            "from collections import Counter",
+            "print(Counter('abracadabra').most_common(2))"
+          ],
+          "notes": "most_common(n) 按次数降序；Counter 支持 +、-、& 等运算，缺失键计数为 0。"
+        },
+        {
+          "name": "collections.defaultdict",
+          "prototype": "defaultdict(default_factory=None)",
+          "category": "映射",
+          "desc": "访问缺失键时自动调用工厂函数生成默认值并写入。",
+          "params": "default_factory：无参可调用对象，如 list、int、set。",
+          "returns": "defaultdict 对象。",
+          "example": [
+            "from collections import defaultdict",
+            "d = defaultdict(list)",
+            "d['x'].append(1)",
+            "print(dict(d))"
+          ],
+          "notes": "工厂函数必须可无参调用；用 d[k] 访问才触发默认值，d.get(k) 不会。"
+        },
+        {
+          "name": "collections.deque",
+          "prototype": "deque(iterable=(), maxlen=None)",
+          "category": "队列",
+          "desc": "双端队列，两端插入删除都是 O(1)，适合 BFS 与滑动窗口。",
+          "params": "iterable：初始元素；maxlen：最大长度，超出时从另一端丢弃。",
+          "returns": "deque 对象。",
+          "example": [
+            "from collections import deque",
+            "q = deque([1, 2])",
+            "q.appendleft(0)",
+            "print(list(q))"
+          ],
+          "notes": "可以当栈也可以当队列；list 头部插入是 O(n)，大量操作时应换成 deque。"
+        },
+        {
+          "name": "collections.namedtuple",
+          "prototype": "namedtuple(typename, field_names)",
+          "category": "结构",
+          "desc": "创建带字段名的轻量元组子类，可读性比普通元组好且仍然不可变。",
+          "params": "typename：类名；field_names：字段名序列或空格分隔字符串。",
+          "returns": "新的元组子类。",
+          "example": [
+            "from collections import namedtuple",
+            "Point = namedtuple('Point', 'x y')",
+            "p = Point(1, 2)",
+            "print(p.x, p.y)"
+          ],
+          "notes": "需要默认值、可变字段或方法时，用 dataclasses.dataclass 更合适。"
+        },
+        {
+          "name": "collections.OrderedDict",
+          "prototype": "OrderedDict(iterable=None, **kwds)",
+          "category": "映射",
+          "desc": "记录插入顺序的字典，并提供 move_to_end 等顺序相关方法。",
+          "params": "iterable：初始键值对；kwds：额外键值对。",
+          "returns": "OrderedDict 对象。",
+          "example": [
+            "from collections import OrderedDict",
+            "d = OrderedDict([('a', 1), ('b', 2)])",
+            "d.move_to_end('a')",
+            "print(list(d))"
+          ],
+          "notes": "普通 dict 自 3.7 起已经保持插入顺序；只有需要 move_to_end 或顺序敏感比较时才用它。"
+        },
+        {
+          "name": "collections.ChainMap",
+          "prototype": "ChainMap(*maps)",
+          "category": "映射",
+          "desc": "把多个字典串成一条查找链，按顺序返回第一个命中的值。",
+          "params": "*maps：任意个映射对象，靠前的优先。",
+          "returns": "ChainMap 对象。",
+          "example": [
+            "from collections import ChainMap",
+            "cfg = ChainMap({'debug': True}, {'debug': False, 'port': 80})",
+            "print(cfg['debug'], cfg['port'])"
+          ],
+          "notes": "写入只作用于第一个映射；常用作多层配置合并，读取开销随层数线性增长。"
+        }
+      ]
+    },
+    {
+      "id": "itertools",
+      "name": "itertools 迭代工具",
+      "summary": "构造惰性迭代器：串联、笛卡尔积、排列组合、分组与切片，全部按需计算。",
+      "functions": [
+        {
+          "name": "itertools.chain",
+          "prototype": "chain(*iterables)",
+          "category": "串联",
+          "desc": "把多个可迭代对象依次拼接成一个迭代器。",
+          "params": "*iterables：任意个可迭代对象。",
+          "returns": "迭代器。",
+          "example": [
+            "from itertools import chain",
+            "print(list(chain([1, 2], [3], [4, 5])))"
+          ],
+          "notes": "chain.from_iterable(seq) 用于展开一个「可迭代对象的序列」，省去解包。"
+        },
+        {
+          "name": "itertools.product",
+          "prototype": "product(*iterables, repeat=1)",
+          "category": "组合",
+          "desc": "计算多个可迭代对象的笛卡尔积，等价于多层嵌套循环。",
+          "params": "*iterables：参与相乘的序列；repeat：整体重复次数。",
+          "returns": "元组迭代器。",
+          "example": [
+            "from itertools import product",
+            "print(list(product('ab', [1, 2])))"
+          ],
+          "notes": "结果数量是各序列长度的乘积，规模大时会迅速膨胀。"
+        },
+        {
+          "name": "itertools.permutations",
+          "prototype": "permutations(iterable, r=None)",
+          "category": "组合",
+          "desc": "按顺序生成 r 个元素的所有排列，元素按位置区分。",
+          "params": "iterable：输入序列；r：排列长度，默认全排列。",
+          "returns": "元组迭代器。",
+          "example": [
+            "from itertools import permutations",
+            "print(list(permutations('ab', 2)))"
+          ],
+          "notes": "结果数量为 n!/(n-r)!，n 稍大就不宜全量展开。"
+        },
+        {
+          "name": "itertools.combinations",
+          "prototype": "combinations(iterable, r)",
+          "category": "组合",
+          "desc": "生成 r 个元素的所有组合，顺序无关且不重复。",
+          "params": "iterable：输入序列；r：组合长度。",
+          "returns": "元组迭代器。",
+          "example": [
+            "from itertools import combinations",
+            "print(list(combinations('abc', 2)))"
+          ],
+          "notes": "要求元素可按位置取用；输入中的重复元素会产生重复组合。"
+        },
+        {
+          "name": "itertools.groupby",
+          "prototype": "groupby(iterable, key=None)",
+          "category": "分组",
+          "desc": "把相邻且 key 相同的元素分成一组，返回 (key, group) 迭代器。",
+          "params": "iterable：输入序列；key：分组键函数，默认元素本身。",
+          "returns": "(key, group) 二维迭代器。",
+          "example": [
+            "from itertools import groupby",
+            "data = [1, 1, 2, 2, 2]",
+            "print([(k, len(list(g))) for k, g in groupby(data)])"
+          ],
+          "notes": "只合并相邻元素，通常需要先排序；group 是共享的迭代器，必须及时消费。"
+        },
+        {
+          "name": "itertools.islice",
+          "prototype": "islice(iterable, stop) / islice(iterable, start, stop[, step])",
+          "category": "切片",
+          "desc": "对迭代器做惰性切片，不要求对象支持下标。",
+          "params": "iterable：任意可迭代对象；start / stop / step：与切片语义相同。",
+          "returns": "迭代器。",
+          "example": [
+            "from itertools import islice",
+            "print(list(islice(range(10), 2, 8, 2)))"
+          ],
+          "notes": "生成器不能直接切片，islice 是标准做法；它不能接受负数下标。"
+        }
+      ]
+    },
+    {
+      "id": "functools",
+      "name": "functools 函数工具",
+      "summary": "高阶函数工具：归约、缓存、偏函数、装饰器元信息与自定义排序键。",
+      "functions": [
+        {
+          "name": "functools.reduce",
+          "prototype": "reduce(function, iterable[, initializer])",
+          "category": "归约",
+          "desc": "用二元函数把序列依次合并成单个值。",
+          "params": "function：接收两个参数的函数；iterable：输入序列；initializer：可选初始值。",
+          "returns": "归约结果。",
+          "example": [
+            "from functools import reduce",
+            "from operator import mul",
+            "print(reduce(mul, [1, 2, 3, 4]))"
+          ],
+          "notes": "求和不推荐用它，内置 sum 更清晰；序列为空且没有初始值会抛 TypeError。"
+        },
+        {
+          "name": "functools.lru_cache",
+          "prototype": "lru_cache(maxsize=128, typed=False)",
+          "category": "缓存",
+          "desc": "把函数最近的结果缓存起来，相同参数直接命中，常用于递归与纯函数加速。",
+          "params": "maxsize：缓存条目上限，None 表示不限；typed：是否区分参数类型。",
+          "returns": "装饰器。",
+          "example": [
+            "from functools import lru_cache",
+            "@lru_cache(maxsize=None)",
+            "def fib(n):",
+            "    return n if n < 2 else fib(n - 1) + fib(n - 2)",
+            "print(fib(20))"
+          ],
+          "notes": "参数必须可哈希；Python 3.9 起可用 cache 表示 maxsize=None 的简写。"
+        },
+        {
+          "name": "functools.partial",
+          "prototype": "partial(func, *args, **keywords)",
+          "category": "偏函数",
+          "desc": "冻结函数的部分参数，生成新的可调用对象。",
+          "params": "func：原函数；*args / **keywords：预先绑定的参数。",
+          "returns": "新的可调用对象。",
+          "example": [
+            "from functools import partial",
+            "int2 = partial(int, base=2)",
+            "print(int2('1010'))"
+          ],
+          "notes": "适合给回调函数预设参数；需要修改绑定参数时用 partialmethod 或重新包装。"
+        },
+        {
+          "name": "functools.wraps",
+          "prototype": "wraps(wrapped)",
+          "category": "装饰器",
+          "desc": "把被包装函数的名称、文档字符串和属性复制到包装函数上。",
+          "params": "wrapped：被装饰的原函数。",
+          "returns": "装饰器。",
+          "example": [
+            "from functools import wraps",
+            "def log(fn):",
+            "    @wraps(fn)",
+            "    def wrapper(*a, **kw):",
+            "        return fn(*a, **kw)",
+            "    return wrapper"
+          ],
+          "notes": "不写 wraps 时函数名会变成 wrapper，影响文档、调试和按名注册。"
+        },
+        {
+          "name": "functools.cmp_to_key",
+          "prototype": "cmp_to_key(mycmp)",
+          "category": "排序",
+          "desc": "把老式比较函数（返回负数 / 0 / 正数）适配成 key 函数，供 sort / sorted / min / max 使用。",
+          "params": "mycmp：接收两个参数的比较函数。",
+          "returns": "可用于 key 参数的可调用对象。",
+          "example": [
+            "from functools import cmp_to_key",
+            "pairs = [(2, 'b'), (1, 'a')]",
+            "print(sorted(pairs, key=cmp_to_key(lambda x, y: x[0] - y[0])))"
+          ],
+          "notes": "只应作为兼容手段；新代码优先直接写 key 提取函数，效率更高。"
+        },
+        {
+          "name": "functools.total_ordering",
+          "prototype": "total_ordering(cls)",
+          "category": "类工具",
+          "desc": "为一个定义了 __eq__ 和任一顺序比较方法的类自动补齐其余比较方法。",
+          "params": "cls：待装饰的类。",
+          "returns": "装饰后的类。",
+          "example": [
+            "from functools import total_ordering",
+            "@total_ordering",
+            "class V:",
+            "    def __init__(self, n): self.n = n",
+            "    def __eq__(self, o): return self.n == o.n",
+            "    def __lt__(self, o): return self.n < o.n",
+            "print(V(1) <= V(2))"
+          ],
+          "notes": "类中必须至少定义 __lt__、__le__、__gt__、__ge__ 之一，否则会抛 ValueError。"
+        }
+      ]
+    }
+  ]
+}
