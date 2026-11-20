@@ -118,6 +118,17 @@ test('任务进度可勾选、取消并汇总', () => {
   assert.throws(() => store.setProgress('english', 'vocabulary', 'not-a-task', true), /未知任务/)
 })
 
+test('countNotes 与 listNotes 数量一致，进度快照可复用', () => {
+  const listed = store.listNotes(cfg, 'english', 'grammar')
+  assert.equal(store.countNotes(cfg, 'english', 'grammar'), listed.notes.length)
+
+  const snapshot = store.readProgressAll()
+  assert.deepEqual(
+    store.progressSummary('english', 'vocabulary', snapshot),
+    store.progressSummary('english', 'vocabulary'),
+  )
+})
+
 test('配置读写与默认科目校验', () => {
   const written = config.writeConfig({ ...config.DEFAULTS, dailyGoalMin: 999 })
   assert.ok(fs.existsSync(written))

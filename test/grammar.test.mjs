@@ -162,4 +162,20 @@ test('宿主接口可读取语法数据库并更新状态', async () => {
 
   const stats = await call('GET', '/dsh-study/api/grammar/stats')
   assert.equal(stats.body.catalog.total, 77)
+
+  const relative = await call('POST', '/dsh-study/api/settings', { config: { notebookDir: 'relative/dir' } })
+  assert.equal(relative.status, 400)
+
+  const rootDir = await call('POST', '/dsh-study/api/settings', { config: { notebookDir: path.parse(TMP).root } })
+  assert.equal(rootDir.status, 400)
+
+  const filePath = path.join(TMP, 'notebook-file.txt')
+  fs.writeFileSync(filePath, 'x', 'utf8')
+  const fileDir = await call('POST', '/dsh-study/api/settings', { config: { notebookDir: filePath } })
+  assert.equal(fileDir.status, 400)
+
+  const goodDir = path.join(TMP, 'notebooks-check')
+  const saved = await call('POST', '/dsh-study/api/settings', { config: { notebookDir: goodDir } })
+  assert.equal(saved.status, 200)
+  assert.ok(fs.existsSync(goodDir), '设置保存时应创建并校验可写目录')
 })
