@@ -79,7 +79,7 @@ dsh plugin --profile desktop add "link:E:\视频创作\Al运营\大肥鱼\自制
 
 - **刷题**：输入刷题网站 → 识别该站难度划分 → 选难度或写自定义需求 → 指定题数开始。宿主逐题驱动 AI 解题，每解完一题自动写入笔记本；支持取消、失败续跑、单题超时重试。
 - **学习笔记**：按网站 / 难度 / 知识点浏览已记录的题目，支持搜索、按知识点分组、查看带行号高亮的代码、导出整本 Markdown。
-- **自刷笔记**：只读浏览本地 C++ 刷题文件夹（默认 `E:\工业软件\c++ 竞赛开发\蓝桥杯\刷题`，可用环境变量 `DSH_CPP_DIR` 覆盖）。
+- **自刷笔记**：只读浏览本地 C++ 刷题文件夹。目录在「设置 → 刷题 → 高级设置 → 自刷笔记目录」中填写，也可用环境变量 `DSH_CPP_DIR` 覆盖；未填写时页面会给出提示，不再依赖固定路径。
 
 原 `dsh-question` 的数据目录保持兼容，合并后不会迁移已有内容：
 
@@ -1075,7 +1075,7 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 | GET | `/dsh-study/api/overview?subject=english` | 模块、任务、笔记数量 |
 | GET | `/dsh-study/api/notes?subject=&module=` | 笔记列表 |
 | GET | `/dsh-study/api/note?subject=&module=&name=` | 读取笔记 |
-| POST | `/dsh-study/api/note` | 保存笔记（`subject` / `module` / `title` / `content` / 可选 `name`） |
+| POST | `/dsh-study/api/note` | 保存笔记（`subject` / `module` / `title` / `content` / 可选 `name`；覆盖时带上读取到的 `updatedAt`，文件已被改动则返回 409 并保留 `.bak`） |
 | POST | `/dsh-study/api/progress` | 勾选任务（`subject` / `module` / `task` / `done`） |
 | GET | `/dsh-study/api/vocab/books` | 词库列表与词数 |
 | GET | `/dsh-study/api/vocab/words?book=&q=&letter=&status=&page=&pageSize=&order=&seed=` | 搜索 / 筛选 / 分页；`order=asc` 正序、`order=random` 乱序（配合 `seed` 稳定翻页） |
@@ -1180,7 +1180,7 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 
 ## 扩展新科目
 
-只改 `lib/subjects.js`：在 `SUBJECTS` 数组里追加一项。
+通用任务清单型科目只改 `lib/subjects.js`：在 `SUBJECTS` 数组里追加一项。
 
 ```js
 {
@@ -1203,12 +1203,14 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 }
 ```
 
-保存后重启插件，首页科目卡片、模块页、笔记目录、CLI 和接口会自动支持新科目，不需要改 `lib/index.js` 或 `lib/client.js`。
+保存后重启插件，首页科目卡片、模块页、笔记目录、CLI 和接口会自动支持这种通用科目，不需要改 `lib/index.js` 或 `lib/client.js`。
+
+如果新科目需要独立的数据文件或专属界面（例如题库、阅读器、计时套题），仍需要在 `lib/index.js` 注册数据接口、在 `lib/client.js` 注册对应面板；`subjects.js` 只负责科目与模块的元数据和任务清单。
 
 ## 开发自检
 
 ```bash
-npm run check       # 所有入口文件的语法检查（含 vocab.js / audio.js / cdb.js / mathdb.js / lineardb.js / politicsdb.js / grammar.js / listening.js / reading.js / papers.js / competition/*.js）
+npm run check       # 遍历 lib/ 与 tools/ 下所有 .js / .mjs 做语法检查
 npm test            # 全量测试：科目 / 笔记 / 路径安全 / 进度 / 词库排序 / 单词状态 / 音频索引 + 竞赛模块（语言映射 / 编译校验 / 高亮分词 / 笔记筛选 / 任务编排 / 设置校验 / 来源栅栏）+ C / C++ / Python / Java / Go 数据库（数据完整性 / 搜索筛选 / 题目进度 / 宿主接口 / 客户端注册）+ 高等数学知识库（12 章 / 48 节 / 144 道练习数据完整性 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册）+ 线性代数知识库（6 章 / 30 节 / 90 道练习数据完整性 / 知识框架与考点 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册）+ 数学独立习题库（288 / 180 题数据完整性 / 章节、难度、题型、状态筛选 / 做题进度 / 命令行 / 宿主接口 / 客户端页签 / 行列式与矩阵排版）+ 习概知识库（导论 + 17 章 / 62 个专题 / 124 道课后思考数据完整性 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册 / 科目顺序）+ 语法数据库（数据完整性 / 搜索筛选 / 进度统计 / 宿主接口）+ 听力数据库（数据完整性 / 搜索筛选 / 分数与状态 / 空分数与命令行校验 / 孤儿进度统计 / 真人录音文件与 Range 流式接口 / 宿主接口 / 客户端注册）+ 阅读数据库（18 篇文章 / 72 道题数据完整性 / 等级、难度、题型、状态与全文搜索 / 分数与状态 / 空分数与命令行校验 / 孤儿进度统计 / 宿主接口 / 客户端注册）+ 英语套题库（14 套题 / 168 道题数据完整性 / 分类、状态、搜索与分页 / 分数、用时与收藏 / 本地 JSON 导入与失败恢复 / 命令行 / 宿主接口 / 客户端注册）
 npm run audio:index # 词库更新后重新生成四六级音频索引
 ```

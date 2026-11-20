@@ -376,6 +376,54 @@ test('站点枚举与 Markdown 导出', () => {
   assert.equal(list.totals, 1, '真实记录不受恶意难度影响')
 })
 
+// ── 3c. 接口不回传绝对路径 ──────────────────────────────────────────────
+test('笔记本与站点接口只回传短标签', async () => {
+  const notebook = await call('GET', '/dsh-question/api/notebook?site=luogu')
+  assert.equal(notebook.status, 200)
+  assert.equal(notebook.json.root, undefined, '不应回传绝对路径')
+  assert.ok(notebook.json.rootLabel)
+
+  const sites = await call('GET', '/dsh-question/api/sites')
+  assert.equal(sites.status, 200)
+  assert.equal(sites.json.root, undefined, '不应回传绝对路径')
+  assert.ok(sites.json.rootLabel)
+})
+
+// ── 3d. 自刷笔记目录：未配置提示、配置校验与路径越界 ────────────────────
+test('自刷笔记目录支持配置并拒绝越界路径', async () => {
+  const dir = path.join(TMP, 'self-src')
+  fs.mkdirSync(path.join(dir, '入门'), { recursive: true })
+  fs.writeFileSync(path.join(dir, '入门', 'a.cpp'), 'int main() { return 0; }', 'utf8')
+
+  writeCfg({ selfNotesDir: '' })
+  let res = await call('GET', '/dsh-question/api/self/list')
+  assert.equal(res.json.configured, false, '未配置时应明确返回 configured=false')
+  assert.equal(res.json.root, undefined)
+
+  const relative = await call('POST', '/dsh-question/api/settings', { config: { selfNotesDir: 'relative/dir' } })
+  assert.equal(relative.status, 400)
+
+  const missing = await call('POST', '/dsh-question/api/settings', { config: { selfNotesDir: path.join(TMP, 'missing-self') } })
+  assert.equal(missing.status, 400)
+
+  const saved = await call('POST', '/dsh-question/api/settings', { config: { selfNotesDir: dir } })
+  assert.equal(saved.status, 200)
+
+  res = await call('GET', '/dsh-question/api/self/list')
+  assert.equal(res.json.configured, true)
+  assert.equal(res.json.total, 1)
+  assert.equal(res.json.root, undefined, '不应回传绝对路径')
+  assert.equal(res.json.rootLabel, 'self-src')
+  assert.equal(res.json.difficulties[0].name, '入门')
+
+  const file = await call('GET', `/dsh-question/api/self/file?path=${encodeURIComponent('入门/a.cpp')}`)
+  assert.equal(file.status, 200)
+  assert.match(file.json.content, /int main/)
+
+  const bad = await call('GET', `/dsh-question/api/self/file?path=${encodeURIComponent('../outside.cpp')}`)
+  assert.equal(bad.status, 400)
+})
+
 // ── 4. CLI：site 以 job 为准、记录后清理临时 JSON ────────────────────────
 test('CLI record 使用任务站点并清理输入 JSON', () => {
   const jobId = 'job-cli-0001'

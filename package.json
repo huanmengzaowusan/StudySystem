@@ -21,7 +21,7 @@
   ],
   "icon": "./icon.svg",
   "scripts": {
-    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/http.js && node --check lib/subjects.js && node --check lib/store.js && node --check lib/config.js && node --check lib/paths.js && node --check lib/fsx.js && node --check lib/vocab.js && node --check lib/audio.js && node --check lib/grammar.js && node --check lib/listening.js && node --check lib/reading.js && node --check lib/papers.js && node --check lib/cdb.js && node --check lib/mathdb.js && node --check lib/lineardb.js && node --check lib/exercisebank.js && node --check lib/politicsdb.js && node --check lib/competition/host.js && node --check lib/competition/config.js && node --check lib/competition/jobs.js && node --check lib/competition/languages.js && node --check lib/competition/notebook.js && node --check lib/competition/paths.js && node --check lib/competition/selfnotes.js && node --check lib/competition/sites.js && node --check lib/competition/verify.js && node --check tools/study.mjs && node --check tools/question.mjs && node --check tools/build-audio-index.mjs",
+    "check": "node tools/check.mjs",
     "test": "node --test test/p0.test.mjs test/security.test.mjs test/sites.test.mjs test/competition.test.mjs test/cdb.test.mjs test/cppdb.test.mjs test/pydb.test.mjs test/javadb.test.mjs test/godb.test.mjs test/grammar.test.mjs test/listening.test.mjs test/reading.test.mjs test/papers.test.mjs test/mathdb.test.mjs test/lineardb.test.mjs test/exercisebank.test.mjs test/politicsdb.test.mjs",
     "audio:index": "node tools/build-audio-index.mjs"
   },

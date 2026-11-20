@@ -178,4 +178,35 @@ test('宿主接口可读取语法数据库并更新状态', async () => {
   const saved = await call('POST', '/dsh-study/api/settings', { config: { notebookDir: goodDir } })
   assert.equal(saved.status, 200)
   assert.ok(fs.existsSync(goodDir), '设置保存时应创建并校验可写目录')
+
+  const before = await call('GET', '/dsh-study/api/home')
+  const beforeCount = before.body.subjects.find((item) => item.id === 'english').stats.noteCount
+
+  const created = await call('POST', '/dsh-study/api/note', {
+    subject: 'english',
+    module: 'grammar',
+    title: '冲突测试',
+    content: '内容 A',
+    name: 'conflict-http.md',
+  })
+  assert.equal(created.status, 200)
+  assert.ok(created.body.note.updatedAt)
+
+  const notesRes = await call('GET', '/dsh-study/api/notes?subject=english&module=grammar')
+  assert.equal(notesRes.status, 200)
+  assert.equal(Object.prototype.hasOwnProperty.call(notesRes.body, 'dir'), false, '接口不应回传绝对路径')
+
+  const after = await call('GET', '/dsh-study/api/home')
+  const afterCount = after.body.subjects.find((item) => item.id === 'english').stats.noteCount
+  assert.equal(afterCount, beforeCount + 1)
+
+  const conflict = await call('POST', '/dsh-study/api/note', {
+    subject: 'english',
+    module: 'grammar',
+    title: '冲突测试',
+    content: '内容 B',
+    name: 'conflict-http.md',
+    updatedAt: '2000-01-01T00:00:00.000Z',
+  })
+  assert.equal(conflict.status, 409)
 })
