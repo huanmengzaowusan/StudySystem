@@ -1,6 +1,20 @@
-# dsh-study · 智能学习系统
+# StudySystem（插件名 dsh-study）· 大学课程智能学习系统
 
-面向大学课程的 DSH 学习插件。科目首页当前有四个卡片，顺序为计算机 → 大学数学 → 大学英语 → 大学政治：
+面向大学课程的 DSH 桌面学习插件：**计算机 / 大学数学 / 大学英语 / 大学政治**四大科目，内置离线知识库、刷题 IDE、AI 刷题与学习数据仪表盘。
+
+- **仓库**：<https://github.com/huanmengzaowusan/StudySystem>
+- **规模**：宿主 + 客户端约 1.4 万行代码，约 12 MB 离线学习数据，293 个自动化测试全绿、ESLint 零警告
+- **形态**：DSH 宿主插件（`cordis.patch.yml` 声明挂载），侧边栏「智能学习」入口 + 设置页，接口前缀 `/dsh-study/api`（竞赛刷题沿用 `/dsh-question/api`）
+
+功能亮点：
+
+- **刷题 IDE**：洛谷 / 蓝桥云课题库直连官方接口，行号 + 语法高亮编辑器、自定义 stdin 自测、逐测试点评测报告（AC/WA/TLE/RE/CE）、交卷计分与提交记录；
+- **11 本书的章节微课**：8 门编程语言 + 高数 + 线代 + 习概，课前诊断 → 正文 → 课后即时测，7 / 21 天路线图；
+- **今日学习闭环**：先测后学、间隔重测（1/3/7/15/30 天）、错题库自动出同知识点变式题；
+- **英语全模块**：四六级词库（11,451 词）、77 个语法专题、27 段听力（3 段 VOA 真人原声）、18 篇阅读、14 套整卷、写作 / 翻译 / 口语工作台；
+- **站点登录态**：内置浏览器驱动登录洛谷 / 蓝桥云课，Cookie 只存服务端。
+
+科目首页当前有四个卡片，顺序为计算机 → 大学数学 → 大学英语 → 大学政治：
 
 - **计算机**（排在最前，包含「编程语言」与「竞赛」两个模块，编程语言内置 C / C++ / Python / Java / Go / MySQL / HTML / CSS 八门语言，进入后先选择具体语言）；
 - **大学数学**（排在计算机之后、大学英语之前，当前包含「高等数学」「线性代数」模块）；
@@ -61,9 +75,14 @@
 
 ## 安装
 
+从 GitHub 克隆后，用 DSH 的插件命令按本地路径安装（把 `<克隆目录>` 换成实际路径）：
+
 ```bash
-dsh plugin --profile desktop add "link:E:\视频创作\Al运营\大肥鱼\自制插件\dsh-study"
+git clone https://github.com/huanmengzaowusan/StudySystem.git
+dsh plugin --profile desktop add "link:<克隆目录>"
 ```
+
+要求：Node.js ≥ 20（见 `.nvmrc`）。刷题 IDE 的本地评测需要系统里装有 `g++`（C++）或 `python`（Python）或 JDK（Java），缺哪个就只支持剩余语言，评测前会自动探测并提示。
 
 安装后：
 
@@ -92,11 +111,11 @@ dsh plugin --profile desktop add "link:E:\视频创作\Al运营\大肥鱼\自制
 原 `dsh-question` 的数据目录保持兼容，合并后不会迁移已有内容：
 
 ```
-~/.dsh/question.config.json     竞赛配置（含洛谷 Cookie，只存服务端）
+~/.dsh/question.config.json     竞赛配置（含洛谷 / 蓝桥 Cookie，只存服务端，接口不回传明文）
 ~/.dsh/question-notebooks/      学习笔记本（按网站 / 难度分目录）
 ~/.dsh/question-jobs/           刷题任务状态
 ~/.dsh/question-work/           解题临时文件
-~/.dsh/question-bank/           刷题工作台题库缓存（index.json + 题目详情 + 代码草稿）
+~/.dsh/question-bank/           刷题工作台题库缓存（index.json + 题目详情 + 代码草稿 + submissions/ 提交历史）
 ```
 
 接口前缀仍是 `/dsh-question/api`，命令行仍是 `tools/question.mjs`，因此原有的刷题会话和笔记可以直接继续使用。
@@ -473,7 +492,7 @@ lib/data/
 | 词汇 | `vocabulary` | 四级 / 六级词库、搜索、收藏与掌握度 |
 | 语法 | `grammar` | 77 个系统语法专题：16 种时态、句法、从句、非谓语与应试应用，支持分类 / 搜索 / 难度筛选、学习状态与收藏 |
 | 听力 | `listening` | 27 段离线听力材料：短对话 / 长对话 / 短文 / 新闻 / 讲座 / 听写 / VOA 真人原声，配套原文、逐句译文、词汇、技巧与理解题，支持真人录音整段播放、逐句合成和自动评分 |
-| 口语 | `speaking` | 话题卡、模仿、录音复盘、表达框架 |
+| 口语 | `speaking` | 12 张话题卡（自我介绍 / 观点陈述 / 经历叙述 / 情景应对 / 描述描绘 / 辩论反驳六类场景 × 三级难度）：情境 prompt、表达框架、示范回答、高分句型、易错点与自查清单，支持学习状态、收藏与复盘笔记 |
 | 阅读 | `reading` | 18 篇离线阅读文章（四级 / 六级 / 考研各 6 篇，72 道题），按难度与题型分类，支持筛选、搜索、逐题作答、解析、词汇、技巧、状态与收藏 |
 | 套题 | `papers` | 14 套原创模拟整卷（四级 10 套 / 六级 2 套 / 考研 2 套，每套写作 + 3 篇阅读 12 题 + 翻译），支持整卷计时、交卷评分、逐篇拆解、状态与收藏，可导入本地真题 JSON |
 | 写作 | `writing` | 13 道四级 / 六级 / 考研写作题：提纲、结构模板、常用句型、参考范文、易错点与自查清单，支持草稿保存、词数统计与自评分 |
@@ -890,6 +909,8 @@ node tools/study.mjs paper-import --dir ./papers
   writing-drafts.json     写作草稿正文（键：cet4-time-management，切换题目时自动保存）
   translation-progress.json 翻译状态、收藏、自评分与作答次数（键：cet4-tea-culture）
   translation-drafts.json 翻译草稿正文（键：cet4-tea-culture，切换段落时自动保存）
+  speaking-progress.json  口语话题状态与收藏（键：speaking-self-intro）
+  speaking-notes.json     口语复盘笔记（键：speaking-self-intro，含词数与更新时间）
   c-progress.json        C 语言题目状态与收藏（键：p-bubble）
   cpp-progress.json      C++ 题目状态与收藏（键：cpp-hello）
   py-progress.json       Python 题目状态与收藏（键：py-hello）
@@ -1443,6 +1464,11 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 | GET | `/dsh-study/api/translation/stats` | 翻译总览：篇数 / 中文字数 / 未学 / 学习中 / 已掌握 / 收藏 / 作答次数 / 平均分 |
 | POST | `/dsh-study/api/translation/progress` | 更新翻译状态（`id` / `status` / `star` / `score`：0–100） |
 | POST | `/dsh-study/api/translation/draft` | 保存翻译草稿（`id` / `text`，空文本删除草稿，返回词数、中文字数与更新时间） |
+| GET | `/dsh-study/api/speaking/topics?q=&level=&type=&difficulty=&status=` | 口语话题卡列表（12 张话题卡，考研 / 四六级 / 三级 × 六类场景），返回等级 / 场景 / 难度目录 |
+| GET | `/dsh-study/api/speaking/topic?id=` | 话题卡详情：情境 prompt、表达框架、示范回答、高分句型、常用表达、易错点、自查清单与进度 |
+| GET | `/dsh-study/api/speaking/stats` | 口语总览：话题数 / 未练 / 练习中 / 已掌握 / 收藏 |
+| POST | `/dsh-study/api/speaking/progress` | 更新话题状态（`id` / `status` / `star`） |
+| POST | `/dsh-study/api/speaking/note` | 保存话题复盘笔记（`id` / `text`，含词数统计） |
 | GET | `/dsh-study/api/cdb/stats` | C 语言数据库统计：章节 / 题目 / 库函数 / 已做数量 |
 | GET | `/dsh-study/api/cdb/chapters?q=` | 系统学习章节列表，支持关键词过滤 |
 | GET | `/dsh-study/api/cdb/chapter?id=` | 章节详情与全部小节 |
@@ -1548,12 +1574,16 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 | GET | `/dsh-question/api/bank/meta` | 刷题工作台题库元信息（站点 / 洛谷难度表 / Cookie 状态） |
 | GET/POST | `/dsh-question/api/luogu/login`、`/dsh-question/api/lanqiao/login` | 站点浏览器登录：POST 启动可见登录窗口（CDP 驱动本机 Chrome/Edge），GET 轮询进度；检测到登录后自动抓取 Cookie 落盘并关窗 |
 | POST | `/dsh-question/api/luogu/cookie`、`/dsh-question/api/lanqiao/cookie` | 手动保存 / 清除站点 Cookie（洛谷校验 `__client_id`，蓝桥非空即存；明文不回传） |
-| GET | `/dsh-question/api/bank/list` | 题库列表（洛谷直连远程 SSR 页面解析内嵌 JSON——2026 改版后洛谷不再提供 JSON 接口，且 WAF 要求浏览器头 + Set-Cookie 重试；失败回退缓存。蓝桥读缓存，支持难度 / 关键词 / 翻页） |
-| GET | `/dsh-question/api/bank/problem` | 题目详情（题面 / 样例 / 草稿；洛谷未缓存时在线抓取入库） |
+| GET | `/dsh-question/api/bank/list` | 题库列表（洛谷 / 蓝桥均直连官方接口：洛谷解析 SSR 页面内嵌 JSON（WAF 要求浏览器头 + Set-Cookie 重试）；蓝桥走公开 `/api/v2/problems/`，支持 `name` 搜索与 `difficulty_level`（LV0–LV15）筛选。远程失败回退缓存并带 warning。返回 `solved` 已通过映射） |
+| GET | `/dsh-question/api/bank/problem` | 题目详情（题面 / 样例 / 草稿 / 最佳成绩；洛谷未缓存时在线抓取入库，蓝桥题面需登录态、按 `oj.content` Markdown 解析题面与样例） |
 | POST | `/dsh-question/api/bank/draft` | 保存题目代码草稿 |
-| POST | `/dsh-question/api/bank/judge` | 本地评测：编译 + 逐样例运行 + 逐测试点对比报告 |
+| POST | `/dsh-question/api/bank/judge` | 本地评测：编译 + 逐样例运行 + 逐测试点对比报告（AC/WA/TLE/RE/CE），支持指定语言 |
+| POST | `/dsh-question/api/bank/run` | 自测运行：按自定义 stdin 编译运行一次，返回程序输出 / 耗时 / 判定（RUN_OK / RE / TLE） |
+| POST | `/dsh-question/api/bank/submit` | 交卷：按通过率计分（0–100），代码快照与评测报告写入提交历史 |
+| GET | `/dsh-question/api/bank/submissions` | 提交历史列表（按站点 / 题目归档，含得分与判定） |
+| GET | `/dsh-question/api/bank/submission` | 单条提交详情（可取回代码快照恢复编辑） |
 | POST | `/dsh-question/api/bank/assist` | AI 求助（hint = 思路提示 / solution = 完整题解，支持追问） |
-| POST | `/dsh-question/api/bank/ingest` | AI 抓题入库（蓝桥云课等无直连接口的题库） |
+| POST | `/dsh-question/api/bank/ingest` | AI 抓题入库（无直连题面时的缓存兜底手段） |
 
 ## 扩展新科目
 
@@ -1587,8 +1617,16 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 ## 开发自检
 
 ```bash
-npm run check       # ESLint 代码检查（零警告）+ 全量测试
-npm test            # 全量测试：科目 / 笔记 / 路径安全 / 进度 / 词库排序 / 单词状态 / 音频索引 + 竞赛模块（语言映射 / 编译校验 / 高亮分词 / 笔记筛选 / 任务编排 / 设置校验 / 来源栅栏）+ C / C++ / Python / Java / Go 数据库（数据完整性 / 搜索筛选 / 题目进度 / 宿主接口 / 客户端注册）+ MySQL 数据库（12 章 / 36 节 / 144 条知识点 / 24 道题单知识点分类 / 语法速查 / 命令行 / 宿主接口 / 客户端注册）+ HTML 数据库（12 章 / 36 节 / 144 条知识点 / 24 道练习单知识点分类 / 标签速查 / 命令行 / 宿主接口 / 客户端注册）+ CSS 数据库（12 章 / 36 节 / 144 条知识点 / 24 道练习单知识点分类 / 属性速查 / 命令行 / 宿主接口 / 客户端注册）+ 高等数学知识库（12 章 / 48 节 / 144 道练习数据完整性 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册）+ 线性代数知识库（6 章 / 30 节 / 90 道练习数据完整性 / 知识框架与考点 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册）+ 数学独立习题库（288 / 180 题数据完整性 / 章节、难度、题型、状态筛选 / 做题进度 / 命令行 / 宿主接口 / 客户端页签 / 行列式与矩阵排版）+ 习概知识库（导论 + 17 章 / 62 个专题 / 124 道课后思考数据完整性 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册 / 科目顺序）+ 语法数据库（数据完整性 / 搜索筛选 / 进度统计 / 宿主接口）+ 听力数据库（数据完整性 / 搜索筛选 / 分数与状态 / 空分数与命令行校验 / 孤儿进度统计 / 真人录音文件与 Range 流式接口 / 宿主接口 / 客户端注册）+ 阅读数据库（18 篇文章 / 72 道题数据完整性 / 等级、难度、题型、状态与全文搜索 / 分数与状态 / 空分数与命令行校验 / 孤儿进度统计 / 宿主接口 / 客户端注册）+ 英语套题库（14 套题 / 168 道题数据完整性 / 分类、状态、搜索与分页 / 分数、用时与收藏 / 本地 JSON 导入与失败恢复 / 命令行 / 宿主接口 / 客户端注册）+ 写作库（13 道题 / 等级、题型、难度数据完整性 / 筛选与全文搜索 / 分数、词数与草稿校验 / 空分数与孤儿进度 / 命令行 / 宿主接口 / 客户端渲染）+ 翻译库（13 篇 / 话题与难度数据完整性 / 筛选与全文搜索 / 分数与草稿校验 / 空分数与孤儿进度 / 命令行 / 宿主接口 / 客户端渲染）+ 内容密度（五门语言与高等数学的章节框架、考点、知识点数量、章节搜索与前端密度展示）
+npm run check       # ESLint 代码检查（零警告）+ 全量测试（293 个，全绿）
+npm test            # 全量测试，覆盖：
+                    #   科目 / 笔记 / 路径安全 / 信任栅栏 / 进度存储
+                    #   今日学习（队列 / 复习间隔 / 错题变式）、学习活动统计、章节微课（11 本书 / 路线图）
+                    #   词库排序 / 单词状态 / 音频索引；语法 / 听力（真人录音 + Range 流式）/ 阅读 / 套题（含本地真题导入）/ 写作 / 翻译 / 口语数据库
+                    #   竞赛模块（语言映射 / 编译校验 / 高亮分词 / 任务编排 / 设置校验 / 来源栅栏）
+                    #   刷题工作台（题库缓存 / 洛谷与蓝桥直连与缓存回退 / oj.content 题面解析 / 本地评测多语言 / 自定义输入 / 交卷与提交历史 / 残留 pid 恢复）
+                    #   站点登录（LOGIN_SITES / Cookie 基线检测）
+                    #   C / C++ / Python / Java / Go / MySQL / HTML / CSS 数据库（数据完整性 / 知识点筛选 / 命令行 / 宿主接口 / 客户端注册）
+                    #   高等数学 / 线性代数知识库与独立习题库（288 / 180 题）、习概知识库、内容密度校验
 npm run audio:index # 词库更新后重新生成四六级音频索引
 ```
 
@@ -1598,7 +1636,7 @@ npm run audio:index # 词库更新后重新生成四六级音频索引
 dsh-study/
   package.json          DSH 插件清单（bundle patch + client slots）
   index.js              宿主半边：/dsh-study/api + /dsh-question/api 路由挂载 + 信任栅栏
-  client.js             客户端半边：主面板三页签（学习记录仪表盘 / 学习模块导航 / 全局设置页）、设置页 / 侧边栏 / 导航、词汇学习、语法库、听力库、阅读库、套题库、写作库、翻译库、竞赛刷题、高等数学 / 线性代数 / 习概知识库与 C / C++ / Python / Java / Go 数据库界面
+  client.js             客户端半边：主面板三页签（学习记录仪表盘 / 学习模块导航 / 全局设置页）、设置页 / 侧边栏 / 导航、词汇学习、语法库、听力库、阅读库、套题库、写作库、翻译库、口语工作台、竞赛刷题 IDE（编辑器 / 自测 / 交卷 / 提交记录 / 独立代码编译器）、高等数学 / 线性代数 / 习概知识库与 C / C++ / Python / Java / Go 数据库界面
   eslint.config.js      ESLint 检查配置（npm run lint）
   cordis.patch.yml      挂载声明
   icon.svg              侧边栏图标
@@ -1636,12 +1674,16 @@ dsh-study/
       jobs.js           任务状态存储
       notebook.js       学习笔记本（网站 → 难度 → 条目）
       sites.js          刷题网站识别与默认分级
-      languages.js      语言映射
+      languages.js      语言映射（C++17/20/23、Python 3、Java）
       verify.js         编译 / 样例校验
-      bank.js           刷题工作台题库（洛谷直连 / 缓存读写 / 蓝桥 AI 抓题落库）
-      judge.js          本地评测（编译 + 逐样例运行 + 输出对比报告）
+      bank.js           刷题工作台题库（洛谷 / 蓝桥直连官方接口 + 缓存读写，蓝桥 oj.content 题面解析）
+      judge.js          本地评测内核（编译/运行两段式，多语言、自定义 stdin 自测 runCustomCode）
+      submissions.js    提交历史存储（按站点/题目归档 + 汇总统计，原子写 + 文件锁）
       selfnotes.js      自刷笔记目录浏览
       paths.js          ~/.dsh/question-* 数据目录解析
+    browser/
+      cdp-browser.js    CDP 驱动本机 Chrome / Edge 的登录窗口
+      site-login.js     站点登录态管理（LOGIN_SITES 注册表、登录检测、Cookie 抓取落盘）
     data/
       cet4.json         四级词库（5546 词，ECDICT zk / gk / cet4 标签合并的大纲口径）
       cet6.json         六级词库（5905 词，含四级基础）
@@ -1653,6 +1695,7 @@ dsh-study/
       papers.json       英语套题（14 套原创模拟整卷，每套写作 + 3 篇阅读 12 题 + 翻译）
       writing.json      英语写作（13 道四级 / 六级 / 考研题，含提纲 / 模板 / 范文 / 句型 / 自查清单）
       translation.json  英语翻译（13 篇原创模拟段落，含参考译文 / 逐句拆解 / 短语 / 句式 / 易错点）
+      speaking.json     英语口语（12 张话题卡：六类场景 × 三级难度，含表达框架 / 示范回答 / 句型 / 自查清单）
       c-basics.json     C 语言系统学习（19 章 / 65 节 / 260 条知识点 / 130 道练习）
       c-problems.json   C 语言题目（200 题，含参考代码与解析）
       c-library.json    C 标准库速查（12 个头文件 / 95 个条目）
@@ -1691,12 +1734,17 @@ dsh-study/
     build-audio-index.mjs  从词库生成音频索引
   test/
     activity.test.mjs     学习活动时长统计测试
+    daily.test.mjs        今日学习（队列 / 作答 / 复习间隔 / 错题回退）测试
+    lessons.test.mjs      章节微课（生成 / 进度 / 路线图 / 宿主路由）测试
+    base.test.mjs         词汇等基础库的历史 / 错题 / 音频清理测试
+    speaking.test.mjs     口语模块（数据结构 / 进度 / 复盘笔记 / 宿主路由 / 前端面板）测试
+    site-login.test.mjs   站点登录（LOGIN_SITES / Cookie 检测）测试
     content-density.test.mjs 章节框架 / 考点 / 知识点数量与前端密度测试
     p0.test.mjs           科目 / 笔记 / 词库等单元测试
     security.test.mjs     信任栅栏与请求头安全测试
     sites.test.mjs        刷题网站识别测试
     competition.test.mjs  竞赛模块测试
-    bank.test.mjs         刷题工作台测试（题库缓存 / 洛谷归一化 / 本地评测）
+    bank.test.mjs         刷题工作台测试（题库缓存 / 洛谷与蓝桥直连 / oj.content 解析 / 本地评测 / 自测 / 交卷 / 提交历史 / IDE 分词）
     cdb.test.mjs          C 语言数据库、接口与客户端注册测试
     cppdb.test.mjs        C++ 数据库、接口与客户端注册测试
     pydb.test.mjs         Python 数据库、接口与客户端注册测试
