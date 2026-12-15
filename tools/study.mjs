@@ -62,6 +62,33 @@
  *   node tools/study.mjs go-function  --name strings.Split [--header strings]
  *   node tools/study.mjs go-progress  --id go-sort-structs --status done [--star|--unstar]
  *
+ *   node tools/study.mjs mysql-stats
+ *   node tools/study.mjs mysql-chapters [--q 索引]
+ *   node tools/study.mjs mysql-chapter  --id mysql-index
+ *   node tools/study.mjs mysql-problems [--q 排序] [--difficulty 中等] [--tag 索引] [--knowledge mysql-index] [--page 1]
+ *   node tools/study.mjs mysql-problem  --id my-explain-query
+ *   node tools/study.mjs mysql-functions [--q 索引] [--header ops] [--page 1]
+ *   node tools/study.mjs mysql-function  --name EXPLAIN [--header ops]
+ *   node tools/study.mjs mysql-progress  --id my-explain-query --status done [--star|--unstar]
+ *
+ *   node tools/study.mjs html-stats
+ *   node tools/study.mjs html-chapters [--q 表单]
+ *   node tools/study.mjs html-chapter  --id html-forms
+ *   node tools/study.mjs html-problems [--q 表格] [--difficulty 中等] [--tag 表格] [--knowledge html-lists] [--page 1]
+ *   node tools/study.mjs html-problem  --id html-table-span
+ *   node tools/study.mjs html-functions [--q srcset] [--header media] [--page 1]
+ *   node tools/study.mjs html-function  --name img [--header media]
+ *   node tools/study.mjs html-progress  --id html-skeleton --status done [--star|--unstar]
+ *
+ *   node tools/study.mjs css-stats
+ *   node tools/study.mjs css-chapters [--q 布局]
+ *   node tools/study.mjs css-chapter  --id css-flex
+ *   node tools/study.mjs css-problems [--q 居中] [--difficulty 中等] [--tag flex] [--knowledge css-flex] [--page 1]
+ *   node tools/study.mjs css-problem  --id css-flex-center
+ *   node tools/study.mjs css-functions [--q 渐变] [--header color] [--page 1]
+ *   node tools/study.mjs css-function  --name linear-gradient [--header color]
+ *   node tools/study.mjs css-progress  --id css-flex-center --status done [--star|--unstar]
+ *
  *   node tools/study.mjs grammar-stats
  *   node tools/study.mjs grammar-topics [--q 时态] [--category tense] [--level 进阶] [--status learning] [--page 1]
  *   node tools/study.mjs grammar-topic  --id present-perfect
@@ -77,6 +104,24 @@
  *   node tools/study.mjs reading-passage  --id cet4-library
  *   node tools/study.mjs reading-progress  --id cet4-library --status mastered [--star|--unstar] [--score 100]
  *
+ *   node tools/study.mjs writing-stats
+ *   node tools/study.mjs writing-topics [--q 校园] [--level cet4] [--type argument] [--difficulty 简单] [--status learning] [--page 1]
+ *   node tools/study.mjs writing-topic  --id cet4-online-learning
+ *   node tools/study.mjs writing-progress --id cet4-online-learning --status mastered [--star|--unstar] [--score 80] [--words 168]
+ *   node tools/study.mjs writing-draft  --id cet4-online-learning [--text "作文内容" | --file ./essay.txt | --clear]
+ *
+ *   node tools/study.mjs speaking-stats
+ *   node tools/study.mjs speaking-topics [--q 时间] [--level cet4] [--type opinion] [--difficulty 简单] [--status learning] [--page 1]
+ *   node tools/study.mjs speaking-topic  --id cet4-self-intro
+ *   node tools/study.mjs speaking-progress --id cet4-self-intro --status mastered [--star|--unstar] [--score 80] [--words 90]
+ *   node tools/study.mjs speaking-note --id cet4-self-intro [--text "复盘内容" | --file ./note.txt | --clear]
+ *
+ *   node tools/study.mjs translation-stats
+ *   node tools/study.mjs translation-passages [--q 茶] [--level cet4] [--type culture] [--difficulty 简单] [--status learning] [--page 1]
+ *   node tools/study.mjs translation-passage  --id cet4-tea-culture
+ *   node tools/study.mjs translation-progress --id cet4-tea-culture --status mastered [--star|--unstar] [--score 85]
+ *   node tools/study.mjs translation-draft  --id cet4-tea-culture [--text "译文" | --file ./answer.txt | --clear]
+ *
  *   node tools/study.mjs paper-stats
  *   node tools/study.mjs paper-list [--q 校园] [--category cet4] [--status learning] [--page 1]
  *   node tools/study.mjs paper-get  --id cet4-set-a
@@ -89,39 +134,44 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { listSubjects, getSubject, getModule } from '../lib/subjects.js'
-import { readConfig } from '../lib/config.js'
-import { listNotes, readNote, saveNote, setProgress, progressSummary } from '../lib/store.js'
-import { listBooks, listWords, getWord, bookStats, updateWordProgress, randomWords } from '../lib/vocab.js'
-import { audioFor, audioWords, audioStats, ensureAudioFile } from '../lib/audio.js'
+import { listSubjects, getSubject, getModule } from '../lib/core/subjects.js'
+import { readConfig } from '../lib/core/config.js'
+import { listNotes, readNote, saveNote, setProgress, progressSummary } from '../lib/core/store.js'
+import { listBooks, listWords, getWord, bookStats, updateWordProgress, randomWords } from '../lib/english/vocab.js'
+import { audioFor, audioWords, audioStats, ensureAudioFile, audioPrune } from '../lib/english/audio.js'
 import {
   cdb,
   cppdb,
   pydb,
   javadb,
   godb,
-} from '../lib/cdb.js'
+  mysqldb,
+  htmldb,
+  cssdb,
+} from '../lib/computer/cdb.js'
 import {
   grammarCatalog,
   listTopics,
   getTopic,
   grammarStats,
   updateTopicProgress,
-} from '../lib/grammar.js'
+} from '../lib/english/grammar.js'
 import {
   listeningCatalog,
   listMaterials as listListeningMaterials,
   getMaterial as getListeningMaterial,
   listeningStats,
   updateListeningProgress,
-} from '../lib/listening.js'
+  listListeningMistakes,
+} from '../lib/english/listening.js'
 import {
   readingCatalog,
   listPassages as listReadingPassages,
   getPassage as getReadingPassage,
   readingStats,
   updateReadingProgress,
-} from '../lib/reading.js'
+  listReadingMistakes,
+} from '../lib/english/reading.js'
 import {
   papersCatalog,
   listPapers,
@@ -129,22 +179,47 @@ import {
   papersStats,
   updatePaperProgress,
   importPapers,
-} from '../lib/papers.js'
+  listPaperMistakes,
+} from '../lib/english/papers.js'
+import {
+  writingCatalog,
+  listTopics as listWritingTopics,
+  getTopic as getWritingTopic,
+  writingStats,
+  updateWritingProgress,
+  saveWritingDraft,
+} from '../lib/english/writing.js'
+import {
+  speakingCatalog,
+  listTopics as listSpeakingTopics,
+  getTopic as getSpeakingTopic,
+  speakingStats,
+  updateSpeakingProgress,
+  saveSpeakingNote,
+} from '../lib/english/speaking.js'
+import {
+  translationCatalog,
+  listTranslationPassages,
+  getTranslationPassage,
+  translationStats,
+  updateTranslationProgress,
+  saveTranslationDraft,
+} from '../lib/english/translation.js'
 import {
   mathStats,
   listMathChapters,
   getMathChapter,
   listMathExercises,
   mathProblemBank,
-} from '../lib/mathdb.js'
+} from '../lib/math/mathdb.js'
 import {
   linearStats,
   listLinearChapters,
   getLinearChapter,
   listLinearExercises,
   linearProblemBank,
-} from '../lib/lineardb.js'
-import { politicsStats, listPoliticsChapters, getPoliticsChapter, listPoliticsExercises } from '../lib/politicsdb.js'
+} from '../lib/math/lineardb.js'
+import { politicsStats, listPoliticsChapters, getPoliticsChapter, listPoliticsExercises } from '../lib/politics/politicsdb.js'
 
 function parseArgs(argv) {
   const out = { _: [] }
@@ -503,17 +578,32 @@ function cmdVocabAudioStats(args) {
   }
 }
 
+/** 清理音频缓存：--book/--accent 可选过滤，--days 只清超过 N 天未访问的。 */
+function cmdVocabAudioPrune(args) {
+  try {
+    const result = audioPrune({
+      book: args.book || '',
+      accent: args.accent || '',
+      olderThanDays: Number(args.days) || 0,
+    })
+    if (args.json) { printJson({ ok: true, ...result }); return }
+    console.log(`已清理 ${result.files} 个音频缓存文件，释放 ${(result.bytes / 1024 / 1024).toFixed(1)} MB（缓存可随时重新下载）`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
 // ── 语言数据库（C / C++） ───────────────────────────────────────────────
-function cmdCStats(args, db = cdb, noun = '库函数') {
+function cmdCStats(args, db = cdb, noun = '库函数', groupNoun = '头文件') {
   try {
     const stats = db.stats()
     if (args.json) { printJson({ ok: true, stats }); return }
-    console.log(`系统学习：${stats.basics.chapters} 章 / ${stats.basics.sections} 节`)
+    console.log(`系统学习：${stats.basics.chapters} 章 / ${stats.basics.sections} 节 / ${stats.basics.knowledge} 知识点 / ${stats.basics.exercises} 练习`)
     const diff = Object.entries(stats.problems.byDifficulty)
       .map(([name, count]) => `${name} ${count}`)
       .join(' · ')
     console.log(`题目：${stats.problems.total} 题（${diff}），已做 ${stats.problems.done}，收藏 ${stats.problems.starred}`)
-    console.log(`${noun}：${stats.library.headers} 个头文件 / ${stats.library.functions} 个条目`)
+    console.log(`${noun}：${stats.library.headers} 个${groupNoun} / ${stats.library.functions} 个条目`)
   } catch (e) {
     fail(String(e?.message ?? e))
   }
@@ -524,7 +614,7 @@ function cmdCChapters(args, db = cdb) {
     const chapters = db.listChapters({ query: String(args.q || '') })
     if (args.json) { printJson({ ok: true, chapters }); return }
     for (const chapter of chapters) {
-      console.log(`· ${chapter.id}  ${chapter.title}（${chapter.level}，${chapter.sectionCount} 节）`)
+      console.log(`· ${chapter.id}  ${chapter.title}（${chapter.level}，${chapter.sectionCount} 节，${chapter.pointCount} 要点，${chapter.exerciseCount} 练习）`)
       console.log(`  ${chapter.summary}`)
     }
     if (!chapters.length) console.log('没有匹配的章节。')
@@ -540,12 +630,35 @@ function cmdCChapter(args, db = cdb) {
     if (args.json) { printJson({ ok: true, chapter }); return }
     console.log(`${chapter.title}（${chapter.level}）`)
     console.log(chapter.summary)
+    if (chapter.outline?.length) {
+      console.log('\n【本章知识框架】')
+      for (const [index, item] of chapter.outline.entries()) console.log(`  ${index + 1}. ${item}`)
+    }
+    if (chapter.examPoints?.length) {
+      console.log('\n【常见考点】')
+      for (const item of chapter.examPoints) console.log(`  · ${item}`)
+    }
     for (const section of chapter.sections) {
       console.log(`\n## ${section.title}`)
       for (const line of section.body) console.log(line)
+      if (section.knowledge?.length) {
+        console.log('  知识点：')
+        for (const line of section.knowledge) console.log(`    · ${line}`)
+      }
       if (section.code) {
         console.log('')
         for (const line of section.code.split('\n')) console.log(`    ${line}`)
+      }
+      if (section.pitfalls?.length) {
+        console.log('  易错点：')
+        for (const line of section.pitfalls) console.log(`    · ${line}`)
+      }
+      if (section.exercises?.length) {
+        console.log('  配套练习：')
+        for (const exercise of section.exercises) {
+          console.log(`    [${exercise.level}] ${exercise.question}`)
+          if (exercise.answer) console.log(`    答案：${exercise.answer}`)
+        }
       }
     }
   } catch (e) {
@@ -557,7 +670,7 @@ function cmdMathStats(args) {
   try {
     const stats = mathStats()
     if (args.json) { printJson({ ok: true, stats }); return }
-    console.log(`高等数学系统学习：${stats.chapters} 章 / ${stats.sections} 节 / ${stats.exercises} 道练习题`)
+    console.log(`高等数学系统学习：${stats.chapters} 章 / ${stats.sections} 节 / ${stats.knowledge} 知识点 / ${stats.exercises} 道练习题`)
   } catch (e) {
     fail(String(e?.message ?? e))
   }
@@ -568,7 +681,7 @@ function cmdMathChapters(args) {
     const chapters = listMathChapters({ query: String(args.q || '') })
     if (args.json) { printJson({ ok: true, chapters }); return }
     for (const chapter of chapters) {
-      console.log(`· ${chapter.id}  ${chapter.title}（${chapter.level}，${chapter.sectionCount} 节，${chapter.exerciseCount} 题）`)
+      console.log(`· ${chapter.id}  ${chapter.title}（${chapter.level}，${chapter.sectionCount} 节，${chapter.knowledgeCount} 知识点，${chapter.exerciseCount} 题）`)
       console.log(`  ${chapter.summary}`)
     }
     if (!chapters.length) console.log('没有匹配的章节。')
@@ -584,9 +697,21 @@ function cmdMathChapter(args) {
     if (args.json) { printJson({ ok: true, chapter }); return }
     console.log(`${chapter.title}（${chapter.level}）`)
     console.log(chapter.summary)
+    if (chapter.outline?.length) {
+      console.log('\n【本章知识框架】')
+      for (const [index, item] of chapter.outline.entries()) console.log(`  ${index + 1}. ${item}`)
+    }
+    if (chapter.examPoints?.length) {
+      console.log('\n【常见考点】')
+      for (const item of chapter.examPoints) console.log(`  · ${item}`)
+    }
     for (const section of chapter.sections) {
       console.log(`\n## ${section.title}`)
       for (const line of section.body) console.log(line)
+      if (section.knowledge?.length) {
+        console.log('\n【知识点】')
+        for (const line of section.knowledge) console.log(`    · ${line}`)
+      }
       if (section.formulas.length) {
         console.log('\n【核心公式】')
         for (const line of section.formulas) console.log(`    ${line}`)
@@ -640,7 +765,7 @@ function cmdLinearStats(args) {
   try {
     const stats = linearStats()
     if (args.json) { printJson({ ok: true, stats }); return }
-    console.log(`线性代数系统学习：${stats.chapters} 章 / ${stats.sections} 节 / ${stats.exercises} 道练习题`)
+    console.log(`线性代数系统学习：${stats.chapters} 章 / ${stats.sections} 节 / ${stats.knowledge} 知识点 / ${stats.exercises} 道练习题`)
   } catch (e) {
     fail(String(e?.message ?? e))
   }
@@ -651,7 +776,7 @@ function cmdLinearChapters(args) {
     const chapters = listLinearChapters({ query: String(args.q || '') })
     if (args.json) { printJson({ ok: true, chapters }); return }
     for (const chapter of chapters) {
-      console.log(`· ${chapter.id}  ${chapter.title}（${chapter.level}，${chapter.sectionCount} 节，${chapter.exerciseCount} 题）`)
+      console.log(`· ${chapter.id}  ${chapter.title}（${chapter.level}，${chapter.sectionCount} 节，${chapter.knowledgeCount} 知识点，${chapter.exerciseCount} 题）`)
       console.log(`  ${chapter.summary}`)
     }
     if (!chapters.length) console.log('没有匹配的章节。')
@@ -678,6 +803,10 @@ function cmdLinearChapter(args) {
     for (const section of chapter.sections) {
       console.log(`\n## ${section.title}`)
       for (const line of section.body) console.log(line)
+      if (section.knowledge?.length) {
+        console.log('\n【知识点】')
+        for (const line of section.knowledge) console.log(`    · ${line}`)
+      }
       if (section.formulas.length) {
         console.log('\n【核心公式】')
         for (const line of section.formulas) console.log(`    ${line}`)
@@ -793,7 +922,7 @@ function cmdPoliticsStats(args) {
   try {
     const stats = politicsStats()
     if (args.json) { printJson({ ok: true, stats }); return }
-    console.log(`习概系统学习：${stats.chapters} 章 / ${stats.sections} 个专题 / ${stats.exercises} 道课后思考（${stats.edition}）`)
+    console.log(`习概系统学习：${stats.chapters} 章 / ${stats.sections} 个专题 / ${stats.keypoints} 条核心表述 / ${stats.exercises} 道课后思考（${stats.edition}）`)
   } catch (e) {
     fail(String(e?.message ?? e))
   }
@@ -804,7 +933,7 @@ function cmdPoliticsChapters(args) {
     const chapters = listPoliticsChapters({ query: String(args.q || '') })
     if (args.json) { printJson({ ok: true, chapters }); return }
     for (const chapter of chapters) {
-      console.log(`· ${chapter.id}  ${chapter.title}（${chapter.level}，${chapter.sectionCount} 个专题，${chapter.exerciseCount} 题）`)
+      console.log(`· ${chapter.id}  ${chapter.title}（${chapter.level}，${chapter.sectionCount} 个专题，${chapter.keypointCount} 条核心表述，${chapter.exerciseCount} 题）`)
       console.log(`  ${chapter.summary}`)
     }
     if (!chapters.length) console.log('没有匹配的章节。')
@@ -1260,6 +1389,391 @@ function cmdReadingProgress(args) {
   }
 }
 
+function cmdWritingStats(args) {
+  try {
+    const catalog = writingCatalog()
+    const stats = writingStats()
+    if (args.json) { printJson({ ok: true, catalog, stats }); return }
+    console.log(`${catalog.name}：${catalog.total} 道题 / ${catalog.levels.length} 个等级 / ${catalog.types.length} 种题型`)
+    console.log(`未学 ${stats.new} · 学习中 ${stats.learning} · 已掌握 ${stats.mastered} · 收藏 ${stats.starred}`)
+    console.log(`自评 ${stats.attempts} 次 · 平均分 ${stats.avgScore}`)
+    console.log(`等级：${catalog.levels.map((item) => `${item.name} ${item.count}`).join(' · ')}`)
+    console.log(`题型：${catalog.types.map((item) => `${item.name} ${item.count}`).join(' · ')}`)
+    console.log(`难度：${catalog.difficulties.map((item) => `${item.name} ${item.count}`).join(' · ')}`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdWritingTopics(args) {
+  try {
+    const result = listWritingTopics({
+      query: String(args.q || ''),
+      level: String(args.level || ''),
+      type: String(args.type || ''),
+      difficulty: String(args.difficulty || ''),
+      status: String(args.status || ''),
+      page: args.page || 1,
+      pageSize: args.pageSize || 50,
+    })
+    if (args.json) { printJson({ ok: true, ...result }); return }
+    console.log(`共 ${result.total} 道写作题，第 ${result.page} / ${result.pages} 页`)
+    for (const item of result.topics) {
+      const mark = item.status === 'mastered' ? '[x]' : item.status === 'learning' ? '[~]' : '[ ]'
+      const star = item.star ? ' ★' : ''
+      const score = item.lastScore !== null ? ` · 最近 ${item.lastScore} 分` : ''
+      console.log(`${mark} ${item.id}  ${item.title}（${item.levelName} · ${item.difficulty} · ${item.typeName} · ${item.wordLimit}）${star}${score}`)
+    }
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdWritingTopic(args) {
+  try {
+    const topic = getWritingTopic(String(args.id || ''))
+    if (!topic) return fail(`写作题目不存在：${args.id || '(空)'}`)
+    if (args.json) { printJson({ ok: true, topic }); return }
+    console.log(`${topic.title}（${topic.levelName} · ${topic.difficulty} · ${topic.typeName}）  ${topic.id}`)
+    if (topic.zhTitle) console.log(topic.zhTitle)
+    console.log(`建议 ${topic.minutes} 分钟 · ${topic.wordLimit} · 范文 ${topic.sampleWords} 词`)
+    console.log('\n[题目]')
+    console.log(topic.prompt)
+    if (topic.situation) console.log(topic.situation)
+    if (topic.outline.length) {
+      console.log('\n[提纲]')
+      topic.outline.forEach((line, index) => console.log(`${index + 1}. ${line}`))
+    }
+    if (topic.structure.length) {
+      console.log('\n[结构模板]')
+      for (const entry of topic.structure) console.log(`- ${entry.name}：${entry.pattern}${entry.note ? `（${entry.note}）` : ''}`)
+    }
+    if (topic.sentences.length) {
+      console.log('\n[常用句型]')
+      for (const entry of topic.sentences) console.log(`- ${entry.en}\n  ${entry.zh}`)
+    }
+    if (topic.expressions.length) {
+      console.log('\n[表达]')
+      for (const entry of topic.expressions) console.log(`- ${entry.en}  ${entry.zh}`)
+    }
+    if (topic.pitfalls.length) {
+      console.log('\n[易错点]')
+      topic.pitfalls.forEach((tip) => console.log(`· ${tip}`))
+    }
+    if (topic.checklist.length) {
+      console.log('\n[自查清单]')
+      topic.checklist.forEach((item) => console.log(`[ ] ${item}`))
+    }
+    console.log('\n[参考范文]')
+    console.log(topic.sample)
+    const p = topic.progress
+    console.log(`\n状态：${p.status}${p.star ? ' ★' : ''} · 自评 ${p.attempts} 次 · 最近 ${p.lastScore ?? '-'} 分${p.lastWords ? ` · ${p.lastWords} 词` : ''}`)
+    if (topic.draft.updatedAt) console.log(`草稿：${topic.draft.wordCount} 词 · 上次保存 ${topic.draft.updatedAt}`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdWritingProgress(args) {
+  const id = String(args.id || '')
+  const patch = {}
+  if (args.status !== undefined) patch.status = String(args.status)
+  if (args.star) patch.star = true
+  if (args.unstar) patch.star = false
+  if (args.score !== undefined) patch.score = args.score
+  if (args.words !== undefined) patch.words = args.words
+  try {
+    const progress = updateWritingProgress(id, patch)
+    if (args.json) { printJson({ ok: true, id, progress, stats: writingStats() }); return }
+    console.log(`已更新 ${id}：status=${progress.status} star=${progress.star} attempts=${progress.attempts} lastScore=${progress.lastScore ?? '-'} lastWords=${progress.lastWords}`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function draftTextFromArgs(args) {
+  if (args.clear) return ''
+  if (args.file !== undefined) {
+    if (args.file === true) throw new Error('--file 需要文件路径；要清空草稿请用 --clear')
+    return fs.readFileSync(String(args.file), 'utf8')
+  }
+  if (args.text !== undefined) {
+    if (args.text === true) throw new Error('--text 需要内容；要清空草稿请用 --clear')
+    return String(args.text)
+  }
+  throw new Error('请用 --text、--file 或 --clear 指定草稿内容')
+}
+
+function cmdWritingDraft(args) {
+  const id = String(args.id || '')
+  try {
+    const draft = saveWritingDraft(id, draftTextFromArgs(args))
+    if (args.json) { printJson({ ok: true, id, draft }); return }
+    console.log(draft.text ? `已保存 ${id} 的草稿：${draft.wordCount} 词` : `已清空 ${id} 的草稿`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdSpeakingStats(args) {
+  try {
+    const catalog = speakingCatalog()
+    const stats = speakingStats()
+    if (args.json) { printJson({ ok: true, catalog, stats }); return }
+    console.log(`${catalog.name}：${catalog.total} 张话题卡 / ${catalog.levels.length} 个等级 / ${catalog.types.length} 种题型`)
+    console.log(`未学 ${stats.new} · 学习中 ${stats.learning} · 已掌握 ${stats.mastered} · 收藏 ${stats.starred}`)
+    console.log(`自评 ${stats.attempts} 次 · 平均分 ${stats.avgScore}`)
+    console.log(`等级：${catalog.levels.map((item) => `${item.name} ${item.count}`).join(' · ')}`)
+    console.log(`题型：${catalog.types.map((item) => `${item.name} ${item.count}`).join(' · ')}`)
+    console.log(`难度：${catalog.difficulties.map((item) => `${item.name} ${item.count}`).join(' · ')}`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+/** 错题本：三个客观题模块最近一次作答的错题聚合。 --module 可选 listening/reading/papers。 */
+function cmdMistakes(args) {
+  const sources = {
+    listening: listListeningMistakes,
+    reading: listReadingMistakes,
+    papers: listPaperMistakes,
+  }
+  try {
+    const picked = args.module && sources[args.module] ? { [args.module]: sources[args.module]() } : {
+      listening: sources.listening(),
+      reading: sources.reading(),
+      papers: sources.papers(),
+    }
+    if (args.json) { printJson({ ok: true, ...picked }); return }
+    let total = 0
+    for (const [name, entries] of Object.entries(picked)) {
+      console.log(`\n[${name}]`)
+      if (!entries.length) { console.log('  没有错题（最近一次作答全对或还没做过题）'); continue }
+      for (const entry of entries) {
+        total += entry.questions.length
+        console.log(`  ${entry.title} — 上次 ${entry.score} 分（${entry.at.slice(0, 10)}），错 ${entry.questions.length} 题：`)
+        for (const question of entry.questions) {
+          console.log(`    · ${String(question.stem).slice(0, 60)}`)
+          console.log(`      正确 ${question.answer + 1} ${String(question.options[question.answer] ?? '').slice(0, 44)}${question.picked !== null && question.picked !== undefined ? `｜我选 ${question.picked + 1}` : ''}`)
+        }
+      }
+    }
+    console.log(`\n共 ${total} 道待复盘错题（重做全对会自动移出）`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdSpeakingTopics(args) {
+  try {
+    const result = listSpeakingTopics({
+      query: String(args.q || ''),
+      level: String(args.level || ''),
+      type: String(args.type || ''),
+      difficulty: String(args.difficulty || ''),
+      status: String(args.status || ''),
+      page: args.page || 1,
+      pageSize: args.pageSize || 50,
+    })
+    if (args.json) { printJson({ ok: true, ...result }); return }
+    console.log(`共 ${result.total} 张口语话题卡，第 ${result.page} / ${result.pages} 页`)
+    for (const item of result.topics) {
+      const mark = item.status === 'mastered' ? '[x]' : item.status === 'learning' ? '[~]' : '[ ]'
+      const star = item.star ? ' ★' : ''
+      const score = item.lastScore !== null ? ` · 最近 ${item.lastScore} 分` : ''
+      console.log(`${mark} ${item.id}  ${item.title}（${item.levelName} · ${item.difficulty} · ${item.typeName} · ${item.minutes} 分钟）${star}${score}`)
+    }
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdSpeakingTopic(args) {
+  try {
+    const topic = getSpeakingTopic(String(args.id || ''))
+    if (!topic) return fail(`口语话题不存在：${args.id || '(空)'}`)
+    if (args.json) { printJson({ ok: true, topic }); return }
+    console.log(`${topic.title}（${topic.levelName} · ${topic.difficulty} · ${topic.typeName}）  ${topic.id}`)
+    if (topic.zhTitle) console.log(topic.zhTitle)
+    console.log(`建议 ${topic.minutes} 分钟 · 示范回答 ${topic.sampleWords} 词`)
+    console.log('\n[题目要求]')
+    console.log(topic.prompt)
+    if (topic.situation) console.log(topic.situation)
+    if (topic.outline.length) {
+      console.log('\n[准备要点]')
+      topic.outline.forEach((line, index) => console.log(`${index + 1}. ${line}`))
+    }
+    if (topic.framework.length) {
+      console.log('\n[表达框架]')
+      for (const entry of topic.framework) console.log(`- ${entry.name}：${entry.pattern}${entry.note ? `（${entry.note}）` : ''}`)
+    }
+    if (topic.sentences.length) {
+      console.log('\n[常用句型]')
+      for (const entry of topic.sentences) console.log(`- ${entry.en}\n  ${entry.zh}`)
+    }
+    if (topic.expressions.length) {
+      console.log('\n[表达]')
+      for (const entry of topic.expressions) console.log(`- ${entry.en}  ${entry.zh}`)
+    }
+    if (topic.pitfalls.length) {
+      console.log('\n[易错点]')
+      topic.pitfalls.forEach((tip) => console.log(`· ${tip}`))
+    }
+    if (topic.checklist.length) {
+      console.log('\n[复盘清单]')
+      topic.checklist.forEach((item) => console.log(`[ ] ${item}`))
+    }
+    console.log('\n[示范回答]')
+    console.log(topic.sample)
+    const p = topic.progress
+    console.log(`\n状态：${p.status}${p.star ? ' ★' : ''} · 自评 ${p.attempts} 次 · 最近 ${p.lastScore ?? '-'} 分`)
+    if (topic.note.updatedAt) console.log(`复盘笔记：${topic.note.wordCount} 词 · 上次保存 ${topic.note.updatedAt}`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdSpeakingProgress(args) {
+  const id = String(args.id || '')
+  const patch = {}
+  if (args.status !== undefined) patch.status = String(args.status)
+  if (args.star) patch.star = true
+  if (args.unstar) patch.star = false
+  if (args.score !== undefined) patch.score = args.score
+  if (args.words !== undefined) patch.words = args.words
+  try {
+    const progress = updateSpeakingProgress(id, patch)
+    if (args.json) { printJson({ ok: true, id, progress, stats: speakingStats() }); return }
+    console.log(`已更新 ${id}：status=${progress.status} star=${progress.star} attempts=${progress.attempts} lastScore=${progress.lastScore ?? '-'} lastWords=${progress.lastWords}`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdSpeakingNote(args) {
+  const id = String(args.id || '')
+  try {
+    const note = saveSpeakingNote(id, draftTextFromArgs(args))
+    if (args.json) { printJson({ ok: true, id, note }); return }
+    console.log(note.text ? `已保存 ${id} 的复盘笔记：${note.wordCount} 词` : `已清空 ${id} 的复盘笔记`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdTranslationStats(args) {
+  try {
+    const catalog = translationCatalog()
+    const stats = translationStats()
+    if (args.json) { printJson({ ok: true, catalog, stats }); return }
+    console.log(`${catalog.name}：${catalog.total} 段 / ${catalog.charTotal} 字 / ${catalog.levels.length} 个等级 / ${catalog.types.length} 类话题`)
+    console.log(`未学 ${stats.new} · 学习中 ${stats.learning} · 已掌握 ${stats.mastered} · 收藏 ${stats.starred}`)
+    console.log(`自评 ${stats.attempts} 次 · 平均分 ${stats.avgScore}`)
+    console.log(`等级：${catalog.levels.map((item) => `${item.name} ${item.count}`).join(' · ')}`)
+    console.log(`话题：${catalog.types.map((item) => `${item.name} ${item.count}`).join(' · ')}`)
+    console.log(`难度：${catalog.difficulties.map((item) => `${item.name} ${item.count}`).join(' · ')}`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdTranslationPassages(args) {
+  try {
+    const result = listTranslationPassages({
+      query: String(args.q || ''),
+      level: String(args.level || ''),
+      type: String(args.type || ''),
+      difficulty: String(args.difficulty || ''),
+      status: String(args.status || ''),
+      page: args.page || 1,
+      pageSize: args.pageSize || 50,
+    })
+    if (args.json) { printJson({ ok: true, ...result }); return }
+    console.log(`共 ${result.total} 段翻译，第 ${result.page} / ${result.pages} 页`)
+    for (const item of result.passages) {
+      const mark = item.status === 'mastered' ? '[x]' : item.status === 'learning' ? '[~]' : '[ ]'
+      const star = item.star ? ' ★' : ''
+      const score = item.lastScore !== null ? ` · 最近 ${item.lastScore} 分` : ''
+      console.log(`${mark} ${item.id}  ${item.title}（${item.levelName} · ${item.difficulty} · ${item.typeName} · ${item.charCount} 字 / ${item.minutes} 分钟）${star}${score}`)
+    }
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdTranslationPassage(args) {
+  try {
+    const passage = getTranslationPassage(String(args.id || ''))
+    if (!passage) return fail(`翻译段落不存在：${args.id || '(空)'}`)
+    if (args.json) { printJson({ ok: true, passage }); return }
+    console.log(`${passage.title}（${passage.levelName} · ${passage.difficulty} · ${passage.typeName}）  ${passage.id}`)
+    console.log(`${passage.charCount} 字 · 建议 ${passage.minutes} 分钟 · 参考译文 ${passage.referenceWords} 词 · 来源：${passage.source}`)
+    console.log('\n[中文原文]')
+    passage.paragraphs.forEach((text) => { console.log(text); console.log('') })
+    console.log('[参考译文]')
+    console.log(passage.reference)
+    if (passage.segments.length) {
+      console.log('\n[逐句拆解]')
+      for (const entry of passage.segments) {
+        console.log(`- ${entry.zh}`)
+        console.log(`  ${entry.en}`)
+        if (entry.note) console.log(`  提示：${entry.note}`)
+      }
+    }
+    if (passage.phrases.length) {
+      console.log('\n[表达]')
+      for (const entry of passage.phrases) console.log(`- ${entry.zh}  ${entry.en}`)
+    }
+    if (passage.structures.length) {
+      console.log('\n[句式]')
+      for (const entry of passage.structures) {
+        console.log(`- ${entry.pattern}${entry.note ? `（${entry.note}）` : ''}`)
+        if (entry.example) console.log(`  例：${entry.example}`)
+      }
+    }
+    if (passage.tips.length) {
+      console.log('\n[技巧]')
+      passage.tips.forEach((tip) => console.log(`· ${tip}`))
+    }
+    if (passage.pitfalls.length) {
+      console.log('\n[易错点]')
+      passage.pitfalls.forEach((tip) => console.log(`· ${tip}`))
+    }
+    const p = passage.progress
+    console.log(`\n状态：${p.status}${p.star ? ' ★' : ''} · 自评 ${p.attempts} 次 · 最近 ${p.lastScore ?? '-'} 分`)
+    if (passage.draft.updatedAt) console.log(`草稿：${passage.draft.wordCount} 词 · 上次保存 ${passage.draft.updatedAt}`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdTranslationProgress(args) {
+  const id = String(args.id || '')
+  const patch = {}
+  if (args.status !== undefined) patch.status = String(args.status)
+  if (args.star) patch.star = true
+  if (args.unstar) patch.star = false
+  if (args.score !== undefined) patch.score = args.score
+  try {
+    const progress = updateTranslationProgress(id, patch)
+    if (args.json) { printJson({ ok: true, id, progress, stats: translationStats() }); return }
+    console.log(`已更新 ${id}：status=${progress.status} star=${progress.star} attempts=${progress.attempts} lastScore=${progress.lastScore ?? '-'}`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
+function cmdTranslationDraft(args) {
+  const id = String(args.id || '')
+  try {
+    const draft = saveTranslationDraft(id, draftTextFromArgs(args))
+    if (args.json) { printJson({ ok: true, id, draft }); return }
+    console.log(draft.text ? `已保存 ${id} 的译文草稿：${draft.wordCount} 词` : `已清空 ${id} 的译文草稿`)
+  } catch (e) {
+    fail(String(e?.message ?? e))
+  }
+}
+
 function cmdPaperStats(args) {
   try {
     const catalog = papersCatalog()
@@ -1436,6 +1950,7 @@ async function main() {
     case 'vocab-audio': await cmdVocabAudio(args); break
     case 'vocab-audio-fetch': await cmdVocabAudioFetch(args); break
     case 'vocab-audio-stats': cmdVocabAudioStats(args); break
+    case 'vocab-audio-prune': cmdVocabAudioPrune(args); break
     case 'c-stats': cmdCStats(args); break
     case 'c-chapters': cmdCChapters(args); break
     case 'c-chapter': cmdCChapter(args); break
@@ -1444,7 +1959,7 @@ async function main() {
     case 'c-functions': cmdCFunctions(args); break
     case 'c-function': cmdCFunction(args); break
     case 'c-progress': cmdCProgress(args); break
-    case 'cpp-stats': cmdCStats(args, cppdb, '标准库'); break
+    case 'cpp-stats': cmdCStats(args, cppdb, '标准库', '头文件'); break
     case 'cpp-chapters': cmdCChapters(args, cppdb); break
     case 'cpp-chapter': cmdCChapter(args, cppdb); break
     case 'cpp-problems': cmdCProblems(args, cppdb); break
@@ -1452,7 +1967,7 @@ async function main() {
     case 'cpp-functions': cmdCFunctions(args, cppdb); break
     case 'cpp-function': cmdCFunction(args, cppdb, '标准库条目'); break
     case 'cpp-progress': cmdCProgress(args, cppdb); break
-    case 'py-stats': cmdCStats(args, pydb, '标准库'); break
+    case 'py-stats': cmdCStats(args, pydb, '标准库', '模块'); break
     case 'py-chapters': cmdCChapters(args, pydb); break
     case 'py-chapter': cmdCChapter(args, pydb); break
     case 'py-problems': cmdCProblems(args, pydb); break
@@ -1460,7 +1975,7 @@ async function main() {
     case 'py-functions': cmdCFunctions(args, pydb); break
     case 'py-function': cmdCFunction(args, pydb, '标准库条目'); break
     case 'py-progress': cmdCProgress(args, pydb); break
-    case 'java-stats': cmdCStats(args, javadb, '标准库'); break
+    case 'java-stats': cmdCStats(args, javadb, '标准库', '分类'); break
     case 'java-chapters': cmdCChapters(args, javadb); break
     case 'java-chapter': cmdCChapter(args, javadb); break
     case 'java-problems': cmdCProblems(args, javadb); break
@@ -1468,7 +1983,7 @@ async function main() {
     case 'java-functions': cmdCFunctions(args, javadb); break
     case 'java-function': cmdCFunction(args, javadb, '标准库条目'); break
     case 'java-progress': cmdCProgress(args, javadb); break
-    case 'go-stats': cmdCStats(args, godb, '标准库'); break
+    case 'go-stats': cmdCStats(args, godb, '标准库', '分类'); break
     case 'go-chapters': cmdCChapters(args, godb); break
     case 'go-chapter': cmdCChapter(args, godb); break
     case 'go-problems': cmdCProblems(args, godb); break
@@ -1476,6 +1991,30 @@ async function main() {
     case 'go-functions': cmdCFunctions(args, godb); break
     case 'go-function': cmdCFunction(args, godb, '标准库条目'); break
     case 'go-progress': cmdCProgress(args, godb); break
+    case 'mysql-stats': cmdCStats(args, mysqldb, '语法条目', '分类'); break
+    case 'mysql-chapters': cmdCChapters(args, mysqldb); break
+    case 'mysql-chapter': cmdCChapter(args, mysqldb); break
+    case 'mysql-problems': cmdCProblems(args, mysqldb); break
+    case 'mysql-problem': cmdCProblem(args, mysqldb); break
+    case 'mysql-functions': cmdCFunctions(args, mysqldb); break
+    case 'mysql-function': cmdCFunction(args, mysqldb, '语法条目'); break
+    case 'mysql-progress': cmdCProgress(args, mysqldb); break
+    case 'html-stats': cmdCStats(args, htmldb, '标签与属性', '分类'); break
+    case 'html-chapters': cmdCChapters(args, htmldb); break
+    case 'html-chapter': cmdCChapter(args, htmldb); break
+    case 'html-problems': cmdCProblems(args, htmldb); break
+    case 'html-problem': cmdCProblem(args, htmldb); break
+    case 'html-functions': cmdCFunctions(args, htmldb); break
+    case 'html-function': cmdCFunction(args, htmldb, '标签与属性'); break
+    case 'html-progress': cmdCProgress(args, htmldb); break
+    case 'css-stats': cmdCStats(args, cssdb, '属性与规则', '分类'); break
+    case 'css-chapters': cmdCChapters(args, cssdb); break
+    case 'css-chapter': cmdCChapter(args, cssdb); break
+    case 'css-problems': cmdCProblems(args, cssdb); break
+    case 'css-problem': cmdCProblem(args, cssdb); break
+    case 'css-functions': cmdCFunctions(args, cssdb); break
+    case 'css-function': cmdCFunction(args, cssdb, '属性与规则'); break
+    case 'css-progress': cmdCProgress(args, cssdb); break
     case 'math-stats': cmdMathStats(args); break
     case 'math-chapters': cmdMathChapters(args); break
     case 'math-chapter': cmdMathChapter(args); break
@@ -1506,6 +2045,22 @@ async function main() {
     case 'reading-passages': cmdReadingPassages(args); break
     case 'reading-passage': cmdReadingPassage(args); break
     case 'reading-progress': cmdReadingProgress(args); break
+    case 'writing-stats': cmdWritingStats(args); break
+    case 'writing-topics': cmdWritingTopics(args); break
+    case 'writing-topic': cmdWritingTopic(args); break
+    case 'writing-progress': cmdWritingProgress(args); break
+    case 'writing-draft': cmdWritingDraft(args); break
+    case 'speaking-stats': cmdSpeakingStats(args); break
+    case 'mistakes': cmdMistakes(args); break
+    case 'speaking-topics': cmdSpeakingTopics(args); break
+    case 'speaking-topic': cmdSpeakingTopic(args); break
+    case 'speaking-progress': cmdSpeakingProgress(args); break
+    case 'speaking-note': cmdSpeakingNote(args); break
+    case 'translation-stats': cmdTranslationStats(args); break
+    case 'translation-passages': cmdTranslationPassages(args); break
+    case 'translation-passage': cmdTranslationPassage(args); break
+    case 'translation-progress': cmdTranslationProgress(args); break
+    case 'translation-draft': cmdTranslationDraft(args); break
     case 'paper-stats': cmdPaperStats(args); break
     case 'paper-list': cmdPaperList(args); break
     case 'paper-get': cmdPaperGet(args); break
@@ -1518,18 +2073,25 @@ async function main() {
       console.log('用法：node tools/study.mjs <subjects|overview|list|show|save|progress|vocab-*> [选项]')
       console.log('所有命令默认使用配置里的默认科目，可用 --subject <id> 指定，--json 输出机器可读结果。')
       console.log('词库命令：vocab-books / vocab-list / vocab-word / vocab-mark / vocab-random')
-      console.log('音频命令：vocab-audio / vocab-audio-fetch / vocab-audio-stats')
+      console.log('音频命令：vocab-audio / vocab-audio-fetch / vocab-audio-stats / vocab-audio-prune [--book cet4] [--accent us] [--days 30]')
       console.log('C 语言命令：c-stats / c-chapters / c-chapter / c-problems / c-problem / c-functions / c-function / c-progress')
       console.log('C++ 命令：cpp-stats / cpp-chapters / cpp-chapter / cpp-problems / cpp-problem / cpp-functions / cpp-function / cpp-progress')
       console.log('Python 命令：py-stats / py-chapters / py-chapter / py-problems / py-problem / py-functions / py-function / py-progress')
       console.log('Java 命令：java-stats / java-chapters / java-chapter / java-problems / java-problem / java-functions / java-function / java-progress')
       console.log('Go 命令：go-stats / go-chapters / go-chapter / go-problems / go-problem / go-functions / go-function / go-progress')
+      console.log('MySQL 命令：mysql-stats / mysql-chapters / mysql-chapter / mysql-problems / mysql-problem / mysql-functions / mysql-function / mysql-progress')
+      console.log('HTML 命令：html-stats / html-chapters / html-chapter / html-problems / html-problem / html-functions / html-function / html-progress')
+      console.log('CSS 命令：css-stats / css-chapters / css-chapter / css-problems / css-problem / css-functions / css-function / css-progress')
       console.log('高等数学命令：math-stats / math-chapters / math-chapter / math-exercises / math-problems / math-problem / math-progress')
       console.log('线性代数命令：la-stats / la-chapters / la-chapter / la-exercises / la-problems / la-problem / la-progress')
       console.log('习概命令：xg-stats / xg-chapters / xg-chapter / xg-exercises')
       console.log('语法命令：grammar-stats / grammar-topics / grammar-topic / grammar-progress')
       console.log('听力命令：listening-stats / listening-materials / listening-material / listening-progress')
       console.log('阅读命令：reading-stats / reading-passages / reading-passage / reading-progress')
+      console.log('写作命令：writing-stats / writing-topics / writing-topic / writing-progress / writing-draft')
+      console.log('口语命令：speaking-stats / speaking-topics / speaking-topic / speaking-progress / speaking-note')
+      console.log('错题本：mistakes [--module listening|reading|papers]')
+      console.log('翻译命令：translation-stats / translation-passages / translation-passage / translation-progress / translation-draft')
       console.log('套题命令：paper-stats / paper-list / paper-get / paper-progress / paper-import / paper-template')
       break
     default:

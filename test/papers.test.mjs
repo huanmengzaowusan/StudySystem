@@ -20,7 +20,7 @@ const IMPORT_FILE = path.join(TMP, 'import-papers.json')
 const IMPORT_DIR = path.join(TMP, 'import-dir')
 const TEMPLATE_FILE = path.join(TMP, 'template-papers.json')
 
-const papers = await import('../lib/papers.js')
+const papers = await import('../lib/english/papers.js')
 
 function resetPapers() {
   fs.rmSync(PROGRESS_FILE, { force: true })
@@ -397,7 +397,7 @@ test('命令行支持套题查询、进度与导入', async () => {
 
 test('宿主接口可读取套题、写入分数并返回统计', async () => {
   resetPapers()
-  const plugin = (await import('../lib/index.js')).default
+  const plugin = (await import('../index.js')).default
   const routes = new Map()
   const connection = { isTrusted: () => true, requestRejection: () => false }
   const ctx = {
@@ -482,7 +482,7 @@ test('宿主接口可读取套题、写入分数并返回统计', async () => {
 })
 
 test('客户端注册套题面板并导出组件', async () => {
-  const code = fs.readFileSync(path.join(ROOT, 'lib/client.js'), 'utf8')
+  const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
   assert.ok(code.includes("moduleId === 'papers'"), '模块路由应包含 papers')
   assert.ok(code.includes("moduleId === 'reading'\n                  ? h(ReadingPanel)\n                  : moduleId === 'papers'"), '套题分支应紧跟阅读分支')
   assert.ok(code.includes('exports.PapersPanel'), '应导出 PapersPanel')
@@ -499,7 +499,7 @@ test('客户端注册套题面板并导出组件', async () => {
       },
     },
   }
-  await import('../lib/client.js?papers-test')
+  await import('../client.js?papers-test')
   assert.ok(captured, 'client.js 应该通过 ModuleLoader 注册')
   assert.equal(captured.id, 'dsh-study')
 
@@ -543,8 +543,28 @@ test('客户端注册套题面板并导出组件', async () => {
     'large',
   ]
   let seedIndex = 0
+  const flattenChildren = (list) => list
+    .flat(Infinity)
+    .filter((child) => child !== null && child !== undefined && child !== false && child !== true)
+  const makeNode = (type, props, ...children) => ({
+    type,
+    props: props || {},
+    children: flattenChildren(children),
+  })
+  const findNodes = (node, className, out = []) => {
+    if (!node || typeof node !== 'object') return out
+    if (Array.isArray(node)) {
+      node.forEach((child) => findNodes(child, className, out))
+      return out
+    }
+    const classes = String(node.props?.className || '').split(/\s+/)
+    if (classes.includes(className)) out.push(node)
+    node.children.forEach((child) => findNodes(child, className, out))
+    return out
+  }
   const seededReact = {
     ...React,
+    createElement: makeNode,
     useState: (value) => [
       seedIndex < seedValues.length ? seedValues[seedIndex++] : value,
       () => {},
@@ -554,6 +574,19 @@ test('客户端注册套题面板并导出组件', async () => {
     if (name === 'react') return seededReact
     throw new Error('unexpected require: ' + name)
   })
-  assert.doesNotThrow(() => seeded.PapersPanel())
+  let tree
+  assert.doesNotThrow(() => { tree = seeded.PapersPanel() })
   assert.equal(seedIndex, seedValues.length, '套题面板的初始状态数量应与测试预置一致')
+
+  // 回归：右侧详情卡必须留在两栏网格内，不能掉到列表下方。
+  const grids = findNodes(tree, 'ds-paper')
+  assert.equal(grids.length, 1, '套题两栏网格应只有一个')
+  const grid = grids[0]
+  assert.equal(grid.children.length, 2, '套题网格应只包含左侧列表和右侧详情两张卡片')
+  assert.match(String(grid.children[0].props.className), /ds-paper-list/)
+  assert.match(String(grid.children[1].props.className), /ds-paper-detail/)
+  const details = findNodes(tree, 'ds-paper-detail')
+  assert.equal(details.length, 1, '套题详情卡应只有一张')
+  assert.ok(findNodes(grid, 'ds-paper-detail').includes(details[0]), '详情卡必须在两栏网格内')
+  assert.equal(findNodes(grid.children[1], 'ds-read-q').length, 12, '右侧详情应渲染 12 道阅读题')
 })

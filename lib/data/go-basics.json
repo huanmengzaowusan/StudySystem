@@ -8,6 +8,21 @@
       "title": "第 1 章 · 开始使用 Go",
       "level": "入门",
       "summary": "从第一个程序开始，理解 package / main、go 工具链、模块以及变量与零值。",
+      "outline": [
+        "程序骨架：package 声明、main 包与 func main()、导入块",
+        "工具链分工：go run / build / install / mod / vet / doc / env",
+        "模块与包：go.mod 的 module 路径、包名与目录、internal 可见性",
+        "变量声明：var 与 := 的适用场景、作用域与遮蔽",
+        "零值机制：不用手动初始化，以及零值可用的设计价值",
+        "常量与 iota：编译期求值、无类型常量的上下文类型"
+      ],
+      "examPoints": [
+        "可执行程序必须同时满足 package main 与 func main()，库包不允许定义 main",
+        "未使用的导入、未使用的局部变量都会导致编译失败，未使用的包级变量和函数参数不报错",
+        ":= 只能出现在函数内，且左侧至少有一个新变量才能复用已有变量",
+        "零值表：数值 0、string \"\"、bool false、指针/slice/map/chan/func/interface 为 nil",
+        "无类型常量在使用时按上下文确定类型，赋值或运算超出目标类型范围会编译报错"
+      ],
       "sections": [
         {
           "title": "1.1 第一个 Go 程序",
@@ -15,6 +30,30 @@
             "Go 程序由 package 组织，可执行程序的入口包名必须是 main，并在其中定义 func main()。",
             "go run main.go 直接编译并运行；go build 生成可执行文件；gofmt 统一格式，官方代码风格不接受格式争论。",
             "导入的包必须被使用，否则编译失败；未使用的局部变量同样会报错，这能及早清理死代码。"
+          ],
+          "knowledge": [
+            "go run 在临时目录编译后立刻执行、不留产物；go build 生成平台相关的可执行文件，go build -o name 指定输出名，交叉编译靠 GOOS/GOARCH 环境变量。",
+            "package 声明决定标识符可见性：同包内小写标识符可直接使用，跨包只能访问首字母大写的导出标识符，导出性由声明处决定而非调用处。",
+            "导入可起别名或用空白标识符：import f \"fmt\" 用 f.Println 调用，import _ \"net/http/pprof\" 只为了执行该包的 init 注册副作用。",
+            "包名不必与目录名相同，例如 math/rand/v2 的包名仍是 rand；但同一目录只能有一个包，否则编译直接失败。"
+          ],
+          "pitfalls": [
+            "写成 package Main 或 func Main()：Go 大小写敏感，入口必须是小写 main，否则报 function main is undeclared in the main package。",
+            "把左大括号另起一行（Java/C 习惯）：Go 自动插入分号，会报 unexpected semicolon or newline before {，必须把 { 写在行尾。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出最小可运行的 Go 程序（全部必要行），并说明 go run 与 go build 的区别。",
+              "hint": "不输出任何内容的程序只需要 package 与 func main()。",
+              "answer": "package main\n\nfunc main() {}\n\ngo run 在临时目录编译后立即执行，不保留产物，适合开发调试；go build 在当前目录生成可执行文件（或 -o 指定路径），可分发到同平台机器直接运行。"
+            },
+            {
+              "level": "进阶",
+              "question": "下面代码能否通过编译？说明原因并给出两种修正方式。\n\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n\tx := 1\n\t_ = x\n}",
+              "hint": "关注导入的包是否被使用。",
+              "answer": "不能编译，报 imported and not used: \"fmt\"。修正一：删除 import \"fmt\"。修正二：真正使用它，例如把 _ = x 改成 fmt.Println(x)。"
+            }
           ],
           "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Hello, Go!\")\n}"
         },
@@ -25,6 +64,30 @@
             "包名与目录名通常一致，一个目录只能有一个包；internal/ 下的包只能被同一模块内使用。",
             "go vet 做静态检查，go doc 查看文档，go env 查看工具链配置；这些命令是日常开发的基本盘。"
           ],
+          "knowledge": [
+            "go.mod 记录 module 路径、go 版本指令与依赖需求，go.sum 记录依赖内容校验和，二者都应提交，才能保证他人构建可复现。",
+            "依赖版本按最小版本选择（MVS）确定：构建时取所有需求中的最高版本；go get pkg@v1.2.3 显式升级，go mod tidy 补齐缺失依赖并清理未使用依赖。",
+            "go list -m all 查看最终依赖版本，go mod graph 查看依赖图；replace 指令可把依赖替换为本地路径，仅对当前模块生效。",
+            "internal 目录的可见性由编译器强制：只有 internal 的父目录所在模块内的包才能导入，模块外导入直接编译失败。"
+          ],
+          "pitfalls": [
+            "把 internal 当成命名约定，以为外部模块只是“不建议”导入：实际是编译期禁止，报 use of internal package not allowed。",
+            "在已有依赖的项目里随手 go mod init 用了带空格/中文或非法字符的模块路径，导致导入路径无法解析；应使用域名反写的合法路径，如 example.com/team/project。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "执行 go mod init example.com/hello 后，go.mod 首行是什么？要在代码中导入同模块根目录下的 util 目录，import 路径怎么写？",
+              "hint": "导入路径 = module 路径 + 目录相对路径。",
+              "answer": "首行是 module example.com/hello；导入路径为 example.com/hello/util，包名通常为 util，调用时写 util.Xxx。"
+            },
+            {
+              "level": "进阶",
+              "question": "go vet 全部通过，但程序上线后仍 panic。能否据此认为 go vet 没有价值？简述 go vet 的定位与典型检查项。",
+              "hint": "静态检查不等于运行时验证。",
+              "answer": "不能。go vet 只做静态可疑模式检查，如 Printf 参数不匹配、复制已使用的锁、结构体标签格式错误、不可达代码等，无法发现运行期逻辑错误。它用于拦截一类低级错误，不能替代测试与代码审查。"
+            }
+          ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"runtime\"\n)\n\nfunc main() {\n\tfmt.Println(\"Go\", runtime.Version())\n\tfmt.Println(\"GOOS/GOARCH:\", runtime.GOOS+\"/\"+runtime.GOARCH)\n}"
         },
         {
@@ -33,6 +96,30 @@
             "var 声明变量并显式指定类型；:= 只能在函数内使用，同时完成声明与初始化，类型由右值推导。",
             "Go 的变量总有零值：数值为 0、字符串为 \"\"、布尔为 false、指针 / 切片 / map / 接口为 nil，不需要手动初始化。",
             "const 定义编译期常量，可配合 iota 生成枚举；无类型常量会在使用时按上下文转换，超出目标类型范围会编译报错。"
+          ],
+          "knowledge": [
+            "包级变量在 main 之前完成初始化，顺序由依赖关系决定而非书写顺序；包级 init 函数也在 main 之前执行，且只执行一次。",
+            "短变量声明的限制是“左侧至少一个新变量”：err 已声明时写 x, err := f() 合法，写 err := f() 则报 no new variables on left side of :=。",
+            "无类型常量精度不受目标类型限制：const Big = 1 << 62 在赋给 int64 时才定型，若赋给 int32 会编译报溢出。",
+            "编译器只强制局部变量必须被使用；未使用的包级变量、未使用的函数参数、未使用的常量都不报错，需要靠 lint 把关。"
+          ],
+          "pitfalls": [
+            "在 if/for 的初始化语句里用 := 遮蔽外层变量：if v, err := f(); err == nil 里的 v 出了作用域即消失，外层 v 未变；需要保留时应外层先 var 声明，块内用 = 赋值。",
+            "把 := 当赋值用：已声明的 x 再写 x := 2 会报 no new variables，应写 x = 2（同一作用域）。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "var s string、var n int、var p *int、var m map[string]int 的零值分别是什么？其中哪个零值状态不能直接写入？",
+              "hint": "nil 的 map 只是“未初始化”。",
+              "answer": "s 为 \"\"，n 为 0，p 为 nil，m 为 nil。nil map 可以读取（返回零值）、delete、len，但写入会 panic，必须先 make。"
+            },
+            {
+              "level": "进阶",
+              "question": "下面代码输出什么？为什么？\n\nx := 1\nif true {\n\tx := 2\n\t_ = x\n}\nfmt.Println(x)",
+              "hint": "注意两个 x 的作用域。",
+              "answer": "输出 1。if 块内的 := 声明了新的同名变量遮蔽外层 x，只修改了内层变量，外层 x 保持 1。"
+            }
           ],
           "code": "package main\n\nimport \"fmt\"\n\nconst Pi = 3.14159\n\nfunc main() {\n\tvar count int\n\tvar name string\n\tvar ok bool\n\tshort := 42\n\tfmt.Println(count, name == \"\", ok, short, Pi)\n}"
         }
@@ -43,6 +130,22 @@
       "title": "第 2 章 · 类型、字符串与常量",
       "level": "入门",
       "summary": "掌握整数与浮点的边界、字符串的字节与 rune 视图，以及 iota 枚举。",
+      "outline": [
+        "整数类型宽度、平台差异与固定宽度类型的选择",
+        "显式类型转换规则、常量转换与运行时截断",
+        "浮点精度与金额计算方案",
+        "字符串的字节视图与 rune 视图、UTF-8 编码边界",
+        "常量块、iota 递增规则与位标志",
+        "自定义枚举类型与 String() 方法"
+      ],
+      "examPoints": [
+        "int/uint 宽度随平台变化（32 或 64 位），跨平台序列化必须用 int64 等固定宽度类型",
+        "Go 不做隐式类型转换，int 与 int64 相加必须显式写 int64(x)",
+        "整数溢出按 2^N 回绕，不是未定义行为：uint8 的 250+10 得到 4",
+        "len(s) 是字节数，utf8.RuneCountInString 是字符数，s[i] 取到的是 byte",
+        "iota 在每个 ConstSpec 行递增，省略表达式表示复用上一行表达式",
+        "无类型常量的转换在编译期检查范围，变量转换在运行时静默截断"
+      ],
       "sections": [
         {
           "title": "2.1 整数、浮点与类型转换",
@@ -50,6 +153,30 @@
             "int / uint 的宽度随平台变化；需要固定宽度时用 int8 / int32 / int64、uint8 / uint64。",
             "不同类型之间不会隐式转换，必须显式写 T(x)；无符号整数溢出按 2^N 回绕，有符号溢出在 Go 中同样回绕而不是未定义。",
             "浮点遵循 IEEE 754，0.1+0.2 != 0.3；金额计算用整数分或 decimal 库，不要直接用 float64。"
+          ],
+          "knowledge": [
+            "byte 是 uint8 的别名、rune 是 int32 的别名，三者互换不需要显式转换；uintptr 只用于保存指针位模式，不适合当普通整数运算。",
+            "常量与变量的转换行为不同：var x int8 = 200 编译报溢出，而 n := 200; int8(n) 编译通过、运行时截断为 -56。",
+            "浮点判等不要用 ==，应写成 math.Abs(a-b) < 1e-9；NaN 与任何值（包括自己）比较都为 false，判断用 math.IsNaN。",
+            "数值与文本互转优先用 strconv（AppendFloat、ParseInt 等），比 fmt.Sprintf/Sscanf 更快且错误处理更明确。"
+          ],
+          "pitfalls": [
+            "把 int 直接传给需要 int64 的 API（如 atomic.Int64.Add、time.Duration 运算）：Go 不做隐式提升，必须写 int64(n)，否则编译失败。",
+            "用 float64 累加金额后直接比较或展示：0.1+0.2 != 0.3 会产生分位误差；应使用 int64 存“分”或 decimal 库，只在输出层格式化。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "var u uint8 = 250; 执行 u += 10 后 u 的值是多少？为什么？",
+              "hint": "uint8 的取值范围是 0~255。",
+              "answer": "4。uint8 只有 8 位，260 超出上界后按 2^8 回绕，260-256=4，这也是 Go 规范定义的溢出行为，不是未定义。"
+            },
+            {
+              "level": "进阶",
+              "question": "写一段代码把 int 变量 n 安全转成 uint32：越界时报错而不是静默截断。",
+              "hint": "先判断范围，再转换；注意 n 可能为负。",
+              "answer": "if n < 0 || uint64(n) > math.MaxUint32 {\n\treturn fmt.Errorf(\"n 越界: %d\", n)\n}\nu := uint32(n) // 此转换安全"
+            }
           ],
           "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar a int32 = 7\n\tvar b int64 = 3\n\tfmt.Println(int64(a) / b)\n\tfmt.Println(float64(a) / float64(b))\n\n\tvar u uint8 = 250\n\tfmt.Println(u+10, u)\n}"
         },
@@ -60,6 +187,30 @@
             "range 字符串按 rune 解码并返回字节下标；s[i] 取到的是 byte，修改字符串需要先转成 []byte 或 []rune。",
             "strings.Builder 适合多次拼接，bytes.Buffer 适合二进制与字节流；大量拼接不要用 +=。"
           ],
+          "knowledge": [
+            "字符串不可变：s[0] = 'X' 编译失败；修改必须转成 []byte(s)（发生复制）再 string(b)，或对 []rune 修改后转回。",
+            "range 字符串的索引是字节偏移而非字符序号，遇到中文时相邻索引通常跳 3，因此不能用“索引差”推算字符数。",
+            "s[i:j] 按字节切片，切在多字节字符中间会得到非法 UTF-8；处理中文必须按 rune 或使用 strings 包的 rune 感知 API。",
+            "utf8.ValidString 可校验合法性，[]rune(s) 会完整解码并分配新切片；大文本统计字符优先用 utf8.RuneCountInString 而非 len([]rune(s))。"
+          ],
+          "pitfalls": [
+            "用 len(s) 当字符数并按下标循环取字符：中文会被拆成多个字节，出现乱码；应按 rune 迭代 for _, r := range s。",
+            "误以为 s[:2] 是“前两个字符”：这是前两个字节，\"语言\"[:2] 得到的是半个字符的非法 UTF-8，字符串截断必须用 []rune 或 strings 包。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "len(\"Go语言\") 与 utf8.RuneCountInString(\"Go语言\") 分别返回多少？",
+              "hint": "ASCII 占 1 字节，汉字在 UTF-8 中占 3 字节。",
+              "answer": "8 和 4。G、o 各 1 字节共 2，语、言各 3 字节共 6，总计 8 字节；字符数（rune 数）为 4。"
+            },
+            {
+              "level": "进阶",
+              "question": "用一行标准库调用统计字符串 s 中汉字“语”出现的次数。",
+              "hint": "strings.Count 按子串计数的特性可用。",
+              "answer": "strings.Count(s, \"语\")。因为“语”是多字节字符的完整编码，子串匹配按字节进行但不会切碎它，结果即为字符出现次数。"
+            }
+          ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"unicode/utf8\"\n)\n\nfunc main() {\n\ts := \"Go语言\"\n\tfmt.Println(len(s), utf8.RuneCountInString(s))\n\tfor i, r := range s {\n\t\tfmt.Printf(\"%d:%c \", i, r)\n\t}\n\tfmt.Println()\n\tfmt.Println([]rune(s)[2])\n}"
         },
         {
@@ -68,6 +219,30 @@
             "iota 在 const 块中从 0 开始，每行递增；配合类型可以生成可读的枚举值。",
             "Go 没有原生 enum，通常用自定义整数类型 + const + String() 方法实现，并在边界处校验取值范围。",
             "常量表达式在编译期求值，适合定义位标志、状态码和单位换算；位标志用 1 << iota 更清晰。"
+          ],
+          "knowledge": [
+            "iota 的值是当前 ConstSpec 在该 const 块中的行索引（从 0 开始），同一行的多个常量共享同一个 iota 值，空行与注释不递增。",
+            "位标志的标准写法是 const ( Read = 1 << iota; Write; Exec )，组合用 |，判断是否包含用 perm&Write != 0。",
+            "为自定义类型实现 String() string 后，fmt 的 %v/%s 会打印可读名；String 方法必须对越界值兜底，否则数组索引会 panic。",
+            "无类型枚举常量赋给自定义类型后获得该类型语义，需要显式 int(d) 才能与整数比较，这能防止不同枚举类型的值混用。"
+          ],
+          "pitfalls": [
+            "以为 iota 会按常量“个数”递增：它按行递增，若一行声明两个常量，二者 iota 相同；需要区分必须分行或用 _ 占位。",
+            "String() 直接用 value 索引字符串表却不判越界：遇到非法枚举值（如从网络解析的数字）会 panic；应写 if d < 0 || int(d) >= len(names) { return fmt.Sprintf(\"Weekday(%d)\", d) }。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "const ( A = iota; _; C ) 中 A 与 C 的值分别是多少？",
+              "hint": "_ 也占用一个 iota 值。",
+              "answer": "A=0，C=2。下划线常量占用了 iota=1 的位置。"
+            },
+            {
+              "level": "进阶",
+              "question": "用 iota 定义 Read=1、Write=2、Exec=4 三个位标志，并写出判断权限 perm 是否包含 Write 的表达式。",
+              "hint": "1 << iota 依次得 1、2、4。",
+              "answer": "const (\n\tRead = 1 << iota\n\tWrite\n\tExec\n)\n判断：if perm&Write != 0 { /* 有写权限 */ }"
+            }
           ],
           "code": "package main\n\nimport \"fmt\"\n\ntype Weekday int\n\nconst (\n\tSunday Weekday = iota\n\tMonday\n\tTuesday\n)\n\nfunc (d Weekday) String() string {\n\treturn [...]string{\"周日\", \"周一\", \"周二\"}[d]\n}\n\nfunc main() {\n\tfmt.Println(Sunday, Monday, Tuesday)\n\tfmt.Printf(\"%d\\n\", Tuesday)\n}"
         }
@@ -78,6 +253,22 @@
       "title": "第 3 章 · 控制流与函数",
       "level": "基础",
       "summary": "掌握 Go 特有的 for / switch 写法、多返回值、defer 与闭包。",
+      "outline": [
+        "唯一的 for 循环：三段式、条件式、无限循环与 for range",
+        "标签 break/continue 跳出多层循环",
+        "if/switch 的初始化语句、作用域，以及 switch 不贯穿与多值 case",
+        "多返回值约定与 error 放在最后",
+        "defer 的注册时机、LIFO 顺序与命名返回值交互",
+        "闭包捕获变量、可变参数与函数类型"
+      ],
+      "examPoints": [
+        "Go 没有 while/do-while，统一用 for；Go 1.22 起 for i := range 3 可直接遍历整数",
+        "switch 的 case 默认只执行一支，需要贯穿用 fallthrough（只能用于表达式 switch 且不能在最后一个 case）",
+        "defer 的参数在注册时求值，多个 defer 按 LIFO 执行",
+        "命名返回值可被 defer 修改，这是 recover 转换 error 的基础",
+        "闭包捕获变量而非值；Go 1.22 起每次迭代使用新变量，闭包不再共享循环变量",
+        "调用 os.Exit/log.Fatal 不执行 defer，panic 展开时 defer 仍会执行"
+      ],
       "sections": [
         {
           "title": "3.1 if、for 与 switch",
@@ -85,6 +276,30 @@
             "Go 只有 for 一种循环：三段式、条件式、无限循环都用 for 表达；break 和 continue 可配合标签跳出多层循环。",
             "if 和 for 支持初始化语句，如 if v, ok := m[k]; ok；作用域限定在语句块内。",
             "switch 默认不贯穿，多个条件可用逗号分隔；无表达式的 switch 等价于 if / else if 链，Go 1.22 起 for i := range n 可以直接遍历整数。"
+          ],
+          "knowledge": [
+            "标签可作用于 for/switch/select：outer: for {...} 内写 break outer 跳出整个外层循环，continue outer 跳到外层下一轮，标签名不影响作用域。",
+            "switch 的 case 支持逗号多值且支持任意可比较类型：case 1, 2: 或 case http.StatusNotFound:，匹配某一支后立即结束。",
+            "无表达式 switch 是 if-else 链的可读替代，条件从上到下求值；把最容易命中的分支放前面可减少判断次数。",
+            "for range 遍历切片/数组时返回索引与元素副本，直接修改副本不影响原数据，修改元素必须用 s[i] = v。"
+          ],
+          "pitfalls": [
+            "以为 switch 会像 C 一样贯穿：Go 默认只执行一个 case，需要贯穿必须显式写 fallthrough，且 fallthrough 不能带条件、不能出现在最后一个 case。",
+            "range 时写 for _, v := range s { v = 0 } 想清零原元素：v 是副本，原切片不变；正确写法是 for i := range s { s[i] = 0 }。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "用 for 求 1~100 中所有能被 3 整除的数之和，结果是多少？",
+              "hint": "3, 6, ..., 99 共 33 项。",
+              "answer": "sum := 0\nfor i := 1; i <= 100; i++ {\n\tif i%3 == 0 {\n\t\tsum += i\n\t}\n}\n// sum = 1683"
+            },
+            {
+              "level": "进阶",
+              "question": "下面嵌套循环中 break 的作用是什么？如何改成命中条件后直接结束全部循环？\n\nfor i := 0; i < 2; i++ {\n\tfor j := 0; j < 2; j++ {\n\t\tif j == 1 {\n\t\t\tbreak\n\t\t}\n\t}\n}",
+              "hint": "break 只作用于最内层。",
+              "answer": "break 只跳出内层循环，外层循环继续执行两轮。加标签：\nouter:\nfor i := 0; i < 2; i++ {\n\tfor j := 0; j < 2; j++ {\n\t\tif j == 1 {\n\t\t\tbreak outer\n\t\t}\n\t}\n}"
+            }
           ],
           "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttotal := 0\n\tfor i := 1; i <= 10; i++ {\n\t\tif i%2 == 0 {\n\t\t\ttotal += i\n\t\t}\n\t}\n\tswitch {\n\tcase total > 20:\n\t\tfmt.Println(\"large\", total)\n\tdefault:\n\t\tfmt.Println(\"small\", total)\n\t}\n\tfor i := range 3 {\n\t\tfmt.Print(i, \" \")\n\t}\n\tfmt.Println()\n}"
         },
@@ -95,6 +310,30 @@
             "defer 在函数返回前按后进先出执行，常用于解锁、关闭文件和恢复 panic；defer 的参数在注册时求值。",
             "命名返回值可以在 defer 中修改；但不要滥用裸 return，显式返回值更容易读。"
           ],
+          "knowledge": [
+            "defer 的参数与接收者在注册时求值（defer fmt.Println(i) 打印的是当时的 i），只有函数体延迟到返回前执行。",
+            "命名返回值让 defer 能改写返回结果：常见于给 error 统一包装，或事务 defer 中根据 err 决定提交还是回滚。",
+            "os.Exit、log.Fatal 立即终止进程，不执行任何 defer；panic 展开栈时 defer 会执行，runtime.Goexit 也会执行 defer。",
+            "defer 有少量开销（函数内 defer 在 Go 1.14+ 已基本开放编码优化），只在真正需要清理时使用，不必为性能刻意回避。"
+          ],
+          "pitfalls": [
+            "在循环里 defer 关闭文件：所有关闭都堆到函数返回才执行，可能耗尽文件描述符；应在循环体内抽成子函数并 defer，或显式 Close。",
+            "以为 defer 能改非命名返回值：func f() int { x := 1; defer func() { x = 2 }(); return x } 返回 1，因为 return 已先把 x 复制进返回值槽位。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "依次注册 defer fmt.Println(\"a\")、defer fmt.Println(\"b\")、defer fmt.Println(\"c\")，输出顺序是什么？",
+              "hint": "后进先出。",
+              "answer": "c、b、a。defer 按栈结构在函数返回前逆序执行。"
+            },
+            {
+              "level": "进阶",
+              "question": "下面函数返回什么？\n\nfunc f() (n int) {\n\tdefer func() { n *= 2 }()\n\tn = 3\n\treturn n\n}",
+              "hint": "命名返回值 + defer 修改。",
+              "answer": "返回 6。return n 把 3 赋给命名返回值 n，随后 defer 把 n 乘以 2，最终返回值是 6。"
+            }
+          ],
           "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc divide(a, b int) (int, error) {\n\tif b == 0 {\n\t\treturn 0, errors.New(\"除数不能为 0\")\n\t}\n\treturn a / b, nil\n}\n\nfunc main() {\n\tdefer fmt.Println(\"done\")\n\tq, err := divide(10, 2)\n\tfmt.Println(q, err)\n\t_, err = divide(1, 0)\n\tfmt.Println(err)\n}"
         },
         {
@@ -103,6 +342,30 @@
             "函数是一等值，可以赋值、作为参数或返回值；闭包会捕获外部变量，注意循环变量在旧版本中的共享问题。",
             "可变参数 func sum(nums ...int) 在调用时按切片传入，也可以用 sum(values...) 展开已有切片。",
             "函数类型让策略可替换，例如 type Handler func(string) error；接口更适合需要状态或多方法的场景。"
+          ],
+          "knowledge": [
+            "闭包捕获的是变量本身，同一作用域内多个闭包共享同一变量：counter 返回的函数每次调用都在同一个 n 上自增。",
+            "Go 1.22 起 for 循环每次迭代创建独立的循环变量，闭包捕获互不影响；维护老模块（go 指令 < 1.22）时仍需 i := i 或传参。",
+            "可变参数实际是切片：func sum(xs ...int) 内 xs 是 []int，调用 sum(s...) 展开已有切片，且只能在参数列表最后使用。",
+            "函数类型是引用语义的值，可与 nil 比较但不能作为 map 的 key；类型名相同的函数签名可直接赋值，无需转换。"
+          ],
+          "pitfalls": [
+            "调用 nil 函数值导致 panic：函数类型变量可声明为 nil（如结构体中的回调未设置），调用前必须 if fn != nil 判断。",
+            "误解 f(s...) 与 f(a, s...)：可变参数位置只能整体展开一次，f(a, s...) 中 a 是独立实参，s 展开成其余元素，不能写两次 s...。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "func sum(nums ...int) int 已定义，表达式 sum([]int{1, 2, 3}...) 的结果是多少？不加 ... 会怎样？",
+              "hint": "... 用于把切片展开为实参。",
+              "answer": "结果为 6，等价于 sum(1, 2, 3)。不加 ... 会编译失败，因为 []int 不能作为 int 类型的实参。"
+            },
+            {
+              "level": "进阶",
+              "question": "实现 makeCounter，使连续三次调用返回 1、2、3（写出关键代码）。",
+              "hint": "用闭包保存状态。",
+              "answer": "func makeCounter() func() int {\n\tn := 0\n\treturn func() int {\n\t\tn++\n\t\treturn n\n\t}\n}\n// c := makeCounter(); fmt.Println(c(), c(), c()) → 1 2 3"
+            }
           ],
           "code": "package main\n\nimport \"fmt\"\n\nfunc sum(nums ...int) int {\n\ttotal := 0\n\tfor _, n := range nums {\n\t\ttotal += n\n\t}\n\treturn total\n}\n\nfunc counter() func() int {\n\tn := 0\n\treturn func() int {\n\t\tn++\n\t\treturn n\n\t}\n}\n\nfunc main() {\n\tfmt.Println(sum(1, 2, 3))\n\tnext := counter()\n\tfmt.Println(next(), next())\n}"
         }
@@ -113,6 +376,22 @@
       "title": "第 4 章 · 数组、切片与 map",
       "level": "基础",
       "summary": "理解值语义的数组、引用语义的切片与 map，以及容量、扩容和结构体嵌入。",
+      "outline": [
+        "数组的值语义与切片的描述符（指针/长度/容量）",
+        "append 的扩容规则与底层数组共享",
+        "make、len/cap、切片表达式与三索引切片",
+        "map 的哈希结构、nil map 与 comma-ok 惯用法",
+        "map 遍历随机性与并发安全",
+        "结构体字段导出、匿名字段提升与可比较性"
+      ],
+      "examPoints": [
+        "切片是值传递的描述符：函数内 append 可能改了底层数组，但调用方的 len 不会变",
+        "append 必须接收返回值，旧切片长度不变",
+        "多个切片共享底层数组时，未扩容的 append 会覆盖相邻元素",
+        "nil map 可读、可 delete、可 len，写入会 panic",
+        "含 slice/map/func 字段的结构体不可用 == 比较",
+        "map 遍历顺序随机，需要有序结果先取键排序"
+      ],
       "sections": [
         {
           "title": "4.1 数组与切片",
@@ -120,6 +399,30 @@
             "数组 [N]T 是值类型，赋值和传参会整体复制；切片 []T 是包含指针、长度和容量的描述符，复制切片只复制描述符。",
             "append 在容量足够时复用底层数组，否则分配新数组；多个切片共享底层数组时，修改会互相可见。",
             "make([]T, len, cap) 预分配容量可以减少扩容；slices 包提供 Sort、Contains、Clone、Delete 等通用操作。"
+          ],
+          "knowledge": [
+            "切片头包含指向底层数组的指针、len、cap 三个字段，函数传参复制的是这三字（24 字节），所以改元素可见、改 len 不可见。",
+            "append 容量不足时分配新数组并复制元素（Go 1.18+ 大致小于 256 翻倍、之后按约 1.25 倍增长并做内存对齐），扩容后新旧切片彻底分离。",
+            "切片表达式 s[low:high] 的结果 cap 为 cap(s)-low；三索引 s[low:high:max] 把 cap 限制为 max-low，可防止后续 append 覆盖原数组元素。",
+            "copy(dst, src) 只复制 min(len(dst), len(src)) 个元素且不会扩容 dst；完整复制用 slices.Clone（浅拷贝，分配新底层数组）。"
+          ],
+          "pitfalls": [
+            "在函数里 append 后不返回新切片：func add(s []int) { s = append(s, 1) } 调用方 len 不变；必须返回切片并由调用方接收 s = add(s)。",
+            "对共享底层数组的子切片 append 造成数据覆盖：a := []int{1,2,3}; b := a[:2]; append(b, 9) 会把 a[2] 改成 9；需要独立数据用 slices.Clone(a) 或 a[:2:2] 限容。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "s := make([]int, 2, 5) 的 len 与 cap 分别是多少？此时连续 append 几个元素不会触发扩容？",
+              "hint": "len 与 cap 的初始值来自 make 的两个参数。",
+              "answer": "len=2，cap=5；还能 append 3 个元素（长度 3、4、5）而不扩容，第 4 个 append 才会重新分配。"
+            },
+            {
+              "level": "进阶",
+              "question": "下面代码输出什么？\n\na := []int{1, 2, 3}\nb := a[:2]\nb = append(b, 100)\nfmt.Println(a, b)",
+              "hint": "b 的 cap 是 3，append 不需要扩容。",
+              "answer": "输出 [1 2 100] [1 2 100]。b 与 a 共享底层数组，append 直接写入索引 2，a[2] 被覆盖为 100。"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"slices\"\n)\n\nfunc main() {\n\tarr := [3]int{1, 2, 3}\n\tnums := arr[:]\n\tnums = append(nums, 4, 5)\n\tslices.Sort(nums)\n\tfmt.Println(arr, nums, len(nums))\n\tfmt.Println(slices.Contains(nums, 4))\n}"
         },
@@ -130,6 +433,30 @@
             "读取不存在的键返回零值；需要区分“不存在”时用 v, ok := m[k]。delete 删除不存在的键不会 panic。",
             "map 的迭代顺序是随机的；需要稳定顺序时先收集键再排序，Go 1.23+ 可用 slices.Sorted(maps.Keys(m))。"
           ],
+          "knowledge": [
+            "map 内部是指向 hmap 的指针，赋值与传参共享同一底层结构；因此 map 不能取元素地址，也不能用 == 比较（只能与 nil 比较）。",
+            "预分配容量 make(map[K]V, n) 能减少 rehash 与增量扩容开销，预估元素数量是低成本的性能优化。",
+            "map 的元素值不可寻址：m[\"k\"].Field = 1 编译失败，应存指针 map[string]*T，或取出到局部变量修改后整体写回。",
+            "并发读写 map 会被运行时检测并致命错误（concurrent map read and map write）；并发场景用 sync.RWMutex 包裹普通 map，读多写少才考虑 sync.Map。"
+          ],
+          "pitfalls": [
+            "直接给 nil map 赋值：var m map[string]int; m[\"a\"] = 1 会 panic: assignment to entry in nil map；必须先 make 或用字面量初始化。",
+            "用 v := m[k] 判断“值是否存在”：零值与不存在无法区分；必须写 v, ok := m[k]，并以 ok 为准。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "var m map[string]int 之后，读取 m[\"x\"]、写入 m[\"x\"]=1、delete(m, \"x\")、len(m) 哪些是安全的？",
+              "hint": "nil map 只有写操作会 panic。",
+              "answer": "读取返回 0、delete 是无操作的、len 返回 0，三者安全；写入 m[\"x\"]=1 会 panic，必须先 m = make(map[string]int)。"
+            },
+            {
+              "level": "进阶",
+              "question": "统计 words []string 中每个单词出现次数，并输出次数最多的单词（写出关键代码）。",
+              "hint": "先计数，再把键收集到切片用 sort.Slice 排序。",
+              "answer": "counts := map[string]int{}\nfor _, w := range words {\n\tcounts[w]++\n}\nkeys := make([]string, 0, len(counts))\nfor w := range counts {\n\tkeys = append(keys, w)\n}\nsort.Slice(keys, func(i, j int) bool { return counts[keys[i]] > counts[keys[j]] })\nfmt.Println(keys[0], counts[keys[0]])"
+            }
+          ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"maps\"\n\t\"slices\"\n)\n\nfunc main() {\n\tcounts := map[string]int{\"go\": 2, \"rust\": 1}\n\tcounts[\"go\"]++\n\tdelete(counts, \"rust\")\n\tfmt.Println(slices.Sorted(maps.Keys(counts)), counts[\"go\"])\n\tvalue, ok := counts[\"missing\"]\n\tfmt.Println(value, ok)\n}"
         },
         {
@@ -138,6 +465,30 @@
             "结构体是字段的集合，字段首字母大写才对外导出；结构体是值类型，传参时会复制。",
             "匿名嵌入把字段和方法提升到外层，形成组合复用；嵌入不是继承，方法接收者仍然是内层类型。",
             "结构体字面量建议写字段名，避免新增字段后位置错乱；比较结构体要求所有字段可比较。"
+          ],
+          "knowledge": [
+            "结构体是值类型，内存按字段声明顺序排列，字段顺序影响填充（padding）与总大小；热点结构体把大字段放前面常能减少对齐浪费。",
+            "匿名字段名就是类型名，字段与方法被提升到外层；外层与外层同名冲突时外层优先，多层匿名嵌入出现同名字段会编译报错（选择器歧义）。",
+            "嵌入接口可让结构体“部分实现”接口：嵌入 io.Reader 后自动获得 Read 方法，但未赋值的嵌入接口字段为 nil，调用会 panic。",
+            "结构体可比较的条件是所有字段类型可比较；含 slice/map/func 字段时编译器直接拒绝 ==，需要 reflect.DeepEqual 或逐字段比较。"
+          ],
+          "pitfalls": [
+            "使用位置字面量 User{\"Ada\", 36}：后续新增字段会导致编译错误或语义错位；应使用带字段名的 User{Name: \"Ada\", Age: 36}。",
+            "按值复制含 sync.Mutex 的结构体（值传递、放进切片存值）会造成锁副本，保护失效；应传 *T，并让 go vet 的 copylocks 检查兜底。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "type A struct{ X int }; type B struct{ A }，b := B{} 能否访问 b.X？写出等价的完整路径。",
+              "hint": "匿名字段会被提升。",
+              "answer": "可以，b.X 是提升字段，等价路径为 b.A.X，也可写 b.A = A{X: 1} 整体赋值。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 type P struct{ Name string; Tags []string } 的 p1 == p2 编译失败？给出两种可行替代方案。",
+              "hint": "切片不可比较。",
+              "answer": "因为 Tags 是切片类型，切片不可比较，含不可比较字段的结构体整体不可比较。替代：reflect.DeepEqual(p1, p2)；或 p1.Name == p2.Name && slices.Equal(p1.Tags, p2.Tags)。"
+            }
           ],
           "code": "package main\n\nimport \"fmt\"\n\ntype Address struct {\n\tCity string\n}\n\ntype User struct {\n\tName string\n\tAge  int\n\tAddress\n}\n\nfunc main() {\n\tu := User{Name: \"Ada\", Age: 36, Address: Address{City: \"London\"}}\n\tu.Age++\n\tfmt.Printf(\"%+v\\n\", u)\n\tfmt.Println(u.City)\n}"
         }
@@ -148,6 +499,22 @@
       "title": "第 5 章 · 方法、接口与组合",
       "level": "基础",
       "summary": "掌握值 / 指针接收者、接口的隐式实现、类型断言与 any。",
+      "outline": [
+        "方法集规则：值接收者与指针接收者的差别",
+        "可寻址性对方法调用的影响",
+        "接口的隐式实现与「接口定义在使用方」原则",
+        "接口值的内部结构：动态类型 + 动态值，nil 接口陷阱",
+        "类型断言的双返回值形式与类型 switch",
+        "接口组合、any 的代价与装箱/逃逸"
+      ],
+      "examPoints": [
+        "T 的方法集只含值接收者方法，*T 的方法集含值接收者与指针接收者方法",
+        "把 nil 具体指针赋给接口后接口值不为 nil（经典陷阱）",
+        "单返回值类型断言失败会 panic，双返回值形式返回零值与 false",
+        "接口值相等要求动态类型与动态值都相等；装入不可比较类型后比较会 panic",
+        "接口值占两字（类型信息 + 数据指针），非指针值装箱常引起堆分配",
+        "为其他包的类型或接口类型定义方法不被允许"
+      ],
       "sections": [
         {
           "title": "5.1 方法与接收者",
@@ -155,6 +522,30 @@
             "方法就是带接收者的函数；值接收者操作副本，指针接收者可以修改原对象。",
             "同一类型的方法集要一致：如果部分方法用指针接收者，通常全部用指针接收者，避免接口实现不一致。",
             "接收者名称用类型首字母的短名，不要写 this 或 self；nil 接收者需要在方法内显式处理。"
+          ],
+          "knowledge": [
+            "方法集决定接口满足关系：值接收者方法同时属于 T 与 *T，指针接收者方法只属于 *T，因此把值赋给含指针方法的接口会编译失败。",
+            "编译器对可寻址值自动取址：局部变量 c.Inc() 等价 (&c).Inc()；但 map 元素、函数返回值、接口中的值不可寻址，调用指针方法会编译失败。",
+            "方法可定义在同包内的任意已命名类型上（包括 type MyInt int），但不能为其他包的类型、指针类型或接口类型定义方法。",
+            "方法值 c.Inc 会绑定接收者（值接收者复制、指针接收者绑定地址），方法表达式 (*Counter).Inc 需要显式传接收者，两者在需要回调时都常用。"
+          ],
+          "pitfalls": [
+            "同一类型混用接收者导致接口不满足：func (c Counter) Value() 与 func (c *Counter) Inc() 混写时，值类型 Counter 不满足含 Inc 的接口，报 does not implement；应统一用指针接收者。",
+            "对 map 元素或函数返回值调用指针接收者方法：m[\"k\"].Inc() 编译报 cannot call pointer method，因为不可寻址；应取出到局部变量再调用，或 map 存 *Counter。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "type C struct{}; func (c *C) F() {}。C{}、&C{}、new(C) 三者中哪些能赋值给 interface{ F() }？",
+              "hint": "看方法集而非值本身。",
+              "answer": "&C{} 与 new(C)（类型均为 *C，方法集含 F）可以；C{} 不行，因为值类型 C 的方法集不包含指针接收者方法 F。"
+            },
+            {
+              "level": "进阶",
+              "question": "解释为什么局部变量 c 上 c.Inc() 合法，而 m[\"k\"].Inc()（m 为 map[string]C）不合法。",
+              "hint": "关键概念是可寻址性。",
+              "answer": "局部变量可寻址，编译器自动改写为 (&c).Inc()；map 元素不可寻址（map 扩容会移动元素），无法取地址，因此不能自动取址调用指针接收者方法。"
+            }
           ],
           "code": "package main\n\nimport \"fmt\"\n\ntype Counter struct{ n int }\n\nfunc (c Counter) Value() int { return c.n }\nfunc (c *Counter) Inc()      { c.n++ }\n\nfunc main() {\n\tvar c Counter\n\tc.Inc()\n\tc.Inc()\n\tfmt.Println(c.Value())\n}"
         },
@@ -165,6 +556,30 @@
             "接口应定义在使用方附近，保持小而专注；一个方法的接口（如 io.Writer）最容易复用。",
             "接口值包含动态类型和动态值；把 nil 指针装进接口后，接口本身并不等于 nil，这是常见陷阱。"
           ],
+          "knowledge": [
+            "接口值内部是 (动态类型, 动态值) 两个字：类型信息指向 itab 或类型描述，值为数据指针，这解释了为什么空接口能承载任意值。",
+            "方法签名必须完全一致才实现接口，包括参数与返回值类型顺序；Go 不支持返回类型协变，[]T 与 []any 也互不兼容。",
+            "接口组合用嵌入：type ReadWriter interface { io.Reader; io.Writer }；标准库大量使用小接口组合出大接口。",
+            "把具体类型放进接口会发生装箱：可能引起堆分配（逃逸），热路径上频繁 any 装箱是常见性能损耗点。"
+          ],
+          "pitfalls": [
+            "把 nil 指针赋给接口后判断 != nil 失效：var p *MyErr; var e error = p; e != nil 为 true，若 Error() 解引用 p 会 panic；应在赋值前判 nil，或直接返回 nil。",
+            "误以为需要 implements 声明：Go 没有 implements 关键字，写了会编译失败；编译期断言应写成 var _ Shape = (*Circle)(nil)。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出编译期断言 *bytes.Buffer 实现了 io.Writer 的一行代码。",
+              "hint": "用空白标识符接收赋值。",
+              "answer": "var _ io.Writer = (*bytes.Buffer)(nil)"
+            },
+            {
+              "level": "进阶",
+              "question": "下面代码输出什么？\n\nvar p *int\nvar i any = p\nfmt.Println(p == nil, i == nil)",
+              "hint": "接口比较看动态类型与动态值。",
+              "answer": "输出 true false。i 的动态类型是 *int（非空类型信息）、动态值是 nil，因此接口值本身不为 nil。"
+            }
+          ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\ntype Shape interface {\n\tArea() float64\n}\n\ntype Circle struct{ R float64 }\n\nfunc (c Circle) Area() float64 { return math.Pi * c.R * c.R }\n\nfunc main() {\n\tshapes := []Shape{Circle{2}}\n\tfor _, s := range shapes {\n\t\tfmt.Printf(\"%.2f\\n\", s.Area())\n\t}\n\tif c, ok := shapes[0].(Circle); ok {\n\t\tfmt.Println(\"radius\", c.R)\n\t}\n}"
         },
         {
@@ -173,6 +588,30 @@
             "any 是 interface{} 的别名；它不提供任何方法，使用前通常需要类型断言或类型 switch。",
             "v, ok := x.(T) 是安全的类型断言；直接写 v := x.(T) 在类型不匹配时会 panic。",
             "类型 switch 按动态类型分支，case nil 可以单独处理；优先用具体接口而不是 any 来表达约束。"
+          ],
+          "knowledge": [
+            "any 是 interface{} 的别名（Go 1.18 起），二者完全等价；反射通过 reflect.TypeOf(v) 拿到动态类型，reflect.ValueOf(v) 拿到值。",
+            "类型 switch 中每个 case 的变量已具备对应具体类型：case int 下 x 是 int；case int, int64 多类型时 x 保持原接口类型。",
+            "断言只能作用于接口类型的值：对具体类型写 x.(int) 会编译失败，直接使用即可。",
+            "类型 switch 从上到下匹配，nil 接口值只会命中 case nil（若存在）；把 case nil 放最后等价于兜底。"
+          ],
+          "pitfalls": [
+            "用单返回值断言处理外部数据：v := x.(int) 类型不匹配直接 panic；应始终写 v, ok := x.(int) 并检查 ok。",
+            "以为 default 分支能捕获 nil：nil 接口若无 case nil 会落入 default，容易把“无值”误判成“其他类型”；需要区分时应显式写 case nil。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出把 any 值 v 安全断言为 string 的代码，并说明失败时 s 的值。",
+              "hint": "comma-ok 形式。",
+              "answer": "s, ok := v.(string)\n失败时 s 为零值 \"\"、ok 为 false，不会 panic。"
+            },
+            {
+              "level": "进阶",
+              "question": "用类型 switch 区分 int 与 *int，并分别使用其值（写出骨架）。",
+              "hint": "case 中变量已是具体类型。",
+              "answer": "switch x := v.(type) {\ncase int:\n\tfmt.Println(\"int\", x)\ncase *int:\n\tfmt.Println(\"ptr\", *x)\ndefault:\n\tfmt.Printf(\"other %T\", x)\n}"
+            }
           ],
           "code": "package main\n\nimport \"fmt\"\n\nfunc describe(v any) string {\n\tswitch x := v.(type) {\n\tcase int:\n\t\treturn fmt.Sprintf(\"int %d\", x)\n\tcase string:\n\t\treturn \"string \" + x\n\tcase nil:\n\t\treturn \"nil\"\n\tdefault:\n\t\treturn fmt.Sprintf(\"other %T\", x)\n\t}\n}\n\nfunc main() {\n\tfmt.Println(describe(42))\n\tfmt.Println(describe(\"go\"))\n\tfmt.Println(describe(nil))\n}"
         }
@@ -183,6 +622,22 @@
       "title": "第 6 章 · 错误处理与资源管理",
       "level": "进阶",
       "summary": "用 error 表达可恢复错误，掌握错误包装、errors.Is / As / Join 与 panic 边界。",
+      "outline": [
+        "error 接口与「错误是值」的设计哲学",
+        "错误包装 %w、错误链与 Unwrap 机制",
+        "errors.Is / errors.As / errors.Join 的判定语义",
+        "哨兵错误与自定义错误类型的取舍",
+        "panic / recover 的合理边界",
+        "defer 保证资源释放与 goroutine 内兜底"
+      ],
+      "examPoints": [
+        "errors.Is 沿 Unwrap 链用 == 比较，errors.As 沿链找第一个可赋值的类型",
+        "只有 %w 才能保留错误链，%v 只拼文本",
+        "Go 1.20 起 fmt.Errorf 支持多个 %w，等价于多条错误链",
+        "自定义 error 的返回类型写成具体指针会导致 nil 判断恒为真",
+        "recover 必须在 defer 中直接调用才有效",
+        "未 recover 的 goroutine panic 会终止整个进程"
+      ],
       "sections": [
         {
           "title": "6.1 error 与错误包装",
@@ -190,6 +645,30 @@
             "error 是一个接口：type error interface { Error() string }；函数把 error 放在最后一个返回值。",
             "用 fmt.Errorf(\"...: %w\", err) 包装错误，保留原始错误链；%v 只拼接文本，不能再用 errors.Is 判断。",
             "哨兵错误用 errors.New 定义并导出，调用方通过 errors.Is 比较；错误信息应包含上下文但避免重复。"
+          ],
+          "knowledge": [
+            "error 是接口：只要类型实现 Error() string 就是错误；业务上通常返回 error 接口而非具体类型，避免 nil 指针装箱问题。",
+            "错误文本惯例为小写开头、不加句末标点、不写“错误：”之类前缀，包装时补充操作上下文：fmt.Errorf(\"读取配置 %s: %w\", path, err)。",
+            "Go 1.20 起支持多个 %w：fmt.Errorf(\"a: %w; b: %w\", err1, err2)，该错误的 Unwrap() []error 让 Is/As 能遍历多条链。",
+            "定义哨兵错误用 errors.New 并导出（如 ErrNotFound），让调用方能稳定判断；错误信息是给人看的，判断依据应是身份而非文本。"
+          ],
+          "pitfalls": [
+            "用 %v 包装后又想 errors.Is 判断：fmt.Errorf(\"get user: %v\", err) 已丢失链，Is 恒为 false；必须改用 %w。",
+            "自定义错误返回类型写成 *MyError：func f() *MyError 返回 nil 时，赋给 error 的接口值非 nil；返回类型应声明为 error。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出给 err 添加上下文 \"open config\" 并保留错误链的一行代码。",
+              "hint": "关键动词是 %w。",
+              "answer": "return fmt.Errorf(\"open config: %w\", err)"
+            },
+            {
+              "level": "进阶",
+              "question": "下面 err != nil 为什么恒为 true？如何修正？\n\ntype MyErr struct{}\n\nfunc (e *MyErr) Error() string { return \"x\" }\nfunc f() *MyErr          { return nil }\n\nvar err error = f()",
+              "hint": "接口值 = 动态类型 + 动态值。",
+              "answer": "f() 返回的 *MyErr(nil) 赋给 error 后，接口持有动态类型 *MyErr（非空类型信息），所以接口值非 nil。修正：把 f 的返回类型改为 error，或调用处先判具体返回值是否为 nil。"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nvar ErrNotFound = errors.New(\"not found\")\n\nfunc find(id int) error {\n\tif id != 1 {\n\t\treturn fmt.Errorf(\"find %d: %w\", id, ErrNotFound)\n\t}\n\treturn nil\n}\n\nfunc main() {\n\terr := find(2)\n\tfmt.Println(err)\n\tfmt.Println(errors.Is(err, ErrNotFound))\n}"
         },
@@ -200,6 +679,30 @@
             "errors.Join 把多个错误合并成一个，Unwrap() []error 支持一次遍历多条错误链。",
             "自定义错误类型实现 Unwrap() error 或 Unwrap() []error 后，同样能被 Is / As 正确遍历。"
           ],
+          "knowledge": [
+            "errors.Is(err, target) 逐层 Unwrap 并用 == 比较；自定义类型可实现 Is(target error) bool 方法来自定义匹配语义（如按错误码匹配）。",
+            "errors.As(err, &target) 要求 target 为非 nil 指针，指向实现 error 的具体类型或接口类型；匹配成功后 target 被赋为链上第一个匹配值。",
+            "errors.Join 把多个错误合并，Error() 用换行连接非 nil 项；返回的错误实现 Unwrap() []error，Is/As 会遍历所有分支。",
+            "os.IsNotExist 等旧式判断已被 errors.Is(err, fs.ErrNotExist) 取代，后者能穿透任意包装层。"
+          ],
+          "pitfalls": [
+            "给 errors.As 传值而非指针：errors.As(err, target) 会 panic（target must be a non-nil pointer）；必须写 &target，且 target 类型要能接收链上的具体类型。",
+            "用字符串比较错误：err.Error() == \"not found\" 在包装后失效、且随文案改动而破裂；应定义哨兵错误并用 errors.Is。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "判断 err 链上是否含 *os.PathError 并取出它，写出代码。",
+              "hint": "As 需要目标变量的地址。",
+              "answer": "var target *os.PathError\nif errors.As(err, &target) {\n\tfmt.Println(target.Path)\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "errors.Join(err1, err2) 的错误文本如何分隔？能否用 errors.Is 分别命中两个原始错误？",
+              "hint": "看 Unwrap 的第二种形态。",
+              "answer": "Error() 用换行符连接各条非 nil 错误的文本；可以分别命中，因为它实现了 Unwrap() []error，Is/As 会遍历所有子错误。"
+            }
+          ],
           "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tpathErr := &os.PathError{Op: \"open\", Path: \"missing.txt\", Err: os.ErrNotExist}\n\tvar target *os.PathError\n\tfmt.Println(errors.As(pathErr, &target))\n\tfmt.Println(errors.Is(pathErr, os.ErrNotExist))\n\n\tjoined := errors.Join(os.ErrNotExist, errors.New(\"额外错误\"))\n\tfmt.Println(joined)\n\tfmt.Println(errors.Is(joined, os.ErrNotExist))\n}"
         },
         {
@@ -208,6 +711,30 @@
             "panic 只用于不可恢复的编程错误；业务错误应返回 error，而不是让调用方 recover。",
             "recover 必须在 defer 中直接调用才有效；恢复后函数返回零值或命名返回值。",
             "文件、锁、连接用 defer 释放；defer 在 panic 展开时仍会执行，是资源安全的关键。"
+          ],
+          "knowledge": [
+            "panic 的参数是任意值；越界、nil 指针解引用、nil map 写入、除零（整数）等运行时错误都以 panic 形式出现，recover 能拿到该值。",
+            "recover 只有在 defer 的延迟函数中被直接调用时才有效；包在另一个普通函数里调用会返回 nil。",
+            "panic 展开栈时 defer 按 LIFO 执行，因此获取锁、打开文件、开启事务后应立即 defer 释放，panic 时也能清理。",
+            "库代码不应吞掉 panic，除非在 goroutine 入口做兜底：启动 goroutine 时写 defer func(){ if r := recover(); r != nil { log 并上报 } }()，否则进程崩溃。"
+          ],
+          "pitfalls": [
+            "在 goroutine 里 panic 却不 recover，误以为只影响该 goroutine：未捕获 panic 会终止整个进程；入口处应 defer recover 并记录堆栈。",
+            "recover 后直接 return 零值却不设置 error：调用方无法区分失败；应把错误写入命名返回值 err 或返回明确的结果。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "在普通函数（非 defer 延迟函数）中调用 recover() 返回什么？为什么？",
+              "hint": "recover 依赖 panic 展开时的 defer 栈。",
+              "answer": "返回 nil。recover 只有在 defer 注册的函数内被调用、且当前正在 panic 展开时才能取得 panic 值。"
+            },
+            {
+              "level": "进阶",
+              "question": "写出让 f 在发生 panic 时返回 error 的完整骨架（使用命名返回值）。",
+              "hint": "defer 中写 recover 并给 err 赋值。",
+              "answer": "func f() (err error) {\n\tdefer func() {\n\t\tif r := recover(); r != nil {\n\t\t\terr = fmt.Errorf(\"panic: %v\", r)\n\t\t}\n\t}()\n\t// 可能 panic 的逻辑\n\treturn nil\n}"
+            }
           ],
           "code": "package main\n\nimport \"fmt\"\n\nfunc safeDivide(a, b int) (result int, err error) {\n\tdefer func() {\n\t\tif r := recover(); r != nil {\n\t\t\terr = fmt.Errorf(\"recovered: %v\", r)\n\t\t}\n\t}()\n\treturn a / b, nil\n}\n\nfunc main() {\n\tfmt.Println(safeDivide(6, 2))\n\tfmt.Println(safeDivide(1, 0))\n}"
         }
@@ -218,6 +745,22 @@
       "title": "第 7 章 · 并发基础",
       "level": "进阶",
       "summary": "理解 goroutine 的调度模型、channel 通信、select 多路复用与 worker pool。",
+      "outline": [
+        "goroutine 与 GMP 调度、主协程退出的影响",
+        "WaitGroup 的 Add/Done/Wait 时序要求",
+        "无缓冲与有缓冲 channel 的同步语义",
+        "close 语义、range 通道与单向通道",
+        "select 多路复用、default 与 nil 通道",
+        "worker pool 与流水线的关闭责任划分"
+      ],
+      "examPoints": [
+        "主 goroutine 返回时其他 goroutine 立即终止，不会等待",
+        "WaitGroup.Add 必须在启动 goroutine 之前或 Wait 之前完成",
+        "向已关闭 channel 发送 panic，关闭已关闭 channel panic，从关闭 channel 接收返回零值与 false",
+        "nil channel 上收发永久阻塞；select 中 nil 分支永不就绪",
+        "关闭 channel 的责任在发送方，接收方只 range 或接收",
+        "select 在多个就绪分支中随机选择，无 default 且全部阻塞则挂起"
+      ],
       "sections": [
         {
           "title": "7.1 goroutine 与 WaitGroup",
@@ -225,6 +768,30 @@
             "go f() 启动一个 goroutine，由 Go 运行时调度到操作系统线程上；主函数返回时所有 goroutine 直接结束。",
             "sync.WaitGroup 用 Add / Done / Wait 等待一组任务；Add 必须在启动 goroutine 之前完成。",
             "不要通过共享内存通信，而要通过通信共享内存；优先用 channel 传递数据所有权。"
+          ],
+          "knowledge": [
+            "goroutine 初始栈约 2KB 并按需增长，用户态调度成本远低于系统线程；GOMAXPROCS 决定同时执行 Go 代码的 P 数量。",
+            "WaitGroup 计数器不能为负，Done 次数多于 Add 会 panic；一组任务结束后要复用它，必须等上一次 Wait 返回。",
+            "Go 1.25 新增 sync.WaitGroup.Go(f)，把 Add(1)、go、defer Done 三步合一，避免忘记 Done 导致的死锁；早期版本手写三步。",
+            "runtime.NumGoroutine 可观测协程数量，排查泄漏时更有力的是 pprof 的 goroutine 剖面（/debug/pprof/goroutine?debug=1）。"
+          ],
+          "pitfalls": [
+            "在 goroutine 内部调用 wg.Add(1)：Wait 可能已经返回，导致漏等待或 panic；Add 必须在 go 语句之前调用。",
+            "在 Go 1.21 及更早的模块里让闭包直接捕获循环变量：所有 goroutine 都用到最后一个值；应在 go 语句中传参 func(n int){...}(i)。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "main 中执行 go fmt.Println(\"a\") 后立即 return，能否保证看到输出？为什么？",
+              "hint": "进程生命周期与 goroutine 的关系。",
+              "answer": "不能保证。main 返回即进程退出，尚未执行或未调度到的 goroutine 会被直接终止；需要用 sync.WaitGroup 或 channel 做同步。"
+            },
+            {
+              "level": "进阶",
+              "question": "用 WaitGroup 并发求切片 xs 前后两半的元素和（写出关键骨架）。",
+              "hint": "两个 goroutine 各写各自变量，主协程 Wait 后合并。",
+              "answer": "var wg sync.WaitGroup\nvar s1, s2 int\nmid := len(xs) / 2\nwg.Add(2)\ngo func() { defer wg.Done(); for _, v := range xs[:mid] { s1 += v } }()\ngo func() { defer wg.Done(); for _, v := range xs[mid:] { s2 += v } }()\nwg.Wait()\nfmt.Println(s1 + s2) // s1/s2 各自只被一个 goroutine 写，无竞态"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\tfor i := 1; i <= 3; i++ {\n\t\twg.Add(1)\n\t\tgo func(n int) {\n\t\t\tdefer wg.Done()\n\t\t\tfmt.Println(\"worker\", n)\n\t\t}(i)\n\t}\n\twg.Wait()\n}"
         },
@@ -235,6 +802,30 @@
             "close 表示不会再有数据发送，接收方用 v, ok := <-ch 判断通道是否关闭；向已关闭通道发送会 panic。",
             "select 等待多个 channel 操作，default 提供非阻塞分支；空 select 会永久阻塞，常用于保持 goroutine 存活。"
           ],
+          "knowledge": [
+            "无缓冲 channel 是同步交接：发送方阻塞直到有接收方接手；有缓冲 channel 在缓冲未满/未空时不阻塞，容量即“排队长度”。",
+            "close 表达“不会再发送”，不清空缓冲区：已缓冲的数据仍可读完，之后接收返回零值与 ok=false，range 也随之结束。",
+            "单向通道类型 chan<- T（只发）与 <-chan T（只收）用于函数签名表达意图，chan T 可隐式转为单向通道，反向不行。",
+            "select 的 case 表达式（通道操作数与发送值）在进入 select 时统一求值一次；多分支就绪时随机选一个，避免固定顺序饿死。"
+          ],
+          "pitfalls": [
+            "由接收方关闭 channel 或双方都关闭：关闭应由唯一的/最后发送的一方负责；多发送者时用额外信号或 WaitGroup 后再统一关闭。",
+            "把 nil 通道当“忽略该分支”写进 select 又期待有默认行为：nil 分支永远不就绪，若无 default 且其余分支也阻塞则永久挂起；动态禁用分支恰恰是利用这个特性先把变量置 nil。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "ch := make(chan int, 3); ch <- 1; ch <- 2; close(ch)。连续三次执行 v, ok := <-ch，v 与 ok 分别是什么？",
+              "hint": "关闭后缓冲区数据仍可读。",
+              "answer": "1,true；2,true；0,false。缓冲区读空后关闭通道返回零值与 false。"
+            },
+            {
+              "level": "进阶",
+              "question": "从 ch 收值，若 100ms 内没有数据则打印 timeout（写出 select）。",
+              "hint": "用 time.After 提供超时分支。",
+              "answer": "select {\ncase v := <-ch:\n\tfmt.Println(\"got\", v)\ncase <-time.After(100 * time.Millisecond):\n\tfmt.Println(\"timeout\")\n}"
+            }
+          ],
           "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tch := make(chan int, 2)\n\tch <- 1\n\tch <- 2\n\tclose(ch)\n\tfor v := range ch {\n\t\tfmt.Println(v)\n\t}\n\n\tempty := make(chan int)\n\tselect {\n\tcase v := <-empty:\n\t\tfmt.Println(\"value\", v)\n\tdefault:\n\t\tfmt.Println(\"empty\")\n\t}\n}"
         },
         {
@@ -243,6 +834,30 @@
             "worker pool 用固定数量的 goroutine 消费任务队列，限制并发度并复用资源。",
             "流水线把任务拆成多级 channel：生产者 → 处理 → 汇总；每一级负责关闭自己的输出通道。",
             "用 sync.WaitGroup 等待 worker 结束后关闭结果通道，消费方才能用 range 正常退出。"
+          ],
+          "knowledge": [
+            "worker pool 的并发上限等于 worker 数量，任务队列用有缓冲 channel 可削峰，但缓冲过大会掩盖背压问题，生产过快时应限流。",
+            "标准关闭顺序：生产者写完 close(jobs) → worker 的 range jobs 退出 → Wait 全部结束 → 关闭 results → 消费者 range results 结束。",
+            "每个阶段只关闭自己的输出通道、从不关闭输入通道，是流水线不 panic 的核心约定；谁生产谁关闭。",
+            "整条流水线可用 context 统一取消：worker 写成 for { select { case n, ok := <-jobs: ...; case <-ctx.Done(): return } }，避免 goroutine 泄漏。"
+          ],
+          "pitfalls": [
+            "在 worker 还没结束时关闭 results：仍在运行的 worker 向已关闭通道发送会 panic；必须先 wg.Wait() 再 close(results)，通常放在独立 goroutine 里。",
+            "worker 用 for range jobs 但没人 close(jobs)：range 永不结束、wg.Wait 卡住，运行时报 all goroutines are asleep - deadlock。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "启动 3 个 worker 消费 10 个任务，同一时刻最多有几个 worker 在工作？如何保证 results 关闭时机正确？",
+              "hint": "关闭必须发生在所有 worker 退出之后。",
+              "answer": "最多 3 个。启动前 wg.Add(3)（或每个 worker 前 Add(1)）、worker 内 defer wg.Done()，再起一个 goroutine 执行 wg.Wait() 后 close(results)。"
+            },
+            {
+              "level": "进阶",
+              "question": "写出 worker pool 中 tasks、results、wg 三者的正确配合顺序（关键代码）。",
+              "hint": "生产者关 tasks，收尾协程关 results。",
+              "answer": "for i := 0; i < workers; i++ {\n\twg.Add(1)\n\tgo func() { defer wg.Done(); for t := range tasks { results <- handle(t) } }()\n}\ngo func() { for _, t := range inputs { tasks <- t }; close(tasks) }()\ngo func() { wg.Wait(); close(results) }()\nfor r := range results { consume(r) }"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tjobs := make(chan int)\n\tresults := make(chan int)\n\tvar wg sync.WaitGroup\n\n\tfor w := 1; w <= 2; w++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor n := range jobs {\n\t\t\t\tresults <- n * n\n\t\t\t}\n\t\t}()\n\t}\n\n\tgo func() {\n\t\tfor i := 1; i <= 4; i++ {\n\t\t\tjobs <- i\n\t\t}\n\t\tclose(jobs)\n\t}()\n\n\tgo func() {\n\t\twg.Wait()\n\t\tclose(results)\n\t}()\n\n\ttotal := 0\n\tfor r := range results {\n\t\ttotal += r\n\t}\n\tfmt.Println(total)\n}"
         }
@@ -253,6 +868,21 @@
       "title": "第 8 章 · 并发进阶",
       "level": "进阶",
       "summary": "用 context 控制生命周期，用锁与原子操作保护共享状态，并理解竞态检测。",
+      "outline": [
+        "context 取消树、超时与值传递的边界",
+        "cancel 必须调用、Done/Err/Cause 的语义",
+        "Mutex 与 RWMutex 的使用约束与锁粒度",
+        "sync.Once / OnceValue / Pool 的适用场景",
+        "atomic 类型与 CAS 无锁更新",
+        "-race 竞态检测与常见竞态模式"
+      ],
+      "examPoints": [
+        "context 只能向下派生，父取消会级联取消所有子 context",
+        "即使 ctx 已超时也必须调用 cancel 释放资源（go vet 的 lostcancel 会检查）",
+        "含 sync.Mutex 的结构体不可复制，方法接收者与传参都应用指针",
+        "RWMutex 读锁可并发、写锁独占；有写者等待时新的 RLock 会被阻塞",
+        "atomic 只保证单个操作原子，多个相关变量的一致性仍需锁"
+      ],
       "sections": [
         {
           "title": "8.1 context 取消与超时",
@@ -260,6 +890,30 @@
             "context.Context 用于传递取消信号、截止时间和请求范围内的值；创建后要调用 cancel 释放资源。",
             "WithTimeout / WithDeadline 控制最长等待；WithCancelCause 可以附带取消原因。",
             "阻塞操作要监听 ctx.Done()，底层调用尽量使用带 context 的 API，例如 http.NewRequestWithContext。"
+          ],
+          "knowledge": [
+            "context.Background 是不可取消的根，context.TODO 表示“还没想好”；WithCancel/WithTimeout/WithDeadline 都派生新节点并返回 cancel。",
+            "ctx.Done() 返回只读 channel，取消或超时后关闭；ctx.Err() 区分 context.Canceled 与 context.DeadlineExceeded。",
+            "WithValue 只适合传请求域元数据（trace id、认证主体），键要用自定义非导出类型避免与第三方包冲突。",
+            "WithCancelCause 与 context.Cause（Go 1.20+）可携带具体取消原因，便于日志区分“用户取消”与“上游超时”。"
+          ],
+          "pitfalls": [
+            "循环里为每次请求创建 WithTimeout 却不调用 cancel：子 context 会一直挂在父节点上直到超时，定时器与内存累积；必须 defer cancel()。",
+            "把 context.Context 作为结构体字段长期保存：context 应作为函数第一个参数随请求传递，否则无法随请求结束而释放。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "ctx, cancel := context.WithTimeout(context.Background(), time.Second) 之后忘记调用 cancel 会有什么后果？",
+              "hint": "看派生节点与定时器的生命周期。",
+              "answer": "该 context 的定时器与对子节点的引用会保留到 1 秒到期才释放；在父 ctx 长期的场景中反复创建就会累积资源。规范写法是紧跟 defer cancel()。"
+            },
+            {
+              "level": "进阶",
+              "question": "写出带 2 秒超时、并携带请求 ctx 的 HTTP 请求（关键代码）。",
+              "hint": "使用 http.NewRequestWithContext。",
+              "answer": "ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)\ndefer cancel()\nreq, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)\n\tdefer cancel()\n\n\tselect {\n\tcase <-time.After(100 * time.Millisecond):\n\t\tfmt.Println(\"work finished\")\n\tcase <-ctx.Done():\n\t\tfmt.Println(\"timeout:\", ctx.Err())\n\t}\n}"
         },
@@ -270,6 +924,30 @@
             "读多写少用 sync.RWMutex，但读锁不是免费的；临界区极短时普通 Mutex 往往更快。",
             "sync.Once 保证初始化只执行一次；sync.OnceValue / OnceFunc 可以缓存函数结果。"
           ],
+          "knowledge": [
+            "sync.Mutex 不可重入：同一 goroutine 重复 Lock 会自死锁；需要重入通常说明临界区设计有误，应拆分小函数。",
+            "RWMutex 允许多读单写，写锁排斥所有读写；读锁不是免费的，临界区极短时普通 Mutex 往往更快且更简单。",
+            "sync.Once 的 Do 中若 panic，该次调用被视为已完成，后续调用不会重试；需要失败重试的初始化不能用 Once。",
+            "sync.OnceValue(f) 返回只执行一次的取结果函数（Go 1.21+），sync.OnceFunc 用于无返回值初始化，适合懒加载配置或连接池。"
+          ],
+          "pitfalls": [
+            "复制已使用的锁：把含 Mutex 的结构体按值传参、按值存进 map/slice，等于保护了一个副本；应使用指针，并用 go vet 的 copylocks 兜底。",
+            "在持锁期间做网络/磁盘 IO 或回调外部函数：锁持有时间被放大，还可能因为回调再次获取同一锁而自死锁；应在锁内只更新状态，锁外做耗时操作。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "为什么 func (c Counter) Inc() { c.mu.Lock(); defer c.mu.Unlock(); c.n++ } 是错误的并发写法？",
+              "hint": "关注接收者形式。",
+              "answer": "值接收者会复制整个 Counter（含 Mutex），加锁的是副本，原对象的 n 完全不受保护，且复制已使用的锁本身就是错误用法；应改为指针接收者 func (c *Counter) Inc()。"
+            },
+            {
+              "level": "进阶",
+              "question": "用 sync.OnceValue 实现只加载一次并缓存结果的配置读取函数。",
+              "hint": "OnceValue 返回 func() T。",
+              "answer": "var loadConfig = sync.OnceValue(func() *Config {\n\treturn mustParse(\"config.yaml\")\n})\n// 任意位置多次调用 loadConfig()，实际只解析一次"
+            }
+          ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar mu sync.Mutex\n\tvar wg sync.WaitGroup\n\ttotal := 0\n\tfor i := 0; i < 100; i++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tmu.Lock()\n\t\t\ttotal++\n\t\t\tmu.Unlock()\n\t\t}()\n\t}\n\twg.Wait()\n\n\tvar once sync.Once\n\tfor i := 0; i < 3; i++ {\n\t\tonce.Do(func() { fmt.Println(\"init once\") })\n\t}\n\tfmt.Println(total)\n}"
         },
         {
@@ -278,6 +956,30 @@
             "sync/atomic 提供原子读写、加减和比较交换；atomic.Int64 等类型比裸函数更安全易用。",
             "原子操作只保证单个操作不可分割，多个变量之间的一致性仍需要锁或事务式设计。",
             "go test -race 能检测数据竞争；竞态是未定义行为，不能靠“测试没出错”判断安全。"
+          ],
+          "knowledge": [
+            "atomic.Int64/Int32/Bool/Pointer[T] 等类型零值可用，应作为结构体字段使用且不可复制（内置 noCopy 语义），方法提供 Add/Load/Store/Swap/CAS。",
+            "atomic.CompareAndSwap 实现无锁更新循环：读旧值 → 计算新值 → CAS 失败则重试，适合计数、状态位翻转和单指针替换。",
+            "atomic 的 Load/Store 提供顺序一致语义，可用于发布“初始化完成”标志，但发布多字段对象仍需配合 mutex 或不可变对象。",
+            "go test -race 基于 happens-before 检测真实执行路径上的竞争，误报极少；CI 中应至少对并发相关包固定跑一次 -race。"
+          ],
+          "pitfalls": [
+            "只把 counter++ 的某一处换成原子操作，其他位置仍普通读写：混合原子与非原子访问同一变量依旧是数据竞争；所有访问必须统一原子化。",
+            "用两个独立原子变量维护“余额 + 流水”这类不变量：两次原子操作之间存在观察窗口，读者可能看到不一致组合；应使用 Mutex 整体保护。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "var c int64；100 个 goroutine 各执行 c++ 一次，最终一定是 100 吗？如何修正？",
+              "hint": "c++ 是读-改-写三步。",
+              "answer": "不一定，c++ 非原子，存在数据竞争，常见结果是小于 100。修正：用 var c atomic.Int64 并 c.Add(1)，或用 sync.Mutex 保护。"
+            },
+            {
+              "level": "进阶",
+              "question": "用 atomic.Bool 写“只有一个 goroutine 能进入初始化”的判定代码，并说明其他 goroutine 需要注意什么。",
+              "hint": "CompareAndSwap(false, true) 是抢占闸门。",
+              "answer": "var inited atomic.Bool\nif inited.CompareAndSwap(false, true) {\n\t// 只有一个 goroutine 进入初始化\n}\n其他 goroutine 只是抢不到闸门，并不会等待初始化完成；需要等待结果时应配合 sync.Once、channel 或 atomic.Pointer 发布就绪对象。"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\tvar counter atomic.Int64\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < 4; i++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor j := 0; j < 1000; j++ {\n\t\t\t\tcounter.Add(1)\n\t\t\t}\n\t\t}()\n\t}\n\twg.Wait()\n\tfmt.Println(counter.Load())\n}"
         }
@@ -288,6 +990,22 @@
       "title": "第 9 章 · 泛型与类型参数",
       "level": "进阶",
       "summary": "用类型参数编写可复用的容器与算法，理解约束、类型集和泛型的适用边界。",
+      "outline": [
+        "类型参数的声明位置与类型推导、显式实例化",
+        "约束接口与类型集：~T、并集、comparable、cmp.Ordered",
+        "泛型类型与方法接收者的写法限制",
+        "零值、判空与泛型容器的 API 设计",
+        "泛型与接口的取舍：编译期特化 vs 运行时多态",
+        "标准库 slices / maps / cmp 的复用与性能来源"
+      ],
+      "examPoints": [
+        "方法不能引入新的类型参数，只有函数和类型可以声明类型参数",
+        "~T 表示底层类型为 T 的所有类型，没有 ~ 只匹配该类型本身",
+        "comparable 约束才能使用 == / map 键 / switch case",
+        "联合类型约束的方法集为空，需要方法调用时应提取公共接口",
+        "泛型类型实例化后互不兼容：Stack[int] 与 Stack[string] 是不同类型",
+        "泛型在编译期特化，避免接口装箱与动态派发；接口适合异构集合"
+      ],
       "sections": [
         {
           "title": "9.1 类型参数与约束",
@@ -295,6 +1013,30 @@
             "函数和类型都可以带类型参数，例如 func Sum[T Number](xs []T) T；调用时通常由编译器推导 T。",
             "约束用接口描述类型集合：~int 表示底层类型为 int 的所有类型，| 表示并集。",
             "any 表示任意类型；需要比较时用 comparable，需要排序时用 cmp.Ordered。"
+          ],
+          "knowledge": [
+            "类型参数写在函数名之后、形参列表之前：[T any, U comparable]；能由实参推导时不写类型实参，推导失败可显式实例化 f[int](x)。",
+            "约束就是接口：可写类型元素 interface{ int | int64 }、近似元素 ~string、comparable，也可与 RequiredMethod 混用。",
+            "约束的类型集为空时无法实例化（如要求 int|string 且必须有 Sum 方法），编译器会在调用处报错。",
+            "cmp.Ordered 覆盖所有有序类型（整数、浮点、字符串及其派生类型），排序/取最值时优先用它而不是自己列联合类型。"
+          ],
+          "pitfalls": [
+            "约束写成 interface{ int } 却传入自定义类型 type MyInt int：没有 ~ 时 MyInt 不满足约束；应写 ~int 或 ~int64 等近似项。",
+            "约束里只用联合类型却想用 == 或做 map 键：不满足 comparable 会编译失败；应在接口中嵌入 comparable。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "func Max[T cmp.Ordered](a, b T) T 已定义，表达式 Max(1, 2.5) 能编译吗？为什么？",
+              "hint": "两个无类型常量的默认类型不同。",
+              "answer": "不能编译。1 的默认类型是 int、2.5 是 float64，类型推导无法为 T 找到统一类型，报类型不匹配；需要显式统一，如 Max(1.0, 2.5) 或 Max(float64(1), 2.5)。"
+            },
+            {
+              "level": "进阶",
+              "question": "写出约束并用泛型函数求任意“底层为 string 的类型”的长度。",
+              "hint": "用近似元素 ~string。",
+              "answer": "type Stringish interface{ ~string }\n\nfunc StrLen[T Stringish](s T) int { return len(s) }"
+            }
           ],
           "code": "package main\n\nimport \"fmt\"\n\ntype Number interface {\n\t~int | ~int64 | ~float64\n}\n\nfunc Sum[T Number](values []T) T {\n\tvar total T\n\tfor _, v := range values {\n\t\ttotal += v\n\t}\n\treturn total\n}\n\nfunc main() {\n\tfmt.Println(Sum([]int{1, 2, 3}))\n\tfmt.Println(Sum([]float64{1.5, 2.5}))\n}"
         },
@@ -305,6 +1047,30 @@
             "零值通过 var zero T 获取；不要假设 T 一定是数值或可比较类型，约束要写清楚。",
             "方法不能额外声明类型参数；需要新的类型参数时，通常定义泛型函数或新的泛型类型。"
           ],
+          "knowledge": [
+            "泛型类型的方法接收者必须原样带类型参数：func (s *Stack[T]) Push(v T)；实例化产生的新类型是独立的，不能相互赋值。",
+            "泛型零值用 var zero T 获取；不能假设 T 的零值代表“没有值”，需要用额外的 bool 或 len 表达空状态。",
+            "泛型类型可以组合多个参数并可嵌套：type Pair[K comparable, V any] struct{ Key K; Val V }，使用时写 Pair[string, int]。",
+            "泛型类型不能有额外类型参数的方法；需要新类型时改为泛型函数或引入新的泛型类型。"
+          ],
+          "pitfalls": [
+            "在方法上写 func (s *Stack[T]) Map[U any](f func(T) U) —— 方法不允许声明新的类型参数，编译报 method must have no type parameters；应改成泛型函数 Map[T, U](s *Stack[T], f func(T) U)。",
+            "在类型 switch 里写 case T：T 是类型参数而非具体类型，不允许作为 case；需要判断具体类型时先把值转成 any 并接受运行期成本。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "Stack[T any] 的 Pop 为什么返回 (T, bool) 而不是只返回 T？",
+              "hint": "考虑 T 的零值。",
+              "answer": "因为 T 的零值可能是合法元素（例如 int 的 0），无法用零值表达“栈为空”；用额外的 bool 明确是否取到值。"
+            },
+            {
+              "level": "进阶",
+              "question": "写一个泛型 Map 函数，把 []T 映射为 []U，并预分配结果容量。",
+              "hint": "make([]U, 0, len(xs))。",
+              "answer": "func Map[T, U any](xs []T, f func(T) U) []U {\n\tout := make([]U, 0, len(xs))\n\tfor _, x := range xs {\n\t\tout = append(out, f(x))\n\t}\n\treturn out\n}"
+            }
+          ],
           "code": "package main\n\nimport \"fmt\"\n\ntype Stack[T any] struct {\n\titems []T\n}\n\nfunc (s *Stack[T]) Push(v T) { s.items = append(s.items, v) }\nfunc (s *Stack[T]) Pop() (T, bool) {\n\tvar zero T\n\tif len(s.items) == 0 {\n\t\treturn zero, false\n\t}\n\tlast := len(s.items) - 1\n\tv := s.items[last]\n\ts.items = s.items[:last]\n\treturn v, true\n}\n\nfunc main() {\n\tvar s Stack[string]\n\ts.Push(\"go\")\n\ts.Push(\"generics\")\n\tfmt.Println(s.Pop())\n\tfmt.Println(s.Pop())\n\tfmt.Println(s.Pop())\n}"
         },
         {
@@ -313,6 +1079,30 @@
             "泛型在编译期实例化，适合类型安全且不关心具体类型的算法；接口适合运行时多态和异构集合。",
             "不要为了泛型而泛型：只有一个实现或行为差异很大时，接口或普通函数更简单。",
             "标准库的 slices / maps / cmp 已覆盖大量通用操作，优先复用而不是重复造轮子。"
+          ],
+          "knowledge": [
+            "接口是运行时多态：值装箱进接口（类型信息 + 数据），方法调用经 itab 动态派发；泛型在编译期确定类型，比较与运算都是原生指令，还容易内联。",
+            "异构集合（同一容器里放不同类型）只能用接口或 any，泛型要求同一实例内元素类型一致。",
+            "泛型函数只能使用约束允许的操作；行为随类型差异变化时应用接口方法分发，而不是在泛型里做类型 switch。",
+            "标准库 slices.SortFunc、slices.Max、maps.Clone、cmp.Compare 已覆盖常见需求，自写泛型工具前先查文档避免重复实现。"
+          ],
+          "pitfalls": [
+            "为只有一个实现、行为差异很大的类型引入泛型：调用处到处写显式类型参数，可读性下降却没收益；判断标准是“是否存在第二个受益的类型”。",
+            "用 []any 冒充泛型：丢失编译期类型检查，并且每个元素装箱、使用时还要断言；应写 [T Number] 这类约束。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "需要在一个容器里同时存放 int 与 string，用泛型还是接口？为什么？",
+              "hint": "泛型实例化后类型固定。",
+              "answer": "用接口（如 []any 或自定义接口），因为泛型容器实例化后元素类型必须统一，Stack[int] 与 Stack[string] 是完全不同类型，无法混存。"
+            },
+            {
+              "level": "进阶",
+              "question": "说明 slices.Max 相比“接口 + 手写比较”的性能优势来源。",
+              "hint": "从装箱、派发、内联三点考虑。",
+              "answer": "slices.Max[T cmp.Ordered] 在编译期对具体类型特化，元素不装箱、不产生堆分配，比较是原生指令且函数体可内联；接口方案每次比较都要动态派发，元素还需装箱到接口值。"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"cmp\"\n\t\"fmt\"\n\t\"slices\"\n)\n\nfunc Max[T cmp.Ordered](values []T) (T, bool) {\n\tif len(values) == 0 {\n\t\tvar zero T\n\t\treturn zero, false\n\t}\n\treturn slices.Max(values), true\n}\n\nfunc main() {\n\tfmt.Println(Max([]int{3, 9, 2}))\n\tfmt.Println(Max([]string{\"go\", \"rust\", \"c\"}))\n}"
         }
@@ -323,6 +1113,22 @@
       "title": "第 10 章 · 常用标准库",
       "level": "实战",
       "summary": "掌握 strings、strconv、time、os / io 与 encoding/json 的常用组合。",
+      "outline": [
+        "strings 常用函数与 Builder 的正确用法",
+        "strconv 数值文本互转与错误处理",
+        "bytes 处理字节流的场景",
+        "time 布局、时区、Duration 与定时器",
+        "os / io 的文件读写与流式处理",
+        "encoding/json 的标签、编解码与流式解码"
+      ],
+      "examPoints": [
+        "时间布局是固定参考时间 2006-01-02 15:04:05，不是 yyyy-MM-dd",
+        "strconv.Atoi/ParseInt 返回 error，非法输入返回零值，必须检查 err",
+        "json 只处理导出字段；omitempty 对结构体零值不生效（Go 1.24 起有 omitzero）",
+        "strings.Builder 零值可用但不可复制，复制后再写会 panic",
+        "time.Duration 是 int64 纳秒，1*time.Second 合法，1s 非法",
+        "判断两个时间是否同一时刻用 Time.Equal，不要用 =="
+      ],
       "sections": [
         {
           "title": "10.1 strings、strconv 与 bytes",
@@ -330,6 +1136,30 @@
             "strings 处理 UTF-8 文本，strconv 负责字符串与数值互转，bytes 处理字节切片。",
             "strings.Cut 比 SplitN 更直观地拆分“键=值”；strings.Builder 在循环拼接时避免多次分配。",
             "Atoi 失败会返回 error，不要忽略；格式化浮点用 strconv.FormatFloat 或 fmt.Sprintf 控制精度。"
+          ],
+          "knowledge": [
+            "strings.Builder 零值即可用，String() 通过零拷贝转换不额外分配；复制 Builder 后再写入会 panic（illegal use of non-zero Builder copied by value）。",
+            "strings.EqualFold 做 Unicode 大小写不敏感比较，比 ToLower 后再比较更省内存；Contains/Index 按字节匹配，不做大小写或 rune 归一化。",
+            "strconv.ParseInt(s, 10, 64) 返回 int64 与 error，位宽参数决定溢出边界；ParseFloat 需注意精度以及 \"Inf\"/\"NaN\" 的合法输入。",
+            "bytes.Buffer 可读写、面向字节，适合二进制与网络数据处理；文本语义（大小写、分割规则）应交给 strings。"
+          ],
+          "pitfalls": [
+            "在循环里用 += 拼接字符串：每次生成新 string，复杂度 O(n^2)；应使用 strings.Builder 并 Grow 预估容量。",
+            "忽略 strconv.Atoi 的 error 直接把结果当有效数字：非法输入会返回 0，把校验错误掩盖成“值为 0”。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "把字符串 \"3.14\" 解析为 float64 的调用怎么写？",
+              "hint": "strconv 包的 Parse 系列。",
+              "answer": "v, err := strconv.ParseFloat(\"3.14\", 64)，随后检查 err；v 的类型是 float64。"
+            },
+            {
+              "level": "进阶",
+              "question": "用 strings.Builder 拼接 1000 个 \"go\" 并输出总长度（写出关键代码）。",
+              "hint": "先 Grow 预分配 2000 字节。",
+              "answer": "var b strings.Builder\nb.Grow(2000)\nfor i := 0; i < 1000; i++ {\n\tb.WriteString(\"go\")\n}\nfmt.Println(b.Len()) // 2000"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc main() {\n\tparts := strings.Split(\"go,c,cpp\", \",\")\n\tfmt.Println(strings.Join(parts, \" | \"))\n\tbefore, after, found := strings.Cut(\"key=value\", \"=\")\n\tfmt.Println(before, after, found)\n\tn, err := strconv.Atoi(\"42\")\n\tfmt.Println(n+1, err)\n\tfmt.Println(strconv.Itoa(7))\n}"
         },
@@ -340,6 +1170,30 @@
             "格式化使用布局字符串 2006-01-02 15:04:05，而不是 yyyy-MM-dd；Parse 使用同样的布局。",
             "time.After 适合简单超时，但在循环中会累积定时器；长期运行的服务用 time.NewTimer 或 context。"
           ],
+          "knowledge": [
+            "time.Now() 返回带本地时区与单调时钟读数的时间；跨服务传输先 t.UTC()，展示层再转时区，比较用 Before/After/Equal。",
+            "Duration 是 int64 纳秒，可直接做整数运算；解析文本用 time.ParseDuration(\"1h30m\")，注意它不接受天（d）单位。",
+            "time.Ticker 必须 Stop，否则底层定时器与 goroutine 泄漏；time.After 在循环中每次都会新建定时器，长期运行应改用 time.NewTimer + Reset。",
+            "Go 1.23 起定时器通道改为无缓冲且 Reset/Stop 语义简化，不再需要手动排空通道的旧技巧，但向下兼容旧版本时仍要注意。"
+          ],
+          "pitfalls": [
+            "用 t1 == t2 比较两个时间：比较的是时区指针与单调时钟字段，同一时刻也可能不等；应使用 t1.Equal(t2)。",
+            "格式化写成 \"yyyy-MM-dd\"：Go 不识别这种占位符，会原样输出；必须使用参考时间 \"2006-01-02\"。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "把时间格式化为 \"2026/11/19 09:30\" 需要传给 Format 的布局字符串是什么？",
+              "hint": "布局是固定的参考时间。",
+              "answer": "t.Format(\"2006/01/02 15:04\")"
+            },
+            {
+              "level": "进阶",
+              "question": "解析 \"2026-12-01T10:00:00Z\" 应使用哪个布局常量？写出其字面量形式。",
+              "hint": "这是 ISO 8601 常用格式。",
+              "answer": "time.Parse(time.RFC3339, s)；等价字面量为 \"2006-01-02T15:04:05Z07:00\"。"
+            }
+          ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tnow := time.Date(2026, 11, 19, 9, 30, 0, 0, time.UTC)\n\tfmt.Println(now.Format(\"2006-01-02 15:04:05\"))\n\tparsed, err := time.Parse(\"2006-01-02\", \"2026-12-01\")\n\tfmt.Println(parsed.Weekday(), err)\n\tfmt.Println(now.Add(48 * time.Hour).Format(time.RFC3339))\n}"
         },
         {
@@ -348,6 +1202,30 @@
             "os.ReadFile / WriteFile 适合中小文件；大文件用 os.Open + bufio.Scanner 或 io.Copy 流式处理。",
             "json.Marshal 生成 []byte，json.NewEncoder 直接写入 io.Writer；字段标签控制键名与省略规则。",
             "解码未知结构可以用 json.RawMessage 延迟解析；注意 json.Decoder 默认只解一个值，流式处理要循环调用 Decode。"
+          ],
+          "knowledge": [
+            "io.Copy(dst, src) 会优先使用 WriterTo/ReaderFrom 优化，适合大文件流式复制；小文件用 os.ReadFile/os.WriteFile 更简洁。",
+            "bufio.Scanner 默认单个 token 上限 64KB，超长行会报 ErrTooLong，需要先 Scanner.Buffer 扩容；超大文件也可直接用 bufio.Reader.ReadString。",
+            "json 只处理导出字段，未知字段默认忽略；json.Decoder.DisallowUnknownFields() 可做严格校验，适合配置解析。",
+            "大整数精度：float64 无法精确表示超过 2^53 的整数，需要精确数值时用 json.Number 或自定义 UnmarshalJSON。"
+          ],
+          "pitfalls": [
+            "字段名小写导致 json.Marshal 输出 {}：json 无法访问未导出字段；应改为导出字段再用 tag 指定键名。",
+            "用 json.Unmarshal 反复解同一个 Decoder 的流却只调一次 Decode：Decode 每次只解一个 JSON 值，处理 JSON Lines 需要循环调用。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "type User struct{ name string } 经 json.Marshal 输出什么？为什么？",
+              "hint": "导出性决定可见性。",
+              "answer": "输出 {}。name 未导出，json 包无法访问该字段，因此编码结果为空对象。"
+            },
+            {
+              "level": "进阶",
+              "question": "写出结构体标签，使 Age 字段为 0 时不出现在 JSON 中，并把 Name 的键名设为 name。",
+              "hint": "使用 omitempty 选项。",
+              "answer": "type User struct {\n\tName string `json:\"name\"`\n\tAge  int    `json:\"age,omitempty\"`\n}"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n)\n\ntype User struct {\n\tName string `json:\"name\"`\n\tAge  int    `json:\"age,omitempty\"`\n}\n\nfunc main() {\n\tdata, _ := json.Marshal(User{Name: \"Ada\", Age: 36})\n\tfmt.Println(string(data))\n\n\tvar u User\n\t_ = json.NewDecoder(strings.NewReader(`{\"name\":\"Lin\"}`)).Decode(&u)\n\tfmt.Println(u.Name)\n\n\tfmt.Fprintln(os.Stdout, \"bytes:\", len(data))\n}"
         }
@@ -358,6 +1236,22 @@
       "title": "第 11 章 · 测试、基准与工具链",
       "level": "实战",
       "summary": "用 go test 编写表驱动测试、基准与模糊测试，并借助 race / vet 提升质量。",
+      "outline": [
+        "_test.go 组织方式与 TestXxx 函数签名",
+        "表驱动测试与 t.Run 子测试",
+        "t.Helper / t.Cleanup / t.TempDir / t.Parallel 等辅助设施",
+        "Benchmark 的 b.N、b.ResetTimer 与 -benchmem",
+        "Example 示例测试与 Output 注释",
+        "模糊测试、-race、-cover 与 go vet"
+      ],
+      "examPoints": [
+        "测试函数必须是 func TestXxx(t *testing.T) 且放在 _test.go 文件中",
+        "t.Errorf 记录后继续，t.Fatalf 立即终止当前测试；子测试内的 FailNow 只终止该子测试",
+        "基准中 b.N 由测试框架自动调整，循环体内不应包含数据准备耗时",
+        "Example 输出必须与 // Output: 之后的文本逐字符一致",
+        "go test 默认只跑模糊测试的种子语料，-fuzz 才会生成变异输入",
+        "同包测试可访问未导出标识符，外部测试包（foo_test）只能测公开 API"
+      ],
       "sections": [
         {
           "title": "11.1 表驱动测试",
@@ -365,6 +1259,30 @@
             "测试文件以 _test.go 结尾，函数签名 func TestXxx(t *testing.T)；测试与源码放在同一个包或 _test 外部包。",
             "表驱动测试把输入与期望放进切片，用 t.Run 创建子测试，失败时能直接定位用例。",
             "t.Fatalf 会终止当前测试；t.Errorf 记录错误后继续执行，适合一次收集多个断言。"
+          ],
+          "knowledge": [
+            "t.Run 创建子测试，可用 go test -run 'TestAdd/positive' 精确定位单个用例；子测试内部调用 t.Parallel() 可并行执行。",
+            "t.Helper() 标记辅助函数，使失败信息报告到调用方行号，自定义断言库都依赖它。",
+            "t.Cleanup 注册的函数在当前测试（或子测试）结束时按 LIFO 执行，比 defer 更适合写在辅助函数中。",
+            "测试文件名中的平台/架构后缀（如 _linux_test.go、_amd64_test.go）可控制编译范围，常用于平台相关实现。"
+          ],
+          "pitfalls": [
+            "在 Go 1.21 及更早版本里对 range 变量取地址并在 t.Parallel 子测试中使用：所有子测试共用同一变量；应先 tc := tc 复制，或升级模块到 go 1.22+。",
+            "在辅助 goroutine 中调用 t.Fatalf：非测试主 goroutine 调用 FailNow 不会终止测试，会得到意外行为；应改用 t.Errorf 并通知主 goroutine 返回。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "希望测试报告显示为 TestAdd/positive，需要在表驱动测试中怎么写？",
+              "hint": "子测试名称会被拼接。",
+              "answer": "用 t.Run(tc.name, func(t *testing.T) { ... }) 包裹每个用例，其中 tc.name 为 \"positive\"，完整名称即为 TestAdd/positive。"
+            },
+            {
+              "level": "进阶",
+              "question": "写一个子测试验证 divide(1, 0) 返回非 nil 的 error。",
+              "hint": "用 err == nil 判失败。",
+              "answer": "t.Run(\"div by zero\", func(t *testing.T) {\n\tif _, err := divide(1, 0); err == nil {\n\t\tt.Fatal(\"want error, got nil\")\n\t}\n})"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"testing\"\n)\n\nfunc Add(a, b int) int { return a + b }\n\nfunc TestAdd(t *testing.T) {\n\tcases := []struct {\n\t\tname string\n\t\ta, b int\n\t\twant int\n\t}{\n\t\t{\"positive\", 1, 2, 3},\n\t\t{\"negative\", -1, 1, 0},\n\t}\n\tfor _, tc := range cases {\n\t\tt.Run(tc.name, func(t *testing.T) {\n\t\t\tif got := Add(tc.a, tc.b); got != tc.want {\n\t\t\t\tt.Fatalf(\"Add(%d,%d)=%d, want %d\", tc.a, tc.b, got, tc.want)\n\t\t\t}\n\t\t})\n\t}\n}\n\nfunc main() { fmt.Println(Add(1, 2)) }"
         },
@@ -375,6 +1293,30 @@
             "用 b.ResetTimer 排除准备数据的耗时；比较实现时使用 benchstat 观察显著性。",
             "示例函数 ExampleXxx 通过 // Output: 注释校验输出，同时充当可执行文档。"
           ],
+          "knowledge": [
+            "基准函数会被重复调用，b.N 从 1 逐步增大直到结果稳定；不要把 b.N 写成固定值，也不要依赖它等于某次运行的实际次数。",
+            "b.ReportAllocs() 或 -benchmem 报告每次操作的内存分配次数与字节数；b.SetBytes 让结果同时给出吞吐量。",
+            "示例函数命名要匹配被测标识符（ExampleJoin、ExampleStack_Push 等），带 // Output: 的示例会被执行并校验输出。",
+            "benchstat 对比两次基准输出，给出变化百分比与显著性，避免被单次运行的波动误导。"
+          ],
+          "pitfalls": [
+            "把数据准备（构造大切片、读文件）写在基准循环内且不 b.ResetTimer：准备耗时被计入结果；应在循环前准备并调用 b.ResetTimer()。",
+            "示例注释写成 //Output:ab（缺少空格）：校验按字面匹配会失败；标准写法是 // Output: ab。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "运行全部基准并同时显示内存分配的 go test 命令是什么？",
+              "hint": "需要 -bench 与 -benchmem 两个参数。",
+              "answer": "go test -bench . -benchmem ./...（可加 -run ^$ 跳过普通测试，加快速度）"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么基准循环里要把返回值赋给包级变量或写 _ = f(x)？",
+              "hint": "编译器优化。",
+              "answer": "防止编译器把无副作用的调用优化掉，导致实际测到空循环；把结果写入包级变量可确保调用真正执行，是基准的常见惯用法。"
+            }
+          ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"testing\"\n)\n\nfunc Join(parts []string) string {\n\tout := \"\"\n\tfor _, p := range parts {\n\t\tout += p\n\t}\n\treturn out\n}\n\nfunc BenchmarkJoin(b *testing.B) {\n\tparts := []string{\"go\", \"is\", \"fast\"}\n\tfor i := 0; i < b.N; i++ {\n\t\t_ = Join(parts)\n\t}\n}\n\nfunc ExampleJoin() {\n\tfmt.Println(Join([]string{\"a\", \"b\"}))\n\t// Output: ab\n}\n\nfunc main() {}"
         },
         {
@@ -383,6 +1325,30 @@
             "go test -race 在运行时检测数据竞争；CI 中至少对并发相关包开启一次。",
             "go vet 检查 printf 参数、锁复制、结构体标签等静态问题；它不能替代测试，但能拦住一类低级错误。",
             "模糊测试函数签名 func FuzzXxx(f *testing.F)，用 f.Add 提供种子，go test -fuzz=FuzzXxx 持续生成输入。"
+          ],
+          "knowledge": [
+            "FuzzXxx(f *testing.F) 中 f.Add 提供种子语料，类型必须与 fuzz 目标参数匹配；go test 默认只跑种子，-fuzz=FuzzXxx 才持续变异生成输入。",
+            "失败输入会被写入 testdata/fuzz/FuzzXxx 作为回归语料，下次 go test 自动复跑，是长期防回归的关键。",
+            "go test -coverprofile=c.out 后可用 go tool cover -html=c.out 查看未覆盖行；覆盖率只反映执行情况，不代表断言有效。",
+            "go vet 与 gofmt 应纳入 CI：gofmt -l 检查格式，go vet ./... 检查常见错误模式，可再叠加 staticcheck 等第三方工具。"
+          ],
+          "pitfalls": [
+            "只在本地偶然跑一次 -race：竞态依赖调度时序，本地不出现不代表安全；应在 CI 对并发相关包固定执行 go test -race。",
+            "在 fuzz 目标中执行不可重复的操作（写全局状态、启动无法回收的 goroutine、调用 os.Exit）：会导致 fuzz 进程异常、覆盖失效；目标函数必须无副作用且可重复执行。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "让 go test 开启数据竞争检测需要加什么参数？",
+              "hint": "一个短横线开头的单词。",
+              "answer": "-race，例如 go test -race ./...；通常配合 -count=1 或较长超时使用。"
+            },
+            {
+              "level": "进阶",
+              "question": "f.Add(\"go\") 与 f.Fuzz(func(t *testing.T, s string) {...}) 是什么关系？两者分别在什么命令下生效？",
+              "hint": "种子与变异。",
+              "answer": "f.Add 提供种子输入（类型必须与 fuzz 函数的参数匹配），f.Fuzz 注册被测逻辑。go test 默认只跑种子语料；go test -fuzz=FuzzXxx 才在种子基础上变异生成新输入并持续运行。"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"testing\"\n)\n\nfunc Reverse(s string) string {\n\tr := []rune(s)\n\tfor i, j := 0, len(r)-1; i < j; i, j = i+1, j-1 {\n\t\tr[i], r[j] = r[j], r[i]\n\t}\n\treturn string(r)\n}\n\nfunc FuzzReverse(f *testing.F) {\n\tf.Add(\"go\")\n\tf.Fuzz(func(t *testing.T, s string) {\n\t\tif got := Reverse(Reverse(s)); got != s {\n\t\t\tt.Fatalf(\"round trip failed: %q != %q\", got, s)\n\t\t}\n\t})\n}\n\nfunc main() { fmt.Println(Reverse(\"go\")) }"
         }
@@ -393,6 +1359,22 @@
       "title": "第 12 章 · 工程实践",
       "level": "实战",
       "summary": "组织模块与项目结构，使用 log/slog 记录结构化日志，并搭建最小 HTTP 服务。",
+      "outline": [
+        "模块、go.work 工作区与依赖管理流程",
+        "项目布局：cmd / internal / pkg 的职责边界",
+        "log/slog 结构化日志、级别与字段组织",
+        "配置来源、优先级与依赖注入",
+        "net/http 路由（1.22 方法 + 路径模式）与处理器",
+        "超时设置、优雅关闭与中间件链"
+      ],
+      "examPoints": [
+        "go.work 只服务本地多模块开发，不参与发布构建",
+        "internal 目录对外不可导入，cmd 下每个子目录放一个 main 包",
+        "slog 键值必须成对，否则输出 !BADKEY；用 With 派生带公共字段的 logger",
+        "Go 1.22 起 ServeMux 支持 \"GET /users/{id}\"，路径参数用 r.PathValue 读取",
+        "http.Server 应设置 ReadHeaderTimeout 等超时防止慢连接耗尽资源",
+        "优雅关闭用 srv.Shutdown(ctx)，并配合 signal.NotifyContext 监听退出信号"
+      ],
       "sections": [
         {
           "title": "12.1 模块、工作区与项目布局",
@@ -400,6 +1382,30 @@
             "单模块项目用 go.mod 管理依赖；多模块协作可用 go.work 把本地模块放进同一工作区。",
             "常见布局：cmd/ 放可执行入口，internal/ 放私有代码，pkg/ 仅在确实需要对外暴露时使用。",
             "依赖升级用 go get example.com/pkg@version，go mod tidy 清理未使用依赖；提交 go.sum 保证可复现构建。"
+          ],
+          "knowledge": [
+            "go.work 用 use 列出本地模块、用 use/replace 协调多仓库联调，go work sync 把工作区依赖同步回各模块的 go.mod；它不应成为生产构建的依赖。",
+            "go mod tidy 会补齐缺失依赖、移除未引用依赖并更新 go.sum；Go 1.23+ 可用 go mod tidy -diff 在 CI 中校验整洁性。",
+            "依赖方向应单向：cmd → internal/service → internal/repo，Go 禁止包级循环导入，出现循环通常说明职责划分有问题。",
+            "internal/ 放私有实现，pkg/ 只在确实要被外部模块复用时才创建；不要为了“看起来规范”而提前拆包。"
+          ],
+          "pitfalls": [
+            "把 replace 指向本地绝对路径并提交：他人与 CI 构建直接失败；replace 仅用于临时调试，或改成 CI 可控的相对路径。",
+            "在包级变量或 init 中连接数据库、读环境变量：初始化失败只能 panic、测试难以隔离；应通过显式构造函数注入依赖。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出把 ./app 与 ./lib 两个本地模块纳入同一工作区的 go.work 最小内容。",
+              "hint": "需要 go 指令与 use 块。",
+              "answer": "go 1.21\n\nuse (\n\t./app\n\t./lib\n)"
+            },
+            {
+              "level": "进阶",
+              "question": "如何在 CI 中校验 go.mod / go.sum 与代码导入保持一致？",
+              "hint": "关注 go mod tidy 的幂等性。",
+              "answer": "执行 go mod tidy 后检查 git diff 为空即通过；Go 1.23+ 可直接用 go mod tidy -diff，存在差异时命令非零退出，无需改动工作区。"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\troot := filepath.Join(\"cmd\", \"app\")\n\tfmt.Println(root)\n\tfmt.Println(filepath.Base(root))\n}"
         },
@@ -410,6 +1416,30 @@
             "配置优先级通常是命令行参数 > 环境变量 > 配置文件 > 默认值；敏感信息不要写进日志。",
             "依赖注入配置对象，而不是在包级变量里散落读取环境变量，测试时更容易替换。"
           ],
+          "knowledge": [
+            "slog.New 创建独立 logger，slog.SetDefault 影响包级 slog.Info；生产环境常用 JSONHandler 便于日志系统采集与检索。",
+            "slog.Group 把字段归入子对象，logger.With 派生带公共字段的新 logger（如 request_id、service），避免每处重复传参。",
+            "HandlerOptions.Level 可传 *slog.LevelVar，实现运行时动态调整级别（如排查问题时临时开 Debug）。",
+            "配置读取集中在一处并校验：优先级通常是命令行参数 > 环境变量 > 配置文件 > 默认值；密钥只从环境变量或密钥管理读取，永不写日志。"
+          ],
+          "pitfalls": [
+            "slog.Info(\"msg\", \"key\") 键值不成对：输出带 !BADKEY 且字段丢失；键值必须成对出现，奇数个参数会被标记为错误。",
+            "用 fmt.Sprintf 拼日志字符串：失去结构化字段、无法按字段过滤，还有格式串与参数不匹配的风险；应使用 slog 的键值参数。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "让同一条 logger 的每条日志都带 service=auth 字段，写出一行代码。",
+              "hint": "With 会返回派生的 logger。",
+              "answer": "logger = logger.With(\"service\", \"auth\")"
+            },
+            {
+              "level": "进阶",
+              "question": "如何让日志级别可在运行时调整（写出关键代码）？",
+              "hint": "LevelVar 实现 Leveler 接口。",
+              "answer": "var lv = new(slog.LevelVar)\nlv.Set(slog.LevelInfo)\nlogger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: lv}))\n// 运行时按需 lv.Set(slog.LevelDebug) 即可立刻生效"
+            }
+          ],
           "code": "package main\n\nimport (\n\t\"log/slog\"\n\t\"os\"\n)\n\nfunc main() {\n\tlogger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo}))\n\tlogger.Info(\"server started\", \"addr\", \":8080\", \"env\", \"dev\")\n\tlogger.Warn(\"slow request\", \"path\", \"/api\", \"ms\", 850)\n}"
         },
         {
@@ -418,6 +1448,30 @@
             "http.NewServeMux 注册路由，Go 1.22 起支持 \"GET /path\" 这样的方法 + 路径模式。",
             "Handler 通过 http.ResponseWriter 写响应，通过 *http.Request 读请求；错误要显式写状态码。",
             "生产服务要设置超时（ReadHeaderTimeout、ReadTimeout、WriteTimeout），并用 http.Server 优雅关闭。"
+          ],
+          "knowledge": [
+            "Go 1.22 起 ServeMux 支持方法与通配模式：mux.HandleFunc(\"GET /users/{id}\", h)，处理函数内用 r.PathValue(\"id\") 取值，方法不匹配自动返回 405。",
+            "http.Server 需显式设置 ReadHeaderTimeout（防 Slowloris）、ReadTimeout、WriteTimeout、IdleTimeout；ListenAndServe 的默认值没有任何读超时。",
+            "响应顺序固定：设置 header 与 WriteHeader(status) 之后才能写 body，未显式调用时首次 Write 隐式发送 200。",
+            "中间件签名是 func(http.Handler) http.Handler，链式包装可叠加日志、panic 恢复、鉴权；顺序决定执行先后与包裹关系。"
+          ],
+          "pitfalls": [
+            "在写 body 之后再调用 w.WriteHeader(500)：header 已发出，状态码修改无效（日志会提示 superfluous WriteHeader）；所有状态码与 header 必须在写 body 前完成。",
+            "直接使用 http.ListenAndServe 且不设置任何超时：慢连接可长期占住连接与 goroutine；应自建 http.Server 设置超时并用 Shutdown 优雅退出。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "注册只接受 POST 的 /submit 路由，写出关键一行，并说明用 GET 请求会得到什么状态码。",
+              "hint": "1.22 的模式支持方法前缀。",
+              "answer": "mux.HandleFunc(\"POST /submit\", submitHandler)；用 GET 访问会得到 405 Method Not Allowed。"
+            },
+            {
+              "level": "进阶",
+              "question": "为 :8080 的 http.Server 设置读头超时并实现优雅关闭（写出关键代码）。",
+              "hint": "ListenAndServe 放 goroutine，Shutdown 传入带超时的 ctx。",
+              "answer": "srv := &http.Server{Addr: \":8080\", Handler: mux, ReadHeaderTimeout: 5 * time.Second}\ngo srv.ListenAndServe()\n// 收到退出信号后：\nctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)\ndefer cancel()\n_ = srv.Shutdown(ctx)"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"log\"\n\t\"net/http\"\n)\n\nfunc main() {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"GET /health\", func(w http.ResponseWriter, r *http.Request) {\n\t\t_ = json.NewEncoder(w).Encode(map[string]string{\"status\": \"ok\"})\n\t})\n\tlog.Println(\"listening on :8080\")\n\tlog.Fatal(http.ListenAndServe(\":8080\", mux))\n}"
         }
@@ -428,6 +1482,21 @@
       "title": "第 13 章 · 现代 Go 与性能",
       "level": "实战",
       "summary": "了解 Go 1.21–1.25 的代表性变化：内置 min / max、slices / maps、sync.OnceValue、迭代器与性能工具。",
+      "outline": [
+        "Go 1.21：内置 min/max/clear、slices/maps/cmp、OnceValue",
+        "Go 1.22：循环变量语义变更、range 整数、ServeMux 增强",
+        "Go 1.23：range over func 与 iter.Seq、unique、定时器语义",
+        "Go 1.24 / 1.25：os.Root、weak、Swiss table、synctest、WaitGroup.Go",
+        "自定义迭代器的 yield 协议与资源清理",
+        "pprof 剖面与 benchstat 数据驱动的优化路径（含逃逸分析与 goroutine 泄漏治理）"
+      ],
+      "examPoints": [
+        "Go 1.22 起循环变量每次迭代新建，闭包捕获不再共享（模块 go 指令 >= 1.22 时生效）",
+        "min/max 是内置函数，参数为同一有序类型且可多个，不同于只接受 float64 的 math.Min",
+        "iter.Seq[T] 的底层类型是 func(yield func(T) bool)，yield 返回 false 表示消费方提前停止",
+        "pprof 的 cpu / heap / goroutine / block / mutex 剖面用途不同，需先采样再分析",
+        "goroutine 泄漏靠 pprof goroutine 剖面定位，根治要靠每个 goroutine 都有退出路径"
+      ],
       "sections": [
         {
           "title": "13.1 Go 1.21–1.25 新特性",
@@ -435,6 +1504,30 @@
             "Go 1.21 引入内置 min / max / clear、slices / maps / cmp 标准库包，以及 sync.OnceValue / OnceFunc。",
             "Go 1.22 改变 for 循环变量语义：每次迭代获得独立变量，闭包不再共享同一个循环变量；同时支持 range 整数。",
             "Go 1.23 引入 range over func 迭代器与 iter.Seq，unique 包提供值去重；Go 1.24/1.25 继续完善标准库与工具链。"
+          ],
+          "knowledge": [
+            "内置 min/max 支持任意有序类型且可传多个参数（min(a, b, c)），math.Min 只接受两个 float64 并对 NaN 有特殊传播规则。",
+            "Go 1.24 起 map 底层改为 Swiss table 实现，查找更快、内存更省，但遍历顺序依旧随机，代码不能依赖任何顺序。",
+            "Go 1.25 新增 sync.WaitGroup.Go(f)，等价于 Add(1) + go f() + defer Done()，减少手写三步漏掉 Done 的风险。",
+            "Go 1.25 的 testing/synctest 用虚拟时钟测试并发代码，等待不会真实耗时；Go 1.24 还引入 os.Root 限制文件访问范围、weak 包做弱引用。"
+          ],
+          "pitfalls": [
+            "以为 1.22 的循环变量语义需要额外开关：模块 go 指令 >= 1.22 即默认生效；停留在 go 1.21 的旧模块仍保持共享变量语义，迁移时要重点检查闭包。",
+            "在新代码里沿用 i := i 或把循环变量作为参数传入 goroutine：语义上虽无害，但属冗余写法，除非该文件要兼容旧语义。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "min(3, 1, 2) 与 math.Min(3, 1) 在类型要求与参数个数上有何不同？",
+              "hint": "一个内置于语言，一个在 math 包。",
+              "answer": "min 是内置函数，参数可多个且必须为同一有序类型（如全为 int），返回同类型；math.Min 只接受两个 float64 并返回 float64，int 实参需要显式转换。"
+            },
+            {
+              "level": "进阶",
+              "question": "在模块 go 指令为 1.22 的项目里，下面代码输出的字符集合是什么？\n\nfor i := 0; i < 3; i++ {\n\tgo func() { fmt.Print(i) }()\n}",
+              "hint": "每次迭代是否新建变量。",
+              "answer": "每个闭包捕获各自迭代的 i，集合为 {0, 1, 2}，具体顺序由调度决定（可能 012、102 等）。注意若 main 不等待就退出，可能只打印部分字符；Go 1.21 及更早则常出现 333。"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"maps\"\n\t\"slices\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvalues := []int{3, 1, 2}\n\tslices.Sort(values)\n\tfmt.Println(values, slices.Max(values), min(4, 2), max(4, 2))\n\n\tonce := sync.OnceValue(func() int { return 42 })\n\tfmt.Println(once(), once())\n\n\tm := map[string]int{\"b\": 2, \"a\": 1}\n\tfmt.Println(slices.Sorted(maps.Keys(m)))\n}"
         },
@@ -445,6 +1538,30 @@
             "自定义迭代器可以惰性生成数据，避免一次性构造大切片；标准库的 maps.Keys / slices.Values 都返回迭代器。",
             "迭代器函数要把资源清理放在 defer 中，并正确处理提前 break 的情况。"
           ],
+          "knowledge": [
+            "iter.Seq[T] 与 iter.Seq2[K, V] 是函数类型别名，分别对应单值与键值对的 push 风格迭代器。",
+            "for range 自定义迭代器要求函数签名为 func(yield func(T) bool)；调用方 break 或 return 时 yield 返回 false，迭代器必须立即 return 结束。",
+            "maps.All、maps.Keys、slices.Values 都返回迭代器，配合 slices.Collect 得到切片、slices.Sorted 得到有序切片（均需 Go 1.23+）。",
+            "迭代器内申请的资源用 defer 释放；迭代器不支持反向遍历，需要倒序时先将元素收集成切片。"
+          ],
+          "pitfalls": [
+            "忽略 yield 的返回值继续循环：消费方已经 break，迭代器还在生成数据，浪费算力甚至阻塞；每次调用 yield 后都要 if !yield(v) { return }。",
+            "在迭代器函数里执行不可中断的长循环：range over func 本身不带 context，需要支持取消时自行监听 ctx.Done() 并从 yield 返回 false 退出。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "iter.Seq[int] 的底层函数类型是什么？",
+              "hint": "只有一个参数，是回调函数。",
+              "answer": "func(yield func(int) bool)。迭代器把每个元素交给 yield，由 yield 的返回值决定是否继续。"
+            },
+            {
+              "level": "进阶",
+              "question": "把 maps.Keys(m) 转成切片，并说明若需要有序结果该怎么做。",
+              "hint": "slices 包的 Collect 与 Sorted。",
+              "answer": "keys := slices.Collect(maps.Keys(m)) 得到无序切片（Go 1.23+）；需要有序用 slices.Sorted(maps.Keys(m))，对 cmp.Ordered 的键直接可用。"
+            }
+          ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"iter\"\n)\n\nfunc Count(n int) iter.Seq[int] {\n\treturn func(yield func(int) bool) {\n\t\tfor i := 0; i < n; i++ {\n\t\t\tif !yield(i) {\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc main() {\n\tfor v := range Count(3) {\n\t\tfmt.Println(v)\n\t}\n}"
         },
         {
@@ -453,6 +1570,30 @@
             "先用基准和 pprof 定位瓶颈，再优化；go test -cpuprofile / -memprofile 生成剖面，go tool pprof 分析。",
             "常见优化：预分配切片容量、用 strings.Builder 拼接、减少接口装箱、避免不必要的 goroutine 与锁竞争。",
             "goroutine 泄漏同样会拖垮服务：确保每个启动的 goroutine 都有退出路径，并用 pprof 的 goroutine 剖面检查。"
+          ],
+          "knowledge": [
+            "-cpuprofile 采样 CPU 使用（默认约 100Hz 采样），-memprofile 记录堆分配（alloc_space 与 inuse_space），block/mutex 剖面用于定位阻塞与锁竞争。",
+            "net/http/pprof 可通过 import _ \"net/http/pprof\" 暴露 /debug/pprof/ 端点做运行时分析，生产环境必须加鉴权或限制内网访问。",
+            "逃逸分析在编译期完成：返回局部变量指针、存入堆对象、装箱进接口、被逃逸闭包捕获都会导致变量分配到堆，可用 go build -gcflags=-m 查看判定。",
+            "优化次序：算法与数据结构 > 减少分配（预分配、对象复用 sync.Pool）> 减少锁与 goroutine 开销；先用 benchstat 确认收益再保留改动。"
+          ],
+          "pitfalls": [
+            "用 time.Now 手工包住几行代码测耗时并据此优化：微基准误差极大，还容易受编译器优化影响；应写 Benchmark 并用 benchstat 对比、pprof 定位。",
+            "只关注 CPU 而忽略 goroutine 泄漏：泄漏后内存与调度开销持续上涨；应定期看 pprof 的 goroutine 剖面，并确保每个 goroutine 都有 context 或 channel 的退出路径。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "生成 CPU 剖面并打开可视分析的完整命令链怎么写？",
+              "hint": "go test 生成文件，go tool pprof 打开。",
+              "answer": "go test -run ^$ -bench . -cpuprofile cpu.out ./...\ngo tool pprof -http=:8080 cpu.out"
+            },
+            {
+              "level": "进阶",
+              "question": "如何判断某个局部变量是否逃逸到堆？返回局部变量的指针会怎样？",
+              "hint": "编译器标志与逃逸原因。",
+              "answer": "用 go build -gcflags=-m 查看 escaped to heap 提示，或用 pprof 看分配来源。返回局部变量指针必然逃逸到堆，因为调用方可能在函数返回后继续持有；这类小对象的分配成本通常很低，不必为消除逃逸牺牲可读性。"
+            }
           ],
           "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tvar b strings.Builder\n\tfor i := 0; i < 3; i++ {\n\t\tb.WriteString(\"go\")\n\t}\n\tfmt.Println(b.String(), b.Len())\n}"
         }

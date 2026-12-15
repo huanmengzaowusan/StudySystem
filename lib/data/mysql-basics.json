@@ -1,0 +1,1459 @@
+{
+  "id": "mysql-basics",
+  "title": "MySQL 系统学习",
+  "description": "MySQL 8.0 从基础到运维：SQL、数据类型、DDL/DML、查询、连接、聚合、函数、索引、事务、权限与高可用。",
+  "chapters": [
+    {
+      "id": "mysql-base",
+      "title": "第 1 章 · 数据库与 MySQL 基础",
+      "level": "入门",
+      "summary": "从关系模型、MySQL 架构与 SQL 分类入手，掌握连接、字符集、数据库与存储引擎的选择。",
+      "outline": [
+        "关系模型：库、表、行、列、主键与外键",
+        "MySQL 逻辑架构：连接层、Server 层、存储引擎层",
+        "SQL 分类：DDL / DML / DQL / DCL / TCL",
+        "字符集与排序规则：utf8mb4、collation、连接级设置",
+        "InnoDB 与 MyISAM：事务、锁、外键与适用场景"
+      ],
+      "examPoints": [
+        "MySQL 8.0 默认字符集是 utf8mb4，默认存储引擎是 InnoDB",
+        "utf8mb4 才能完整存储 4 字节字符（如 emoji），MySQL 的 utf8 实际是 utf8mb3",
+        "DDL 会隐式提交，事务中不要混入建表、改表等操作",
+        "InnoDB 支持事务、行锁、外键与崩溃恢复；MyISAM 不支持事务",
+        "SQL 关键字大小写不敏感，字符串比较是否区分大小写取决于排序规则"
+      ],
+      "sections": [
+        {
+          "title": "1.1 关系模型与 SQL 分类",
+          "body": [
+            "关系数据库用表表示实体，行是记录，列是属性；主键唯一标识一行，外键表达表之间的引用关系。",
+            "SQL 按用途分为 DDL（定义）、DML（增删改）、DQL（查询）、DCL（权限）与 TCL（事务）。",
+            "一条 SQL 先被解析、优化，再交给存储引擎执行；理解分层有助于判断问题出在语法、权限还是索引。"
+          ],
+          "knowledge": [
+            "主键必须唯一且非空；一张表只能有一个主键，但可以是联合主键；唯一索引在 InnoDB 中允许多个 NULL。",
+            "外键要求被引用列有索引，且类型、字符集与排序规则尽量一致；外键会增加写入检查开销，互联网业务常用应用层保证。",
+            "DDL 包括 CREATE / ALTER / DROP / TRUNCATE / RENAME，MySQL 中 DDL 会隐式提交当前事务。",
+            "DELETE 属于 DML，可带 WHERE 且可回滚；TRUNCATE 属于 DDL，不能回滚，还会重置自增值。"
+          ],
+          "pitfalls": [
+            "把 TRUNCATE 当 DELETE 用：TRUNCATE 不能加 WHERE，无法回滚，并会重置 AUTO_INCREMENT。",
+            "认为关键字必须大写：SQL 关键字大小写不敏感，但库名和表名在 Linux 上默认区分大小写，应统一命名规范。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出查询、插入、更新、删除各一条语句，并标注属于 DQL 还是 DML。",
+              "hint": "从 SELECT / INSERT / UPDATE / DELETE 入手。",
+              "answer": "SELECT 属于 DQL；INSERT、UPDATE、DELETE 属于 DML。示例：SELECT * FROM students; INSERT INTO students(name) VALUES ('张三'); UPDATE students SET score = 90 WHERE id = 1; DELETE FROM students WHERE id = 1;"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么在事务中执行 CREATE TABLE 后，ROLLBACK 无法撤销建表？",
+              "hint": "关注 DDL 与事务边界。",
+              "answer": "MySQL 的 DDL 会隐式提交当前事务。CREATE TABLE 执行时，之前未提交的修改也会一起提交，之后的 ROLLBACK 只能回滚 DDL 之后的新事务，无法撤销已提交的建表动作。"
+            }
+          ],
+          "code": "-- 四类语句的最小示例\nSELECT id, name FROM students WHERE score >= 80;      -- DQL\nINSERT INTO students (name, age) VALUES ('张三', 18);  -- DML\nUPDATE students SET score = 90 WHERE id = 1;          -- DML\nDELETE FROM students WHERE id = 1;                     -- DML\nCREATE TABLE demo (id INT PRIMARY KEY);                -- DDL"
+        },
+        {
+          "title": "1.2 连接、字符集与排序规则",
+          "body": [
+            "连接 MySQL 常用 mysql -h host -P 3306 -u user -p，连接后先确认当前库、当前用户与字符集。",
+            "字符集决定能存储哪些字符，排序规则决定如何比较与排序；库、表、列、连接四级都可能不同。",
+            "统一使用 utf8mb4 与合适的 collation，避免中文和 emoji 乱码，也避免大小写比较出现偏差。"
+          ],
+          "knowledge": [
+            "SHOW VARIABLES LIKE 'character_set_%' 查看各级字符集；SET NAMES utf8mb4 只影响当前连接。",
+            "utf8mb4_0900_ai_ci 是 MySQL 8.0 常用排序规则，ai 表示口音不敏感，ci 表示大小写不敏感。",
+            "客户端、连接、结果集字符集不一致时会出现乱码；建库时应显式指定 CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci。",
+            "utf8mb4 最多使用 4 字节，能存 emoji；latin1 不是 UTF-8，不能正确存储中文。"
+          ],
+          "pitfalls": [
+            "只改表字符集而连接仍是 latin1，写入仍可能乱码；要同时检查 character_set_client / connection / results。",
+            "用 utf8 建库以为支持全部 Unicode：MySQL 的 utf8 是 utf8mb3，只支持 3 字节，emoji 会报错。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "查询当前连接的字符集和排序规则。",
+              "hint": "查看 character_set_connection 与 collation_connection。",
+              "answer": "SHOW VARIABLES LIKE 'character_set_connection'; SHOW VARIABLES LIKE 'collation_connection';"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 utf8mb4_bin 与 utf8mb4_0900_ai_ci 查询同一字符串可能得到不同结果？",
+              "hint": "比较两者的比较规则。",
+              "answer": "utf8mb4_bin 按字节比较，区分大小写和重音；utf8mb4_0900_ai_ci 口音不敏感、大小写不敏感，所以 'A' 与 'a' 在后者中相等，在前者中不相等。"
+            }
+          ],
+          "code": "CREATE DATABASE demo\n  CHARACTER SET utf8mb4\n  COLLATE utf8mb4_0900_ai_ci;\n\nUSE demo;\nSET NAMES utf8mb4;\nSHOW VARIABLES LIKE 'character_set_connection';\nSHOW VARIABLES LIKE 'collation_connection';"
+        },
+        {
+          "title": "1.3 数据库、存储引擎与 InnoDB",
+          "body": [
+            "CREATE DATABASE 创建库，USE 切换当前库，SHOW TABLES 查看表；库名应避免中文和特殊字符。",
+            "MySQL 使用插件式存储引擎，建表时可指定 ENGINE=InnoDB；8.0 默认就是 InnoDB。",
+            "InnoDB 提供事务、行级锁、MVCC、外键与崩溃恢复，是绝大多数业务表的首选引擎。"
+          ],
+          "knowledge": [
+            "InnoDB 以聚簇索引组织数据，主键即聚簇索引；没有主键时会选择唯一非空索引，否则生成隐藏 row_id。",
+            "MyISAM 使用表级锁且不支持事务，崩溃后可能损坏；Memory 引擎数据在内存中，重启即丢失。",
+            "SHOW TABLE STATUS 可查看引擎、行数估算、字符集与自增值；InnoDB 的 Rows 只是估算值。",
+            "自增主键建议使用 BIGINT UNSIGNED，避免 INT 用尽；自增值不保证连续。"
+          ],
+          "pitfalls": [
+            "用随机 UUID 作聚簇索引：随机写入导致页分裂和写入放大，业务主键应尽量有序且短。",
+            "认为 SHOW TABLE STATUS 的行数精确：InnoDB 返回的是估算值，精确行数需要 COUNT(*)。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "创建 utf8mb4 数据库，并在其中建一张 InnoDB 表，查看存储引擎。",
+              "hint": "先 CREATE DATABASE，再 CREATE TABLE ... ENGINE=InnoDB。",
+              "answer": "CREATE DATABASE demo CHARACTER SET utf8mb4; USE demo; CREATE TABLE t (id INT PRIMARY KEY) ENGINE=InnoDB; SHOW TABLE STATUS LIKE 't';"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 InnoDB 表的主键不宜过长？",
+              "hint": "考虑聚簇索引与二级索引的存储结构。",
+              "answer": "InnoDB 的二级索引叶子节点保存主键值。主键越长，每个二级索引都越大，缓存命中率下降；插入随机长主键还容易造成页分裂。"
+            }
+          ],
+          "code": "CREATE DATABASE IF NOT EXISTS demo\n  CHARACTER SET utf8mb4\n  COLLATE utf8mb4_0900_ai_ci;\n\nUSE demo;\n\nCREATE TABLE IF NOT EXISTS students (\n  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,\n  name VARCHAR(50) NOT NULL,\n  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;\n\nSHOW TABLE STATUS LIKE 'students';"
+        }
+      ]
+    },
+    {
+      "id": "mysql-types",
+      "title": "第 2 章 · 数据类型与表设计",
+      "level": "基础",
+      "summary": "按存储范围、精度与业务语义选择数值、字符串、日期、JSON 与二进制类型，并用约束保证数据质量。",
+      "outline": [
+        "整数、小数与金额：INT / BIGINT / DECIMAL",
+        "字符串：CHAR、VARCHAR、TEXT 与字符集",
+        "日期时间：DATE、DATETIME、TIMESTAMP 与时区",
+        "JSON、二进制与枚举类型",
+        "约束、默认值、自增与逻辑删除"
+      ],
+      "examPoints": [
+        "金额使用 DECIMAL 或整数分存储，不使用 FLOAT / DOUBLE",
+        "utf8mb4 下 VARCHAR(255) 最多占 1020 字节，行大小有上限",
+        "DATETIME 不受时区影响，TIMESTAMP 以 UTC 存储并受会话时区影响",
+        "CHECK 约束在 MySQL 8.0.16 起真正生效",
+        "唯一索引允许多个 NULL，主键不允许 NULL"
+      ],
+      "sections": [
+        {
+          "title": "2.1 数值类型与字符串类型",
+          "body": [
+            "整数可选 TINYINT / SMALLINT / MEDIUMINT / INT / BIGINT，配合 UNSIGNED 扩大正数范围。",
+            "DECIMAL(p,s) 表示精确小数，p 是总位数、s 是小数位；金额常用 DECIMAL(10,2)。",
+            "CHAR 是定长字符串，VARCHAR 是变长字符串；VARCHAR 需要额外 1 到 2 字节记录长度。"
+          ],
+          "knowledge": [
+            "INT(11) 的显示宽度在 8.0 中已废弃，只影响显示不影响存储范围；UNSIGNED 不能存负数。",
+            "金额应使用 DECIMAL 或整数分存储；FLOAT / DOUBLE 是二进制浮点，0.1 + 0.2 会出现精度误差。",
+            "CHAR 适合长度固定的短码（性别、状态），VARCHAR 适合长度差异大的文本；TEXT / BLOB 不建议频繁更新。",
+            "utf8mb4 下 VARCHAR(255) 最多占 1020 字节，单行总大小约 65535 字节，超长字段应改用 TEXT。"
+          ],
+          "pitfalls": [
+            "用 VARCHAR(255) 存手机号或身份证并直接建索引：索引长度受字节数限制，应选合适长度或使用前缀索引。",
+            "认为 INT(11) 的 11 限制取值范围：显示宽度与范围无关，范围只由类型和 UNSIGNED 决定。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "为金额、年龄、姓名、状态分别选择数据类型并说明理由。",
+              "hint": "考虑精度、范围与长度。",
+              "answer": "金额 DECIMAL(10,2) 保证精确；年龄 TINYINT UNSIGNED 足够；姓名 VARCHAR(50) 变长更省空间；状态 TINYINT 或 ENUM 适合有限取值。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么订单金额不建议使用 DOUBLE？",
+              "hint": "从二进制浮点的表示能力考虑。",
+              "answer": "DOUBLE 使用二进制浮点，无法精确表示多数十进制小数，累加和比较会产生误差。金额应使用 DECIMAL 或按分存整数。"
+            }
+          ],
+          "code": "CREATE TABLE products (\n  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,\n  name VARCHAR(100) NOT NULL,\n  price DECIMAL(10,2) NOT NULL DEFAULT 0.00,\n  stock INT UNSIGNED NOT NULL DEFAULT 0,\n  status TINYINT NOT NULL DEFAULT 1,\n  PRIMARY KEY (id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
+        },
+        {
+          "title": "2.2 日期时间、JSON 与二进制",
+          "body": [
+            "DATE 存日期，DATETIME 存日期时间且不做时区转换，TIMESTAMP 以 UTC 存储并受会话时区影响。",
+            "JSON 类型会校验格式并以二进制存储，适合结构不固定的扩展字段，不适合高频条件过滤。",
+            "BINARY / VARBINARY / BLOB 存二进制，BIT 存位，ENUM / SET 适合有限枚举但修改成本较高。"
+          ],
+          "knowledge": [
+            "DATETIME 范围是 1000 到 9999 年，TIMESTAMP 范围是 1970 到 2038 年；跨时区业务优先统一存 UTC。",
+            "JSON 列可用 -> 提取 JSON、->> 提取并去引号；JSON_EXTRACT 返回 JSON，JSON_UNQUOTE 去掉引号。",
+            "不能直接对 JSON 内部字段建普通索引，可使用生成列加索引，或 MySQL 8.0.13+ 的函数索引。",
+            "TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP 可自动维护创建和更新时间。"
+          ],
+          "pitfalls": [
+            "用字符串存日期：失去范围校验与日期函数，比较和排序也可能出错，应使用 DATE / DATETIME。",
+            "把 TIMESTAMP 当不受时区影响：会话时区变化会导致显示值变化，跨时区统计必须统一时区。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "设计一张日志表，包含创建时间与扩展字段，选择合适类型。",
+              "hint": "创建时间用时间类型，扩展字段用 JSON。",
+              "answer": "created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP；payload JSON NULL。若需要按扩展字段查询，再增加生成列与索引。"
+            },
+            {
+              "level": "进阶",
+              "question": "如何为 JSON 列中的 $.city 建索引？",
+              "hint": "JSON 内部字段不能直接建普通索引。",
+              "answer": "增加生成列：city VARCHAR(32) GENERATED ALWAYS AS (payload->>'$.city') STORED，然后在 city 上建索引。"
+            }
+          ],
+          "code": "CREATE TABLE events (\n  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,\n  payload JSON NOT NULL,\n  city VARCHAR(32) GENERATED ALWAYS AS (payload->>'$.city') STORED,\n  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (id),\n  KEY idx_city (city)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
+        },
+        {
+          "title": "2.3 约束、默认值与自增",
+          "body": [
+            "NOT NULL、UNIQUE、PRIMARY KEY、FOREIGN KEY、CHECK 是常用约束；MySQL 8.0.16 起 CHECK 真正生效。",
+            "DEFAULT 定义缺省值，CURRENT_TIMESTAMP 可用于时间列；TEXT / JSON 等类型的默认值有限制。",
+            "AUTO_INCREMENT 依赖索引，通常配合主键；自增值在回滚、冲突和重启后可能不连续。"
+          ],
+          "knowledge": [
+            "唯一索引允许多个 NULL，主键不允许 NULL；联合唯一索引判断的是列组合的唯一性。",
+            "innodb_autoinc_lock_mode 影响批量插入并发，8.0 默认 2（交错），性能好但不保证连续。",
+            "外键要求子表列与被引用列类型、字符集、排序规则一致，否则建表失败。",
+            "逻辑删除用 deleted_at 或 is_deleted，比物理删除更利于恢复和审计，但查询必须带过滤条件。"
+          ],
+          "pitfalls": [
+            "依赖自增 ID 连续：回滚、冲突和重启都会造成空洞，业务不要用连续性做序号。",
+            "在唯一索引列插入空字符串以为等于 NULL：空字符串是有效值，会参与唯一性判断。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "为学生表添加学号唯一、姓名非空、年龄默认 18 的约束。",
+              "hint": "分别使用 UNIQUE、NOT NULL、DEFAULT。",
+              "answer": "CREATE TABLE students (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, student_no VARCHAR(20) NOT NULL UNIQUE, name VARCHAR(50) NOT NULL, age TINYINT UNSIGNED NOT NULL DEFAULT 18);"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么唯一索引可以插入多条 NULL？",
+              "hint": "从 SQL 对 NULL 的定义理解。",
+              "answer": "NULL 表示未知，SQL 标准规定 NULL 与任何值（包括另一个 NULL）比较都不相等，因此唯一索引不会把多个 NULL 判为冲突。"
+            }
+          ],
+          "code": "CREATE TABLE students (\n  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,\n  student_no VARCHAR(20) NOT NULL,\n  name VARCHAR(50) NOT NULL,\n  age TINYINT UNSIGNED NOT NULL DEFAULT 18,\n  is_deleted TINYINT NOT NULL DEFAULT 0,\n  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (id),\n  UNIQUE KEY uk_student_no (student_no)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
+        }
+      ]
+    },
+    {
+      "id": "mysql-ddl",
+      "title": "第 3 章 · DDL 与表结构",
+      "level": "基础",
+      "summary": "掌握建表、改表、索引与删除操作的语法和在线变更风险，形成可维护的表结构设计规范。",
+      "outline": [
+        "CREATE TABLE：列、类型、约束、索引与引擎",
+        "ALTER TABLE：增删改列与在线 DDL",
+        "主键、外键、唯一索引与普通索引",
+        "DROP / TRUNCATE / RENAME 的差异",
+        "命名、字段宽度与表结构维护规范"
+      ],
+      "examPoints": [
+        "MODIFY 只改类型，CHANGE 可同时改名和类型",
+        "ALTER TABLE 在大表上可能重建表或锁表，需评估在线 DDL 能力",
+        "DROP / TRUNCATE 不能回滚，执行前必须确认备份",
+        "RENAME TABLE 可原子地切换新旧表",
+        "索引不是越多越好，要权衡查询收益与写入成本"
+      ],
+      "sections": [
+        {
+          "title": "3.1 创建与修改表",
+          "body": [
+            "CREATE TABLE 定义列、类型、约束、索引与存储引擎；建议显式指定字符集和 ENGINE。",
+            "ALTER TABLE 可增加、修改、删除列，也能增加索引和修改默认值；大表变更可能锁表或重建表。",
+            "MySQL 8.0 支持 Instant Add Column 等在线 DDL，但并非所有变更都能即时完成，执行前要评估。"
+          ],
+          "knowledge": [
+            "MODIFY 修改列类型但不改名；CHANGE 可同时改名和类型，语法是 CHANGE 旧列名 新列名 新定义。",
+            "修改字符集或排序规则可能重建表；大表可借助 gh-ost、pt-online-schema-change 等工具降低影响。",
+            "ALTER TABLE ... ALGORITHM=INPLACE, LOCK=NONE 可在不支持时直接报错，避免误锁表。",
+            "建表时把常用查询条件与排序字段设计进索引，比上线后再加索引更安全。"
+          ],
+          "pitfalls": [
+            "直接在生产大表上 DROP COLUMN：可能长时间锁表，先确认备份与低峰窗口，并评估在线 DDL。",
+            "用 CHANGE 改类型却漏写完整新定义，导致列被意外改回默认类型或直接报错。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "给 users 表增加 email 列并建立唯一索引。",
+              "hint": "使用 ALTER TABLE ... ADD COLUMN 与 ADD UNIQUE KEY。",
+              "answer": "ALTER TABLE users ADD COLUMN email VARCHAR(120) NULL AFTER phone, ADD UNIQUE KEY uk_users_email (email);"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么修改列类型前要先看 ALGORITHM 与 LOCK 选项？",
+              "hint": "考虑大表变更对线上写入的影响。",
+              "answer": "某些类型变更需要复制表或锁表。显式指定 ALGORITHM=INPLACE, LOCK=NONE 能让不支持在线变更的操作直接失败，避免在业务高峰无意锁表。"
+            }
+          ],
+          "code": "ALTER TABLE users\n  ADD COLUMN email VARCHAR(120) NULL AFTER phone,\n  ADD UNIQUE KEY uk_users_email (email),\n  ALGORITHM=INPLACE, LOCK=NONE;\n\nALTER TABLE users\n  MODIFY COLUMN name VARCHAR(80) NOT NULL;"
+        },
+        {
+          "title": "3.2 主键、外键与索引约束",
+          "body": [
+            "主键唯一标识行并作为 InnoDB 聚簇索引；业务主键应短、有序、稳定。",
+            "外键保证引用完整性，但高并发写入会增加检查与锁竞争，很多互联网系统在应用层校验。",
+            "二级索引保存索引列和主键，查询其他列需要回表；联合索引的列顺序决定能否使用。"
+          ],
+          "knowledge": [
+            "自增 BIGINT 主键适合单库单表；分布式系统可用有序雪花 ID，避免随机 UUID 造成页分裂。",
+            "外键的 ON DELETE / ON UPDATE 支持 RESTRICT、CASCADE、SET NULL、NO ACTION，删除父行前要评估级联影响。",
+            "唯一索引与主键都创建 B+ 树；唯一索引插入时需检查冲突，通常比普通索引略慢。",
+            "前缀索引只索引前 N 个字符，可减小索引体积，但无法用于覆盖索引和完整排序。"
+          ],
+          "pitfalls": [
+            "用业务可变字段（手机号、邮箱）当主键：变更会牵动所有二级索引与外键，应使用代理主键。",
+            "认为索引越多越好：每个索引都增加写入成本与磁盘占用，应删除低选择性或重复索引。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "为订单表设计主键与用户维度索引。",
+              "hint": "主键用自增 BIGINT，索引按常用查询设计。",
+              "answer": "id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY；KEY idx_orders_user_created (user_id, created_at)。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么互联网业务常不建外键？",
+              "hint": "从写入并发、分库分表和运维角度分析。",
+              "answer": "外键在每次写入时检查父表并加锁，增加开销；分库分表后跨库外键无法维护；级联删除风险高。因此常用应用层校验与定期对账保证一致性。"
+            }
+          ],
+          "code": "CREATE TABLE orders (\n  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,\n  user_id BIGINT UNSIGNED NOT NULL,\n  amount DECIMAL(10,2) NOT NULL,\n  status TINYINT NOT NULL DEFAULT 0,\n  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (id),\n  KEY idx_orders_user_created (user_id, created_at)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
+        },
+        {
+          "title": "3.3 删除、重命名与表设计规范",
+          "body": [
+            "DROP TABLE 删除结构与数据，TRUNCATE 清空数据但保留结构，DELETE 可按条件删除并可回滚。",
+            "RENAME TABLE 可原子改名，常用于切换新旧表；跨库改名也能在一条语句中完成。",
+            "表设计应命名统一、字段最小化、避免 NULL 泛滥，并控制单表宽度与索引数量。"
+          ],
+          "knowledge": [
+            "DROP / TRUNCATE 都属于 DDL，会隐式提交且不能回滚，执行前必须确认备份与依赖。",
+            "RENAME TABLE a TO b, c TO d 可一次原子完成多表改名，适合发布切换。",
+            "单表列不宜过多，频繁访问的热字段与大文本分开；宽表会降低缓存命中率。",
+            "统一使用 snake_case；表名单复数择一并坚持；时间字段统一 created_at / updated_at。"
+          ],
+          "pitfalls": [
+            "用 DELETE 清空大表：逐行删除产生大量 undo 和 binlog，慢且占空间，应使用 TRUNCATE 或分批删除。",
+            "发布时直接 DROP 旧表：先 RENAME 保留旧表，观察稳定后再删除，便于回滚。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出将 users 表改名为 users_old，并把 users_new 改名为 users 的语句。",
+              "hint": "RENAME TABLE 支持一次改多张表。",
+              "answer": "RENAME TABLE users TO users_old, users_new TO users;"
+            },
+            {
+              "level": "进阶",
+              "question": "DELETE、TRUNCATE、DROP 三者的区别是什么？",
+              "hint": "从可回滚性、结构和条件三方面比较。",
+              "answer": "DELETE 可带 WHERE、逐行删除、可回滚；TRUNCATE 清空全部数据、保留结构、不可回滚、重置自增；DROP 删除表结构和数据、不可回滚。"
+            }
+          ],
+          "code": "-- 发布切换：先改名保留旧表\nRENAME TABLE users TO users_old, users_new TO users;\n\n-- 确认无误后再清理\nDROP TABLE users_old;\n\n-- 清空日志表但保留结构\nTRUNCATE TABLE login_logs;"
+        }
+      ]
+    },
+    {
+      "id": "mysql-dml",
+      "title": "第 4 章 · DML 与数据操作",
+      "level": "基础",
+      "summary": "掌握插入、更新、删除与 UPSERT 的正确写法，理解批量操作、事务边界和误操作防护。",
+      "outline": [
+        "INSERT：单行、多行与指定列",
+        "UPDATE：条件、影响行数与分批修复",
+        "DELETE：条件删除、分批删除与空间回收",
+        "INSERT ... ON DUPLICATE KEY UPDATE 与 REPLACE",
+        "事务边界、autocommit 与安全更新"
+      ],
+      "examPoints": [
+        "多行 INSERT 比逐条插入减少网络往返，但事务不宜过大",
+        "UPDATE / DELETE 必须带 WHERE，执行前先用 SELECT 验证",
+        "REPLACE INTO 会先删除再插入，可能丢失未提供的列",
+        "ON DUPLICATE KEY UPDATE 依赖主键或唯一索引",
+        "大事务会撑大 undo、延长锁持有并加重主从延迟"
+      ],
+      "sections": [
+        {
+          "title": "4.1 INSERT 与批量写入",
+          "body": [
+            "INSERT INTO ... VALUES 可单行或多行；多行插入减少网络往返与事务开销。",
+            "显式写出列名可以避免表结构变化导致插入错位；自增列可写 NULL 或直接省略。",
+            "导入大文件优先使用 LOAD DATA，比逐条 INSERT 快得多。"
+          ],
+          "knowledge": [
+            "多行 INSERT 在 autocommit=1 下是一条语句一个事务，要么全部成功，要么全部失败（非事务引擎除外）。",
+            "INSERT IGNORE 会把部分错误降级为警告，例如重复键，可能掩盖真实数据问题。",
+            "innodb_autoinc_lock_mode=2 时批量插入可能预留不连续的自增区间。",
+            "大事务会撑大 undo log 并延迟刷盘，批量写入应控制每批行数，例如 500 到 1000 行。"
+          ],
+          "pitfalls": [
+            "不写列名而依赖表字段顺序：加列或调整顺序后数据会错位。",
+            "一次插入几十万行：事务过大、锁持有久、主从延迟明显，应分批提交。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "向 students 表批量插入 3 名学生。",
+              "hint": "一条 INSERT 写多组 VALUES。",
+              "answer": "INSERT INTO students (name, age, score) VALUES ('张三',18,90),('李四',19,85),('王五',18,78);"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么大批量导入要分批提交？",
+              "hint": "从 undo、锁、binlog 与复制延迟考虑。",
+              "answer": "单条超大事务会占用大量 undo 和内存，锁持有时间长，binlog 体积大，从库回放慢。分批提交可以缩短锁持有、降低失败重试成本。"
+            }
+          ],
+          "code": "INSERT INTO students (name, gender, age, class_id, score)\nVALUES\n  ('张三', 'M', 18, 1, 90),\n  ('李四', 'F', 19, 1, 85),\n  ('王五', 'M', 18, 2, 78);"
+        },
+        {
+          "title": "4.2 UPDATE 与 DELETE",
+          "body": [
+            "UPDATE 必须带 WHERE，否则会更新全表；执行前先用同样的条件 SELECT 验证范围。",
+            "DELETE 逐行删除并写 undo / binlog，大表应分批删除；TRUNCATE 不能带条件。",
+            "更新条件应能走索引，否则会扫描大量行并产生长事务。"
+          ],
+          "knowledge": [
+            "UPDATE ... LIMIT n 可用于分批修复，但没有 ORDER BY 时更新顺序不确定。",
+            "生产环境保留 --safe-updates 可防止误更新全表；关闭前要确认操作范围。",
+            "DELETE 后空间不会立即归还操作系统，InnoDB 会复用页；需要 OPTIMIZE TABLE 或重建表才回收。",
+            "更新主键或索引列会移动索引记录，成本高于更新普通列。"
+          ],
+          "pitfalls": [
+            "忘写 WHERE 导致全表更新：执行前用 SELECT 同条件确认，并在事务中操作或先备份。",
+            "用 UPDATE 逐行循环处理百万行：网络与解析开销大，应批量更新或使用 JOIN 更新。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "把 1 班所有学生成绩加 5 分，最高不超过 100。",
+              "hint": "使用 WHERE 与 LEAST。",
+              "answer": "UPDATE students SET score = LEAST(score + 5, 100) WHERE class_id = 1;"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么大表删除后磁盘空间没有变小？",
+              "hint": "理解 InnoDB 的页复用。",
+              "answer": "DELETE 只把行标记为删除并写入 undo，数据页仍留在表空间中供后续插入复用。要真正回收磁盘空间，需要重建表或 OPTIMIZE TABLE。"
+            }
+          ],
+          "code": "-- 先确认影响范围\nSELECT id, score FROM students WHERE class_id = 1;\n\n-- 再执行更新\nUPDATE students\nSET score = LEAST(score + 5, 100)\nWHERE class_id = 1;\n\n-- 分批删除历史日志\nDELETE FROM login_logs\nWHERE created_at < '2025-01-01'\nLIMIT 1000;"
+        },
+        {
+          "title": "4.3 UPSERT、REPLACE 与事务边界",
+          "body": [
+            "INSERT ... ON DUPLICATE KEY UPDATE 在唯一键冲突时执行更新，适合计数和库存累加。",
+            "REPLACE INTO 先删除冲突行再插入，会触发删除触发器并丢失未提供列的值。",
+            "多步写入应放进事务，保证要么全部成功，要么全部回滚。"
+          ],
+          "knowledge": [
+            "ON DUPLICATE KEY UPDATE 依赖主键或唯一索引判断冲突；没有唯一约束时永远插入新行。",
+            "MySQL 8.0.20 起在 ON DUPLICATE KEY UPDATE 中使用 VALUES(col) 已废弃，推荐行别名 AS new。",
+            "REPLACE 的删除加插入会改变自增 ID，并可能级联删除子表数据，慎用。",
+            "事务中避免等待用户输入或调用慢接口；保持事务短小，减少锁持有时间。"
+          ],
+          "pitfalls": [
+            "用 REPLACE 做“有则更新”：未提供的列会被重置为默认值，自增 ID 也会变化。",
+            "在事务里调用外部接口：接口超时会导致事务长期持锁，应把外部调用移到事务外。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "商品 10 已存在时累加库存 5，不存在时插入。",
+              "hint": "使用 ON DUPLICATE KEY UPDATE。",
+              "answer": "INSERT INTO products (id, name, price, stock) VALUES (10, '无线鼠标', 99.00, 5) AS new ON DUPLICATE KEY UPDATE stock = products.stock + new.stock, price = new.price;"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 REPLACE INTO 可能造成数据丢失？",
+              "hint": "比较它和 UPDATE 的行为。",
+              "answer": "REPLACE 在冲突时先删除旧行再插入新行。若 INSERT 没有提供全部列，未提供的列会变成默认值；同时删除会触发级联删除和自增 ID 变化。"
+            }
+          ],
+          "code": "INSERT INTO products (id, name, price, stock)\nVALUES (10, '无线鼠标', 99.00, 5) AS new\nON DUPLICATE KEY UPDATE\n  stock = products.stock + new.stock,\n  price = new.price;\n\nSTART TRANSACTION;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nCOMMIT;"
+        }
+      ]
+    },
+    {
+      "id": "mysql-query",
+      "title": "第 5 章 · 单表查询",
+      "level": "基础",
+      "summary": "掌握 SELECT、WHERE、排序、分页、去重与 NULL 处理，写出可读且能走索引的查询。",
+      "outline": [
+        "SELECT 列投影与别名",
+        "WHERE 比较、范围、集合与模式匹配",
+        "ORDER BY、LIMIT 与深分页",
+        "DISTINCT 与结果去重",
+        "NULL 语义、隐式转换与索引友好写法"
+      ],
+      "examPoints": [
+        "WHERE 中不能用 = NULL，必须使用 IS NULL",
+        "LIKE 以 % 开头通常无法使用 B+ 树索引",
+        "对索引列使用函数或运算会导致索引失效",
+        "深分页应使用游标或主键范围，而不是大 offset",
+        "ORDER BY 不写排序字段时结果顺序不稳定"
+      ],
+      "sections": [
+        {
+          "title": "5.1 SELECT 与 WHERE",
+          "body": [
+            "SELECT 指定需要返回的列，避免 SELECT * 带来无用 I/O；WHERE 负责过滤行。",
+            "比较运算符、BETWEEN、IN、LIKE、IS NULL 是常用过滤条件，优先使用能走索引的写法。",
+            "AND 的优先级高于 OR，混合使用时加括号明确语义。"
+          ],
+          "knowledge": [
+            "WHERE age = NULL 永远不成立，应写 IS NULL 或 IS NOT NULL。",
+            "LIKE 以通配符开头（%abc）通常无法使用 B+ 树索引，前缀匹配 abc% 可以使用。",
+            "对索引列做函数或运算，例如 YEAR(created_at)=2026，会导致索引失效，应改写为范围条件。",
+            "IN 列表过长会增加解析与优化成本，可改为 JOIN 临时表或分批查询。"
+          ],
+          "pitfalls": [
+            "用 != 过滤时忽略 NULL：NULL 与任何值比较都不为真，需要额外 OR col IS NULL。",
+            "字符串列与数字比较发生隐式转换，可能导致索引失效，列类型与参数类型要一致。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "查询成绩不低于 80 分的学生姓名与分数，按分数从高到低排序。",
+              "hint": "使用 WHERE、SELECT 列与 ORDER BY。",
+              "answer": "SELECT name, score FROM students WHERE score >= 80 ORDER BY score DESC, name ASC;"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 WHERE DATE(created_at) = '2026-01-01' 可能很慢？",
+              "hint": "考虑函数对索引的影响。",
+              "answer": "对索引列 created_at 使用 DATE() 后，MySQL 无法直接利用索引定位范围，会退化为扫描。应改写为 created_at >= '2026-01-01' AND created_at < '2026-01-02'。"
+            }
+          ],
+          "code": "SELECT id, name, score\nFROM students\nWHERE score >= 80\n  AND class_id IN (1, 2)\nORDER BY score DESC, name ASC;"
+        },
+        {
+          "title": "5.2 排序、分页与去重",
+          "body": [
+            "ORDER BY 可多列排序并指定 ASC / DESC；排序字段有索引时可避免额外排序。",
+            "LIMIT offset, size 用于分页；offset 越大扫描越多，深分页应改用游标。",
+            "DISTINCT 对结果行去重，可能产生临时表；GROUP BY 也能去重，但语义不同。"
+          ],
+          "knowledge": [
+            "ORDER BY col LIMIT 10 在 col 有索引时可直接取前 10 行，否则需要排序全部候选行。",
+            "深分页 LIMIT 100000, 20 会先丢弃前 100000 行；用 WHERE id > last_id ORDER BY id LIMIT 20。",
+            "NULL 在 ORDER BY 中默认排在最前（ASC），可用 IS NULL 控制排序位置。",
+            "DISTINCT 作用于整行投影，不是单列；多列时按组合去重。"
+          ],
+          "pitfalls": [
+            "分页不写 ORDER BY：结果顺序不稳定，翻页可能重复或漏行。",
+            "用大 offset 导出数据：应使用主键范围分批扫描，减少无效扫描。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "查询成绩最高的 10 名学生。",
+              "hint": "ORDER BY score DESC LIMIT 10。",
+              "answer": "SELECT id, name, score FROM students ORDER BY score DESC, id ASC LIMIT 10;"
+            },
+            {
+              "level": "进阶",
+              "question": "如何优化 LIMIT 100000, 20 的深分页？",
+              "hint": "用上一页最后一行主键作为游标。",
+              "answer": "先查上一页最后一条的 id，再执行 SELECT ... WHERE id > last_id ORDER BY id LIMIT 20。前提是排序键与主键顺序一致。"
+            }
+          ],
+          "code": "-- 首页\nSELECT id, name, score\nFROM students\nORDER BY score DESC, id ASC\nLIMIT 20;\n\n-- 后续页：使用上一页最后一条的 id\nSELECT id, name, score\nFROM students\nWHERE id > 10240\nORDER BY id ASC\nLIMIT 20;"
+        },
+        {
+          "title": "5.3 表达式、NULL 与类型转换",
+          "body": [
+            "SELECT 可使用算术、字符串、日期表达式与别名；别名可在 ORDER BY / HAVING 中使用。",
+            "NULL 表示未知，参与算术或字符串拼接结果仍为 NULL，可用 IFNULL / COALESCE 提供默认值。",
+            "隐式类型转换可能导致索引失效或精度丢失，显式 CAST 更安全。"
+          ],
+          "knowledge": [
+            "NULL + 1、CONCAT('a', NULL) 的结果都是 NULL，业务展示前要处理。",
+            "字符串与数字比较时 MySQL 会尝试转数字，'1abc' 可能被转成 1，造成意外匹配。",
+            "整数除法使用 / 会返回小数，整除用 DIV；取模用 % 或 MOD()。",
+            "WHERE 中不能引用 SELECT 别名，因为 WHERE 先于 SELECT 计算；需要时用子查询或重复表达式。"
+          ],
+          "pitfalls": [
+            "用 = 比较浮点数或字符串数字：精度与隐式转换都可能出错，应显式类型并使用容差。",
+            "在 WHERE 中对列使用函数：索引会失效，尽量把函数移到常量侧。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "查询学生姓名与加分后的成绩，缺考成绩按 0 计算。",
+              "hint": "使用 IFNULL 或 COALESCE。",
+              "answer": "SELECT name, COALESCE(score, 0) + 5 AS final_score FROM students;"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 WHERE phone = 13800138000 可能无法使用 phone 上的索引？",
+              "hint": "考虑字符串列与数字参数的隐式转换。",
+              "answer": "phone 是字符串列，参数是数字时 MySQL 可能把列转换为数字再比较，导致索引失效且可能误匹配。应给参数加引号，保持类型一致。"
+            }
+          ],
+          "code": "SELECT\n  id,\n  name,\n  COALESCE(score, 0) AS score_or_zero,\n  score DIV 10 AS score_bucket\nFROM students\nWHERE score IS NOT NULL;"
+        }
+      ]
+    },
+    {
+      "id": "mysql-join",
+      "title": "第 6 章 · 多表查询与连接",
+      "level": "核心",
+      "summary": "理解 INNER JOIN、LEFT JOIN、自连接、UNION 与子查询的语义差异，避免连接放大和错误过滤。",
+      "outline": [
+        "INNER JOIN 与 LEFT JOIN 的结果集差异",
+        "ON 与 WHERE 对 LEFT JOIN 的影响",
+        "自连接：上下级与前后行比较",
+        "多表 UPDATE / DELETE",
+        "UNION、EXISTS 与 JOIN 的选择"
+      ],
+      "examPoints": [
+        "LEFT JOIN 后对右表列加 WHERE 条件会退化为 INNER JOIN",
+        "一对多连接会放大行数，聚合前要确认粒度",
+        "NOT IN 子查询包含 NULL 时结果为空，改用 NOT EXISTS",
+        "UNION 默认去重，UNION ALL 保留重复且更快",
+        "连接列的类型、字符集和排序规则要一致"
+      ],
+      "sections": [
+        {
+          "title": "6.1 INNER JOIN 与 LEFT JOIN",
+          "body": [
+            "INNER JOIN 只返回两表匹配的行；LEFT JOIN 保留左表全部行，右表无匹配时补 NULL。",
+            "连接条件写在 ON；过滤右表的条件放 ON 还是 WHERE 会改变 LEFT JOIN 的结果。",
+            "多表连接应让连接列有索引且类型一致，尽量用小结果集驱动大表。"
+          ],
+          "knowledge": [
+            "LEFT JOIN 后对右表列加 WHERE right.col = x 会过滤掉 NULL，等价于 INNER JOIN；应把条件放在 ON。",
+            "连接列字符集或排序规则不一致时，MySQL 可能做转换并导致索引失效。",
+            "一对多连接会放大行数，聚合前要确认统计粒度，避免金额重复求和。",
+            "USING(col) 是 ON a.col = b.col 的简写，结果列会合并；NATURAL JOIN 隐式按同名列连接，风险较高。"
+          ],
+          "pitfalls": [
+            "把右表过滤条件写在 WHERE：LEFT JOIN 退化为 INNER JOIN，左表无匹配的行被过滤掉。",
+            "多表连接后直接 SUM 金额：一对多导致重复累计，应先聚合子查询再连接。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "查询每个学生及其班级名称。",
+              "hint": "students 与 classes 通过 class_id 连接。",
+              "answer": "SELECT s.name AS student, c.name AS class_name FROM students s INNER JOIN classes c ON s.class_id = c.id ORDER BY c.name, s.name;"
+            },
+            {
+              "level": "进阶",
+              "question": "查询所有班级及学生人数，没有学生的班级也要显示 0。",
+              "hint": "LEFT JOIN 后用 COUNT(s.id)。",
+              "answer": "SELECT c.id, c.name, COUNT(s.id) AS student_count FROM classes c LEFT JOIN students s ON s.class_id = c.id GROUP BY c.id, c.name ORDER BY c.id;"
+            }
+          ],
+          "code": "SELECT\n  c.id,\n  c.name AS class_name,\n  COUNT(s.id) AS student_count\nFROM classes c\nLEFT JOIN students s ON s.class_id = c.id\nGROUP BY c.id, c.name\nORDER BY student_count DESC, c.id;"
+        },
+        {
+          "title": "6.2 自连接、多表更新与删除",
+          "body": [
+            "自连接把同一张表起两个别名，用于上下级关系、前后行比较等场景。",
+            "UPDATE / DELETE 可以 JOIN 其他表，但语法与单表不同，删除多表时要明确目标表。",
+            "自连接必须写清别名与连接条件，否则会产生笛卡尔积。"
+          ],
+          "knowledge": [
+            "员工与经理：FROM employees e JOIN employees m ON e.manager_id = m.id。",
+            "UPDATE t1 JOIN t2 ON ... SET t1.col = t2.col WHERE ... 可批量同步数据。",
+            "DELETE t1 FROM t1 JOIN t2 ON ... 删除 t1 中匹配的行；多表 DELETE 要确认删除范围。",
+            "部分自连接查询可以用窗口函数替代，性能和可读性需要权衡。"
+          ],
+          "pitfalls": [
+            "自连接忘记写连接条件：产生 N×N 笛卡尔积，可能拖垮数据库。",
+            "多表 DELETE 写错目标别名：误删其他表数据；执行前先用 SELECT 验证。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "查询每个员工及其直属经理姓名。",
+              "hint": "employees 表自连接，别名 e 与 m。",
+              "answer": "SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id ORDER BY e.id;"
+            },
+            {
+              "level": "进阶",
+              "question": "如何用 JOIN 批量把订单表的用户名同步到订单快照表？",
+              "hint": "使用 UPDATE ... JOIN。",
+              "answer": "UPDATE order_snapshot o JOIN users u ON u.id = o.user_id SET o.user_name = u.name WHERE o.user_name <> u.name;"
+            }
+          ],
+          "code": "SELECT\n  e.id,\n  e.name AS employee,\n  m.name AS manager\nFROM employees e\nLEFT JOIN employees m ON e.manager_id = m.id\nORDER BY e.id;"
+        },
+        {
+          "title": "6.3 UNION、子查询与 JOIN 选择",
+          "body": [
+            "UNION 合并结果并默认去重，UNION ALL 保留重复且更快；列数与类型要对应。",
+            "子查询可以出现在 SELECT、FROM、WHERE 中；相关子查询会对外层每行执行一次。",
+            "能用 JOIN 表达的查询通常优先 JOIN，但 EXISTS / NOT EXISTS 在存在性判断上更直观。"
+          ],
+          "knowledge": [
+            "UNION 去重需要排序或临时表，确认不需要去重时使用 UNION ALL。",
+            "IN (子查询) 在 MySQL 8.0 中可能被优化为半连接；NOT IN 遇到 NULL 会返回空结果，改用 NOT EXISTS。",
+            "派生表（FROM 子查询）在 8.0 中可能被合并优化，但带聚合或 LIMIT 时可能物化。",
+            "关联子查询可以用 JOIN + GROUP BY 改写，减少重复扫描。"
+          ],
+          "pitfalls": [
+            "NOT IN 子查询返回 NULL：整个条件为 UNKNOWN，结果为空；用 NOT EXISTS 或先过滤 NULL。",
+            "UNION 各列顺序或类型不一致：按位置合并，可能发生隐式转换或错列。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "查询没有下过订单的用户。",
+              "hint": "使用 NOT EXISTS 或 LEFT JOIN ... IS NULL。",
+              "answer": "SELECT u.id, u.name FROM users u WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id);"
+            },
+            {
+              "level": "进阶",
+              "question": "UNION 和 UNION ALL 如何选择？",
+              "hint": "考虑是否需要去重。",
+              "answer": "需要去重时用 UNION；能确认两侧不重复或允许重复时用 UNION ALL，避免排序和临时表开销。"
+            }
+          ],
+          "code": "SELECT id, name, 'student' AS role\nFROM students\nUNION ALL\nSELECT id, name, 'teacher' AS role\nFROM teachers;\n\nSELECT u.id, u.name\nFROM users u\nWHERE NOT EXISTS (\n  SELECT 1 FROM orders o WHERE o.user_id = u.id\n);"
+        }
+      ]
+    },
+    {
+      "id": "mysql-aggregate",
+      "title": "第 7 章 · 聚合、分组与子查询",
+      "level": "核心",
+      "summary": "掌握聚合函数、GROUP BY / HAVING、窗口函数、Top N 与 CTE，正确控制统计粒度。",
+      "outline": [
+        "COUNT / SUM / AVG / MAX / MIN",
+        "GROUP BY 与 ONLY_FULL_GROUP_BY",
+        "HAVING 过滤分组",
+        "窗口函数与 Top N",
+        "标量、列、相关子查询与 CTE"
+      ],
+      "examPoints": [
+        "COUNT(*) 统计行数，COUNT(col) 忽略 NULL",
+        "WHERE 在分组前过滤，HAVING 在分组后过滤",
+        "窗口函数不会合并明细行，适合排名与累计",
+        "ROW_NUMBER 连续编号，RANK 并列跳号，DENSE_RANK 并列不跳号",
+        "NOT IN 遇到 NULL 会得到空结果，存在性判断优先 NOT EXISTS"
+      ],
+      "sections": [
+        {
+          "title": "7.1 聚合函数与 GROUP BY",
+          "body": [
+            "COUNT / SUM / AVG / MAX / MIN 对分组计算；COUNT(*) 统计行数，COUNT(col) 忽略 NULL。",
+            "GROUP BY 后 SELECT 只能出现分组列与聚合函数，ONLY_FULL_GROUP_BY 下强制检查。",
+            "WHERE 在分组前过滤行，HAVING 在分组后过滤组。"
+          ],
+          "knowledge": [
+            "COUNT(*) 与 COUNT(1) 在 InnoDB 中基本等价；COUNT(col) 需要判断 NULL。",
+            "SUM / AVG 忽略 NULL；所有值都为 NULL 时返回 NULL，可用 COALESCE 转成 0。",
+            "ONLY_FULL_GROUP_BY 是 8.0 默认 SQL 模式，禁止选择未聚合的非分组列。",
+            "分组列有索引时可能利用索引顺序减少排序，但优化器也可能选择哈希聚合。"
+          ],
+          "pitfalls": [
+            "用 COUNT(col) 统计行数：col 为 NULL 的行不计入，结果偏小。",
+            "在 WHERE 中使用聚合函数：WHERE 阶段还没有分组结果，应改用 HAVING。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "统计每个班级的人数和平均分。",
+              "hint": "GROUP BY class_id。",
+              "answer": "SELECT class_id, COUNT(*) AS total, ROUND(AVG(score), 2) AS avg_score FROM students GROUP BY class_id ORDER BY class_id;"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 COUNT(score) 可能小于 COUNT(*)？",
+              "hint": "理解 NULL 的计数规则。",
+              "answer": "COUNT(score) 只统计 score 非 NULL 的行，缺考或未录入成绩的行会被忽略；COUNT(*) 统计所有行。"
+            }
+          ],
+          "code": "SELECT\n  class_id,\n  COUNT(*) AS total,\n  ROUND(AVG(score), 2) AS avg_score\nFROM students\nGROUP BY class_id\nHAVING COUNT(*) >= 2\nORDER BY total DESC, class_id;"
+        },
+        {
+          "title": "7.2 HAVING、窗口函数与排名",
+          "body": [
+            "HAVING 过滤分组后的结果，可使用聚合函数与分组列；没有 GROUP BY 时对整个结果集过滤。",
+            "窗口函数在保留明细行的同时计算排名、累计和移动平均。",
+            "ROW_NUMBER / RANK / DENSE_RANK 的区别在于并列名次是否跳号。"
+          ],
+          "knowledge": [
+            "ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...) 每组从 1 开始连续编号。",
+            "RANK 并列后跳号（1,1,3），DENSE_RANK 并列不跳号（1,1,2）。",
+            "窗口函数不能直接写在 WHERE 中，需要子查询或 CTE 包一层再过滤。",
+            "MySQL 8.0 支持窗口函数；5.7 需要用变量或自连接模拟，性能和可读性较差。"
+          ],
+          "pitfalls": [
+            "用 GROUP BY 求 Top N 却丢失明细：窗口函数更适合每组前 N 行。",
+            "在 WHERE 中写 ROW_NUMBER() = 1：窗口函数在 SELECT 阶段计算，需外层过滤。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "查询每门课程成绩最高的学生。",
+              "hint": "按 course_id 分区，score 降序。",
+              "answer": "WITH r AS (SELECT course_id, student_id, score, ROW_NUMBER() OVER (PARTITION BY course_id ORDER BY score DESC, student_id) AS rn FROM scores) SELECT course_id, student_id, score FROM r WHERE rn = 1;"
+            },
+            {
+              "level": "进阶",
+              "question": "RANK 和 DENSE_RANK 在成绩并列时有什么不同？",
+              "hint": "观察并列后的名次。",
+              "answer": "RANK 在并列后跳号，例如 1,1,3；DENSE_RANK 不跳号，例如 1,1,2。选择哪个取决于业务对名次连续性的要求。"
+            }
+          ],
+          "code": "WITH ranked AS (\n  SELECT\n    course_id,\n    student_id,\n    score,\n    ROW_NUMBER() OVER (\n      PARTITION BY course_id\n      ORDER BY score DESC, student_id\n    ) AS rn\n  FROM scores\n)\nSELECT course_id, student_id, score\nFROM ranked\nWHERE rn <= 2\nORDER BY course_id, rn;"
+        },
+        {
+          "title": "7.3 子查询与 CTE",
+          "body": [
+            "标量子查询返回单值，列子查询返回一列，表子查询返回结果集；相关子查询依赖外层行。",
+            "CTE（WITH）把复杂查询拆成命名步骤，可读性更好；MySQL 8.0 支持递归 CTE。",
+            "子查询不一定慢，优化器可能改写为半连接或物化，最终用 EXPLAIN 验证。"
+          ],
+          "knowledge": [
+            "标量子查询返回多行会报错；可用 LIMIT 1，但要确认业务语义。",
+            "递归 CTE 需要 WITH RECURSIVE，并设置 cte_max_recursion_depth 防止无限递归。",
+            "CTE 在 MySQL 8.0 中可能被物化，多次引用时不一定只执行一次。",
+            "EXISTS 只关心是否存在，命中即可停止；IN 需要处理整个集合。"
+          ],
+          "pitfalls": [
+            "相关子查询在大表上逐行执行：没有合适索引会非常慢，考虑 JOIN 改写。",
+            "递归 CTE 缺少终止条件：达到最大递归深度后报错。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "查询成绩高于本班平均分的学生。",
+              "hint": "相关子查询或 JOIN 派生表。",
+              "answer": "SELECT s.name, s.score, s.class_id FROM students s WHERE s.score > (SELECT AVG(x.score) FROM students x WHERE x.class_id = s.class_id);"
+            },
+            {
+              "level": "进阶",
+              "question": "如何用递归 CTE 生成 1 到 10 的序列？",
+              "hint": "WITH RECURSIVE 加终止条件。",
+              "answer": "WITH RECURSIVE seq AS (SELECT 1 AS n UNION ALL SELECT n + 1 FROM seq WHERE n < 10) SELECT n FROM seq;"
+            }
+          ],
+          "code": "WITH class_avg AS (\n  SELECT class_id, AVG(score) AS avg_score\n  FROM students\n  GROUP BY class_id\n)\nSELECT s.name, s.score, s.class_id, a.avg_score\nFROM students s\nJOIN class_avg a ON a.class_id = s.class_id\nWHERE s.score > a.avg_score\nORDER BY s.class_id, s.score DESC;"
+        }
+      ]
+    },
+    {
+      "id": "mysql-functions",
+      "title": "第 8 章 · 内置函数与 JSON",
+      "level": "核心",
+      "summary": "熟练使用字符串、日期时间、数值、JSON 与条件函数，同时避免函数导致的索引失效。",
+      "outline": [
+        "字符串拼接、截取、替换与长度",
+        "日期格式化、加减与间隔计算",
+        "数值取整、取模与类型转换",
+        "JSON 提取、修改与包含判断",
+        "IF / CASE / IFNULL / COALESCE"
+      ],
+      "examPoints": [
+        "LENGTH 返回字节数，CHAR_LENGTH 返回字符数",
+        "DATE_FORMAT 返回字符串，过滤月份应使用范围条件",
+        "-> 保留 JSON 类型，->> 提取并去引号",
+        "JSON 内部字段不能直接建普通索引，可用生成列或函数索引",
+        "对索引列使用函数通常会导致索引失效"
+      ],
+      "sections": [
+        {
+          "title": "8.1 字符串函数",
+          "body": [
+            "CONCAT / CONCAT_WS 拼接字符串，SUBSTRING / LEFT / RIGHT 截取，REPLACE / TRIM 清洗。",
+            "LENGTH 返回字节数，CHAR_LENGTH 返回字符数；utf8mb4 下两者不同。",
+            "LIKE 和 REGEXP 做模式匹配；正则灵活但通常无法走索引。"
+          ],
+          "knowledge": [
+            "CONCAT 任一参数为 NULL，结果就是 NULL；需要忽略 NULL 时用 CONCAT_WS。",
+            "SUBSTRING(str, pos, len) 的位置从 1 开始；负数位置从字符串末尾算。",
+            "UPPER / LOWER 受排序规则影响；LENGTH('中') 在 utf8mb4 下是 3。",
+            "字符串函数作用在索引列上会导致索引失效，尽量在应用层或常量侧处理。"
+          ],
+          "pitfalls": [
+            "用 LENGTH 判断字符长度：中文和 emoji 会得到字节数，应使用 CHAR_LENGTH。",
+            "用 REPLACE 批量清洗大表：全表更新且可能锁表，应分批并评估 binlog 体积。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "把手机号中间四位替换成 ****。",
+              "hint": "使用 LEFT、RIGHT 与 CONCAT。",
+              "answer": "SELECT CONCAT(LEFT(phone, 3), '****', RIGHT(phone, 4)) AS masked_phone FROM users;"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 LENGTH(name) <= 10 不能保证姓名不超过 10 个字符？",
+              "hint": "比较字节与字符。",
+              "answer": "utf8mb4 下中文通常占 3 字节，LENGTH 返回字节数，10 字节可能只有 3 个汉字。应使用 CHAR_LENGTH(name) <= 10。"
+            }
+          ],
+          "code": "SELECT\n  id,\n  CONCAT(LEFT(phone, 3), '****', RIGHT(phone, 4)) AS masked_phone,\n  CHAR_LENGTH(name) AS name_chars,\n  LENGTH(name) AS name_bytes\nFROM users;"
+        },
+        {
+          "title": "8.2 日期时间与数值函数",
+          "body": [
+            "NOW / CURRENT_TIMESTAMP 取当前时间，CURDATE 取日期；DATE_FORMAT / STR_TO_DATE 做格式转换。",
+            "DATE_ADD / DATE_SUB 做日期加减，DATEDIFF / TIMESTAMPDIFF 计算间隔。",
+            "ROUND / CEIL / FLOOR / TRUNCATE 控制小数，ABS / MOD / POW 做数学运算。"
+          ],
+          "knowledge": [
+            "DATEDIFF(a, b) 只比较日期部分；需要精确到秒或小时用 TIMESTAMPDIFF。",
+            "DATE_FORMAT 返回字符串；按日期分组可用 DATE(created_at)，但范围查询更利于走索引。",
+            "ROUND 四舍五入，TRUNCATE 直接截断，负数行为不同。",
+            "CONVERT_TZ 需要时区表；跨时区存储建议统一使用 UTC。"
+          ],
+          "pitfalls": [
+            "用字符串比较日期：格式不一致会出错，应使用日期类型与范围条件。",
+            "用 DATE_FORMAT(created_at, '%Y-%m') 过滤月份：无法走索引，应改为月初到下一个月的范围。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "统计 2026 年 1 月每天的订单数和金额。",
+              "hint": "范围条件加 GROUP BY DATE(created_at)。",
+              "answer": "SELECT DATE(created_at) AS day, COUNT(*) AS orders, SUM(amount) AS total FROM orders WHERE created_at >= '2026-01-01' AND created_at < '2026-02-01' GROUP BY DATE(created_at) ORDER BY day;"
+            },
+            {
+              "level": "进阶",
+              "question": "如何计算两个时间相差多少分钟？",
+              "hint": "使用 TIMESTAMPDIFF。",
+              "answer": "SELECT TIMESTAMPDIFF(MINUTE, start_at, end_at) AS minutes FROM sessions;"
+            }
+          ],
+          "code": "SELECT\n  DATE(created_at) AS day,\n  COUNT(*) AS orders,\n  SUM(amount) AS total\nFROM orders\nWHERE created_at >= '2026-01-01'\n  AND created_at < '2026-02-01'\nGROUP BY DATE(created_at)\nORDER BY day;"
+        },
+        {
+          "title": "8.3 JSON 与条件表达式",
+          "body": [
+            "JSON 列用 -> 提取 JSON、->> 提取并去引号；JSON_EXTRACT / JSON_UNQUOTE 等价。",
+            "JSON_SET / JSON_REPLACE / JSON_REMOVE 修改 JSON，JSON_CONTAINS / JSON_OVERLAPS 判断包含。",
+            "IF / CASE / IFNULL / COALESCE / NULLIF 控制条件与空值。"
+          ],
+          "knowledge": [
+            "-> 与 ->> 的区别：前者保留 JSON 引号与类型，后者转成字符串。",
+            "JSON 路径 $.a.b[0] 支持嵌套与数组；不存在的路径返回 NULL。",
+            "不能直接对 JSON 内部字段建普通索引，可用生成列加索引或函数索引。",
+            "CASE 按顺序匹配，命中即返回；缺少 ELSE 时返回 NULL。"
+          ],
+          "pitfalls": [
+            "用 = 比较 JSON 字符串与提取值：类型和引号不一致会不匹配，注意 ->> 与 CAST。",
+            "在 WHERE 中频繁 JSON_EXTRACT：无法走索引，数据量大时应拆列或使用生成列。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "查询 payload 中 city 为北京的事件。",
+              "hint": "使用 ->> 提取并比较。",
+              "answer": "SELECT id, payload FROM events WHERE payload->>'$.city' = '北京';"
+            },
+            {
+              "level": "进阶",
+              "question": "如何给事件表的 city 字段建索引？",
+              "hint": "使用生成列。",
+              "answer": "ALTER TABLE events ADD COLUMN city VARCHAR(32) GENERATED ALWAYS AS (payload->>'$.city') STORED; CREATE INDEX idx_events_city ON events(city);"
+            }
+          ],
+          "code": "SELECT\n  id,\n  payload->>'$.city' AS city,\n  CASE\n    WHEN payload->>'$.level' = 'error' THEN '高优先'\n    ELSE '普通'\n  END AS priority\nFROM events\nWHERE payload->>'$.city' = '北京';"
+        }
+      ]
+    },
+    {
+      "id": "mysql-index",
+      "title": "第 9 章 · 索引与执行计划",
+      "level": "核心",
+      "summary": "理解 B+ 树、聚簇索引、联合索引与最左前缀，能读懂 EXPLAIN 并定位索引失效。",
+      "outline": [
+        "B+ 树与聚簇索引",
+        "二级索引、回表与覆盖索引",
+        "联合索引与最左前缀",
+        "索引选择性、前缀索引与降序索引",
+        "EXPLAIN 的 type / key / rows / Extra"
+      ],
+      "examPoints": [
+        "InnoDB 的主键是聚簇索引，二级索引叶子保存主键值",
+        "联合索引 (a,b,c) 可用于 a、a+b、a+b+c 的前缀条件",
+        "范围条件会阻断后续列用于索引查找",
+        "对索引列使用函数、隐式转换或前导通配符会导致索引失效",
+        "Using index 表示覆盖索引，Using filesort 表示额外排序"
+      ],
+      "sections": [
+        {
+          "title": "9.1 索引类型与 B+ 树",
+          "body": [
+            "InnoDB 使用 B+ 树索引，主键是聚簇索引，二级索引叶子节点保存主键值。",
+            "索引让等值、范围和排序更快，但会增加写入、磁盘和维护成本。",
+            "常见索引包括主键、唯一、普通、联合、前缀、全文和空间索引。"
+          ],
+          "knowledge": [
+            "B+ 树的数据都在叶子节点，叶子节点有序并通过链表连接，适合范围扫描和排序。",
+            "二级索引查询非索引列需要回表；覆盖索引可以直接返回索引列，减少回表。",
+            "索引选择性等于不重复值数量除以总行数，选择性高的列更适合建索引。",
+            "主键越长，二级索引越大，这是推荐短主键的核心原因。"
+          ],
+          "pitfalls": [
+            "给低选择性列单独建索引（如性别）：优化器可能放弃，收益很低。",
+            "认为索引一定加速写入：每次 INSERT / UPDATE / DELETE 都要维护索引。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "为 orders 表的 user_id 建普通索引。",
+              "hint": "使用 CREATE INDEX。",
+              "answer": "CREATE INDEX idx_orders_user ON orders(user_id);"
+            },
+            {
+              "level": "进阶",
+              "question": "什么是覆盖索引？",
+              "hint": "从二级索引是否需要回表解释。",
+              "answer": "当查询需要的所有列都包含在索引中时，MySQL 可以直接从索引返回结果，不需要回表读取聚簇索引，这种索引称为覆盖索引，EXPLAIN 中通常显示 Using index。"
+            }
+          ],
+          "code": "CREATE INDEX idx_orders_user ON orders(user_id);\n\nEXPLAIN\nSELECT user_id, created_at\nFROM orders\nWHERE user_id = 42\nORDER BY created_at DESC\nLIMIT 20;"
+        },
+        {
+          "title": "9.2 联合索引与最左前缀",
+          "body": [
+            "联合索引 (a,b,c) 按 a、b、c 的顺序排序，可用于 a、a+b、a+b+c 的查询条件。",
+            "最左前缀原则：跳过 a 直接查 b，通常无法有效使用该索引。",
+            "范围条件会阻断后续列用于索引查找，但仍可能用于覆盖索引或索引下推。"
+          ],
+          "knowledge": [
+            "WHERE a=1 AND b=2 可以使用 (a,b) 索引；WHERE b=2 不能使用该联合索引。",
+            "WHERE a=1 AND b>2 AND c=3 中 c 通常无法继续用于查找，但评估索引下推。",
+            "排序 ORDER BY a,b 与索引顺序一致可避免 filesort；8.0 支持降序索引。",
+            "联合索引列顺序要兼顾等值条件、范围条件和排序，选择性高的列不一定必须放最前。"
+          ],
+          "pitfalls": [
+            "为每个查询列都建单列索引：不如设计合适的联合索引，且索引过多拖慢写入。",
+            "认为 LIKE 'a%' 一定走索引：还要看排序规则、前缀长度与优化器成本。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "为查询 WHERE a = ? AND b = ? ORDER BY c 设计联合索引。",
+              "hint": "等值列在前，排序列在后。",
+              "answer": "CREATE INDEX idx_ab_c ON t(a, b, c);"
+            },
+            {
+              "level": "进阶",
+              "question": "联合索引 (a,b,c) 对 WHERE b = 1 AND c = 2 有帮助吗？",
+              "hint": "检查是否满足最左前缀。",
+              "answer": "通常没有。索引按 a、b、c 排序，跳过最左列 a 后无法直接定位，优化器一般不会使用该索引做范围查找。"
+            }
+          ],
+          "code": "CREATE INDEX idx_orders_user_status_created\n  ON orders(user_id, status, created_at);\n\n-- 可以完整使用索引\nSELECT id, amount\nFROM orders\nWHERE user_id = 42\n  AND status = 1\n  AND created_at >= '2026-01-01'\nORDER BY created_at DESC;"
+        },
+        {
+          "title": "9.3 EXPLAIN 与索引失效",
+          "body": [
+            "EXPLAIN 展示访问类型、候选索引、实际索引、扫描行数与 Extra 信息。",
+            "type 从好到差依次为 system / const / eq_ref / ref / range / index / ALL，ALL 往往意味着全表扫描。",
+            "索引失效常见原因包括函数或运算、隐式转换、前导通配符、OR 混合和低选择性。"
+          ],
+          "knowledge": [
+            "EXPLAIN FORMAT=JSON 提供成本和索引细节；MySQL 8.0.18+ 的 EXPLAIN ANALYZE 会实际执行并给出耗时。",
+            "Using index 表示覆盖索引；Using filesort 表示额外排序；Using temporary 表示临时表。",
+            "字符串列与数字比较可能把列转换成数字，导致索引失效。",
+            "OR 条件中只要有一侧没有索引，整体可能退化为全表扫描，可改写为 UNION ALL。"
+          ],
+          "pitfalls": [
+            "只看 possible_keys 就以为用了索引：还要看 key 与 type，possible_keys 只是候选。",
+            "在索引列上套函数，例如 WHERE DATE(created_at)=...，应改为范围条件。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "用 EXPLAIN 查看一条按 user_id 查询订单的语句。",
+              "hint": "关注 type、key、rows。",
+              "answer": "EXPLAIN SELECT id, amount FROM orders WHERE user_id = 42 ORDER BY created_at DESC LIMIT 20;"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 WHERE phone = 13800138000 可能不走 phone 索引？",
+              "hint": "考虑字符串列的隐式转换。",
+              "answer": "数字参数可能触发把字符串列转换为数字再比较，索引失效。应写成 phone = '13800138000'，保持类型一致。"
+            }
+          ],
+          "code": "EXPLAIN ANALYZE\nSELECT id, amount\nFROM orders\nWHERE user_id = 42\n  AND created_at >= '2026-01-01'\nORDER BY created_at DESC\nLIMIT 20;"
+        }
+      ]
+    },
+    {
+      "id": "mysql-transaction",
+      "title": "第 10 章 · 事务、锁与并发",
+      "level": "核心",
+      "summary": "理解 ACID、隔离级别、MVCC 与 InnoDB 锁机制，能处理死锁并控制事务边界。",
+      "outline": [
+        "ACID 与 undo / redo log",
+        "START TRANSACTION / COMMIT / ROLLBACK",
+        "隔离级别与 MVCC 快照读",
+        "当前读、行锁、间隙锁与 Next-Key Lock",
+        "死锁检测、重试与并发实践"
+      ],
+      "examPoints": [
+        "InnoDB 默认隔离级别是 REPEATABLE READ",
+        "普通 SELECT 是快照读，SELECT ... FOR UPDATE 是当前读",
+        "DDL 会隐式提交，事务中不要混入建表改表",
+        "没有索引的更新可能锁大量行甚至全表",
+        "死锁由 InnoDB 检测并回滚其中一个事务，应用应捕获并重试"
+      ],
+      "sections": [
+        {
+          "title": "10.1 ACID 与事务控制",
+          "body": [
+            "事务保证原子性、一致性、隔离性与持久性；InnoDB 通过 undo log、redo log、锁和 MVCC 实现。",
+            "START TRANSACTION 开始事务，COMMIT 提交，ROLLBACK 回滚，也可以设置保存点。",
+            "关闭 autocommit 后每条语句都在事务中，忘记提交会长期持锁。"
+          ],
+          "knowledge": [
+            "原子性靠 undo log，持久性靠 redo log，隔离性靠锁与 MVCC，一致性由业务约束共同保证。",
+            "DDL 会隐式提交；事务中不要混入建表、改表等操作。",
+            "SAVEPOINT s1 配合 ROLLBACK TO s1 可以部分回滚。",
+            "长事务会撑大 undo、阻塞 purge、增加主从延迟，应拆分。"
+          ],
+          "pitfalls": [
+            "在事务中等待用户输入或调用慢接口：锁持有时间不可控，容易拖垮并发。",
+            "以为 ROLLBACK 能撤销所有操作：DDL 已隐式提交，无法回滚。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出转账事务的基本结构。",
+              "hint": "开始事务、扣款、入账、提交。",
+              "answer": "START TRANSACTION; UPDATE accounts SET balance = balance - 100 WHERE id = 1; UPDATE accounts SET balance = balance + 100 WHERE id = 2; COMMIT;"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么事务中不应包含 DDL？",
+              "hint": "考虑隐式提交。",
+              "answer": "MySQL 执行 DDL 前会隐式提交当前事务，导致之前未提交的修改被提交，ROLLBACK 无法撤销，破坏事务原子性。"
+            }
+          ],
+          "code": "START TRANSACTION;\n\nUPDATE accounts\nSET balance = balance - 100\nWHERE id = 1 AND balance >= 100;\n\nUPDATE accounts\nSET balance = balance + 100\nWHERE id = 2;\n\nCOMMIT;"
+        },
+        {
+          "title": "10.2 隔离级别与 MVCC",
+          "body": [
+            "四种隔离级别：READ UNCOMMITTED、READ COMMITTED、REPEATABLE READ、SERIALIZABLE。",
+            "MySQL InnoDB 默认 REPEATABLE READ，通过 MVCC 提供一致性读，减少读写阻塞。",
+            "当前读（SELECT ... FOR UPDATE、UPDATE、DELETE）读取最新版本并加锁。"
+          ],
+          "knowledge": [
+            "RR 下同一事务多次快照读结果一致；RC 下每条语句读取最新已提交版本。",
+            "MVCC 依赖隐藏字段、undo log 和 Read View；长事务会让旧版本无法 purge。",
+            "RR 下 Next-Key Lock 在部分范围更新场景避免幻读，但快照读仍使用一致性视图。",
+            "普通 SELECT 是快照读，不加锁；SELECT ... FOR UPDATE 是当前读，会加排他锁。"
+          ],
+          "pitfalls": [
+            "认为 RR 完全没有幻读：快照读和当前读行为不同，范围更新仍可能遇到锁等待。",
+            "长事务不提交：undo 膨胀、历史版本堆积，查询越来越慢。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "查看当前隔离级别。",
+              "hint": "查询 transaction_isolation。",
+              "answer": "SELECT @@transaction_isolation;"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么长事务会拖慢整个实例？",
+              "hint": "从 undo、purge 和复制角度分析。",
+              "answer": "长事务保留旧版本，阻止 purge 清理 undo，导致表空间膨胀；同时可能持有锁、产生大 binlog，增加主从延迟。"
+            }
+          ],
+          "code": "SELECT @@transaction_isolation;\n\nSET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;\n\nSTART TRANSACTION;\nSELECT balance FROM accounts WHERE id = 1;\nCOMMIT;"
+        },
+        {
+          "title": "10.3 锁、死锁与并发",
+          "body": [
+            "InnoDB 支持行锁、间隙锁、Next-Key Lock 和意向锁；锁的范围与是否走索引密切相关。",
+            "没有索引的更新可能扫描并锁住大量行，甚至接近全表。",
+            "死锁是循环等待，InnoDB 会检测并回滚其中一个事务，应用应捕获并重试。"
+          ],
+          "knowledge": [
+            "行锁加在索引记录上；条件没有索引时，扫描到的记录都可能被锁住。",
+            "间隙锁在 RR 下用于防止插入幻影，可能扩大锁范围；RC 下通常只有记录锁。",
+            "统一访问顺序、缩短事务、降低隔离级别可以减少死锁。",
+            "SHOW ENGINE INNODB STATUS 可以查看最近一次死锁详情。"
+          ],
+          "pitfalls": [
+            "两个事务以不同顺序更新同一批行：容易死锁；约定固定顺序，例如按主键升序。",
+            "用 SELECT ... FOR UPDATE 锁住大量行后等待外部操作：并发会急剧下降。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "为库存扣减写一段带行锁的事务。",
+              "hint": "先 SELECT ... FOR UPDATE，再更新。",
+              "answer": "START TRANSACTION; SELECT stock FROM products WHERE id = 10 FOR UPDATE; UPDATE products SET stock = stock - 1 WHERE id = 10 AND stock > 0; COMMIT;"
+            },
+            {
+              "level": "进阶",
+              "question": "如何降低死锁概率？",
+              "hint": "从访问顺序、事务长度和索引考虑。",
+              "answer": "按固定顺序访问表和行、缩短事务、确保更新条件走索引、降低隔离级别、捕获死锁错误后有限重试。"
+            }
+          ],
+          "code": "START TRANSACTION;\n\nSELECT stock\nFROM products\nWHERE id = 10\nFOR UPDATE;\n\nUPDATE products\nSET stock = stock - 1\nWHERE id = 10 AND stock > 0;\n\nCOMMIT;"
+        }
+      ]
+    },
+    {
+      "id": "mysql-program",
+      "title": "第 11 章 · 视图、存储程序与权限",
+      "level": "进阶",
+      "summary": "使用视图、临时表、存储过程、函数、触发器与权限体系，把数据库能力安全地提供给应用。",
+      "outline": [
+        "视图与临时表",
+        "存储过程与自定义函数",
+        "触发器与审计",
+        "用户、角色与最小权限",
+        "认证插件、远程访问与安全实践"
+      ],
+      "examPoints": [
+        "视图是保存的查询，MySQL 不支持物化视图",
+        "复杂聚合或去重视图通常不可更新",
+        "触发器按行执行，批量操作会放大开销",
+        "应用账号不应使用 root，也不应授予 *.* 全部权限",
+        "权限变更只影响新连接，必要时才执行 FLUSH PRIVILEGES"
+      ],
+      "sections": [
+        {
+          "title": "11.1 视图与临时表",
+          "body": [
+            "视图是保存的查询，可简化复杂 SQL 并控制列级访问；视图本身不存储数据。",
+            "临时表只在当前会话可见，会话结束自动删除，适合保存中间结果。",
+            "视图可以被查询，部分简单视图可以更新；复杂聚合、去重视图通常不可更新。"
+          ],
+          "knowledge": [
+            "CREATE OR REPLACE VIEW 可以更新视图定义；WITH CHECK OPTION 限制写入行必须满足视图条件。",
+            "视图展开后与直接查询类似，不能简单认为视图一定提升性能。",
+            "CREATE TEMPORARY TABLE 是会话级隔离的，可建索引；大量临时表会占用磁盘。",
+            "SQL SECURITY DEFINER / INVOKER 决定视图或存储程序以谁的权限执行。"
+          ],
+          "pitfalls": [
+            "多层嵌套视图：可读性和优化器改写变差，排查困难。",
+            "认为视图能替代权限控制：仍需正确授予底层表或视图权限。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "创建一个只包含活跃用户的视图。",
+              "hint": "使用 CREATE OR REPLACE VIEW。",
+              "answer": "CREATE OR REPLACE VIEW v_active_users AS SELECT id, name, city FROM users WHERE status = 1;"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么复杂聚合视图通常不可更新？",
+              "hint": "考虑视图行与基表行的映射。",
+              "answer": "聚合后一行可能对应基表多行，数据库无法确定更新应该落到哪些基表行，因此这类视图通常不可更新。"
+            }
+          ],
+          "code": "CREATE OR REPLACE VIEW v_active_users AS\nSELECT id, name, city, created_at\nFROM users\nWHERE status = 1;\n\nSELECT * FROM v_active_users WHERE city = '北京';"
+        },
+        {
+          "title": "11.2 存储过程、函数与触发器",
+          "body": [
+            "存储过程封装多条 SQL，可带 IN / OUT / INOUT 参数；函数必须返回单值，可在 SQL 中调用。",
+            "触发器在 INSERT / UPDATE / DELETE 前后自动执行，适合审计和派生字段。",
+            "存储程序需要切换 DELIMITER，逻辑复杂时调试和版本管理成本较高。"
+          ],
+          "knowledge": [
+            "函数需要声明 deterministic 等特性，读写数据还要声明相应权限与特性，否则可能影响复制。",
+            "触发器按行执行，批量更新会放大开销，应避免在触发器中做复杂查询。",
+            "存储过程可以使用游标和异常处理器，但复杂业务更适合放在应用层。",
+            "SHOW CREATE PROCEDURE / FUNCTION / TRIGGER 可以查看定义，information_schema 可以查询元数据。"
+          ],
+          "pitfalls": [
+            "触发器里更新同一张表：MySQL 禁止或导致递归和不确定行为。",
+            "用存储过程承载所有业务逻辑：版本管理、测试和扩展都会变困难。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "创建一个返回学生总数的函数。",
+              "hint": "函数必须 RETURN 单值。",
+              "answer": "CREATE FUNCTION f_student_count() RETURNS INT READS SQL DATA RETURN (SELECT COUNT(*) FROM students);"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么触发器不适合做复杂业务？",
+              "hint": "从执行时机、可见性和调试成本分析。",
+              "answer": "触发器隐式执行，调用方难以感知；按行触发会放大开销；调试、测试和版本管理困难。适合简单审计与派生字段，不适合复杂流程。"
+            }
+          ],
+          "code": "DELIMITER $$\n\nCREATE PROCEDURE p_add_student(\n  IN p_name VARCHAR(50),\n  IN p_age TINYINT\n)\nBEGIN\n  INSERT INTO students (name, age) VALUES (p_name, p_age);\nEND$$\n\nDELIMITER ;\n\nCALL p_add_student('赵六', 18);"
+        },
+        {
+          "title": "11.3 用户、权限与安全",
+          "body": [
+            "CREATE USER 创建用户，GRANT 授权，REVOKE 回收权限，权限遵循最小化原则。",
+            "权限可以细化到库、表、列和存储程序；应用账号不要使用 root。",
+            "禁止远程 root 登录，限制来源主机，并定期审计账号与权限。"
+          ],
+          "knowledge": [
+            "MySQL 8.0 默认认证插件是 caching_sha2_password，旧客户端可能需要 mysql_native_password。",
+            "GRANT SELECT, INSERT ON demo.orders TO 'app'@'10.%' 可以控制库表与来源网段。",
+            "权限变更对新连接生效；只有直接修改权限表时才需要 FLUSH PRIVILEGES。",
+            "不要在代码或配置中硬编码明文密码，应使用环境变量或密钥管理。"
+          ],
+          "pitfalls": [
+            "给应用账号 ALL PRIVILEGES ON *.*：一旦泄露影响全库全表。",
+            "用 '%' 允许任意主机登录：应限制应用网段，减少暴露面。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "创建一个只能查询 demo.orders 的报表账号。",
+              "hint": "限制来源主机与库表权限。",
+              "answer": "CREATE USER 'report'@'10.%' IDENTIFIED BY RANDOM PASSWORD; GRANT SELECT ON demo.orders TO 'report'@'10.%';"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么权限变更后旧连接仍然有效？",
+              "hint": "理解权限加载时机。",
+              "answer": "连接建立时会加载权限，后续变更主要对新连接生效。需要让旧连接立即生效时，可以断开重连或手动刷新权限缓存。"
+            }
+          ],
+          "code": "CREATE USER IF NOT EXISTS 'report'@'10.%'\n  IDENTIFIED BY RANDOM PASSWORD;\n\nGRANT SELECT ON demo.orders TO 'report'@'10.%';\n\nREVOKE INSERT, UPDATE, DELETE ON demo.* FROM 'report'@'10.%';"
+        }
+      ]
+    },
+    {
+      "id": "mysql-ops",
+      "title": "第 12 章 · 性能优化与运维",
+      "level": "实战",
+      "summary": "从慢查询、执行计划、索引设计到分区、复制、备份与高可用，建立 MySQL 运维闭环。",
+      "outline": [
+        "慢查询日志与 SQL 优化顺序",
+        "EXPLAIN ANALYZE 与扫描行数",
+        "分区、分表与分库的取舍",
+        "主从复制与读写分离",
+        "备份恢复、监控与高可用"
+      ],
+      "examPoints": [
+        "优化前先看执行计划与实际耗时，不要盲目加索引",
+        "深分页、SELECT * 和函数包裹索引列是常见慢查询原因",
+        "分区键必须包含在主键或唯一键中",
+        "ROW 复制格式更安全，STATEMENT 可能因非确定性函数不一致",
+        "备份必须包含 binlog 位点并定期做恢复演练"
+      ],
+      "sections": [
+        {
+          "title": "12.1 慢查询与 SQL 优化",
+          "body": [
+            "开启 slow_query_log 并设置 long_query_time，用 mysqldumpslow 或 pt-query-digest 聚合分析。",
+            "优化顺序是：先看执行计划与扫描行数，再考虑索引、SQL 改写和表结构。",
+            "避免 SELECT *、深分页、函数包裹索引列、隐式转换和大事务。"
+          ],
+          "knowledge": [
+            "EXPLAIN 的 rows 是估算扫描行数，EXPLAIN ANALYZE 给出实际耗时与实际行数。",
+            "覆盖索引、联合索引和索引下推可以减少回表和扫描。",
+            "分页优化使用游标；统计和报表可以走只读副本或预聚合表。",
+            "不要盲目加索引：写入放大、优化器选择变差、磁盘占用增加。"
+          ],
+          "pitfalls": [
+            "看到慢查询就加索引：先确认是否扫描行数多、是否有排序或临时表。",
+            "用 SELECT * 后应用只用两列：增加 I/O 且难以使用覆盖索引。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "把按月份格式化过滤的查询改成可走索引的范围条件。",
+              "hint": "避免 DATE_FORMAT(created_at)。",
+              "answer": "SELECT id, amount FROM orders WHERE created_at >= '2026-01-01' AND created_at < '2026-02-01';"
+            },
+            {
+              "level": "进阶",
+              "question": "如何定位一条慢查询的瓶颈？",
+              "hint": "从慢日志、EXPLAIN ANALYZE、索引和结果集大小分析。",
+              "answer": "先在慢日志中确认耗时与扫描行数，再用 EXPLAIN ANALYZE 查看各步骤实际耗时、回表与临时表，最后评估索引、SQL 改写或数据模型。"
+            }
+          ],
+          "code": "-- 优化前：对索引列使用函数，无法走索引\nSELECT *\nFROM orders\nWHERE DATE_FORMAT(created_at, '%Y-%m') = '2026-01';\n\n-- 优化后：范围条件 + 只取需要的列\nSELECT id, user_id, amount, created_at\nFROM orders\nWHERE created_at >= '2026-01-01'\n  AND created_at < '2026-02-01';"
+        },
+        {
+          "title": "12.2 分区、分表与复制",
+          "body": [
+            "分区把大表按范围、哈希或列表拆分到多个物理文件，逻辑上仍是一张表。",
+            "分表是应用层拆分，需要处理路由、跨分片查询与扩容。",
+            "主从复制通过 binlog 同步，读写分离可以分担读压力，但要注意复制延迟。"
+          ],
+          "knowledge": [
+            "MySQL 8.0 分区表主要支持 InnoDB；分区裁剪要求查询条件包含分区键。",
+            "分区键必须包含在主键或唯一键中，否则无法建分区。",
+            "分表键应选择高基数、查询频繁且分布均匀的字段，避免跨分片事务。",
+            "ROW 复制格式更安全，STATEMENT 可能因非确定性函数导致主从数据不一致。"
+          ],
+          "pitfalls": [
+            "为分区而分区：小表分区收益低且增加维护复杂度。",
+            "分表后仍按全表思路查询：跨分片聚合与排序成本高，需要额外设计。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "按年份对订单表做范围分区。",
+              "hint": "PARTITION BY RANGE (YEAR(created_at))。",
+              "answer": "CREATE TABLE orders (...) PARTITION BY RANGE (YEAR(created_at)) (PARTITION p2024 VALUES LESS THAN (2025), PARTITION p2025 VALUES LESS THAN (2026), PARTITION pmax VALUES LESS THAN MAXVALUE);"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么分库分表后要避免跨分片事务？",
+              "hint": "从一致性和性能考虑。",
+              "answer": "跨分片事务需要分布式事务协调，性能和可用性都会下降，失败处理复杂。通常通过合理分片键、最终一致性和补偿机制规避。"
+            }
+          ],
+          "code": "CREATE TABLE orders (\n  id BIGINT UNSIGNED NOT NULL,\n  user_id BIGINT UNSIGNED NOT NULL,\n  amount DECIMAL(10,2) NOT NULL,\n  created_at DATETIME NOT NULL,\n  PRIMARY KEY (id, created_at)\n) ENGINE=InnoDB\nPARTITION BY RANGE (YEAR(created_at)) (\n  PARTITION p2024 VALUES LESS THAN (2025),\n  PARTITION p2025 VALUES LESS THAN (2026),\n  PARTITION pmax VALUES LESS THAN MAXVALUE\n);"
+        },
+        {
+          "title": "12.3 备份恢复与高可用",
+          "body": [
+            "逻辑备份 mysqldump 可读性好、适合小库；物理备份 xtrabackup 更快，适合大库。",
+            "备份要包含 binlog 位点，支持时间点恢复；必须定期做恢复演练。",
+            "高可用方案包括主从加 MHA / Orchestrator、组复制和云数据库多可用区。"
+          ],
+          "knowledge": [
+            "mysqldump --single-transaction 对 InnoDB 提供一致性快照，但仍会占用资源。",
+            "恢复顺序是全量备份加 binlog 回放到故障点，务必验证备份可恢复。",
+            "监控复制延迟、磁盘、连接数、慢查询和死锁，告警要覆盖核心指标。",
+            "升级和变更前在预发环境演练，保留回滚方案与旧版本二进制。"
+          ],
+          "pitfalls": [
+            "只备份不演练：真正故障时才发现备份损坏或缺少 binlog。",
+            "在主库高峰期做全量逻辑备份：I/O 与锁竞争影响业务，应在从库或低峰执行。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出一个对 InnoDB 一致性快照的逻辑备份命令。",
+              "hint": "使用 mysqldump --single-transaction。",
+              "answer": "mysqldump --single-transaction --routines --triggers --events -u root -p demo > demo.sql"
+            },
+            {
+              "level": "进阶",
+              "question": "什么是时间点恢复？",
+              "hint": "全量备份加 binlog 回放。",
+              "answer": "先恢复最近的全量备份，再从备份记录的 binlog 位点开始回放，直到故障发生前的时间点，从而把数据恢复到指定时刻。"
+            }
+          ],
+          "code": "# 逻辑备份（含存储程序与事件）\nmysqldump --single-transaction --routines --triggers --events \\\n  -u backup -p demo > demo-2026-01-01.sql\n\n# 记录当前 binlog 位点，供时间点恢复使用\nmysql -u root -p -e \"SHOW MASTER STATUS;\""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1459 @@
+{
+  "id": "css-basics",
+  "title": "CSS 系统学习",
+  "description": "12 章 / 36 节，覆盖 CSS 基础语法、选择器、盒模型、颜色背景、文本排版、定位层叠、Flexbox、Grid、响应式、动效、现代特性与工程实践。每章附知识框架与常见考点，每节附知识点、易错点、练习与示例代码。",
+  "chapters": [
+    {
+      "id": "css-base",
+      "title": "第 1 章 · CSS 基础与语法",
+      "level": "入门",
+      "summary": "从规则集、声明与引入方式讲起，理解层叠、继承与值的解析过程。",
+      "outline": [
+        "规则集由选择器与声明块组成",
+        "三种引入方式与层叠来源",
+        "继承、初始值、计算值与使用值",
+        "注释、分号与声明容错",
+        "样式表加载顺序的影响"
+      ],
+      "examPoints": [
+        "区分内容盒与边框盒，理解 box-sizing",
+        "按来源与重要性判断层叠结果",
+        "正确使用 inherit、initial、unset、revert",
+        "知道 @import 的位置限制与加载成本",
+        "能解释为什么写错的声明只影响自身"
+      ],
+      "sections": [
+        {
+          "title": "1.1 规则集、声明与注释",
+          "body": [
+            "CSS 规则集由选择器和声明块组成，声明块内每条声明写成「属性: 值;」。",
+            "注释使用 /* ... */，不能嵌套；注释不会进入最终样式计算。",
+            "分号分隔声明，最后一条可以省略，但保留分号更方便后续追加。"
+          ],
+          "knowledge": [
+            "选择器决定样式作用对象，声明块用一对花括号包裹。",
+            "属性名大小写不敏感，自定义属性名大小写敏感；值中的关键字通常不敏感。",
+            "注释可用于分区和临时禁用声明，但不能使用 //。",
+            "一条声明写错只会被丢弃，不会影响同一声明块内其他合法声明。"
+          ],
+          "pitfalls": [
+            "漏写冒号或分号会让当前或后续声明失效。",
+            "把 // 当作注释，会导致整条声明解析失败。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写一条规则：让 h1 字号为 32px、颜色为 #1f2937。",
+              "hint": "选择器 + 花括号 + 两条声明。",
+              "answer": "h1 {\n  font-size: 32px;\n  color: #1f2937;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "说明注释与分号在 CSS 解析中的作用。",
+              "hint": "从容错和声明分隔角度回答。",
+              "answer": "/* ... */ 是唯一合法的 CSS 注释，不能嵌套；分号用于分隔声明，漏写会让解析器把后续内容拼进当前值。注释和错误声明都不会出现在计算样式中。"
+            }
+          ],
+          "code": "h1 {\n  font-size: 32px;\n  color: #1f2937;\n}\n\n/* 分区注释：卡片 */\n.card {\n  padding: 16px;\n}"
+        },
+        {
+          "title": "1.2 引入方式与层叠顺序",
+          "body": [
+            "内联 style、style 元素、link 外链是三种常见引入方式。",
+            "层叠按来源与重要性排序：用户代理 < 用户 < 作者；!important 会反转普通声明的顺序。",
+            "同一来源、同一重要性下，后出现且优先级更高的声明胜出。"
+          ],
+          "knowledge": [
+            "link rel=\"stylesheet\" 是推荐的外链方式，便于缓存与复用。",
+            "@import 必须位于样式表最前面（@charset、@layer 例外），会串行阻塞加载，生产环境少用。",
+            "内联 style 的优先级高于普通作者样式，但低于 !important。",
+            "继承来的值优先级最低，只在不与直接声明冲突时生效。"
+          ],
+          "pitfalls": [
+            "误以为后引入的样式一定覆盖前面的高优先级选择器。",
+            "在 @import 前写普通规则，导致 @import 被忽略。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出 link、style、内联三种引入方式。",
+              "hint": "分别对应外链、文档内样式和 style 属性。",
+              "answer": "<link rel=\"stylesheet\" href=\"app.css\">\n<style>\n  .note { color: #b45309; }\n</style>\n<p style=\"color: #111\">内联样式</p>"
+            },
+            {
+              "level": "进阶",
+              "question": "比较 link 与 @import 的加载差异。",
+              "hint": "从并行下载、阻塞和位置限制回答。",
+              "answer": "link 可被预加载器并行发现，缓存与复用更好；@import 只有解析到该行才开始加载，形成串行请求，而且必须放在样式表前面。生产环境优先使用 link。"
+            }
+          ],
+          "code": "<link rel=\"stylesheet\" href=\"reset.css\">\n<link rel=\"stylesheet\" href=\"app.css\">\n\n<style>\n  .note { color: #b45309; }\n</style>\n\n<p style=\"color: #111\">内联样式</p>"
+        },
+        {
+          "title": "1.3 继承、初始值与计算值",
+          "body": [
+            "可继承属性（color、font-family、line-height 等）会从父元素传给子元素。",
+            "每个属性都有初始值；inherit、initial、unset、revert 可显式控制取值。",
+            "计算值是声明经过相对单位、百分比等解析后的结果，渲染时再得到使用值。"
+          ],
+          "knowledge": [
+            "inherit 强制继承父元素的计算值，常用于 border 或自定义属性。",
+            "initial 回到属性初始值，不等于浏览器默认样式。",
+            "unset 对可继承属性等同 inherit，对不可继承属性等同 initial。",
+            "revert 回退到上一层来源，例如用户代理样式。"
+          ],
+          "pitfalls": [
+            "用 initial 重置 font-family 得到的是浏览器默认字体，不一定是父元素字体。",
+            "以为所有属性都会继承；给 body 设 border 不会传到子元素。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "让按钮的字体与颜色继承父元素。",
+              "hint": "使用 inherit 关键字。",
+              "answer": "button {\n  font: inherit;\n  color: inherit;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "区分 initial 与 inherit。",
+              "hint": "一个回到初始值，一个取父元素计算值。",
+              "answer": "initial 忽略父元素，回到属性规范定义的初始值；inherit 读取父元素的计算值。二者方向相反，不能混用。"
+            }
+          ],
+          "code": ":root {\n  color: #1f2937;\n  font-family: system-ui, sans-serif;\n}\nbutton {\n  font: inherit;\n  color: inherit;\n}"
+        }
+      ]
+    },
+    {
+      "id": "css-selectors",
+      "title": "第 2 章 · 选择器与优先级",
+      "level": "入门",
+      "summary": "掌握基础选择器、组合器、属性与伪类，理解优先级与层叠规则。",
+      "outline": [
+        "类型、类、ID 与通配符选择器",
+        "后代、子代与兄弟组合器",
+        "属性选择器与常用伪类",
+        "伪元素与生成内容",
+        "优先级三元组与 :is/:where/:has"
+      ],
+      "examPoints": [
+        "能写出匹配特定结构的组合器",
+        "区分伪类与伪元素",
+        "正确计算选择器优先级",
+        "知道 :where() 优先级为 0",
+        "避免用 !important 处理样式冲突"
+      ],
+      "sections": [
+        {
+          "title": "2.1 基础选择器与组合器",
+          "body": [
+            "类型、类、ID、通配符选择器是最基础的选择方式。",
+            "组合器包括后代（空格）、子代（>）、相邻兄弟（+）、通用兄弟（~）。",
+            "选择器从右向左匹配，浏览器先找目标元素，再向上验证祖先与兄弟关系。"
+          ],
+          "knowledge": [
+            "类选择器可复用，ID 在页面中应唯一，优先用类组织样式。",
+            ".a .b 是后代选择器，.a > .b 只匹配直接子元素。",
+            "+ 匹配紧随其后的一个兄弟，~ 匹配后面所有同级兄弟。",
+            "通配符 * 会影响所有元素，性能敏感场景避免无差别使用。"
+          ],
+          "pitfalls": [
+            "用空格代替 >，意外命中更深层元素。",
+            "多个类写在同一个 class 属性里不需要逗号，逗号表示选择器列表。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写选择器匹配 .list 的直接子元素 li。",
+              "hint": "使用子代组合器 >。",
+              "answer": ".list > li {\n  padding: 8px 0;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "区分 + 与 ~ 的匹配范围。",
+              "hint": "一个只看紧邻，一个看后面所有同级。",
+              "answer": ".a + .b 只匹配紧跟在 .a 后面的一个 .b；.a ~ .b 匹配 .a 之后所有同级 .b。"
+            }
+          ],
+          "code": ".list > li {\n  padding: 8px 0;\n}\n.list li + li {\n  border-top: 1px solid #e5e7eb;\n}\n.list li ~ li {\n  color: #374151;\n}"
+        },
+        {
+          "title": "2.2 属性、伪类与伪元素",
+          "body": [
+            "属性选择器可按存在、精确值、前缀、后缀、包含匹配。",
+            "伪类描述元素状态或位置，如 :hover、:focus-visible、:nth-child()。",
+            "伪元素用 ::before/::after 创建装饰性子元素，必须配合 content。"
+          ],
+          "knowledge": [
+            "[disabled]、[type=\"email\"]、[href^=\"https\"]、[class~=\"tag\"] 是常见属性选择器。",
+            "表单状态优先用 :focus-visible 而不是 :focus，兼顾键盘用户。",
+            "::before/::after 默认是行内元素，需要 position 或 display 才能定位。",
+            ":nth-child(an+b) 按同级位置匹配，:nth-of-type 按同类型元素计数。"
+          ],
+          "pitfalls": [
+            "伪元素写成单冒号 :before，旧语法虽兼容但语义不清晰。",
+            "忘记 content 属性，伪元素不会生成。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "给以 https 开头的外链追加箭头。",
+              "hint": "属性选择器 + ::after + content。",
+              "answer": "a[href^=\"https\"]::after {\n  content: \" ↗\";\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "为键盘聚焦的输入框写清晰轮廓。",
+              "hint": "使用 :focus-visible 与 outline。",
+              "answer": "input:focus-visible {\n  outline: 2px solid #2563eb;\n  outline-offset: 2px;\n}"
+            }
+          ],
+          "code": "a[href^=\"https\"]::after {\n  content: \" ↗\";\n}\ninput:focus-visible {\n  outline: 2px solid #2563eb;\n  outline-offset: 2px;\n}\n.list li:nth-child(odd) {\n  background: #f8fafc;\n}"
+        },
+        {
+          "title": "2.3 优先级、层叠与 :is/:where/:has",
+          "body": [
+            "优先级按 (ID, 类/属性/伪类, 类型/伪元素) 三元组比较。",
+            "同优先级看出现顺序，后出现的胜出；!important 会改变层叠顺序。",
+            ":is() 取参数中最高优先级，:where() 优先级为 0，:has() 按最具体参数计算。"
+          ],
+          "knowledge": [
+            "内联样式优先级高于普通选择器，低于 !important。",
+            ":not()、:is()、:has() 的优先级由参数中最具体的选择器决定。",
+            ":where() 适合写低优先级默认样式，便于业务层覆盖。",
+            "层叠层 @layer 可以在不提高优先级的情况下调整顺序。"
+          ],
+          "pitfalls": [
+            "用 !important 解决冲突，导致后续难以覆盖。",
+            "认为 :where() 和 :is() 优先级相同。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "计算 .nav a.active 的优先级。",
+              "hint": "类、类型、类各算一档。",
+              "answer": "两个类 + 一个类型，三元组为 (0, 2, 1)。"
+            },
+            {
+              "level": "进阶",
+              "question": "用 :has() 高亮包含错误提示的表单项。",
+              "hint": "父元素 :has(.error)。",
+              "answer": ".form-field:has(.error) {\n  border-color: #dc2626;\n}"
+            }
+          ],
+          "code": ".form-field:has(.error) {\n  border-color: #dc2626;\n}\n:where(.card, .panel) h2 {\n  margin-block: 0;\n}\n:is(.btn-primary, .btn-danger):hover {\n  filter: brightness(1.05);\n}"
+        }
+      ]
+    },
+    {
+      "id": "css-box",
+      "title": "第 3 章 · 盒模型与尺寸",
+      "level": "入门",
+      "summary": "理解内容盒、内边距、边框、外边距与 box-sizing，掌握尺寸约束和溢出处理。",
+      "outline": [
+        "content / padding / border / margin",
+        "box-sizing 与尺寸计算",
+        "margin 合并与负值",
+        "min/max 尺寸约束",
+        "overflow 与宽高比"
+      ],
+      "examPoints": [
+        "能计算 border-box 下的实际内容宽度",
+        "理解百分比 padding 的参照宽度",
+        "知道相邻 margin 会合并",
+        "会用 aspect-ratio 预留比例",
+        "避免固定高度导致文本溢出"
+      ],
+      "sections": [
+        {
+          "title": "3.1 内容盒、内边距、边框与外边距",
+          "body": [
+            "盒模型从内到外是 content、padding、border、margin。",
+            "padding 影响背景与可点击区域，margin 控制元素之间的外部间距。",
+            "margin 可以为负值，padding 不能为负。"
+          ],
+          "knowledge": [
+            "百分比 padding/margin 的参照宽度是包含块的宽度，纵向也一样。",
+            "相邻块级元素的垂直 margin 会合并，取较大值。",
+            "border 会增加盒子尺寸，除非使用 box-sizing: border-box。",
+            "背景默认绘制到 padding 和 border 区域。"
+          ],
+          "pitfalls": [
+            "用 margin 调整内部留白，导致背景不覆盖。",
+            "忘记 margin 合并，误判实际间距。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "给卡片设置内边距、边框与圆角。",
+              "hint": "padding、border、border-radius。",
+              "answer": ".card {\n  padding: 16px 20px;\n  border: 1px solid #e5e7eb;\n  border-radius: 8px;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "说明什么是相邻 margin 合并。",
+              "hint": "垂直方向、取较大值。",
+              "answer": "两个相邻块级元素的上下 margin 会合并成一个，取其中较大的值。合并只发生在垂直方向，行内元素与浮动元素不参与。"
+            }
+          ],
+          "code": ".card {\n  padding: 16px 20px;\n  border: 1px solid #e5e7eb;\n  margin-block: 12px;\n  border-radius: 8px;\n}"
+        },
+        {
+          "title": "3.2 box-sizing 与尺寸计算",
+          "body": [
+            "content-box 下 width 只包含内容，border-box 下包含 padding 与 border。",
+            "全局设置 box-sizing: border-box 能让尺寸更直观。",
+            "width/height 受 min-/max- 约束，auto 表示由内容或布局决定。"
+          ],
+          "knowledge": [
+            "border-box 不会让内容区变成负数，空间不足时内容仍会溢出。",
+            "min-width 优先于 max-width，max-width 优先于 width。",
+            "百分比宽度相对包含块内容区宽度计算。",
+            "替换元素（img、video）具有固有宽高比。"
+          ],
+          "pitfalls": [
+            "设置 border-box 后仍按 content-box 心算 padding。",
+            "用固定 height 承载可变文字，导致内容溢出。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "让 300px 宽的卡片把 padding 与 border 包含在宽度内。",
+              "hint": "使用 box-sizing: border-box。",
+              "answer": ".card {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 16px;\n  border: 1px solid #d1d5db;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "解释 height: auto 的含义。",
+              "hint": "由内容与布局决定。",
+              "answer": "height: auto 表示不指定固定高度，由内容、内边距、边框以及父级布局共同决定实际高度。它通常比固定高度更能适应多行文本。"
+            }
+          ],
+          "code": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n.card {\n  width: 300px;\n  padding: 16px;\n  border: 1px solid #d1d5db;\n}"
+        },
+        {
+          "title": "3.3 溢出、最小/最大尺寸与宽高比",
+          "body": [
+            "overflow 控制内容超出盒子时的裁剪与滚动行为。",
+            "min-width/min-height 常用于防止弹性项目被压扁。",
+            "aspect-ratio 可按比例分配尺寸，减少布局偏移。"
+          ],
+          "knowledge": [
+            "overflow: hidden 会创建新的块级格式化上下文，并可能裁剪阴影。",
+            "overflow-x/y 分开设置时，另一轴可能被计算为 auto。",
+            "aspect-ratio 与 width/height 同时存在时，显式尺寸优先。",
+            "文本溢出需要配合 white-space 与 text-overflow 才能显示省略号。"
+          ],
+          "pitfalls": [
+            "用 overflow: hidden 清除浮动，副作用是裁剪溢出内容。",
+            "给图片只设 width 不设 height，导致加载时布局跳动。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "让封面容器保持 16:9 并随宽度自适应。",
+              "hint": "aspect-ratio 与 width: 100%。",
+              "answer": ".cover {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "让长标题单行显示省略号。",
+              "hint": "overflow、white-space、text-overflow 三件套。",
+              "answer": ".title {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}"
+            }
+          ],
+          "code": ".cover {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  object-fit: cover;\n}\n.title {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}"
+        }
+      ]
+    },
+    {
+      "id": "css-color",
+      "title": "第 4 章 · 颜色、背景与渐变",
+      "level": "入门",
+      "summary": "掌握颜色表示、透明度、背景图像、渐变与阴影，构建有层次的界面。",
+      "outline": [
+        "关键字、十六进制、rgb、hsl 与 oklch",
+        "alpha 通道与 opacity",
+        "背景图像、位置与尺寸",
+        "线性与径向渐变",
+        "阴影与混合模式"
+      ],
+      "examPoints": [
+        "区分 opacity 与带 alpha 的颜色",
+        "知道 #RRGGBBAA 的含义",
+        "会用 cover 与 contain",
+        "能写出多重背景与多重阴影",
+        "理解背景图的装饰性定位"
+      ],
+      "sections": [
+        {
+          "title": "4.1 颜色表示与不透明度",
+          "body": [
+            "颜色可用关键字、十六进制、rgb()、hsl()、oklch() 等表示。",
+            "现代语法支持斜杠分隔 alpha，如 rgb(0 0 0 / 0.5)。",
+            "不透明度还可通过 opacity 作用于整个元素及其子树。"
+          ],
+          "knowledge": [
+            "十六进制 #RRGGBBAA 最后两位是 alpha，00 全透明、ff 不透明。",
+            "hsl() 更适合按色相、饱和度、亮度调整配色。",
+            "opacity 会创建层叠上下文，并让子元素一起变透明。",
+            "文本与背景对比度应满足 WCAG，正文至少 4.5:1。"
+          ],
+          "pitfalls": [
+            "用 opacity 只让背景透明，结果文字也变淡；应使用带 alpha 的颜色。",
+            "颜色对比度不足，浅灰字放在白底上难以阅读。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写一个 60% 不透明度的深色遮罩。",
+              "hint": "使用 rgb() 的 alpha 语法。",
+              "answer": ".overlay {\n  background: rgb(17 24 39 / 0.6);\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "说明 opacity 与 rgba 颜色的区别。",
+              "hint": "一个作用于整棵子树，一个只作用于颜色。",
+              "answer": "opacity 让元素及其所有子元素整体透明，并创建层叠上下文；rgba 只改变某个颜色值本身的透明度，文字仍可保持不透明。"
+            }
+          ],
+          "code": ".overlay {\n  background: rgb(17 24 39 / 0.6);\n}\n.hero {\n  background: linear-gradient(135deg, #0ea5e9, #2563eb);\n  color: #fff;\n}"
+        },
+        {
+          "title": "4.2 背景图像、位置与尺寸",
+          "body": [
+            "background 可同时设置颜色、图像、位置、尺寸、重复与附着方式。",
+            "background-size: cover 填满容器，contain 完整显示图像。",
+            "多重背景用逗号分隔，前面的图层绘制在上层。"
+          ],
+          "knowledge": [
+            "background-position 可用关键字、百分比或长度，百分比同时影响图像与容器。",
+            "background-attachment: fixed 在移动端支持与性能较差，慎用。",
+            "background-clip 控制背景绘制区域，text 可实现文字渐变。",
+            "背景图不提供替代文本，承载信息的图像应使用 img。"
+          ],
+          "pitfalls": [
+            "用 cover 展示完整图表，导致边缘被裁掉。",
+            "多重背景顺序写反，遮罩盖住主图。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写全屏首屏背景，图片居中并铺满。",
+              "hint": "center / cover no-repeat。",
+              "answer": ".hero {\n  min-height: 60vh;\n  background: url(\"hero.jpg\") center / cover no-repeat;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "实现文字渐变。",
+              "hint": "background-clip: text + 透明文字。",
+              "answer": ".gradient-text {\n  background: linear-gradient(90deg, #2563eb, #db2777);\n  background-clip: text;\n  color: transparent;\n}"
+            }
+          ],
+          "code": ".hero {\n  min-height: 60vh;\n  background: url(\"hero.jpg\") center / cover no-repeat;\n}\n.gradient-text {\n  background: linear-gradient(90deg, #2563eb, #db2777);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n}"
+        },
+        {
+          "title": "4.3 渐变、阴影与混合模式",
+          "body": [
+            "linear-gradient 沿直线过渡，radial-gradient 从中心向外过渡。",
+            "box-shadow 支持多重阴影，用于层次与聚焦环。",
+            "mix-blend-mode 控制元素与下层内容的混合方式。"
+          ],
+          "knowledge": [
+            "渐变是图像，不是颜色，可用于 background-image。",
+            "box-shadow 不占据布局空间，不会推开相邻元素。",
+            "inset 关键字让阴影绘制在元素内部。",
+            "混合模式会受层叠上下文影响，调试时先确认背景层。"
+          ],
+          "pitfalls": [
+            "用 box-shadow 模拟边框，导致布局与边框盒计算不一致。",
+            "渐变方向写错，颜色过渡与设计稿相反。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "为卡片写一组柔和的多层阴影。",
+              "hint": "用逗号分隔两层 shadow。",
+              "answer": ".card {\n  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06),\n              0 8px 24px rgb(0 0 0 / 0.08);\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "写一个从左上到右下的线性渐变。",
+              "hint": "135deg。",
+              "answer": ".banner {\n  background: linear-gradient(135deg, #0ea5e9, #7c3aed);\n}"
+            }
+          ],
+          "code": ".card {\n  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06),\n              0 8px 24px rgb(0 0 0 / 0.08);\n}\n.card:hover {\n  box-shadow: 0 12px 32px rgb(37 99 235 / 0.18);\n}\n.banner {\n  background: radial-gradient(circle at top left, #0ea5e9, #1e3a8a);\n}"
+        }
+      ]
+    },
+    {
+      "id": "css-typography",
+      "title": "第 5 章 · 文本、字体与排版",
+      "level": "入门",
+      "summary": "从字体栈、字号、行高到换行与字体加载，建立可读、稳定的文字排版。",
+      "outline": [
+        "字体栈与通用字体族",
+        "字号、行高与字重",
+        "对齐、字距与首行缩进",
+        "单行与多行溢出",
+        "换行、书写模式与 @font-face"
+      ],
+      "examPoints": [
+        "知道无单位 line-height 的继承方式",
+        "区分 em 与 rem",
+        "会用 text-overflow 三件套",
+        "理解 font-display: swap",
+        "避免用 br 控制段落间距"
+      ],
+      "sections": [
+        {
+          "title": "5.1 字体族、字号与行高",
+          "body": [
+            "font-family 写字体栈，按顺序回退，最后放通用字体族。",
+            "font-size 决定字号，line-height 控制行间距，建议用无单位倍数。",
+            "系统字体栈能减少下载并贴近平台观感。"
+          ],
+          "knowledge": [
+            "无单位 line-height 会按元素自身字号计算，并被子元素继承比例。",
+            "中文字体栈通常包含 \"PingFang SC\"、\"Microsoft YaHei\" 等。",
+            "font-weight 用数值时，可变字体可提供更细粒度。",
+            "rem 相对根元素字号，em 相对当前元素字号。"
+          ],
+          "pitfalls": [
+            "line-height 用固定 px 导致大字号标题行距过紧。",
+            "只写一个中文字体名，缺少回退导致跨平台显示不一致。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写一个中英文混排的字体栈。",
+              "hint": "system-ui + 中文字体 + sans-serif。",
+              "answer": "body {\n  font-family: system-ui, -apple-system, \"Segoe UI\",\n               \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "说明 em 与 rem 的区别。",
+              "hint": "一个相对父元素，一个相对根元素。",
+              "answer": "em 相对当前元素的字号计算，嵌套时会逐层放大；rem 始终相对根元素 html 的字号，更适合全局间距与字号体系。"
+            }
+          ],
+          "code": "body {\n  font-family: system-ui, -apple-system, \"Segoe UI\",\n               \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n  font-size: 16px;\n  line-height: 1.6;\n}\nh1 {\n  font-size: 2rem;\n  line-height: 1.25;\n}"
+        },
+        {
+          "title": "5.2 对齐、间距与文本溢出",
+          "body": [
+            "text-align 控制行内内容水平对齐，vertical-align 控制行内盒垂直对齐。",
+            "letter-spacing 与 word-spacing 调整字距与词距。",
+            "text-overflow 需要配合 overflow: hidden 与 white-space 才能生效。"
+          ],
+          "knowledge": [
+            "text-align: justify 会拉伸词间空白，最后一行通常不拉伸。",
+            "text-indent 可做首行缩进，负值可用于隐藏文本。",
+            "多行省略需要 -webkit-line-clamp 与 display: -webkit-box。",
+            "word-break: break-all 会打断英文单词，中文场景需谨慎。"
+          ],
+          "pitfalls": [
+            "只写 text-overflow: ellipsis，没有 overflow/white-space，省略号不出现。",
+            "用 letter-spacing 调段落行距，实际应调整 line-height。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "让标题单行溢出显示省略号。",
+              "hint": "三件套。",
+              "answer": ".title {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "让摘要最多显示两行，超出省略。",
+              "hint": "line-clamp。",
+              "answer": ".summary {\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}"
+            }
+          ],
+          "code": ".single-line {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.clamp-2 {\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}"
+        },
+        {
+          "title": "5.3 换行、书写模式与字体加载",
+          "body": [
+            "white-space 控制空白折叠与换行，pre 保留格式。",
+            "writing-mode 支持竖排与从右到左布局。",
+            "@font-face 可加载自定义字体，font-display 控制阻塞行为。"
+          ],
+          "knowledge": [
+            "white-space: pre-wrap 保留空白并允许换行。",
+            "overflow-wrap: anywhere 可在必要时打断长单词。",
+            "font-display: swap 先使用回退字体，避免文本不可见。",
+            "自定义字体应提供 woff2 并限制字符集或子集化。"
+          ],
+          "pitfalls": [
+            "用 br 控制段落换行，破坏可维护性与响应式。",
+            "字体文件过大阻塞首屏，未设置 font-display。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "保留用户输入的换行，同时允许长单词换行。",
+              "hint": "pre-wrap + overflow-wrap。",
+              "answer": ".message {\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "写一个 @font-face 并设置 swap。",
+              "hint": "src + format + font-display。",
+              "answer": "@font-face {\n  font-family: \"Brand Sans\";\n  src: url(\"brand.woff2\") format(\"woff2\");\n  font-display: swap;\n}"
+            }
+          ],
+          "code": ".message {\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n@font-face {\n  font-family: \"Brand Sans\";\n  src: url(\"brand.woff2\") format(\"woff2\");\n  font-display: swap;\n}"
+        }
+      ]
+    },
+    {
+      "id": "css-position",
+      "title": "第 6 章 · 显示、定位与层叠",
+      "level": "入门",
+      "summary": "理解 display、正常流、position 与 z-index，掌握元素在页面中的定位与层级。",
+      "outline": [
+        "block、inline、inline-block、flex、grid、none",
+        "正常流与格式化上下文",
+        "relative、absolute、fixed、sticky",
+        "包含块与偏移",
+        "z-index 与层叠上下文"
+      ],
+      "examPoints": [
+        "知道 absolute 相对哪个包含块定位",
+        "区分 display:none 与 visibility:hidden",
+        "理解 sticky 的生效条件",
+        "知道哪些属性会创建层叠上下文",
+        "能排查 z-index 失效"
+      ],
+      "sections": [
+        {
+          "title": "6.1 display 与正常流",
+          "body": [
+            "display 决定盒子类型与内部格式化上下文，如 block、inline、inline-block、flex、grid、none。",
+            "正常流中块级元素纵向排列，行内元素横向排列。",
+            "display: none 从布局与可访问性树中移除元素。"
+          ],
+          "knowledge": [
+            "inline 元素设置 width/height 通常无效，垂直 margin 也不生效。",
+            "inline-block 保留行内排列又可设置宽高。",
+            "flex/grid 容器会建立新的格式化上下文。",
+            "visibility: hidden 保留布局空间，display: none 不保留。"
+          ],
+          "pitfalls": [
+            "用 display: none 隐藏需要被屏幕阅读器读取的内容。",
+            "给 span 直接设 width，误以为能像块级元素一样生效。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "让导航项横向排列并保持间距。",
+              "hint": "display: flex + gap。",
+              "answer": ".nav {\n  display: flex;\n  gap: 16px;\n  list-style: none;\n  padding: 0;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "比较 display:none 与 visibility:hidden。",
+              "hint": "是否保留布局空间与可访问性。",
+              "answer": "display: none 让元素不生成盒子，不占空间，也会从可访问性树移除；visibility: hidden 保留布局空间，但内容不可见，屏幕阅读器通常也会忽略。"
+            }
+          ],
+          "code": ".nav {\n  display: flex;\n  gap: 16px;\n  list-style: none;\n  padding: 0;\n}\n.sr-only {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n}"
+        },
+        {
+          "title": "6.2 position 与包含块",
+          "body": [
+            "static 是默认定位，relative 相对自身偏移但保留原空间。",
+            "absolute 脱离正常流，相对最近的非 static 祖先定位。",
+            "fixed 相对视口，sticky 在滚动到阈值后吸附。"
+          ],
+          "knowledge": [
+            "absolute 元素的包含块是最近 position 非 static 祖先的 padding box。",
+            "relative 的偏移不会影响其他元素的布局位置。",
+            "fixed 在 transform/filter 祖先内可能改为相对该祖先定位。",
+            "sticky 需要指定 top/bottom/left/right 之一才生效。"
+          ],
+          "pitfalls": [
+            "给父元素漏写 position: relative，absolute 子元素跑到页面角落。",
+            "用 fixed 做页脚，移动端地址栏变化时被遮挡。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "在卡片右上角放一个角标。",
+              "hint": "父相对、子绝对 + inset。",
+              "answer": ".card {\n  position: relative;\n}\n.badge {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "写一个滚动到顶部后吸顶的导航。",
+              "hint": "position: sticky + top。",
+              "answer": ".nav {\n  position: sticky;\n  top: 0;\n  z-index: 10;\n}"
+            }
+          ],
+          "code": ".card {\n  position: relative;\n}\n.badge {\n  position: absolute;\n  inset-block-start: 8px;\n  inset-inline-end: 8px;\n}\n.nav {\n  position: sticky;\n  top: 0;\n  z-index: 10;\n}"
+        },
+        {
+          "title": "6.3 z-index 与层叠上下文",
+          "body": [
+            "z-index 只对定位元素或 flex/grid 项目等生效。",
+            "层叠上下文内部的 z-index 只在同一上下文内比较。",
+            "opacity、transform、filter、isolation 等会创建层叠上下文。"
+          ],
+          "knowledge": [
+            "父元素创建层叠上下文后，子元素再高的 z-index 也无法越过父级层级。",
+            "负 z-index 可能被父元素背景遮住。",
+            "用 isolation: isolate 可显式创建层叠上下文。",
+            "调试层级问题先检查祖先是否创建了上下文。"
+          ],
+          "pitfalls": [
+            "盲目提高 z-index 到 9999，仍被父级上下文限制。",
+            "给元素加 transform 后，原本的 z-index 关系发生变化。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "让模态框覆盖页面并显示居中面板。",
+              "hint": "fixed + inset + z-index。",
+              "answer": ".modal {\n  position: fixed;\n  inset: 0;\n  z-index: 1000;\n  background: rgb(0 0 0 / 0.5);\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "说明为什么子元素 z-index 很高仍被遮挡。",
+              "hint": "检查祖先层叠上下文。",
+              "answer": "如果祖先创建了层叠上下文，子元素只在该上下文内部排序，整体仍受祖先层级约束。需要调整祖先的层叠位置，或把浮层移到更外层。"
+            }
+          ],
+          "code": ".modal {\n  position: fixed;\n  inset: 0;\n  z-index: 1000;\n  background: rgb(0 0 0 / 0.5);\n}\n.modal-panel {\n  position: relative;\n  z-index: 1;\n  background: #fff;\n}"
+        }
+      ]
+    },
+    {
+      "id": "css-flex",
+      "title": "第 7 章 · Flexbox 布局",
+      "level": "进阶",
+      "summary": "掌握 Flexbox 的主轴、交叉轴、伸缩与对齐，构建一维布局与组件内部结构。",
+      "outline": [
+        "flex-direction 与主轴/交叉轴",
+        "justify-content 与 align-items",
+        "flex-grow、flex-shrink、flex-basis",
+        "flex-wrap 与 align-content",
+        "常见布局与 min-width: 0 陷阱"
+      ],
+      "examPoints": [
+        "区分主轴与交叉轴",
+        "知道 flex: 1 的完整含义",
+        "会用 gap 控制间距",
+        "理解 min-width: auto 对收缩的影响",
+        "知道何时应改用 Grid"
+      ],
+      "sections": [
+        {
+          "title": "7.1 主轴、交叉轴与容器属性",
+          "body": [
+            "flex 容器通过 flex-direction 决定主轴方向，另一轴为交叉轴。",
+            "justify-content 控制主轴对齐，align-items 控制交叉轴对齐。",
+            "flex-wrap 允许换行，align-content 控制多行之间的分布。"
+          ],
+          "knowledge": [
+            "默认 flex-direction 是 row，主轴水平向右。",
+            "gap 同时控制行与列间距，比 margin 更简洁。",
+            "flex-flow 是 flex-direction 与 flex-wrap 的简写。",
+            "容器设置 display: flex 后，子元素成为 flex 项目。"
+          ],
+          "pitfalls": [
+            "混淆 justify-content 与 align-items 的作用轴。",
+            "用 margin 模拟 gap，最后一项多出间距。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "让元素在容器中水平垂直居中。",
+              "hint": "justify-content + align-items。",
+              "answer": ".center {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 100vh;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "写一个两端对齐的工具栏。",
+              "hint": "space-between + align-items。",
+              "answer": ".bar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}"
+            }
+          ],
+          "code": ".center {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 100vh;\n}\n.bar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}"
+        },
+        {
+          "title": "7.2 项目伸缩与对齐",
+          "body": [
+            "flex-grow 分配剩余空间，flex-shrink 控制收缩，flex-basis 设定初始主轴尺寸。",
+            "flex 简写推荐写成 flex: 1 1 0 或 flex: 0 0 auto。",
+            "align-self 可覆盖单个项目的交叉轴对齐。"
+          ],
+          "knowledge": [
+            "flex: 1 等价于 flex: 1 1 0%，不是 flex: 1 1 auto。",
+            "flex-basis: auto 会参考 width/height。",
+            "min-width: auto 是 flex 项目默认值，可能导致内容无法收缩。",
+            "order 改变视觉顺序，但不改变 DOM 与阅读顺序。"
+          ],
+          "pitfalls": [
+            "忘了给可收缩项目设 min-width: 0，省略号不生效。",
+            "用 order 调整重要内容顺序，造成键盘与屏幕阅读器顺序错乱。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "侧边栏固定 240px，主区自适应剩余宽度。",
+              "hint": "flex: 0 0 240px + flex: 1。",
+              "answer": ".layout {\n  display: flex;\n  gap: 24px;\n}\n.sidebar {\n  flex: 0 0 240px;\n}\n.main {\n  flex: 1;\n  min-width: 0;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 flex 项里的长文本不省略？",
+              "hint": "min-width: auto。",
+              "answer": "flex 项目默认 min-width: auto，会按内容最小宽度撑开。设置 min-width: 0 后，项目才允许收缩到比内容更窄，text-overflow 才能生效。"
+            }
+          ],
+          "code": ".layout {\n  display: flex;\n  gap: 24px;\n}\n.sidebar {\n  flex: 0 0 240px;\n}\n.main {\n  flex: 1;\n  min-width: 0;\n}"
+        },
+        {
+          "title": "7.3 常见布局与陷阱",
+          "body": [
+            "Flexbox 适合一维布局：导航、工具栏、卡片内部对齐。",
+            "用 flex-wrap 与 flex-basis 可实现简单的响应式卡片换行。",
+            "需要二维行列同时控制时优先使用 Grid。"
+          ],
+          "knowledge": [
+            "flex 容器的 margin: auto 可吸收剩余空间，实现特殊对齐。",
+            "绝对定位子元素不参与 flex 布局。",
+            "百分比 flex-basis 相对容器主轴尺寸计算。",
+            "嵌套 flex 时注意每一层都可能产生新的尺寸约束。"
+          ],
+          "pitfalls": [
+            "用 Flexbox 强行做二维网格，导致换行后列不对齐。",
+            "忽略 min-width: auto，内容把容器撑破。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写一个可换行的响应式卡片列表。",
+              "hint": "flex-wrap + flex: 1 1 240px。",
+              "answer": ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n.card {\n  flex: 1 1 240px;\n  min-width: 0;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "说明什么时候应该改用 Grid。",
+              "hint": "二维、行列对齐。",
+              "answer": "当需要同时控制行和列、要求跨行跨列或严格对齐时，使用 Grid 更直接。Flexbox 更适合单方向排列与内容驱动的伸缩。"
+            }
+          ],
+          "code": ".cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n.card {\n  flex: 1 1 240px;\n  min-width: 0;\n}"
+        }
+      ]
+    },
+    {
+      "id": "css-grid",
+      "title": "第 8 章 · Grid 布局",
+      "level": "进阶",
+      "summary": "用二维网格定义行列、命名区域与自动布局，构建页面骨架和卡片系统。",
+      "outline": [
+        "grid-template-columns/rows 与 fr",
+        "repeat()、minmax()、auto-fit/auto-fill",
+        "网格线与 grid-column/grid-row",
+        "grid-template-areas 与 grid-area",
+        "自动布局与对齐"
+      ],
+      "examPoints": [
+        "理解 fr 的分配规则",
+        "区分 auto-fit 与 auto-fill",
+        "能用命名区域搭页面骨架",
+        "知道网格线从 1 开始",
+        "避免 dense 打乱阅读顺序"
+      ],
+      "sections": [
+        {
+          "title": "8.1 网格容器与轨道定义",
+          "body": [
+            "display: grid 创建网格容器，grid-template-columns/rows 定义轨道。",
+            "fr 单位分配剩余空间，repeat() 简化重复轨道。",
+            "gap 控制网格间距，行列可分别设置。"
+          ],
+          "knowledge": [
+            "1fr 在最小内容尺寸与剩余空间分配之间弹性变化。",
+            "minmax() 可限制轨道最小与最大尺寸。",
+            "auto-fit 会折叠空轨道，auto-fill 保留空轨道。",
+            "网格项目默认拉伸填满网格区域。"
+          ],
+          "pitfalls": [
+            "用 repeat(3, 1fr) 却不处理窄屏，导致内容被压缩。",
+            "混淆 auto-fit 与 auto-fill 的空轨道行为。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写一个三列等宽网格。",
+              "hint": "repeat(3, 1fr) + gap。",
+              "answer": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "写一个最小 240px、自动适配列数的卡片网格。",
+              "hint": "auto-fit + minmax。",
+              "answer": ".grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 16px;\n}"
+            }
+          ],
+          "code": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n.auto-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 16px;\n}"
+        },
+        {
+          "title": "8.2 网格线、区域与项目定位",
+          "body": [
+            "网格线从 1 开始编号，可用 grid-column/grid-row 指定起止线。",
+            "grid-template-areas 用命名区域描述页面布局。",
+            "grid-area 可同时指定行起止与列起止。"
+          ],
+          "knowledge": [
+            "负数网格线从末端计数，-1 表示最后一条线。",
+            "span 2 表示跨越两个轨道。",
+            "命名区域必须形成矩形，否则声明无效。",
+            "网格项目可用 justify-self/align-self 单独对齐。"
+          ],
+          "pitfalls": [
+            "区域名拼写不一致，grid-area 无法放置。",
+            "起止线写反，项目跨越方向与预期相反。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "用 grid-area 写出 header/sidebar/main/footer 页面骨架。",
+              "hint": "grid-template-areas。",
+              "answer": ".page {\n  display: grid;\n  grid-template-columns: 240px 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"sidebar main\"\n    \"footer footer\";\n}\n.page > header { grid-area: header; }\n.page > aside { grid-area: sidebar; }\n.page > main { grid-area: main; }\n.page > footer { grid-area: footer; }"
+            },
+            {
+              "level": "进阶",
+              "question": "让一个卡片横跨两列。",
+              "hint": "grid-column: span 2。",
+              "answer": ".card-wide {\n  grid-column: span 2;\n}"
+            }
+          ],
+          "code": ".page {\n  display: grid;\n  grid-template-columns: 240px 1fr;\n  grid-template-rows: auto 1fr auto;\n  grid-template-areas:\n    \"header header\"\n    \"sidebar main\"\n    \"footer footer\";\n  min-height: 100vh;\n}\n.page > header { grid-area: header; }\n.page > aside { grid-area: sidebar; }\n.page > main { grid-area: main; }\n.page > footer { grid-area: footer; }"
+        },
+        {
+          "title": "8.3 自动布局、对齐与响应式网格",
+          "body": [
+            "grid-auto-flow 控制自动放置方向，dense 可回填空位。",
+            "justify-items/align-items 控制项目在单元格内的对齐。",
+            "媒体查询或 auto-fit 可让网格随容器变化。"
+          ],
+          "knowledge": [
+            "grid-auto-rows 定义隐式行高度，常用 minmax(0, auto)。",
+            "dense 可能改变视觉顺序，谨慎用于有阅读顺序的内容。",
+            "justify-content 控制整个网格在容器内的分布。",
+            "子网格 subgrid 可继承父网格轨道，使用前确认支持度。"
+          ],
+          "pitfalls": [
+            "使用 dense 后 DOM 顺序与视觉顺序不一致。",
+            "只设 grid-template-columns，隐式行高度不可控。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "让网格整体在容器中水平居中。",
+              "hint": "justify-content: center。",
+              "answer": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(3, 120px);\n  justify-content: center;\n  gap: 12px;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "限制隐式行高并允许内容撑开。",
+              "hint": "grid-auto-rows: minmax(120px, auto)。",
+              "answer": ".gallery {\n  grid-auto-rows: minmax(120px, auto);\n}"
+            }
+          ],
+          "code": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  grid-auto-rows: minmax(120px, auto);\n  gap: 12px;\n  justify-content: center;\n}"
+        }
+      ]
+    },
+    {
+      "id": "css-responsive",
+      "title": "第 9 章 · 响应式、媒体查询与容器查询",
+      "level": "进阶",
+      "summary": "用媒体查询、容器查询、视口单位与流式尺寸，让页面和组件适配不同屏幕。",
+      "outline": [
+        "移动优先与断点设计",
+        "媒体查询语法与范围表达式",
+        "容器查询与 container-type",
+        "vw/vh/dvh 与移动端视口",
+        "clamp() 与图片适配"
+      ],
+      "examPoints": [
+        "能写移动优先的 min-width 查询",
+        "知道 @container 需要 container-type",
+        "理解 100vh 与 100dvh 的差异",
+        "会用 clamp 做流式字号",
+        "图片设置 max-width: 100% + height: auto"
+      ],
+      "sections": [
+        {
+          "title": "9.1 媒体查询与断点",
+          "body": [
+            "@media 根据视口、设备特性应用样式，常用 min-width/max-width。",
+            "移动优先先写小屏默认样式，再用 min-width 逐步增强。",
+            "断点应根据内容决定，而不是照搬设备尺寸。"
+          ],
+          "knowledge": [
+            "媒体查询中的 and/or/not 组合条件，范围语法可用 600px <= width <= 900px。",
+            "print 媒体类型可用于打印样式。",
+            "prefers-color-scheme 可适配深浅色。",
+            "媒体查询不改变选择器优先级，只决定是否应用。"
+          ],
+          "pitfalls": [
+            "断点过多且互相重叠，样式难以维护。",
+            "只写桌面样式再用 max-width 覆盖，容易遗漏中间状态。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写移动优先的两档卡片布局：默认单列，640px 起两列。",
+              "hint": "min-width。",
+              "answer": ".cards { grid-template-columns: 1fr; }\n@media (min-width: 640px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "为深色模式切换一组颜色变量。",
+              "hint": "prefers-color-scheme。",
+              "answer": "@media (prefers-color-scheme: dark) {\n  :root {\n    --bg: #0f172a;\n    --text: #e5e7eb;\n  }\n}"
+            }
+          ],
+          "code": ".cards {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 16px;\n}\n@media (min-width: 640px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1024px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}"
+        },
+        {
+          "title": "9.2 容器查询与视口单位",
+          "body": [
+            "@container 根据最近的容器尺寸应用样式，适合组件级响应式。",
+            "使用前需给容器设置 container-type，如 inline-size。",
+            "视口单位 vw/vh 相对视口，dvh 适配移动端动态工具栏。"
+          ],
+          "knowledge": [
+            "container-type: inline-size 让容器在行内方向可查询。",
+            "容器查询不能查询容器自身样式造成的循环依赖。",
+            "100vh 在移动端可能被地址栏遮挡，dvh 更稳定。",
+            "svh/lvh 分别对应最小/最大视口高度。"
+          ],
+          "pitfalls": [
+            "忘记设置 container-type，@container 不生效。",
+            "用 100vh 做全屏移动端布局，底部内容被遮挡。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "让卡片在容器宽度达到 480px 时变成两栏。",
+              "hint": "container-type + @container。",
+              "answer": ".card-wrap {\n  container-type: inline-size;\n}\n@container (min-width: 480px) {\n  .card {\n    display: grid;\n    grid-template-columns: 120px 1fr;\n  }\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "用动态视口单位写全屏首屏。",
+              "hint": "100dvh。",
+              "answer": ".hero {\n  min-height: 100dvh;\n}"
+            }
+          ],
+          "code": ".card-wrap { container-type: inline-size; }\n@container (min-width: 480px) {\n  .card {\n    display: grid;\n    grid-template-columns: 120px 1fr;\n  }\n}\n.hero {\n  min-height: 100dvh;\n}"
+        },
+        {
+          "title": "9.3 流式尺寸、clamp 与图片适配",
+          "body": [
+            "clamp(min, preferred, max) 让尺寸在区间内流式变化。",
+            "min()/max() 可在多个值之间取极值。",
+            "图片配合 max-width: 100%、height: auto 与 object-fit 适配容器。"
+          ],
+          "knowledge": [
+            "clamp 的 preferred 常用 vw 与 rem 组合。",
+            "max-width: 100% 防止图片撑破容器。",
+            "object-fit: cover 裁剪填满，contain 完整显示。",
+            "srcset/sizes 让浏览器按需选择图片资源。"
+          ],
+          "pitfalls": [
+            "只设 width: 100% 不设 height: auto，图片比例被拉伸。",
+            "clamp 的最小值大于最大值，函数结果被限制为最小值。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写一个随视口变化的标题字号。",
+              "hint": "clamp + vw。",
+              "answer": "h1 {\n  font-size: clamp(1.75rem, 4vw, 3rem);\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "让图片在卡片中保持比例并裁剪填满。",
+              "hint": "max-width、height: auto、object-fit。",
+              "answer": ".thumb img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}"
+            }
+          ],
+          "code": "h1 { font-size: clamp(1.75rem, 4vw, 3rem); }\nimg {\n  max-width: 100%;\n  height: auto;\n}\n.thumb img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}"
+        }
+      ]
+    },
+    {
+      "id": "css-animation",
+      "title": "第 10 章 · 变换、过渡与动画",
+      "level": "进阶",
+      "summary": "用 transform、transition 与 @keyframes 创造动效，同时尊重减动效偏好。",
+      "outline": [
+        "translate、rotate、scale 与变换原点",
+        "transform 对布局与层叠的影响",
+        "transition 与可动画属性",
+        "@keyframes、animation 与 fill-mode",
+        "prefers-reduced-motion"
+      ],
+      "examPoints": [
+        "知道 transform 不改变文档流",
+        "优先动画 transform 与 opacity",
+        "理解 transition 的触发条件",
+        "会用 animation-fill-mode: forwards",
+        "能在减动效模式下关闭非必要动画"
+      ],
+      "sections": [
+        {
+          "title": "10.1 transform 与变换原点",
+          "body": [
+            "transform 支持 translate、rotate、scale、skew 与 matrix。",
+            "多个变换按书写顺序从右到左作用于元素。",
+            "transform-origin 控制旋转与缩放的中心点。"
+          ],
+          "knowledge": [
+            "transform 不改变文档流布局，可能覆盖相邻元素。",
+            "translate 百分比相对元素自身尺寸。",
+            "transform 会创建层叠上下文与包含块。",
+            "3D 变换可配合 perspective 与 transform-style。"
+          ],
+          "pitfalls": [
+            "用 transform 移动元素后，忘记它仍占据原布局空间。",
+            "变换顺序写反，导致位移方向与预期不同。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "鼠标悬浮时让卡片上移 4px。",
+              "hint": "translateY。",
+              "answer": ".card:hover {\n  transform: translateY(-4px);\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "让图标绕中心旋转 45 度。",
+              "hint": "rotate + transform-origin。",
+              "answer": ".icon {\n  transform: rotate(45deg);\n  transform-origin: center;\n}"
+            }
+          ],
+          "code": ".card {\n  transition: transform 180ms ease;\n}\n.card:hover {\n  transform: translateY(-4px);\n}\n.icon {\n  transform: rotate(45deg);\n  transform-origin: center;\n}"
+        },
+        {
+          "title": "10.2 transition 与可动画属性",
+          "body": [
+            "transition 定义属性变化的时间、缓动与延迟。",
+            "不是所有属性都可动画，布局属性动画成本较高。",
+            "优先动画 transform 与 opacity，减少重排重绘。"
+          ],
+          "knowledge": [
+            "transition-property 可用 all，但会意外动画无关属性。",
+            "transition 需要属性值发生变化才会触发。",
+            "steps() 可实现逐帧动画。",
+            "transitionend 事件可用于串联动画。"
+          ],
+          "pitfalls": [
+            "对 display 做 transition，display 不可平滑过渡。",
+            "用 all 导致颜色、阴影等不必要的变化也被动画。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "给按钮写背景色与位移的悬浮过渡。",
+              "hint": "transition 多属性。",
+              "answer": ".button {\n  transition: background-color 160ms ease,\n              transform 160ms ease;\n}\n.button:hover {\n  background-color: #1d4ed8;\n  transform: translateY(-1px);\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 display 不能平滑过渡？",
+              "hint": "display 不是连续可插值属性。",
+              "answer": "display 在 none 与其他值之间切换时没有中间状态，浏览器无法插值。需要展开/收起动画时，可用 grid-template-rows、max-height 或 opacity + visibility 配合。"
+            }
+          ],
+          "code": ".button {\n  transition: background-color 160ms ease,\n              transform 160ms ease;\n}\n.button:hover {\n  background-color: #1d4ed8;\n  transform: translateY(-1px);\n}"
+        },
+        {
+          "title": "10.3 @keyframes、animation 与减动效",
+          "body": [
+            "@keyframes 定义关键帧，animation 绑定名称、时长、次数与方向。",
+            "animation-fill-mode 控制动画前后状态。",
+            "尊重 prefers-reduced-motion，为敏感用户关闭非必要动效。"
+          ],
+          "knowledge": [
+            "animation 简写顺序中第一个时间值是 duration，第二个是 delay。",
+            "infinite 可无限循环，alternate 可往返播放。",
+            "animation-play-state: paused 可暂停动画。",
+            "减动效查询中可将 animation/transition 时长设为 0。"
+          ],
+          "pitfalls": [
+            "动画结束后元素跳回初始状态，忘记 fill-mode: forwards。",
+            "忽略减动效偏好，造成眩晕或不适。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写一个无限旋转的加载图标。",
+              "hint": "@keyframes + animation。",
+              "answer": "@keyframes spin {\n  to { transform: rotate(360deg); }\n}\n.spinner {\n  animation: spin 800ms linear infinite;\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "在减动效模式下关闭旋转。",
+              "hint": "prefers-reduced-motion。",
+              "answer": "@media (prefers-reduced-motion: reduce) {\n  .spinner { animation: none; }\n}"
+            }
+          ],
+          "code": "@keyframes spin {\n  to { transform: rotate(360deg); }\n}\n.spinner {\n  animation: spin 800ms linear infinite;\n}\n@media (prefers-reduced-motion: reduce) {\n  .spinner { animation: none; }\n}"
+        }
+      ]
+    },
+    {
+      "id": "css-modern",
+      "title": "第 11 章 · 自定义属性、函数与层叠层",
+      "level": "进阶",
+      "summary": "用自定义属性、calc/clamp、颜色函数与 @layer 组织现代 CSS。",
+      "outline": [
+        "自定义属性与 var() 回退",
+        "主题变量与局部覆盖",
+        "calc、min、max、clamp",
+        "现代颜色函数与 color-mix",
+        "@layer、@supports 与逻辑属性"
+      ],
+      "examPoints": [
+        "知道自定义属性大小写敏感",
+        "会用 var() 的 fallback",
+        "理解 calc 的空格要求",
+        "知道未分层样式优先于分层样式",
+        "能用逻辑属性替代物理方向"
+      ],
+      "sections": [
+        {
+          "title": "11.1 自定义属性与 var()",
+          "body": [
+            "自定义属性以 -- 开头，可在任意元素上定义，并参与层叠与继承。",
+            "var(--name, fallback) 读取变量，未定义时使用回退值。",
+            "自定义属性适合主题、间距与组件参数。"
+          ],
+          "knowledge": [
+            "自定义属性名大小写敏感。",
+            "变量值在计算时才解析，可以包含其他变量。",
+            "在 :root 定义全局变量，组件内可局部覆盖。",
+            "自定义属性可用于运行时切换主题。"
+          ],
+          "pitfalls": [
+            "变量名拼写错误且没有 fallback，属性变成无效值。",
+            "以为自定义属性会像普通属性一样有初始值。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "定义品牌色与间距变量，并用于按钮。",
+              "hint": ":root + var()。",
+              "answer": ":root {\n  --brand: #2563eb;\n  --space: 16px;\n}\n.button {\n  background: var(--brand);\n  padding: var(--space);\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "在深色容器内局部覆盖品牌色。",
+              "hint": "在 .dark 上重定义 --brand。",
+              "answer": ".dark {\n  --brand: #60a5fa;\n}"
+            }
+          ],
+          "code": ":root {\n  --brand: #2563eb;\n  --space: 16px;\n}\n.button {\n  background: var(--brand);\n  padding: var(--space);\n}\n.dark {\n  --brand: #60a5fa;\n}"
+        },
+        {
+          "title": "11.2 calc/min/max/clamp 与颜色函数",
+          "body": [
+            "calc() 支持混合单位运算，如 calc(100% - 240px)。",
+            "min()/max()/clamp() 可在运行时选择边界值。",
+            "现代颜色函数 hsl()/oklch()/color-mix() 便于生成配色。"
+          ],
+          "knowledge": [
+            "calc 中乘除两侧至少一侧是无单位数。",
+            "运算符两侧建议留空格，避免解析歧义。",
+            "color-mix() 可混合两种颜色并指定比例。",
+            "clamp 等价于 max(min, min(preferred, max))。"
+          ],
+          "pitfalls": [
+            "calc 中漏写空格，如 calc(100%-240px) 被解析为无效。",
+            "在 clamp 中混用不兼容单位导致计算失败。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "计算侧栏 240px 之外的主区宽度。",
+              "hint": "calc(100% - 240px)。",
+              "answer": ".main {\n  width: calc(100% - 240px);\n}"
+            },
+            {
+              "level": "进阶",
+              "question": "把品牌色与白色按 70/30 混合。",
+              "hint": "color-mix。",
+              "answer": ".accent {\n  background: color-mix(in oklab, var(--brand) 70%, white);\n}"
+            }
+          ],
+          "code": ".main {\n  width: calc(100% - 240px);\n}\n.accent {\n  background: color-mix(in oklab, var(--brand) 70%, white);\n}"
+        },
+        {
+          "title": "11.3 @layer、@supports 与逻辑属性",
+          "body": [
+            "@layer 声明层叠层，低层样式不会覆盖高层，除非提高优先级或使用 !important。",
+            "@supports 检测浏览器是否支持某属性或值，做渐进增强。",
+            "逻辑属性用 inline/block 方向替代 left/right/top/bottom。"
+          ],
+          "knowledge": [
+            "未分层的样式优先级高于所有分层样式。",
+            "@layer 的顺序由首次出现决定，可用 @layer reset, base, components; 预设。",
+            "margin-inline-start 会根据 writing-mode 映射到左右。",
+            "@supports (display: grid) 可包裹增强样式。"
+          ],
+          "pitfalls": [
+            "把基础样式写在未分层区域，意外覆盖组件层。",
+            "逻辑属性与物理属性混用，导致方向切换时错位。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "声明 reset、base、components 三层顺序。",
+              "hint": "@layer 语句。",
+              "answer": "@layer reset, base, components;"
+            },
+            {
+              "level": "进阶",
+              "question": "用逻辑属性给卡片写左右内边距。",
+              "hint": "padding-inline。",
+              "answer": ".card {\n  padding-inline: 20px;\n}"
+            }
+          ],
+          "code": "@layer reset, base, components;\n@layer base {\n  h1 { margin-block: 0 0.5em; }\n}\n@layer components {\n  .card { padding-inline: 20px; }\n}\n@supports (display: grid) {\n  .layout { display: grid; }\n}"
+        }
+      ]
+    },
+    {
+      "id": "css-engineering",
+      "title": "第 12 章 · 架构、调试与性能",
+      "level": "进阶",
+      "summary": "从命名、分层、选择器成本到浏览器调试与构建流程，把 CSS 写进真实工程。",
+      "outline": [
+        "BEM、工具类与组件作用域",
+        "样式分层与文件组织",
+        "选择器匹配与渲染成本",
+        "合成层动画与 will-change",
+        "DevTools、兼容性与构建"
+      ],
+      "examPoints": [
+        "能用 BEM 命名组件",
+        "知道选择器从右向左匹配",
+        "理解重排、重绘与合成",
+        "会用 @supports 做渐进增强",
+        "知道生产构建的压缩与缓存策略"
+      ],
+      "sections": [
+        {
+          "title": "12.1 命名规范与样式组织",
+          "body": [
+            "采用一致的命名约定（如 BEM、工具类或组件作用域）降低冲突。",
+            "按基础、布局、组件、工具分层组织样式。",
+            "控制选择器深度，避免强耦合 DOM 结构。"
+          ],
+          "knowledge": [
+            "BEM 用 block__element--modifier 表达组件结构。",
+            "工具类适合少量、可组合的原子样式。",
+            "CSS Modules / scoped 样式可减少全局冲突。",
+            "样式文件按职责拆分，避免单文件无限增长。"
+          ],
+          "pitfalls": [
+            "选择器层层嵌套，改一个结构就破坏样式。",
+            "同一组件在多个文件重复定义，难以统一维护。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "用 BEM 命名一个卡片标题与选中态。",
+              "hint": "block__element--modifier。",
+              "answer": ".card__title {}\n.card--featured {}"
+            },
+            {
+              "level": "进阶",
+              "question": "说明工具类适合什么场景。",
+              "hint": "原子、可组合、少量。",
+              "answer": "工具类适合间距、对齐、显示隐藏等原子样式，能在模板中快速组合；复杂组件状态仍应使用有语义的组件类，避免类名爆炸。"
+            }
+          ],
+          "code": ".card {}\n.card__title {}\n.card--featured {}\n.u-mt-16 { margin-top: 16px; }"
+        },
+        {
+          "title": "12.2 选择器性能与渲染成本",
+          "body": [
+            "浏览器从右向左匹配选择器，右侧选择器越具体，候选越少。",
+            "复杂选择器的影响通常小于布局与绘制成本。",
+            "动画 transform/opacity 通常只触发合成，成本较低。"
+          ],
+          "knowledge": [
+            "避免深层后代选择器与通配符组合。",
+            "频繁触发布局（读写 offsetWidth 等）会造成强制同步布局。",
+            "will-change 应谨慎使用，过度使用会占用显存。",
+            "content-visibility 可跳过屏幕外内容的渲染。"
+          ],
+          "pitfalls": [
+            "为优化选择器牺牲可读性，实际收益很小。",
+            "给大量元素加 will-change，导致内存占用上升。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "把过深的后代选择器改得更直接。",
+              "hint": "减少层级。",
+              "answer": "/* 不推荐 */\n.page .content .list .item .title a { color: #111; }\n\n/* 更直接 */\n.item-title a { color: #111; }"
+            },
+            {
+              "level": "进阶",
+              "question": "说明为什么 transform 动画更流畅。",
+              "hint": "合成层、避免重排重绘。",
+              "answer": "transform 与 opacity 的动画通常可在合成线程完成，不触发布局与绘制；而 width、top 等属性会引发布局，成本更高。"
+            }
+          ],
+          "code": "/* 不推荐 */\n.page .content .list .item .title a { color: #111; }\n\n/* 更直接 */\n.item-title a { color: #111; }"
+        },
+        {
+          "title": "12.3 调试、兼容与构建流程",
+          "body": [
+            "开发者工具可查看计算样式、盒模型、层叠与容器查询状态。",
+            "使用 @supports 与特性检测做渐进增强，避免依赖浏览器嗅探。",
+            "构建流程可做自动前缀、压缩、代码分割与资源哈希。"
+          ],
+          "knowledge": [
+            "计算样式面板显示的是最终解析值，不是源码声明。",
+            "浏览器兼容性可查 MDN 与 Can I use，注意基线版本。",
+            "PostCSS/Autoprefixer 可按目标浏览器补前缀。",
+            "生产环境应压缩 CSS 并设置长期缓存。"
+          ],
+          "pitfalls": [
+            "只在本机浏览器测试，忽略目标用户环境。",
+            "压缩后仍保留大量未使用样式，增加首屏体积。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "在 DevTools 中如何确认哪条样式生效？",
+              "hint": "Styles / Computed。",
+              "answer": "在 Elements 面板的 Styles 中查看被划掉的声明与最终生效声明；切换到 Computed 查看解析后的计算值，再结合盒模型面板确认尺寸来源。"
+            },
+            {
+              "level": "进阶",
+              "question": "说明渐进增强在 CSS 中的做法。",
+              "hint": "@supports 包裹增强样式。",
+              "answer": "@supports (container-type: inline-size) {\n  .card-wrap { container-type: inline-size; }\n}\n不支持时保留基础布局，支持时再启用容器查询。"
+            }
+          ],
+          "code": "/* 目标浏览器支持时再启用增强 */\n@supports (container-type: inline-size) {\n  .card-wrap { container-type: inline-size; }\n}\n/* 生产构建：压缩 + 资源哈希由构建工具完成 */"
+        }
+      ]
+    }
+  ]
+}

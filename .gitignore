@@ -12,3 +12,6 @@ Thumbs.db
 # 本地会话记忆与写作过程文件，不随仓库分发
 .ai-memory/
 .writing/
+
+# WorkBuddy 工作区数据（记忆日志等），不随仓库分发
+.workbuddy/

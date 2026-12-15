@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { CLIENT_HEADER, createTrustFence } from '../lib/http.js'
+import { CLIENT_HEADER, createTrustFence } from '../lib/core/http.js'
 
 function makeRes() {
   return {

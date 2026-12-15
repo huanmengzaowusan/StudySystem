@@ -1,0 +1,658 @@
+{
+  "id": "writing",
+  "name": "英语写作",
+  "description": "四级 / 六级 / 考研写作题库：题目、提纲、结构模板、参考范文、常用句型、易错点与自查清单，支持草稿保存和自评分。",
+  "levels": [
+    { "id": "cet4", "name": "四级", "description": "120–180 词，侧重清楚表达与基本结构。" },
+    { "id": "cet6", "name": "六级", "description": "150–200 词，侧重论证展开与语言准确度。" },
+    { "id": "kaoyan", "name": "考研", "description": "160–200 词，侧重图表 / 图画描述与观点论证。" }
+  ],
+  "types": [
+    { "id": "argument", "name": "议论文", "description": "提出观点并用理由和例子展开论证。" },
+    { "id": "proposal", "name": "建议 / 提案", "description": "说明问题、提出具体建议并说明收益。" },
+    { "id": "letter", "name": "书信 / 邮件", "description": "注意称呼、目的、正文与落款。" },
+    { "id": "notice", "name": "通知 / 告示", "description": "交代活动、时间、地点、要求和联系方式。" },
+    { "id": "chart", "name": "图表作文", "description": "描述数据变化，解释原因并给出评论。" },
+    { "id": "picture", "name": "图画作文", "description": "描述画面寓意，展开论证并给出建议。" }
+  ],
+  "difficulties": ["简单", "中等", "困难"],
+  "topics": [
+    {
+      "id": "cet4-time-management",
+      "level": "cet4",
+      "type": "proposal",
+      "title": "How to Improve Time Management",
+      "zhTitle": "如何改善时间管理",
+      "difficulty": "简单",
+      "minutes": 30,
+      "wordLimit": "120–180 词",
+      "prompt": "Directions: Suppose your class is collecting proposals on how to improve students' time management. Write a proposal of about 120 words. State the problem, offer two or three suggestions, and explain the expected benefits.",
+      "situation": "大学生常被手机、社团活动和拖延打乱计划，临近期末才发现任务堆积。",
+      "outline": [
+        "说明时间管理问题的具体表现。",
+        "给出两到三条可执行的建议，例如排列优先级、拆分任务、固定复盘时间。",
+        "说明这些做法带来的收益，并呼吁同学尝试。"
+      ],
+      "structure": [
+        { "name": "开头段", "pattern": "Recently, many students have found it difficult to ... As a result, ...", "note": "用一两句话点出问题，不要花太多篇幅铺垫。" },
+        { "name": "主体段", "pattern": "First, ... Second, ... Third, ...", "note": "建议要具体，每条建议后补一句原因或做法。" },
+        { "name": "结尾段", "pattern": "If we ... , we will be able to ...", "note": "总结收益，语气可以积极但不要空喊口号。" }
+      ],
+      "sample": "Recently, many students have found it difficult to balance study, activities and rest. A common result is that important tasks are left until the last minute.\nTo solve this problem, I would like to offer three suggestions. First, students can list their tasks every morning and mark the two most important ones. Second, they can break large assignments into smaller steps and set a short deadline for each step. Third, they should put their phones away during study time and review their progress once a week.\nIf we manage our time in this way, we will feel less anxious and complete our work with better quality. I hope more classmates will try these simple habits.",
+      "sentences": [
+        { "en": "A growing number of students find it hard to balance study and campus activities.", "zh": "越来越多学生发现很难平衡学习和校园活动。" },
+        { "en": "One practical step is to set clear priorities before starting a task.", "zh": "一个切实可行的做法是在开始任务前明确优先级。" },
+        { "en": "Breaking a large goal into smaller steps makes it easier to begin.", "zh": "把大目标拆成小步骤会更容易开始。" },
+        { "en": "This not only improves efficiency but also reduces anxiety.", "zh": "这不仅能提高效率，也能减轻焦虑。" }
+      ],
+      "expressions": [
+        { "en": "manage one's time effectively", "zh": "有效管理时间" },
+        { "en": "set priorities", "zh": "确定优先级" },
+        { "en": "break a task into smaller steps", "zh": "把任务拆成小步骤" },
+        { "en": "put the phone away", "zh": "把手机收起来" },
+        { "en": "stick to a schedule", "zh": "坚持时间表" },
+        { "en": "make full use of time", "zh": "充分利用时间" }
+      ],
+      "pitfalls": [
+        "建议信 / 提案不只是表态，必须给出具体建议。",
+        "避免只写 First, Second 而不说明每条建议怎么执行。",
+        "不要通篇使用 I think，可以用 I suggest / It would be helpful to ..."
+      ],
+      "checklist": [
+        "是否清楚说明了问题？",
+        "是否给出两到三条具体建议？",
+        "是否说明了建议带来的收益？",
+        "时态、主谓一致和连接词是否检查过？"
+      ],
+      "keywords": ["time management", "priority", "schedule", "efficiency", "proposal", "habit"]
+    },
+    {
+      "id": "cet4-library-hours",
+      "level": "cet4",
+      "type": "argument",
+      "title": "Should the Library Stay Open Longer?",
+      "zhTitle": "图书馆应该延长开放时间吗？",
+      "difficulty": "中等",
+      "minutes": 30,
+      "wordLimit": "120–180 词",
+      "prompt": "Directions: Some students want the university library to stay open until midnight during exam weeks. Others think it is a waste of resources. Write an essay of about 120 words giving your opinion.",
+      "situation": "期末考试周图书馆座位紧张，部分学生希望延长开放时间，但也有人担心成本和管理问题。",
+      "outline": [
+        "引出争议：是否应在考试周延长图书馆开放时间。",
+        "说明支持和反对的主要理由。",
+        "给出自己的折中观点并总结。"
+      ],
+      "structure": [
+        { "name": "开头段", "pattern": "Opinions are divided on whether ...", "note": "用一句话概括争议，再表明自己的立场。" },
+        { "name": "主体段", "pattern": "On the one hand, ... On the other hand, ...", "note": "两边各给一个具体理由，避免只罗列形容词。" },
+        { "name": "结尾段", "pattern": "A reasonable compromise is to ...", "note": "提出折中方案比简单选边更有说服力。" }
+      ],
+      "sample": "Opinions are divided on whether the university library should stay open until midnight during exam weeks. In my view, it should extend its hours, but not necessarily around the clock.\nOn the one hand, a longer opening time gives students a quiet place to review when dormitories are crowded or noisy. Many students study best at night and need access to reference books and computers. On the other hand, keeping the whole building open all night would increase electricity costs and put pressure on staff.\nA reasonable compromise is to keep one reading room open until midnight during exam weeks. This would meet most students' needs without wasting resources. In short, flexibility matters more than simply adding hours.",
+      "sentences": [
+        { "en": "Opinions are divided on whether the library should extend its opening hours.", "zh": "对于图书馆是否应延长开放时间，人们意见不一。" },
+        { "en": "Those who support the idea argue that students need a quiet place to study.", "zh": "支持者认为学生需要一个安静的学习场所。" },
+        { "en": "However, keeping the whole building open would increase costs.", "zh": "然而，整栋楼通宵开放会增加成本。" },
+        { "en": "A reasonable compromise would be to open one reading room until midnight.", "zh": "一个合理的折中是开放一间阅览室到午夜。" }
+      ],
+      "expressions": [
+        { "en": "extend opening hours", "zh": "延长开放时间" },
+        { "en": "during the exam period", "zh": "考试期间" },
+        { "en": "a quiet study space", "zh": "安静的学习空间" },
+        { "en": "limited resources", "zh": "有限的资源" },
+        { "en": "strike a balance", "zh": "取得平衡" },
+        { "en": "meet students' needs", "zh": "满足学生需求" }
+      ],
+      "pitfalls": [
+        "议论文需要明确立场，不要只写“both are good”。",
+        "理由要具体，避免只写 convenient / important 这类空泛词。",
+        "注意 whether 从句和 argue that 后的语序。"
+      ],
+      "checklist": [
+        "开头是否清楚写出争议？",
+        "是否分别给出支持与反对的理由？",
+        "自己的观点是否明确？",
+        "是否检查了主谓一致和冠词？"
+      ],
+      "keywords": ["library", "opening hours", "compromise", "resource", "exam week", "argument"]
+    },
+    {
+      "id": "cet4-volunteer-letter",
+      "level": "cet4",
+      "type": "letter",
+      "title": "A Letter Recommending a Volunteer Program",
+      "zhTitle": "推荐志愿服务项目的信",
+      "difficulty": "简单",
+      "minutes": 30,
+      "wordLimit": "100–140 词",
+      "prompt": "Directions: Write a letter to your friend Li Ming recommending a campus volunteer program. Explain what the program is, what volunteers do, and why he should join. Do not use your real name; sign as Wang Lin.",
+      "situation": "你参加了学校社区服务中心组织的儿童阅读志愿活动，想邀请朋友一起加入。",
+      "outline": [
+        "写信目的：推荐一个志愿项目。",
+        "介绍项目内容与志愿者的具体工作。",
+        "说明推荐理由并邀请对方参加。"
+      ],
+      "structure": [
+        { "name": "开头", "pattern": "Dear Li Ming, I am writing to recommend ...", "note": "第一句直接说明写信目的。" },
+        { "name": "主体", "pattern": "The program is organized by ... Volunteers ...", "note": "用一般现在时介绍项目，写清楚时间、对象和任务。" },
+        { "name": "结尾", "pattern": "If you are interested, ... Yours, Wang Lin", "note": "书信要有称呼和落款，语气亲切。" }
+      ],
+      "sample": "Dear Li Ming,\nI am writing to recommend a volunteer program that I joined last month. It is organized by the university's community service center, and its main task is to help primary school students with their reading twice a week.\nThe program is meaningful because many children in nearby schools have few books at home. As volunteers, we read with them, prepare simple activities, and talk about what they have learned. I have found the experience rewarding, and I have also improved my communication skills.\nI believe you would enjoy it, since you are patient and good with children. If you are interested, I can help you sign up this week.\nYours,\nWang Lin",
+      "sentences": [
+        { "en": "I am writing to recommend a volunteer program to you.", "zh": "我写信是为了向你推荐一个志愿项目。" },
+        { "en": "The program is organized by the university's community service center.", "zh": "该项目由学校社区服务中心组织。" },
+        { "en": "As volunteers, we help children with their reading.", "zh": "作为志愿者，我们帮助孩子们阅读。" },
+        { "en": "I would be glad if you could join us.", "zh": "如果你能加入我们会很高兴。" }
+      ],
+      "expressions": [
+        { "en": "I am writing to recommend ...", "zh": "我写信是为了推荐……" },
+        { "en": "be organized by", "zh": "由……组织" },
+        { "en": "take part in", "zh": "参加" },
+        { "en": "be responsible for", "zh": "负责" },
+        { "en": "a rewarding experience", "zh": "一段有收获的经历" },
+        { "en": "I would appreciate it if ...", "zh": "如果……我将不胜感激" }
+      ],
+      "pitfalls": [
+        "书信必须有称呼和落款，不能写成普通短文。",
+        "推荐理由要具体，不要只写“it is good”。",
+        "注意 volunteer 既可作名词也可作动词，搭配要准确。"
+      ],
+      "checklist": [
+        "是否有称呼和落款？",
+        "是否说明了项目内容和志愿者的工作？",
+        "是否给出至少两个推荐理由？",
+        "语气是否友好、自然？"
+      ],
+      "keywords": ["recommend", "volunteer", "community service", "primary school", "reading", "letter"]
+    },
+    {
+      "id": "cet4-online-learning",
+      "level": "cet4",
+      "type": "argument",
+      "title": "The Advantages and Disadvantages of Online Learning",
+      "zhTitle": "线上学习的利与弊",
+      "difficulty": "中等",
+      "minutes": 30,
+      "wordLimit": "150–180 词",
+      "prompt": "Directions: Write an essay of about 150 words on the advantages and disadvantages of online learning. Give your own view at the end.",
+      "situation": "线上课程越来越普遍，学生可以灵活安排时间，但也面临注意力分散和互动不足的问题。",
+      "outline": [
+        "引出线上学习日益普遍的现象。",
+        "分别说明优点和缺点。",
+        "提出自己的观点：线上学习更适合作为补充。"
+      ],
+      "structure": [
+        { "name": "开头段", "pattern": "Online learning has become common ... It has both advantages and disadvantages.", "note": "开门见山，避免过长背景。" },
+        { "name": "主体段", "pattern": "The biggest advantage is ... However, ...", "note": "优点和缺点各写两到三句，用具体场景支撑。" },
+        { "name": "结尾段", "pattern": "In my opinion, ... rather than ...", "note": "给出平衡观点，不要一刀切。" }
+      ],
+      "sample": "Online learning has become common in universities, and it has both advantages and disadvantages.\nThe biggest advantage is flexibility. Students can watch lectures at their own pace, review difficult parts, and save time on commuting. Online courses also give learners access to teachers and resources from other cities or countries. However, the disadvantages are obvious. Without face-to-face communication, it is easy to lose concentration, and group work becomes less effective. Some students also find it hard to ask questions in a large online class.\nIn my opinion, online learning should be used as a supplement rather than a complete replacement. A combination of online materials and classroom discussion would give students both flexibility and support.",
+      "sentences": [
+        { "en": "Online learning has become increasingly common in recent years.", "zh": "近年来线上学习越来越普遍。" },
+        { "en": "The biggest advantage is that students can learn at their own pace.", "zh": "最大的优点是学生可以按自己的节奏学习。" },
+        { "en": "Without face-to-face communication, it is easy to lose concentration.", "zh": "缺少面对面交流时，很容易注意力分散。" },
+        { "en": "A combination of online and offline learning may be the best choice.", "zh": "线上线下结合可能是最好的选择。" }
+      ],
+      "expressions": [
+        { "en": "at one's own pace", "zh": "按自己的节奏" },
+        { "en": "save time on commuting", "zh": "节省通勤时间" },
+        { "en": "lose concentration", "zh": "注意力分散" },
+        { "en": "face-to-face communication", "zh": "面对面交流" },
+        { "en": "as a supplement", "zh": "作为补充" },
+        { "en": "a complete replacement", "zh": "完全替代" }
+      ],
+      "pitfalls": [
+        "advantage / disadvantage 要用复数或加冠词，注意可数名词。",
+        "不要只写优点或只写缺点，题目要求两方面都涉及。",
+        "结尾要明确表达自己的观点。"
+      ],
+      "checklist": [
+        "是否同时写了优点和缺点？",
+        "每个观点是否有具体解释？",
+        "结尾是否给出自己的看法？",
+        "是否使用了恰当的连接词？"
+      ],
+      "keywords": ["online learning", "flexibility", "concentration", "communication", "supplement"]
+    },
+    {
+      "id": "cet4-book-drive-notice",
+      "level": "cet4",
+      "type": "notice",
+      "title": "A Book Donation Drive Notice",
+      "zhTitle": "图书捐赠活动通知",
+      "difficulty": "简单",
+      "minutes": 25,
+      "wordLimit": "80–120 词",
+      "prompt": "Directions: The Student Union is organizing a book donation drive for rural primary schools. Write a notice of about 100 words. Include the purpose, what to donate, when and where to donate, and contact information.",
+      "situation": "校学生会计划为乡村小学募集课外读物，需要向全校学生发布通知。",
+      "outline": [
+        "说明活动目的。",
+        "写明捐赠范围、时间、地点。",
+        "留下咨询方式并落款。"
+      ],
+      "structure": [
+        { "name": "标题", "pattern": "Notice", "note": "通知一般以 Notice 居中开头。" },
+        { "name": "正文", "pattern": "The Student Union is organizing ... Students are invited to ...", "note": "信息要完整：捐什么、何时、何地。" },
+        { "name": "落款", "pattern": "Student Union", "note": "通知末尾写发布单位，不必写个人称呼。" }
+      ],
+      "sample": "Notice\nThe Student Union is organizing a book donation drive to support rural primary schools. Students are invited to donate storybooks, dictionaries, and popular science books suitable for children aged 6 to 12. Please make sure the books are clean and in good condition.\nDonations will be collected at the entrance of the main library from Monday to Friday, 12:00 to 14:00, until November 30. Volunteers will sort and pack the books before they are sent to partner schools.\nFor more information, please contact Li Ming at 138-0000-0000 or visit the Student Union office.\nStudent Union",
+      "sentences": [
+        { "en": "The Student Union is organizing a book donation drive.", "zh": "学生会正在组织图书捐赠活动。" },
+        { "en": "Students are invited to donate books suitable for children.", "zh": "欢迎学生捐赠适合儿童阅读的书籍。" },
+        { "en": "Donations will be collected at the main library.", "zh": "捐赠物品将在主图书馆收集。" },
+        { "en": "For more information, please contact the Student Union office.", "zh": "如需了解更多信息，请联系学生会办公室。" }
+      ],
+      "expressions": [
+        { "en": "book donation drive", "zh": "图书捐赠活动" },
+        { "en": "be invited to", "zh": "被邀请做某事" },
+        { "en": "in good condition", "zh": "状况良好" },
+        { "en": "be collected at", "zh": "在……收集" },
+        { "en": "for more information", "zh": "了解更多信息" },
+        { "en": "contact ... at ...", "zh": "通过……联系……" }
+      ],
+      "pitfalls": [
+        "通知必须包含时间、地点、对象和联系方式。",
+        "通知不用 Dear ... 开头，也不要写个人落款。",
+        "避免把通知写成议论文或书信。"
+      ],
+      "checklist": [
+        "标题是否是 Notice？",
+        "是否写清楚捐什么、何时、何地？",
+        "是否留下联系方式？",
+        "落款是否是发布单位？"
+      ],
+      "keywords": ["notice", "donation", "rural school", "student union", "volunteer"]
+    },
+    {
+      "id": "cet6-ai-writing",
+      "level": "cet6",
+      "type": "argument",
+      "title": "Should AI Tools Be Used in Academic Writing?",
+      "zhTitle": "学术写作可以使用 AI 工具吗？",
+      "difficulty": "困难",
+      "minutes": 30,
+      "wordLimit": "150–200 词",
+      "prompt": "Directions: Some universities allow students to use AI tools in writing assignments, while others ban them. Write an essay of about 180 words discussing whether AI improves or weakens academic writing. Give your own view.",
+      "situation": "生成式 AI 能快速产出流畅文本，学校担心学生依赖工具而失去独立思考能力。",
+      "outline": [
+        "引出争议：AI 工具应否用于学术写作。",
+        "说明支持者与批评者的理由。",
+        "提出自己的观点：透明使用、以思考为核心。"
+      ],
+      "structure": [
+        { "name": "开头段", "pattern": "The appearance of AI tools has raised a difficult question: ...", "note": "用问句或争议句开头，快速聚焦。" },
+        { "name": "主体段", "pattern": "Supporters argue that ... Critics, however, point out that ...", "note": "两边都要有具体论证，避免简单贴标签。" },
+        { "name": "结尾段", "pattern": "In my view, the key is ...", "note": "提出可执行的原则，例如声明使用方式。" }
+      ],
+      "sample": "Artificial intelligence tools can now generate fluent essays in seconds, and their appearance has raised a difficult question: should universities allow students to use them in writing assignments?\nSupporters argue that AI can help students brainstorm, organize ideas, and improve grammar, just as a dictionary or a writing tutor does. Used properly, it may free learners from repetitive work and let them focus on argument and evidence. Critics, however, point out that writing is a process of thinking. If students simply copy AI output, they may lose the ability to develop their own ideas and to notice weak logic. There is also the risk of inaccurate information and unfair assessment.\nIn my view, the key is transparency and purpose. Universities should require students to declare how AI was used and design tasks that value reflection and original analysis. AI should support learning, not replace it.",
+      "sentences": [
+        { "en": "AI tools have raised a difficult question about academic honesty.", "zh": "AI 工具引发了关于学术诚信的难题。" },
+        { "en": "Supporters argue that AI can help students organize their ideas.", "zh": "支持者认为 AI 能帮助学生组织思路。" },
+        { "en": "Writing is not only a product but also a process of thinking.", "zh": "写作不仅是成品，也是思考的过程。" },
+        { "en": "The key is to use AI transparently and responsibly.", "zh": "关键是以透明、负责任的方式使用 AI。" }
+      ],
+      "expressions": [
+        { "en": "raise a difficult question", "zh": "引发一个难题" },
+        { "en": "brainstorm ideas", "zh": "头脑风暴" },
+        { "en": "academic honesty", "zh": "学术诚信" },
+        { "en": "original analysis", "zh": "原创分析" },
+        { "en": "declare how AI was used", "zh": "声明 AI 的使用方式" },
+        { "en": "support learning rather than replace it", "zh": "支持学习而不是替代学习" }
+      ],
+      "pitfalls": [
+        "不要只写 AI 好或 AI 坏，题目要求讨论双方并给出观点。",
+        "避免把 argument 写成产品说明，重点在“是否应该”。",
+        "注意 critics point out that 后的宾语从句结构。"
+      ],
+      "checklist": [
+        "是否清楚呈现了双方观点？",
+        "是否给出自己的判断标准？",
+        "论证是否有具体例子或理由？",
+        "是否避免了绝对化表达？"
+      ],
+      "keywords": ["artificial intelligence", "academic writing", "originality", "transparency", "assessment"]
+    },
+    {
+      "id": "cet6-green-campus",
+      "level": "cet6",
+      "type": "proposal",
+      "title": "A Proposal for a Plastic-Free Campus",
+      "zhTitle": "减少一次性塑料的校园提案",
+      "difficulty": "中等",
+      "minutes": 30,
+      "wordLimit": "150–200 词",
+      "prompt": "Directions: Write a proposal to the Campus Environmental Committee suggesting ways to reduce single-use plastic on campus. State the problem, offer three suggestions, and explain the benefits.",
+      "situation": "食堂和教学楼每天产生大量塑料杯、塑料袋和餐盒，学生环保意识有待提高。",
+      "outline": [
+        "说明一次性塑料浪费的现状。",
+        "提出三条可执行建议。",
+        "说明环境与习惯层面的收益。"
+      ],
+      "structure": [
+        { "name": "称呼", "pattern": "To the Campus Environmental Committee,", "note": "正式提案可以用 To ... 开头。" },
+        { "name": "主体", "pattern": "First, ... Second, ... Third, ...", "note": "建议按执行难度排序，越具体越好。" },
+        { "name": "结尾", "pattern": "I hope the committee will consider ... Yours sincerely, Li Hua", "note": "结尾礼貌收束，并说明期待回复。" }
+      ],
+      "sample": "To the Campus Environmental Committee,\nI am writing to propose a campaign to reduce single-use plastic on campus. Every day, a large number of plastic cups, bags, and food containers are thrown away in our canteens and teaching buildings, which creates unnecessary waste.\nFirst, the university could install water refill stations and encourage students to carry reusable bottles. Second, canteens could offer a small discount to customers who bring their own containers. Third, the student union could organize a monthly \"green day\" to collect plastic waste and share simple tips.\nThese measures are low-cost and easy to carry out. They would not only reduce waste but also help students develop habits that last beyond university. I hope the committee will consider this proposal.\nYours sincerely,\nLi Hua",
+      "sentences": [
+        { "en": "A large amount of single-use plastic is thrown away every day.", "zh": "每天都有大量一次性塑料被丢弃。" },
+        { "en": "The university could install water refill stations on campus.", "zh": "学校可以在校园里安装饮水补给站。" },
+        { "en": "Canteens could offer a discount to customers who bring their own containers.", "zh": "食堂可以给自带餐盒的顾客打折。" },
+        { "en": "These measures would help students develop lasting habits.", "zh": "这些措施能帮助学生养成持久的习惯。" }
+      ],
+      "expressions": [
+        { "en": "single-use plastic", "zh": "一次性塑料" },
+        { "en": "water refill station", "zh": "饮水补给站" },
+        { "en": "reusable bottle", "zh": "可重复使用的水瓶" },
+        { "en": "throw away", "zh": "丢弃" },
+        { "en": "low-cost and easy to carry out", "zh": "成本低且易于实施" },
+        { "en": "develop lasting habits", "zh": "养成持久的习惯" }
+      ],
+      "pitfalls": [
+        "提案要写具体措施，不能只呼吁“保护环境”。",
+        "注意 amount 修饰不可数名词，number 修饰可数名词。",
+        "正式提案语气要客观，避免过度情绪化。"
+      ],
+      "checklist": [
+        "是否说明了问题的严重性？",
+        "是否给出三条具体建议？",
+        "是否说明每条建议的执行方式？",
+        "是否有正式称呼和落款？"
+      ],
+      "keywords": ["plastic", "campus", "recycle", "reusable", "proposal", "environment"]
+    },
+    {
+      "id": "cet6-internship-letter",
+      "level": "cet6",
+      "type": "letter",
+      "title": "An Application Letter for an Internship",
+      "zhTitle": "实习申请信",
+      "difficulty": "中等",
+      "minutes": 30,
+      "wordLimit": "150–200 词",
+      "prompt": "Directions: Write a letter of about 160 words to Mr. Chen applying for a summer internship in software testing. Introduce yourself, explain your relevant experience, and state why you are interested.",
+      "situation": "你是计算机专业大三学生，参加过一个校园服务 App 的开发和测试项目，看到公司官网的测试实习岗位。",
+      "outline": [
+        "说明申请岗位与信息来源。",
+        "介绍专业背景和相关项目经验。",
+        "表达学习意愿并附上简历。"
+      ],
+      "structure": [
+        { "name": "开头", "pattern": "Dear Mr. Chen, I am writing to apply for ...", "note": "第一段说明申请什么岗位。" },
+        { "name": "主体", "pattern": "During my studies, I have ... Last semester, I ...", "note": "用具体课程和项目证明能力，避免空泛自夸。" },
+        { "name": "结尾", "pattern": "I would welcome the chance to ... Yours sincerely, Zhang Wei", "note": "表达期待并礼貌结束。" }
+      ],
+      "sample": "Dear Mr. Chen,\nI am writing to apply for the summer internship in software testing advertised on your company's website. I am a third-year computer science student at Nanjing University, and I am particularly interested in your work on mobile applications.\nDuring my studies, I have completed courses in programming, databases, and software engineering. Last semester, I took part in a team project in which we developed a simple campus service app and tested it with more than fifty users. This experience taught me how to write test cases, record defects clearly, and communicate with developers.\nI would welcome the chance to learn from your team and contribute to real projects. My resume is attached. Thank you for your time and consideration.\nYours sincerely,\nZhang Wei",
+      "sentences": [
+        { "en": "I am writing to apply for the summer internship in software testing.", "zh": "我写信申请软件测试暑期实习岗位。" },
+        { "en": "I am particularly interested in your work on mobile applications.", "zh": "我对贵公司在移动应用方面的工作尤其感兴趣。" },
+        { "en": "This experience taught me how to write test cases.", "zh": "这段经历教会我如何编写测试用例。" },
+        { "en": "I would welcome the chance to learn from your team.", "zh": "我非常希望有机会向贵团队学习。" }
+      ],
+      "expressions": [
+        { "en": "apply for an internship", "zh": "申请实习" },
+        { "en": "be particularly interested in", "zh": "对……尤其感兴趣" },
+        { "en": "take part in a team project", "zh": "参加团队项目" },
+        { "en": "write test cases", "zh": "编写测试用例" },
+        { "en": "attach one's resume", "zh": "附上简历" },
+        { "en": "thank you for your time and consideration", "zh": "感谢您的时间与考虑" }
+      ],
+      "pitfalls": [
+        "申请信要围绕岗位要求写经历，不要写成个人传记。",
+        "注意 apply for（岗位）与 apply to（机构）的区别。",
+        "语气要自信但礼貌，避免过度夸张。"
+      ],
+      "checklist": [
+        "是否说明了申请岗位？",
+        "是否有与岗位相关的具体经历？",
+        "是否提到附件简历？",
+        "称呼和落款是否完整？"
+      ],
+      "keywords": ["internship", "application", "software testing", "project", "resume", "interview"]
+    },
+    {
+      "id": "cet6-city-walk",
+      "level": "cet6",
+      "type": "chart",
+      "title": "Short Trips on Foot or by Bike",
+      "zhTitle": "短途步行与骑行比例变化",
+      "difficulty": "中等",
+      "minutes": 30,
+      "wordLimit": "150–200 词",
+      "prompt": "Directions: The chart shows the percentage of residents in a city who choose walking or cycling for trips under three kilometers: 32% in 2018 and 58% in 2023. Write an essay of about 160 words. Describe the chart, interpret the trend, and give your comment.",
+      "situation": "城市新建了自行车道和人行道，同时油价上涨、交通拥堵加剧。",
+      "outline": [
+        "描述图表中的主要数据变化。",
+        "分析变化原因，至少两点。",
+        "评价趋势并给出保持势头的建议。"
+      ],
+      "structure": [
+        { "name": "开头段", "pattern": "The chart shows a clear change in ...", "note": "先写总体趋势，再给关键数字。" },
+        { "name": "主体段", "pattern": "Several factors may explain this trend. First, ... Second, ...", "note": "原因要具体，不要只写“people like it”。" },
+        { "name": "结尾段", "pattern": "In my view, this is a positive development because ...", "note": "评价 + 建议，简洁收尾。" }
+      ],
+      "sample": "The chart shows a clear change in how city residents travel short distances. In 2018, only 32 percent of trips under three kilometers were made on foot or by bike. By 2023, the figure had risen to 58 percent.\nSeveral factors may explain this trend. First, the city has built more bike lanes and widened sidewalks, making walking and cycling safer and more comfortable. Second, rising fuel costs and traffic congestion have made short car trips less attractive. Third, public campaigns about health and the environment have encouraged people to choose active travel.\nIn my view, this is a positive development. Walking and cycling reduce pollution and help people stay fit. To keep the trend going, the city should continue to improve infrastructure and ensure that streets are friendly to pedestrians and cyclists.",
+      "sentences": [
+        { "en": "The chart shows the percentage of residents who choose walking or cycling.", "zh": "图表显示了选择步行或骑行的居民比例。" },
+        { "en": "The figure had risen from 32 percent to 58 percent by 2023.", "zh": "到 2023 年，这一比例已从 32% 上升到 58%。" },
+        { "en": "Several factors may explain this trend.", "zh": "有几个因素可以解释这一趋势。" },
+        { "en": "To keep the trend going, the city should improve infrastructure.", "zh": "为了保持这一趋势，城市应改善基础设施。" }
+      ],
+      "expressions": [
+        { "en": "rise from ... to ...", "zh": "从……上升到……" },
+        { "en": "account for", "zh": "占（比例）" },
+        { "en": "traffic congestion", "zh": "交通拥堵" },
+        { "en": "active travel", "zh": "主动出行（步行 / 骑行）" },
+        { "en": "public campaign", "zh": "公共宣传活动" },
+        { "en": "keep the trend going", "zh": "保持趋势" }
+      ],
+      "pitfalls": [
+        "图表作文必须引用具体数据，不能只描述趋势。",
+        "注意百分比表达：32 percent 或 32%，不要写 32 percents。",
+        "上升 / 下降要用准确动词，如 rise / increase / drop / decline。"
+      ],
+      "checklist": [
+        "是否描述了图表的主要数据？",
+        "是否解释了变化原因？",
+        "是否给出自己的评论？",
+        "时态是否与图表时间一致？"
+      ],
+      "keywords": ["chart", "cycling", "walking", "trend", "infrastructure", "traffic"]
+    },
+    {
+      "id": "kaoyan-shared-bikes",
+      "level": "kaoyan",
+      "type": "chart",
+      "title": "The Growth of Shared Bicycles",
+      "zhTitle": "共享单车用户增长",
+      "difficulty": "困难",
+      "minutes": 35,
+      "wordLimit": "160–200 词",
+      "prompt": "Directions: The chart shows the number of shared bicycle users in a major Chinese city: about 12 million in 2018 and 35 million in 2023. Write an essay of 160–200 words. Describe the chart, analyze the reasons, and give your comment.",
+      "situation": "共享单车解决了“最后一公里”出行，但也带来乱停乱放和车辆损坏问题。",
+      "outline": [
+        "描述用户数量的快速增长。",
+        "分析便利性、移动支付、交通拥堵、环保意识等原因。",
+        "指出问题并提出可持续建议。"
+      ],
+      "structure": [
+        { "name": "描述段", "pattern": "The chart illustrates the rapid growth of ...", "note": "先总体，再关键数字，避免逐字读图。" },
+        { "name": "分析段", "pattern": "This growth can be attributed to several factors. ...", "note": "用 3 个因素展开，每个因素一句解释。" },
+        { "name": "评论段", "pattern": "However, ... In my view, ...", "note": "先承认问题，再给出建设性意见。" }
+      ],
+      "sample": "The chart illustrates the rapid growth of shared bicycle users in a major Chinese city. In 2018, about 12 million people used shared bikes; by 2023, the number had nearly tripled to 35 million.\nThis growth can be attributed to several factors. Shared bikes are convenient for short trips, especially between subway stations and homes or offices. Mobile payment and GPS technology have made renting a bike simple, while rising traffic congestion has pushed more commuters toward this flexible option. The service also reflects a growing awareness of low-carbon travel.\nHowever, the expansion has brought problems. Poorly parked bikes block sidewalks, and damaged bicycles are sometimes abandoned. In my view, shared bikes are a valuable part of urban transport, but companies and city governments must work together on parking rules, maintenance, and user education. Only then can this convenience become sustainable.",
+      "sentences": [
+        { "en": "The chart illustrates the rapid growth of shared bicycle users.", "zh": "图表显示了共享单车用户的快速增长。" },
+        { "en": "The number had nearly tripled by 2023.", "zh": "到 2023 年，这一数字几乎增长了两倍。" },
+        { "en": "This growth can be attributed to several factors.", "zh": "这一增长可以归因于几个因素。" },
+        { "en": "Only then can this convenience become sustainable.", "zh": "只有这样，这种便利才能持续。" }
+      ],
+      "expressions": [
+        { "en": "shared bicycle", "zh": "共享单车" },
+        { "en": "the last mile", "zh": "最后一公里" },
+        { "en": "mobile payment", "zh": "移动支付" },
+        { "en": "low-carbon travel", "zh": "低碳出行" },
+        { "en": "be attributed to", "zh": "归因于" },
+        { "en": "work together on", "zh": "在……方面合作" }
+      ],
+      "pitfalls": [
+        "triple 表示“增至三倍”，不要与“增长三倍”混淆。",
+        "图表描述与分析要分清段落，避免一段到底。",
+        "评论段不能只批评，要给出可执行建议。"
+      ],
+      "checklist": [
+        "是否引用了两个关键数据？",
+        "是否分析了至少两个原因？",
+        "是否指出问题并给出建议？",
+        "是否使用了图表作文的常用表达？"
+      ],
+      "keywords": ["shared bike", "urban transport", "mobile payment", "congestion", "sustainability"]
+    },
+    {
+      "id": "kaoyan-perseverance",
+      "level": "kaoyan",
+      "type": "picture",
+      "title": "The Staircase of Perseverance",
+      "zhTitle": "坚持的阶梯",
+      "difficulty": "中等",
+      "minutes": 35,
+      "wordLimit": "160–200 词",
+      "prompt": "Directions: The picture shows a young man climbing a long staircase toward a bright door at the top. Many people have stopped halfway, but he keeps going. Write an essay of 160–200 words. Describe the picture, explain its meaning, and give your comment.",
+      "situation": "画面用阶梯比喻长期目标，许多人因短期看不到结果而放弃。",
+      "outline": [
+        "描述画面：青年继续攀登，其他人停在半路。",
+        "解释寓意：坚持是长期成就的关键。",
+        "给出如何坚持的具体建议。"
+      ],
+      "structure": [
+        { "name": "描述段", "pattern": "As is vividly shown in the picture, ...", "note": "描述画面 + 对比，点出象征意义。" },
+        { "name": "寓意段", "pattern": "The picture conveys a simple but powerful message: ...", "note": "从画面过渡到观点，用具体例子支撑。" },
+        { "name": "评论段", "pattern": "Therefore, we should ...", "note": "给出可执行的坚持方法，避免空喊。" }
+      ],
+      "sample": "As is vividly shown in the picture, a young man is climbing a long staircase toward a bright door at the top. Many people have stopped halfway, but he continues to move upward, one step at a time.\nThe picture conveys a simple but powerful message: success belongs to those who persevere. In a world that values quick results, people often give up when progress becomes slow or when others lose interest. Yet most meaningful achievements, from learning a language to finishing a research project, require patient effort over a long period. Those who quit halfway may never know how close they were to the goal.\nTherefore, we should learn to focus on steady progress rather than immediate rewards. When difficulties appear, we can break a large goal into smaller tasks and remind ourselves why we started. Perseverance is not blind stubbornness; it is the courage to keep moving after the initial excitement has gone.",
+      "sentences": [
+        { "en": "As is vividly shown in the picture, ...", "zh": "正如画面生动展示的那样，……" },
+        { "en": "The picture conveys a simple but powerful message.", "zh": "这幅图传达了一个简单而有力的信息。" },
+        { "en": "Most meaningful achievements require patient effort over a long period.", "zh": "大多数有意义的成就都需要长期耐心的努力。" },
+        { "en": "Perseverance is not blind stubbornness but the courage to keep moving.", "zh": "坚持不是盲目固执，而是继续前行的勇气。" }
+      ],
+      "expressions": [
+        { "en": "one step at a time", "zh": "一步一步地" },
+        { "en": "give up halfway", "zh": "半途而废" },
+        { "en": "steady progress", "zh": "稳步进展" },
+        { "en": "immediate rewards", "zh": "即时回报" },
+        { "en": "break a goal into smaller tasks", "zh": "把目标拆成小任务" },
+        { "en": "keep moving", "zh": "继续前进" }
+      ],
+      "pitfalls": [
+        "图画作文不能只描述画面，必须解释寓意。",
+        "避免把 perseverance 写成“努力”的同义词，要有“长期坚持”的含义。",
+        "注意 As is shown 的固定句式，不要写成 As it is shown in the picture。"
+      ],
+      "checklist": [
+        "是否描述了画面细节？",
+        "是否点明了象征意义？",
+        "是否给出具体建议？",
+        "是否有明确的个人评论？"
+      ],
+      "keywords": ["perseverance", "picture", "goal", "progress", "courage", "achievement"]
+    },
+    {
+      "id": "kaoyan-digital-detox",
+      "level": "kaoyan",
+      "type": "argument",
+      "title": "The Value of a Digital Detox",
+      "zhTitle": "数字排毒的价值",
+      "difficulty": "困难",
+      "minutes": 35,
+      "wordLimit": "160–200 词",
+      "prompt": "Directions: Write an essay of 160–200 words on \"digital detox\". Explain what it means, discuss why it matters, and give your opinion.",
+      "situation": "手机通知、短视频和社交媒体不断争夺注意力，越来越多人尝试定期离线。",
+      "outline": [
+        "解释 digital detox 的含义。",
+        "说明其重要性：注意力、睡眠、面对面交流。",
+        "给出可执行的小改变，强调理性使用技术。"
+      ],
+      "structure": [
+        { "name": "定义段", "pattern": "The term \"digital detox\" refers to ...", "note": "先下定义，再说明它为什么流行。" },
+        { "name": "论证段", "pattern": "A digital detox matters for several reasons. ...", "note": "每个理由后补一句机制或结果。" },
+        { "name": "评论段", "pattern": "In my view, a digital detox does not mean ... It means ...", "note": "避免极端，提出可持续做法。" }
+      ],
+      "sample": "The term \"digital detox\" refers to a period in which people deliberately reduce their use of smartphones, social media, and other digital devices. It has become a popular topic as more people realize how much time they spend online.\nA digital detox matters for several reasons. Constant notifications fragment attention, making it difficult to read, study, or think deeply. Social media can also create anxiety through endless comparison with others. By setting aside time without screens, people can sleep better, communicate face to face, and regain a sense of control over their day.\nIn my view, a digital detox does not mean rejecting technology. It means using it with intention. For example, one can turn off non-essential notifications, keep the phone out of the bedroom, or spend one afternoon a week offline. Small and realistic changes are more likely to last than sudden and extreme restrictions.",
+      "sentences": [
+        { "en": "The term \"digital detox\" refers to a period of reduced screen use.", "zh": "“数字排毒”指一段减少屏幕使用的时间。" },
+        { "en": "Constant notifications fragment our attention.", "zh": "持续的通知会割裂我们的注意力。" },
+        { "en": "Social media can create anxiety through endless comparison.", "zh": "社交媒体会通过无休止的比较制造焦虑。" },
+        { "en": "Small and realistic changes are more likely to last.", "zh": "小而现实的改变更可能持续。" }
+      ],
+      "expressions": [
+        { "en": "digital detox", "zh": "数字排毒" },
+        { "en": "screen time", "zh": "屏幕使用时间" },
+        { "en": "fragment attention", "zh": "割裂注意力" },
+        { "en": "regain a sense of control", "zh": "重新获得掌控感" },
+        { "en": "use technology with intention", "zh": "有意识地使用技术" },
+        { "en": "realistic changes", "zh": "现实的改变" }
+      ],
+      "pitfalls": [
+        "不要把 digital detox 理解为完全不用手机。",
+        "定义、原因、观点三部分要清楚分开。",
+        "注意 refer to 后接名词或动名词的用法。"
+      ],
+      "checklist": [
+        "是否解释了 digital detox 的含义？",
+        "是否说明了两到三个重要性？",
+        "是否给出可执行的建议？",
+        "观点是否避免极端化？"
+      ],
+      "keywords": ["digital detox", "attention", "social media", "screen time", "wellbeing"]
+    },
+    {
+      "id": "kaoyan-rural-reading",
+      "level": "kaoyan",
+      "type": "letter",
+      "title": "A Letter Proposing a Rural Reading Program",
+      "zhTitle": "关于乡村阅读志愿项目的建议信",
+      "difficulty": "中等",
+      "minutes": 35,
+      "wordLimit": "150–190 词",
+      "prompt": "Directions: Write a letter of about 160 words to the editor of your university newspaper, proposing a volunteer reading program for rural primary schools. Explain the purpose, the plan, and the benefits.",
+      "situation": "许多乡村小学缺少课外书和阅读陪伴，大学生可以组织捐书和周末伴读。",
+      "outline": [
+        "说明写信目的与背景问题。",
+        "提出三步计划：捐书、周末伴读、建立图书角。",
+        "说明双方收益并希望报纸宣传招募。"
+      ],
+      "structure": [
+        { "name": "开头", "pattern": "Dear Editor, I am writing to propose ...", "note": "先说明问题和写信目的。" },
+        { "name": "主体", "pattern": "The program could work in three steps. First, ...", "note": "计划要具体，写清执行主体和方式。" },
+        { "name": "结尾", "pattern": "I hope you will consider the idea. Yours sincerely, Li Ming", "note": "说明希望报纸做什么，并礼貌结束。" }
+      ],
+      "sample": "Dear Editor,\nI am writing to propose a volunteer reading program for rural primary schools in our province. Many children there have few books at home and little access to libraries, which limits their chances to develop a reading habit.\nThe program could work in three steps. First, student volunteers would collect suitable books through campus donation drives. Second, we would organize weekend visits to partner schools, where volunteers read with children and lead simple discussions. Third, we could set up a small book corner in each school and train local teachers to maintain it.\nI believe this program would benefit both sides. Children would gain books and encouragement, while university students would develop responsibility and communication skills. Our newspaper could help by publicizing the program and recruiting volunteers. I hope you will consider the idea.\nYours sincerely,\nLi Ming",
+      "sentences": [
+        { "en": "I am writing to propose a volunteer reading program.", "zh": "我写信是为了提议一个阅读志愿项目。" },
+        { "en": "Many children have little access to books and libraries.", "zh": "许多孩子很难接触到书籍和图书馆。" },
+        { "en": "The program could work in three steps.", "zh": "该项目可以分三步实施。" },
+        { "en": "This program would benefit both children and university students.", "zh": "该项目对儿童和大学生都有益。" }
+      ],
+      "expressions": [
+        { "en": "have access to", "zh": "能够接触 / 使用" },
+        { "en": "develop a reading habit", "zh": "养成阅读习惯" },
+        { "en": "donation drive", "zh": "捐赠活动" },
+        { "en": "partner school", "zh": "合作学校" },
+        { "en": "set up a book corner", "zh": "建立图书角" },
+        { "en": "publicize the program", "zh": "宣传该项目" }
+      ],
+      "pitfalls": [
+        "建议信要说明“希望对方做什么”，不能只描述计划。",
+        "注意 access to 后接名词，不要漏掉 to。",
+        "避免把书信写成通知，需要有称呼和落款。"
+      ],
+      "checklist": [
+        "是否说明了背景问题？",
+        "是否提出三步具体计划？",
+        "是否说明双方收益？",
+        "是否明确希望报纸提供什么帮助？"
+      ],
+      "keywords": ["rural school", "reading", "volunteer", "donation", "letter", "education"]
+    }
+  ]
+}

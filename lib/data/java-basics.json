@@ -8,6 +8,22 @@
       "title": "第 1 章 · 开始使用 Java",
       "level": "基础",
       "summary": "第一个程序、JDK / JVM 的编译运行模型，以及变量与基本类型。",
+      "outline": [
+        "从 .java 到 .class 再到 JVM 执行的完整链路：javac 编译、类加载、字节码执行",
+        "JDK / JRE / JVM 的包含关系与各自职责，以及 --release 的实际意义",
+        "程序入口规则：public static void main(String[] args) 的每个修饰符",
+        "八种基本类型的宽度、取值范围、默认值与字面量写法",
+        "var 局部变量类型推断的适用场景与编译期限制",
+        "命名规范、包结构与命令行 classpath"
+      ],
+      "examPoints": [
+        "JDK = JRE + javac / jar / javadoc / jlink 等开发工具，JRE 只负责运行",
+        "main 必须是 public static void 且参数为 String[]，否则运行时提示找不到主方法",
+        "整数字面量默认 int，超出范围要加 L；浮点字面量默认 double",
+        "字段有默认值，局部变量没有默认值，未初始化即编译错误",
+        "var 只能用于局部变量，必须带初始化表达式，不能赋 null",
+        "字节码跨平台，但 class 文件版本不能高于目标 JVM 版本"
+      ],
       "sections": [
         {
           "title": "1.1 第一个 Java 程序",
@@ -15,6 +31,30 @@
             "Java 源码以 .java 结尾，文件名必须与 public 类名一致。",
             "JVM 从 public static void main(String[] args) 开始执行程序。",
             "System.out.println 输出一行并换行，print 不换行。"
+          ],
+          "knowledge": [
+            "一个 .java 文件最多一个 public 类且文件名必须与之完全一致（含大小写），非 public 类数量不限，编译后每个类各生成一个 .class 文件。",
+            "System.out 是 autoFlush 为 true 的 PrintStream；println 使用平台行分隔符 System.lineSeparator()（Windows 下为 \\r\\n），printf 不自动换行。",
+            "Java 21 以预览形式支持实例 main 方法与无名类（需 --enable-preview），但生产代码仍应写标准入口 public static void main(String[] args)。",
+            "String[] args 由启动命令传入：java Hello a b 时 args 为 {\"a\",\"b\"}；未传参数时是长度为 0 的空数组，而不是 null。"
+          ],
+          "pitfalls": [
+            "把入口写成 static void main() 或非 static 方法，编译能过但运行提示 \"Main method not found\"；应保留完整签名 public static void main(String[] args)。",
+            "以为 println 固定输出 \\n：它用的是平台换行符，生成跨平台固定格式文件时应显式写 \"\\n\"。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "下列哪个签名可以作为 Java 程序入口？A. public void main(String[] args)  B. public static void main(String... args)  C. static void main()  D. public static int main(String[] args)",
+              "hint": "依次检查 public、static、void 与参数类型。",
+              "answer": "B。可变参数 String... args 与 String[] args 签名等价；A 缺 static，C 缺参数，D 返回类型不是 void，三者都会被 JVM 判定为找不到主方法。"
+            },
+            {
+              "level": "进阶",
+              "question": "编写程序：没有命令行参数时输出「无参数」，否则输出参数个数与第一个参数（执行 java Hello a b 时输出 2 a）。",
+              "hint": "使用 args.length 与 args[0]。",
+              "answer": "public static void main(String[] args) { if (args.length == 0) { System.out.println(\"无参数\"); } else { System.out.println(args.length + \" \" + args[0]); } }"
+            }
           ],
           "code": [
             "public class Hello {",
@@ -34,6 +74,30 @@
             "JDK 包含 javac 与 JRE，JRE 只包含运行环境；现代项目通常直接使用 JDK 17 或 21。",
             "javac 把源码编译成字节码，java 启动 JVM 并加载类；JDK 包含 JRE 与编译工具，JRE 只负责运行。"
           ],
+          "knowledge": [
+            "--release 17 同时约束字节码版本与可用 JDK API（按 Java 17 的签名编译）；只用 -source/-target 可能在旧 JVM 上运行期抛 NoSuchMethodError。",
+            "类加载过程为加载 → 链接（验证、准备、解析）→ 初始化；准备阶段给静态字段赋零值，初始化阶段才执行 <clinit>（静态字段赋值与静态块）。",
+            "带包名的类必须用全限定名运行：javac -d out src/demo/App.java 生成 out/demo/App.class，运行时 java -cp out demo.App。",
+            "HotSpot 先解释执行，方法被判定为热点后由 C1/C2 编译成本地代码；因此微基准必须预热，否则测到的是解释执行性能。"
+          ],
+          "pitfalls": [
+            "编译带 package 的类后直接 java App，提示「找不到或无法加载主类」；应使用全限定名 java demo.App，并让 -cp 指向包根目录。",
+            "以为一个源文件只产生一个 .class 文件：嵌套类与匿名类会生成 Outer$Inner.class、Outer$1.class，应直接查看编译输出目录确认产物；lambda 则通过 invokedynamic 在运行期链接，不生成额外 class 文件。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "一份用 Java 17 编译出的 .class 在只安装 Java 11 的机器上运行，会发生什么？",
+              "hint": "关注 class 文件版本号。",
+              "answer": "抛出 java.lang.UnsupportedClassVersionError：class 文件版本 61.0 高于该 JVM 能识别的上限 55.0。字节码跨平台的前提是目标 JVM 版本不低于编译版本。"
+            },
+            {
+              "level": "进阶",
+              "question": "把源码 src/demo/App.java（首行是 package demo;）编译到 out 目录并运行，写出两条命令。",
+              "hint": "-d 指定输出根目录，运行用全限定名。",
+              "answer": "javac -d out src/demo/App.java ; java -cp out demo.App"
+            }
+          ],
           "code": [
             "System.out.println(\"Java 版本：\" + System.getProperty(\"java.version\"));",
             "System.out.println(\"操作系统：\" + System.getProperty(\"os.name\"));",
@@ -46,6 +110,30 @@
             "八种基本类型：byte、short、int、long、float、double、char、boolean。",
             "var 只能用于局部变量，类型由编译器推断，推断后不可改变。",
             "类名用大驼峰，方法与变量用小驼峰，常量用全大写加下划线。"
+          ],
+          "knowledge": [
+            "取值范围：byte -128~127、short -32768~32767、int 约 ±21 亿、long 约 ±9.22×10^18、char 0~65535（无符号 16 位）、boolean 只有 true/false，float 与 double 遵循 IEEE 754。",
+            "字段（含静态字段）有默认值 0 / 0.0 / false / '\\u0000' / null；局部变量没有默认值，未初始化就使用是编译错误而不是运行错误。",
+            "char 存的是 UTF-16 码元，超出 BMP 的字符（如 emoji）占两个 char；按码点遍历要用 s.codePointCount 或 s.codePoints()。",
+            "var 的限制：只能用于局部变量、for 初始化与 try-with-resources，必须带初始化表达式，不能写 var x = null，也不能用于字段、参数与返回值。"
+          ],
+          "pitfalls": [
+            "写 long total = 10000000000; 会报 integer number too large，因为整数字面量默认 int；应写 10000000000L。",
+            "以为 var 只是省略类型：推断后类型固定，var n = 1; n = \"a\"; 是编译错误；需要变更变量类型时应显式声明具体类型，var 也不能用于成员变量。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "列出八种基本类型，并写出 char 的范围。",
+              "hint": "注意 char 是无符号的。",
+              "answer": "byte、short、int、long、float、double、char、boolean；char 为无符号 16 位，范围 0~65535。"
+            },
+            {
+              "level": "进阶",
+              "question": "System.out.println('A' + 1); 输出什么？要输出 B 应怎么写？",
+              "hint": "char 参与算术运算会提升为 int。",
+              "answer": "输出 66；要输出 B 用 System.out.println((char) ('A' + 1));"
+            }
           ],
           "code": [
             "int count = 3;",
@@ -65,6 +153,22 @@
       "title": "第 2 章 · 类型、字符串与数组",
       "level": "基础",
       "summary": "运算符与类型转换、String 的不可变特性与文本块、数组的创建与遍历。",
+      "outline": [
+        "运算符优先级、二元数值提升与复合赋值的隐式转换",
+        "整数溢出、浮点特殊值与金额精度问题",
+        "String 的不可变性、常量池与常用 API 语义差异",
+        "文本块与字符串格式化",
+        "数组的对象语义、协变与 Arrays 工具类",
+        "数组拷贝、扩容与多维数组"
+      ],
+      "examPoints": [
+        "== 比较引用、equals 比较内容，字符串比较必须用 equals",
+        "byte/short/char 参与运算先提升为 int，b = b + 1 需强转，b += 1 隐含强转",
+        "整数除零抛 ArithmeticException，浮点除零得到 Infinity/NaN，NaN != NaN",
+        "0.1 + 0.2 != 0.3，金额必须用 BigDecimal",
+        "数组 length 是字段不是方法，内容比较用 Arrays.equals",
+        "Arrays.asList 返回固定大小列表，add 会抛 UnsupportedOperationException"
+      ],
       "sections": [
         {
           "title": "2.1 运算符与类型转换",
@@ -73,6 +177,30 @@
             "小范围类型可以自动提升到大范围类型，反向转换需要显式强制类型转换。",
             "整数溢出不会报错，会从最小值重新开始，涉及大数时用 long 或 BigInteger。",
             "整数除法会截断，除以零抛 ArithmeticException；金额计算用 BigDecimal，不要用 double。"
+          ],
+          "knowledge": [
+            "二元数值提升规则：有 double 则 double，有 float 则 float，有 long 则 long，否则一律 int；所以 byte b = 1; b = b + 1 编译错误，而 b += 1 合法（等价 b = (byte)(b + 1)，可能静默溢出）。",
+            "浮点除零不抛异常：1.0/0 得 Infinity，0.0/0 得 NaN；只有整数除零抛 ArithmeticException。判断 NaN 用 Double.isNaN，因为 NaN == NaN 恒为 false。",
+            "移位运算：<< 左移、>> 算术右移（补符号位）、>>> 逻辑右移；移位距离只看低 5 位（int 取 & 31，long 取 & 63），因此 1 << 32 等于 1。",
+            "Integer 缓存 -128~127：Integer a = 127, b = 127 时 a == b 为 true，换成 128 则为 false；比较包装类数值要用 equals 或先取基本类型。"
+          ],
+          "pitfalls": [
+            "用 == 比较两个 Integer 的值：超出缓存范围（如 1000）返回 false；应使用 equals、Objects.equals 或 intValue() 比较。",
+            "用 double 做金额运算并用 == 判等（0.1 + 0.2 得到 0.30000000000000004）；应使用 BigDecimal 的字符串构造并以 compareTo 判等。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "System.out.println(1 + 2 + \"3\" + 1 + 2); 输出什么？",
+              "hint": "+ 左结合，一旦出现字符串就退化为拼接。",
+              "answer": "输出 3312：先算 1 + 2 = 3（整数加法），3 + \"3\" 得 \"33\"，之后 + 1 + 2 都是字符串拼接，最终为 \"3312\"。"
+            },
+            {
+              "level": "进阶",
+              "question": "byte b = 10; b = b + 1; 为什么编译失败？给出两种修正写法。",
+              "hint": "b + 1 的结果类型是什么？",
+              "answer": "b + 1 被提升为 int，赋值给 byte 可能丢失精度。修正：b = (byte) (b + 1); 或 b += 1;（复合赋值隐含强转）。"
+            }
           ],
           "code": [
             "int a = 7, b = 2;",
@@ -89,6 +217,30 @@
             "String 不可变，trim、toUpperCase 等方法都返回新字符串。",
             "比较内容必须用 equals，== 比较的是引用是否指向同一对象。",
             "三引号文本块适合写多行 SQL、JSON 或 HTML，会自动去掉公共缩进。"
+          ],
+          "knowledge": [
+            "字符串常量池：字面量与编译期常量拼接（如 static final String A = \"ja\"; A + \"va\"）会在编译期折叠并进入常量池，intern() 返回池中引用；new String(\"a\") 一定在堆上新建对象。",
+            "Java 9+ 的 String 内部用 byte[] 加 coder 存储（Latin-1 内容按单字节保存），length() 返回 UTF-16 码元个数而不是字符数，所以 \"😀\".length() 为 2。",
+            "API 语义差异：replace 接收字面量、replaceAll 接收正则，split 的参数同样是正则；strip（Java 11）按 Unicode 空白处理，trim 只处理 <= U+0020 的空白。",
+            "Java 9+ 的单条字符串拼接由 invokedynamic 加 StringConcatFactory 实现，不再显式 new StringBuilder；但循环内累积拼接仍是 O(n²)，要手动用 StringBuilder。"
+          ],
+          "pitfalls": [
+            "用 == 比较字符串内容：new String(\"ab\") == \"ab\" 为 false（引用不同）；应使用 equals，或把字面量放前面、用 Objects.equals 避免 NPE。",
+            "循环里用 + 累积大字符串，每次创建新对象并复制，复杂度退化到 O(n²)；应使用 StringBuilder 或 String.join。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "String a = new String(\"ab\"); 那么 a == \"ab\" 与 a.equals(\"ab\") 分别是什么结果？",
+              "hint": "一个比引用，一个比内容。",
+              "answer": "a == \"ab\" 为 false（堆上新对象与常量池对象引用不同），a.equals(\"ab\") 为 true。"
+            },
+            {
+              "level": "进阶",
+              "question": "\"a.b.c\".split(\".\") 的结果长度是多少？为什么？写出正确写法。",
+              "hint": "split 的实参是正则表达式。",
+              "answer": "长度为 0（返回空数组）。\".\" 作为正则匹配任意字符，整串都被当作分隔符且尾部空串被丢弃。正确写法 \"a.b.c\".split(\"\\\\.\")，得到长度为 3 的数组。"
+            }
           ],
           "code": [
             "String s = \"  Hello Java  \";",
@@ -107,6 +259,30 @@
             "Arrays.toString / Arrays.sort / Arrays.fill 是最常用的数组工具。",
             "二维数组是数组的数组，每一行可以有不同的长度。"
           ],
+          "knowledge": [
+            "数组是对象：new int[3] 元素全为 0，new String[3] 元素全为 null；length 是 final 字段；越界访问抛 ArrayIndexOutOfBoundsException。",
+            "数组协变：String[] 可以赋给 Object[]，但向其中写入非 String 会在运行期抛 ArrayStoreException；泛型集合不协变，同类错误在编译期就暴露。",
+            "拷贝工具差异：System.arraycopy 可拷贝区间并做类型检查，Arrays.copyOf 可增长并改变类型（返回新数组），Arrays.equals 只比一维，多维内容比较用 Arrays.deepEquals。",
+            "Arrays.sort 对基本类型用双轴快排（不稳定，O(n log n)），对对象数组用 TimSort（稳定）；Arrays.binarySearch 要求已排序，未找到时返回 -(插入点) - 1。"
+          ],
+          "pitfalls": [
+            "用 == 比较数组内容（只是比较引用）；应使用 Arrays.equals，多维用 Arrays.deepEquals。",
+            "new int[3][] 只创建了外层，直接访问 a[0][0] 抛 NullPointerException；应显式初始化内层数组（a[0] = new int[2]）或直接用 new int[3][2]。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "int[] a = {3, 1, 2}; Arrays.sort(a); 之后 Arrays.binarySearch(a, 2) 返回多少？",
+              "hint": "先想排序后的数组。",
+              "answer": "返回 1：排序后为 [1, 2, 3]，2 的下标是 1。"
+            },
+            {
+              "level": "进阶",
+              "question": "int[][] g = new int[2][]; 然后执行 g[0][0] = 1; 会怎样？如何修正？",
+              "hint": "只指定第一维时内层数组是什么值？",
+              "answer": "抛 NullPointerException，因为 g[0] 仍是 null。修正：先 g[0] = new int[3]; 再赋值；或用 new int[2][3] 一次性创建规则二维数组。"
+            }
+          ],
           "code": [
             "int[] nums = {5, 1, 4};",
             "java.util.Arrays.sort(nums);",
@@ -123,6 +299,22 @@
       "title": "第 3 章 · 控制流",
       "level": "基础",
       "summary": "条件分支、循环与标签跳转，建立程序的基本执行结构。",
+      "outline": [
+        "if、三元运算符与 switch 三种分支的选择与语义差异",
+        "switch 支持的表达式类型、穷尽性与 yield",
+        "for、while、do-while 的执行顺序与适用场景",
+        "break、continue 与标签跳转的控制范围",
+        "循环边界、浮点条件与死循环陷阱",
+        "增强 for 的编译展开与遍历限制"
+      ],
+      "examPoints": [
+        "传统 switch 忘写 break 会贯穿执行；-> 形式不贯穿且可作为表达式返回值",
+        "switch 只支持 byte/short/char/int 及其包装类、String、enum，不支持 long/float/double/boolean",
+        "switch 表达式必须穷尽：enum 全覆盖可省略 default，int/String 必须写 default",
+        "do-while 至少执行一次，continue 在其中跳到条件判断",
+        "增强 for 中删除集合元素抛 ConcurrentModificationException",
+        "标签 break 可以跳出多层循环，等价于受限的 goto"
+      ],
       "sections": [
         {
           "title": "3.1 条件分支",
@@ -131,6 +323,30 @@
             "switch 表达式用 -> 写法不会贯穿，可以直接返回值。",
             "三目运算符适合简单的二选一，嵌套过深时应改回 if。",
             "switch 表达式用 -> 避免贯穿，用 yield 返回值；C 风格 case 仍然需要 break。"
+          ],
+          "knowledge": [
+            "传统 switch 的 case 标签必须是编译期常量（字面量、常量变量、enum 常量名），支持类型只有 byte/short/char/int 及其包装类、String、enum；long、float、double、boolean 都不允许。",
+            "switch 表达式必须穷尽：对 enum 覆盖全部常量后可省略 default，对 int/String 必须写 default，否则编译报 the switch expression does not cover all possible input values；分支用 yield 返回值。",
+            "三元运算符的类型为两分支的最小公共类型并遵循数值提升：true ? 1 : 2.0 的结果是 double 类型的 1.0，容易与直觉不符。",
+            "if 条件必须是 boolean（不能用 0/1）；&& 与 || 是短路的，& 与 | 对 boolean 不短路，会照样执行右侧表达式及其副作用。"
+          ],
+          "pitfalls": [
+            "传统 switch 忘写 break，命中某个 case 后继续执行后续分支；应给每个分支补 break，或改用 case X -> 形式。",
+            "把变量当 case 标签：case someVar: 编译错误（case 必须是常量表达式）；动态条件应写 if/else，或用模式匹配的 when 守卫。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "int level = switch (score / 10) { case 10, 9 -> 1; case 8 -> 2; default -> 3; }; 当 score = 95 时 level 是多少？",
+              "hint": "先算整数除法。",
+              "answer": "1。95 / 10 得 9，命中 case 10, 9 分支。"
+            },
+            {
+              "level": "进阶",
+              "question": "针对 String 的 switch 表达式只写 case \"A\" 而不写 default，能编译通过吗？",
+              "hint": "考虑穷尽性要求。",
+              "answer": "不能。switch 表达式必须穷尽，String 的可能取值无法枚举，必须提供 default；只有枚举类型在覆盖全部常量后才可省略 default。"
+            }
           ],
           "code": [
             "int score = 86;",
@@ -148,6 +364,30 @@
             "经典 for 适合已知次数的循环，三个部分分别是初始化、条件、更新。",
             "while 先判断后执行，do-while 至少执行一次。",
             "break 结束整个循环，continue 跳过本次进入下一次。"
+          ],
+          "knowledge": [
+            "for 的执行顺序：初始化只执行一次 → 判断条件 → 执行循环体 → 执行更新 → 再判断；三部分都可省略，for(;;) 等价于 while(true)。",
+            "while 先判断后执行（可能执行 0 次），do-while 先执行再判断（至少 1 次）；do-while 中的 continue 跳到条件判断，不会跳过条件。",
+            "for 中声明的循环变量在循环结束后不可见，因此多个 for 可以重用同名变量；while 前声明的变量在循环外仍可见。",
+            "break 结束整个当前循环，continue 结束本次迭代；在 switch 中 break 只跳出 switch，不会跳出外层循环（需要标签）。"
+          ],
+          "pitfalls": [
+            "用浮点数做循环条件：for (double d = 0; d != 1.0; d += 0.1) 因 0.1 无法精确表示而永不结束；应改用整数计数或带容差的比较。",
+            "边界写错导致越界：for (int i = 0; i <= arr.length; i++) 会访问 arr[arr.length]，抛 ArrayIndexOutOfBoundsException；下标循环应写 i < arr.length。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "用 while 求 1 到 100 的偶数之和，结果是多少？",
+              "hint": "2 + 4 + … + 100 = 2 × (1 + … + 50)。",
+              "answer": "2550。"
+            },
+            {
+              "level": "进阶",
+              "question": "int i = 0; while (i < 3) { i++; if (i == 2) continue; System.out.print(i); } 输出什么？",
+              "hint": "continue 前 i 已经自增。",
+              "answer": "输出 13：i 变为 2 时 continue 跳过打印，但 i 已自增，不会死循环。"
+            }
           ],
           "code": [
             "for (int i = 1; i <= 3; i++) {",
@@ -167,6 +407,30 @@
             "增强 for 直接遍历元素，不能在其中修改集合结构。",
             "多层循环可以用标签加 break / continue 精确跳出指定层级。",
             "遍历数组时增强 for 拿不到下标，需要下标时改用经典 for。"
+          ],
+          "knowledge": [
+            "增强 for 是语法糖：遍历数组时编译为带下标的普通 for，遍历 Iterable 时编译为 iterator() 循环，所以既拿不到下标，也不能安全删除元素。",
+            "增强 for 中修改元素对象的字段是允许的（引用没变），但向集合增删元素会触发 fail-fast，抛 ConcurrentModificationException。",
+            "标签可以写在任意语句前，break outer 结束外层循环，continue outer 直接进入外层下一次迭代；标签与变量属于不同命名空间，但可读性差，应谨慎使用。",
+            "Iterable.forEach 里的 lambda 不能用 break/continue，也不能修改外部局部变量（必须 effectively final），需要提前终止时应改回普通循环。"
+          ],
+          "pitfalls": [
+            "在增强 for 中调用 list.remove(x)，抛 ConcurrentModificationException；应使用 iterator.remove()、list.removeIf(...) 或先收集再删除。",
+            "在 forEach 的 lambda 里给外层局部变量累加（编译错误 variable must be final or effectively final）；应改用对象字段、AtomicInteger 或单元素数组。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "int[][] m = {{1, 2}, {3}}; 用两层增强 for 依次打印每个元素，输出什么？",
+              "hint": "二维数组每一行可以长度不同。",
+              "answer": "输出 123。"
+            },
+            {
+              "level": "进阶",
+              "question": "在 x、y 都属于 {1,2,3,4} 的双层循环中，找到第一个满足 x * y > 10 的组合就结束整个循环，写出关键两行代码。",
+              "hint": "需要跳出两层循环。",
+              "answer": "外层循环前写 outer:，命中时写 break outer;，例如 if (x * y > 10) { System.out.println(x + \"*\" + y); break outer; }"
+            }
           ],
           "code": [
             "int[] nums = {2, 4, 7, 8};",
@@ -189,6 +453,22 @@
       "title": "第 4 章 · 方法",
       "level": "核心",
       "summary": "方法定义、参数传递、重载、递归与 static 的作用范围。",
+      "outline": [
+        "方法定义、签名规则与值传递语义",
+        "可变参数的编译期实现与调用限制",
+        "重载解析的三个阶段及与重写的区别",
+        "递归的终止条件、栈深度与记忆化优化",
+        "static / final 的作用范围与类初始化顺序",
+        "参数校验与防御式编程"
+      ],
+      "examPoints": [
+        "Java 只有值传递，swap(int, int) 无法交换调用方变量",
+        "可变参数必须是最后一个参数，编译期被包装成数组",
+        "重载看参数列表，返回值与参数名不参与；重写要求签名相同",
+        "重载解析顺序：精确匹配（允许宽化）→ 装箱拆箱 → 变长参数",
+        "static 方法不能访问实例成员，static 变量被所有实例共享",
+        "递归过深抛 StackOverflowError，Java 不做尾调用优化"
+      ],
       "sections": [
         {
           "title": "4.1 方法与参数传递",
@@ -197,6 +477,30 @@
             "可变参数 T... 只能放在参数列表最后，调用时可以直接传多个值。",
             "方法签名由方法名和参数类型决定，返回值不参与重载判断。",
             "Java 只有值传递：对象引用按值传递，方法内重新赋值引用不影响调用方，但修改对象内部状态会影响。"
+          ],
+          "knowledge": [
+            "值传递的边界：方法拿到的是对象引用的副本，修改对象字段调用方可见；但方法内重新给引用赋值（如 list = new ArrayList<>()）不影响调用方。",
+            "可变参数在编译期被包装成数组：f() 等价 f(new T[0])；直接传入已有数组时双方共享同一引用，方法内改元素会影响调用方。",
+            "方法签名 = 方法名 + 参数类型序列（擦除后）；返回值、参数名、throws 都不参与，所以只返回类型不同的两个方法无法共存（duplicate method）。",
+            "null 与重载：f(Object) 与 f(String) 并存时 f(null) 选更具体的 f(String)；若两个重载互不相关（f(String) 与 f(Integer)），f(null) 编译报 ambiguous。"
+          ],
+          "pitfalls": [
+            "期望 swap(int a, int b) 交换调用方变量（方法内只交换副本，调用方不变）；应改为交换数组元素、返回封装结果或使用可变对象。",
+            "把可变参数写在参数列表中间（void f(int... a, String s)）编译错误；可变参数必须放最后，可改为 f(String s, int... a)。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "static void add(int x) { x++; } int n = 1; add(n); System.out.println(n); 输出什么？",
+              "hint": "基本类型按值传递。",
+              "answer": "输出 1，方法内的自增只作用于副本。"
+            },
+            {
+              "level": "进阶",
+              "question": "同时存在 void f(Object o) 和 void f(String s)，调用 f(null) 会执行哪一个？",
+              "hint": "重载决议会选最具体的适用方法。",
+              "answer": "f(String)，因为 String 是 Object 的子类型，更具体。"
+            }
           ],
           "code": [
             "public class Methods {",
@@ -233,6 +537,30 @@
             "递归必须有终止条件，并让问题规模不断缩小。",
             "递归过深会抛 StackOverflowError，深度较大时应改写为循环。"
           ],
+          "knowledge": [
+            "重载解析分三个阶段：①不使用装箱与变长参数（但允许基本类型宽化）的严格调用；②允许装箱拆箱的宽松调用；③变长参数调用。因此 f(long) 与 f(Integer) 之间 f(1) 选 f(long)。",
+            "重写与重载的区别：重写要求参数列表相同、返回类型协变、可见性不降低，运行时按对象实际类型分派；重载在编译期按引用的静态类型选定。",
+            "递归每次调用占一个栈帧，默认栈大小由 -Xss 决定（常见 512KB~1MB），深度过大会 StackOverflowError；Java 没有尾调用优化，深递归应改写为循环或显式栈。",
+            "朴素递归常见指数级重复计算：fib(n) = fib(n-1) + fib(n-2) 是 O(2^n)，用数组或 HashMap 记忆化后降为 O(n)。"
+          ],
+          "pitfalls": [
+            "以为重载是运行时多态：Animal a = new Dog(); 调用 call(a) 时在 f(Animal) 与 f(Dog) 之间总选 f(Animal)；要按运行时类型分派必须使用重写。",
+            "递归漏写终止条件或没让规模缩小（如 factorial(n) 直接调用自身），立即 StackOverflowError；应保证每层都向基例收敛，如 n <= 1 返回 1。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "static int f(int n) { return n <= 1 ? 1 : n * f(n - 1); } 调用 f(5) 得多少？",
+              "hint": "这是阶乘。",
+              "answer": "120（5! = 120）。"
+            },
+            {
+              "level": "进阶",
+              "question": "存在 void g(long v) 与 void g(Integer v)，调用 g(1) 走哪个重载？为什么？",
+              "hint": "宽化与装箱属于不同阶段。",
+              "answer": "g(long)。第一阶段就允许基本类型宽化 int→long，而装箱要到第二阶段才被考虑。"
+            }
+          ],
           "code": [
             "public class Overload {",
             "    static int max(int a, int b) {",
@@ -262,6 +590,30 @@
             "static 成员属于类本身，所有实例共享；实例成员属于具体对象。",
             "final 修饰变量表示只能赋值一次，修饰方法表示不能重写。"
           ],
+          "knowledge": [
+            "static 成员属于类：static 方法中不能用 this/super，也不能直接访问实例字段，否则编译错误 non-static variable ... cannot be referenced from a static context。",
+            "final 的语义：变量只能赋值一次；final 字段必须在声明处或每个构造器结束前赋值，正确构造的 final 字段还提供跨线程的可见性保证（安全发布）。",
+            "static final 的编译期常量（基本类型/String 常量表达式）会被内联进使用方字节码，修改常量后必须重新编译所有依赖类，否则仍读到旧值。",
+            "初始化顺序：父类静态字段与静态块（按源码顺序）→ 子类静态 → 父类实例字段与实例块 → 父类构造器 → 子类实例字段与实例块 → 子类构造器。"
+          ],
+          "pitfalls": [
+            "在 static 方法里访问实例字段或使用 this（编译错误）；应改为实例方法，或先创建对象再调用。",
+            "把 static 可变字段当全局状态随意读写（多线程下缺少可见性与原子性保证，且难以测试）；应改为实例字段配合依赖注入，或至少使用同步的原子类型。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "class A { static int s = 1; int i = 2; } 在 A 的 static 方法中能直接访问 s 和 i 吗？",
+              "hint": "一个属于类，一个属于实例。",
+              "answer": "能访问 s；不能直接访问 i，必须先有 A 的实例（如通过参数传入）。"
+            },
+            {
+              "level": "进阶",
+              "question": "class C { static { System.out.print(\"S\"); } { System.out.print(\"I\"); } C() { System.out.print(\"C\"); } } 执行 new C(); 输出什么？",
+              "hint": "静态块只执行一次，实例块先于构造器。",
+              "answer": "输出 SIC。"
+            }
+          ],
           "code": [
             "public class Counter {",
             "    static int created = 0;",
@@ -287,6 +639,22 @@
       "title": "第 5 章 · 类与对象",
       "level": "核心",
       "summary": "封装、继承、多态、接口与抽象类，建立面向对象的建模能力。",
+      "outline": [
+        "封装、构造器与不可变对象的实现要点",
+        "继承、super 与构造器调用链",
+        "多态的动态分派与字段隐藏",
+        "抽象类与接口的取舍与默认方法冲突",
+        "equals / hashCode 契约与对象相等性",
+        "组合优于继承与常见面向对象设计原则"
+      ],
+      "examPoints": [
+        "多态只对实例方法生效，字段、static 方法、private 方法都按静态类型解析",
+        "重写 equals 必须同时重写 hashCode，否则 HashMap/HashSet 行为异常",
+        "接口可多实现，抽象类只能单继承；接口字段隐式 public static final",
+        "两个接口有同名 default 方法时必须重写并用 A.super.m() 指定",
+        "构造器中调用可重写方法会读到子类尚未初始化的字段",
+        "重写时可见性不能降低，返回类型可协变"
+      ],
       "sections": [
         {
           "title": "5.1 类、对象与封装",
@@ -294,6 +662,30 @@
             "字段用 private 隐藏，通过构造器初始化，用 getter / setter 控制访问。",
             "this 指向当前对象，可以区分同名字段与参数。",
             "重写 toString 能让对象在打印和调试时输出可读内容。"
+          ],
+          "knowledge": [
+            "不可变对象的实现要点：类和字段都用 final、不提供 setter、构造器完成全部初始化、可变组件做防御性拷贝；不可变对象天然线程安全，可放心共享。",
+            "equals 契约：自反、对称、传递、一致，与 null 比较返回 false；实现时先 == 快速判断，再 instanceof/getClass 判断类型，最后逐字段比较，继承体系中要留意对称性。",
+            "hashCode 契约：equals 相等的对象 hashCode 必须相等，反之不要求；参与计算的字段必须与 equals 使用的一致，可用 Objects.hash 或 31 乘法实现。",
+            "访问控制中 private 是编译期的可见性约束（外加反射与模块限制），不是运行时安全边界；protected 允许同包与子类访问。"
+          ],
+          "pitfalls": [
+            "只重写 equals 不重写 hashCode：对象放进 HashSet 后 contains 返回 false、无法去重；应同时重写，或直接使用 record。",
+            "在构造器里调用可被子类重写的方法：此时子类字段还是默认值 0/null，得到错误结果；应避免在构造器中调用可重写方法，或改为 private/final 方法。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "两个对象 equals 返回 true，它们的 hashCode 一定相等吗？反过来呢？",
+              "hint": "回忆 equals 与 hashCode 的双向约定。",
+              "answer": "equals 为 true 时 hashCode 必须相等（契约要求）；hashCode 相等不要求 equals 为 true（允许哈希冲突）。"
+            },
+            {
+              "level": "进阶",
+              "question": "class P { P() { init(); } void init() { System.out.println(\"P\"); } } class C extends P { int n = 5; void init() { System.out.println(n); } } 执行 new C(); 输出什么？",
+              "hint": "父类构造器先执行，此时子类字段还没赋值。",
+              "answer": "输出 0。创建 C 时先执行 P 的构造器，init() 动态分派到 C.init()，而此时 C 的字段 n 仍为默认值 0，尚未赋值为 5。"
+            }
           ],
           "code": [
             "public class StudentDemo {",
@@ -330,6 +722,30 @@
             "父类引用可以指向子类对象，运行时调用子类重写的方法，这就是多态。",
             "abstract 方法没有方法体，包含它的类必须是抽象类，不能直接实例化。"
           ],
+          "knowledge": [
+            "动态分派：实例方法由对象实际类型决定（invokevirtual 查方法表）；字段访问、static 方法（invokestatic）、private 方法（invokespecial）由引用的静态类型决定。",
+            "字段隐藏：子类可声明与父类同名字段，父子字段同时存在，父类引用访问到的是父类字段，这不叫重写。",
+            "构造器链：每个构造器第一行隐式或显式调用 super(...) 或 this(...)，最终都会调用 Object()；父类构造器先于子类字段初始化执行。",
+            "重写规则：返回类型可协变（子类型），可见性不能降低，不能抛出更宽的受检异常；final 方法不能被重写。"
+          ],
+          "pitfalls": [
+            "把父类引用直接赋给子类变量（编译错误）或盲目强转（运行期 ClassCastException）；应先 instanceof 判断，Java 16+ 可用 if (o instanceof Dog d) 直接绑定变量。",
+            "以为 private / final / static 方法能参与多态重写：private 与 static 方法只是同名的另一个方法，调用仍按静态类型解析；需要多态时应改为非 private 的实例方法。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "class A { void m() { System.out.print(\"A\"); } } class B extends A { void m() { System.out.print(\"B\"); } } A a = new B(); a.m(); 输出什么？",
+              "hint": "实例方法按运行时类型分派。",
+              "answer": "输出 B。"
+            },
+            {
+              "level": "进阶",
+              "question": "class A { String s = \"A\"; } class B extends A { String s = \"B\"; } A a = new B(); System.out.println(a.s); 输出什么？",
+              "hint": "字段不参与动态分派。",
+              "answer": "输出 A：a 的静态类型是 A，访问的是 A 中声明的字段 s（B 的 s 只是隐藏了它）。"
+            }
+          ],
           "code": [
             "public class ShapeDemo {",
             "    static abstract class Shape {",
@@ -365,6 +781,30 @@
             "default 方法让接口在不破坏实现类的前提下增加新行为。",
             "接口可以包含 default / static / private 方法；抽象类适合共享状态与模板方法，接口适合定义能力。"
           ],
+          "knowledge": [
+            "接口成员规则：字段隐式 public static final 且必须初始化，抽象方法隐式 public abstract；Java 9+ 允许 private 方法供 default 方法复用逻辑。",
+            "默认方法冲突解决：类自身实现的方法优先；两个父接口提供同名 default 时必须重写，并用 InterfaceA.super.m() 显式选择其一。",
+            "抽象类可以有构造器、实例字段与共享状态，适合模板方法模式；接口不能有实例字段和构造器，Java 8 后虽有 default/static 方法，仍不适合承载可变状态。",
+            "@FunctionalInterface 要求有且仅有一个抽象方法（可有多个 default/static 方法），从而能被 lambda 实现；Serializable、Cloneable 属于无方法的标记接口。"
+          ],
+          "pitfalls": [
+            "实现接口方法时降低了可见性（如省略 public），编译错误 attempting to assign weaker access privileges；实现方法必须声明为 public。",
+            "两个父接口有同名 default 方法时不重写、或只写 super.m()（无法确定目标接口）；应写成 A.super.m() 或完全自定义实现。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "接口中写 int MAX = 10; 它实际的修饰符是什么？",
+              "hint": "接口字段的隐式修饰符。",
+              "answer": "public static final int MAX = 10；接口字段隐式 public static final，且必须初始化。"
+            },
+            {
+              "level": "进阶",
+              "question": "interface A { default String hi() { return \"A\"; } } interface B { default String hi() { return \"B\"; } } class C implements A, B 要怎么写才能编译通过？",
+              "hint": "同名默认方法需要显式消解。",
+              "answer": "必须在 C 中重写 hi()，例如 public String hi() { return A.super.hi() + B.super.hi(); }"
+            }
+          ],
           "code": [
             "public class InterfaceDemo {",
             "    interface Playable {",
@@ -396,6 +836,22 @@
       "title": "第 6 章 · 泛型",
       "level": "进阶",
       "summary": "泛型类与方法、通配符与 PECS 原则，以及类型擦除带来的限制。",
+      "outline": [
+        "泛型类、泛型方法与类型参数边界",
+        "类型推断、菱形语法与 static 上下文限制",
+        "通配符上下界与 PECS 原则",
+        "类型擦除对运行时行为的影响",
+        "桥方法与反射中的泛型信息",
+        "泛型数组、可变参数与 @SafeVarargs"
+      ],
+      "examPoints": [
+        "擦除后 List<String> 与 List<Integer> 是同一个 Class",
+        "泛型不协变：List<Integer> 不能赋给 List<Number>",
+        "不能 new T[]、new List<String>[]，也不能 instanceof List<String>",
+        "? extends T 只读、? super T 只写，null 是唯一例外",
+        "静态成员不能使用类的类型参数，需在方法上单独声明 <T>",
+        "泛型可变参数需 @SafeVarargs 抑制堆污染警告"
+      ],
       "sections": [
         {
           "title": "6.1 泛型类与方法",
@@ -403,6 +859,30 @@
             "泛型把类型作为参数，在编译期做检查，避免强制转换。",
             "泛型方法在返回值前声明类型参数，例如 static <T> T first(List<T> list)。",
             "基本类型不能作为类型参数，需要使用对应的包装类。"
+          ],
+          "knowledge": [
+            "泛型不协变：List<Integer> 与 List<Number> 没有继承关系（编译错误）。若允许协变，就能通过 List<Number> 视图 add(1.5) 污染原列表；方法参数需要灵活性时改用通配符 List<? extends Number>。",
+            "静态成员不能引用类的类型参数：class Box<T> { static T value; } 编译错误（non-static type variable T cannot be referenced from a static context），应写 static <T> Box<T> of(T v)。",
+            "类型参数边界：<T extends Comparable<T>> 才能调用 compareTo；多边界用 & 连接，第一个可以是类、其余必须是接口，如 <T extends Number & Comparable<T>>。",
+            "显式类型实参可解决推断困难：Collections.<String>emptyList()、this.<Integer>run(x)；Java 7 起支持菱形推断 new ArrayList<>()，但不能用于匿名内部类。"
+          ],
+          "pitfalls": [
+            "把 List<String> 赋给 List<Object>（编译错误），误以为像数组一样协变；正确做法是参数声明 List<? extends Object> 或 List<?>。",
+            "在泛型类的静态字段/静态方法中直接使用 T（编译错误）；应在静态方法上单独声明类型参数，或把类改为非泛型工具类。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写一个泛型方法 max，返回两个 Comparable 元素中较大的一个。",
+              "hint": "类型参数需要带上界才能调用 compareTo。",
+              "answer": "static <T extends Comparable<T>> T max(T a, T b) { return a.compareTo(b) >= 0 ? a : b; }"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 List<Integer> 不能赋给 List<Number>？如果方法只需要读取元素，参数应如何声明？",
+              "hint": "考虑反向写入的后果。",
+              "answer": "因为泛型不协变，允许赋值就能通过 List<Number> 引用塞入 Double，破坏原列表类型安全。只读时声明为 List<? extends Number>：可以安全读出 Number，但除 null 外不能 add。"
+            }
           ],
           "code": [
             "import java.util.List;",
@@ -433,6 +913,30 @@
             "? super T 表示下界通配符，适合只写，可以安全地放入 T。",
             "PECS：Producer Extends，Consumer Super，根据数据流向选择通配符。",
             "PECS：生产者用 extends，消费者用 super；List<?> 只能读不能写（除 null）。"
+          ],
+          "knowledge": [
+            "通配符的读写不对称：List<? extends Number> 能读出 Number，但除 null 外不能 add（编译器不知道确切类型）；List<? super Integer> 能 add Integer，但读出来静态类型只能是 Object。",
+            "PECS 的落地写法：static <T> void copy(List<? super T> dest, List<? extends T> src)——目标只写用 super，源只读用 extends。",
+            "通配符捕获（capture）：对 List<?> 想调用需要具体类型的方法时，抽一个私有 helper static <T> void helper(List<T> list)，让编译器推断出类型参数。",
+            "List<?> 与 List<Object> 不同：前者能接收 List<String> 等任意参数化类型，后者只接受元素类型为 Object 的列表；? extends Object 与 ? 等价。"
+          ],
+          "pitfalls": [
+            "向 List<? extends Number> 中 add(1)（编译错误 capture of ?），因为实参可能是 List<Double>；需要写入时应改为 List<? super Integer> 或 List<Number>。",
+            "把 List<?> 当成可写的 List<Object> 使用：add 编译错误，赋给 List<Object> 也不兼容；需要写操作时应声明明确的类型参数。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "List<? super Integer> list; 下列哪些操作合法？A. list.add(1)  B. Integer x = list.get(0)  C. Object o = list.get(0)",
+              "hint": "下界通配符读出来是什么静态类型？",
+              "answer": "A 与 C 合法；B 编译错误，因为 ? super Integer 读出的静态类型只能是 Object，需要强转。"
+            },
+            {
+              "level": "进阶",
+              "question": "写一个方法签名，把 src 的全部元素追加到 dest，并允许 src 的元素类型是 dest 元素类型的子类型。",
+              "hint": "两个参数各用一个方向的通配符。",
+              "answer": "static <T> void appendAll(List<? super T> dest, List<? extends T> src) { dest.addAll(src); }"
+            }
           ],
           "code": [
             "import java.util.ArrayList;",
@@ -466,6 +970,30 @@
             "因此不能 new T[]，也不能对泛型类型做 instanceof 判断。",
             "需要创建数组或获取类型信息时，传入 Class<T> 或使用反射。"
           ],
+          "knowledge": [
+            "擦除规则：无边界类型参数擦除为 Object，有边界（<T extends Number>）擦除为第一个边界；字节码里只剩原始类型和编译器插入的强制转换。",
+            "桥方法：子类重写泛型父类方法（如 class MyList extends ArrayList<String> 重写 get）时，编译器生成 Object get(int) 的 bridge 方法；反射 getMethods() 会看到两个同名方法，可用 isBridge() 区分。",
+            "擦除导致的禁止项：new T()、new T[]、new List<String>[10]、T.class、instanceof List<String>、catch (T e)、静态字段类型为 T；替代方案是传入 Class<T> 类型令牌或使用 Array.newInstance。",
+            "擦除导致的重载冲突：void f(List<String>) 与 void f(List<Integer>) 擦除后签名相同，编译报 name clash；@SafeVarargs 只能标注 static、final 或 private（Java 9+）的泛型可变参数方法。"
+          ],
+          "pitfalls": [
+            "写 new T[10] 或 new List<String>[10]（编译错误 generic array creation）；应使用 (T[]) Array.newInstance(clazz, n)，或改用 List<List<String>>。",
+            "试图用 list instanceof List<String> 判断元素类型（编译错误：illegal generic type for instanceof），而且 List<String> 与 List<Integer> 运行时是同一个类；应在元素上逐个 instanceof 或使用 Class 令牌。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "new ArrayList<String>().getClass() == new ArrayList<Integer>().getClass() 的结果是什么？",
+              "hint": "类型参数在运行时还保留吗？",
+              "answer": "true。类型参数在运行时被擦除，两者都是 java.util.ArrayList。"
+            },
+            {
+              "level": "进阶",
+              "question": "写一个泛型方法，根据传入的 Class<T> 创建长度为 n 的 T 数组。",
+              "hint": "用 java.lang.reflect.Array。",
+              "answer": "@SuppressWarnings(\"unchecked\") static <T> T[] make(Class<T> type, int n) { return (T[]) java.lang.reflect.Array.newInstance(type, n); }"
+            }
+          ],
           "code": [
             "import java.util.ArrayList;",
             "import java.util.List;",
@@ -493,6 +1021,22 @@
       "title": "第 7 章 · 集合框架",
       "level": "核心",
       "summary": "List、Set、Map 的选型与遍历，以及迭代器和不可变集合。",
+      "outline": [
+        "Collection 家族结构与选型依据",
+        "ArrayList / LinkedList / ArrayDeque 的复杂度与扩容",
+        "HashMap 的哈希定位、扩容与树化条件",
+        "Set 去重条件与有序变体",
+        "迭代器 fail-fast 与安全删除",
+        "不可变集合、视图与并发集合"
+      ],
+      "examPoints": [
+        "ArrayList 默认容量 10，扩容 1.5 倍；中间插入是 O(n)",
+        "HashMap 默认容量 16、负载因子 0.75、阈值 12；链表长度 ≥ 8 且容量 ≥ 64 才树化",
+        "HashSet 去重依赖 hashCode 与 equals 一致",
+        "遍历中删除必须用 Iterator.remove 或 removeIf",
+        "List.of 不可变且拒绝 null；unmodifiableList 是视图，copyOf 是副本",
+        "ConcurrentHashMap 不允许 null 键值，size() 只是估算值"
+      ],
       "sections": [
         {
           "title": "7.1 List 与 Set",
@@ -500,6 +1044,30 @@
             "ArrayList 适合随机访问，LinkedList 适合频繁在两端增删。",
             "HashSet 不保证顺序，LinkedHashSet 保留插入顺序，TreeSet 按自然顺序排序。",
             "Set 依赖 hashCode 与 equals 去重，自定义对象必须同时正确重写两者。"
+          ],
+          "knowledge": [
+            "复杂度：ArrayList 随机访问 O(1)、尾部追加均摊 O(1)、中间插入删除 O(n)；LinkedList 头尾操作 O(1) 但按下标访问 O(n)，且每个元素一个 Node 对象，实际几乎总是 ArrayList 更快。",
+            "ArrayList 扩容：无参构造得到空数组，首次 add 时分配容量 10；之后按 oldCapacity + (oldCapacity >> 1) 扩到 1.5 倍并用 Arrays.copyOf 复制；已知规模时用 new ArrayList<>(n) 预分配。",
+            "Set 去重 = hashCode 定位桶 + equals 二次确认；只重写 equals 不重写 hashCode，会让相等对象落进不同桶，无法去重。",
+            "栈和队列首选 ArrayDeque（比 Stack 与 LinkedList 都快）；Stack 继承 Vector 且方法同步，属于遗留类，Deque 接口提供 push/pop/offer/poll。"
+          ],
+          "pitfalls": [
+            "自定义对象放进 HashSet/HashMap 时只重写 equals 不重写 hashCode，导致无法去重、contains 失效；应同时重写，或直接用 record。",
+            "认为 LinkedList 任意位置插入是 O(1) 所以总比 ArrayList 快：定位位置本身是 O(n)，节点分散还导致缓存不友好；应优先选 ArrayList，只有已持有节点（如 ListIterator）时才用 LinkedList。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "需要频繁按下标随机读取 100 万个元素，应选 ArrayList 还是 LinkedList？",
+              "hint": "比较 get(i) 的复杂度。",
+              "answer": "ArrayList：随机访问 O(1)；LinkedList 的 get(i) 要从头遍历，为 O(n)。"
+            },
+            {
+              "level": "进阶",
+              "question": "new ArrayList<>() 连续 add 11 个元素，容量会经历哪些变化？",
+              "hint": "首次 add 才分配，扩容是 1.5 倍向下取整。",
+              "answer": "首次 add 时容量变为 10；add 第 11 个元素时触发扩容为 10 + 5 = 15。"
+            }
           ],
           "code": [
             "import java.util.ArrayList;",
@@ -520,6 +1088,30 @@
             "HashMap 无序，LinkedHashMap 保留插入顺序，TreeMap 按键排序。",
             "getOrDefault、computeIfAbsent、merge 可以避免大量 null 判断。",
             "遍历推荐 entrySet，同时拿到键和值；只关心键时用 keySet。"
+          ],
+          "knowledge": [
+            "HashMap 定位过程：先取 h = key.hashCode()，再用扰动 h ^ (h >>> 16) 让高位参与运算，最后 (capacity - 1) & hash 得到桶下标；因此容量始终是 2 的幂。",
+            "树化条件：同一桶内链表长度达到 8 且表容量 ≥ 64 才转成红黑树；容量不足 64 时优先 resize 扩容而不是树化。",
+            "HashMap 允许一个 null 键（放在 0 号桶）和多个 null 值；ConcurrentHashMap 与 Hashtable 不允许 null 键或值，因为并发下无法区分「不存在」与「值为 null」。",
+            "遍历方式：entrySet 一次拿到键值对最高效，只关心键用 keySet，只关心值用 values；HashMap 迭代顺序不确定且扩容后会变化，要顺序就用 LinkedHashMap 或 TreeMap。"
+          ],
+          "pitfalls": [
+            "把可变对象当 key，放入后修改了参与 hashCode 的字段，导致 get/remove 找不到；应使用不可变 key，或在修改后重新 put。",
+            "遍历 entrySet 时调用 map.remove(key) 抛 ConcurrentModificationException；应使用 iterator.remove() 或 map.entrySet().removeIf(...)。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "统计字符串 \"a b a\" 中每个单词出现次数，写出最简洁的循环体。",
+              "hint": "Map.merge 的第三个参数是合并函数。",
+              "answer": "for (String w : text.split(\" \")) count.merge(w, 1, Integer::sum);"
+            },
+            {
+              "level": "进阶",
+              "question": "getOrDefault(\"k\", 0) 在 key 存在但对应值为 null 时返回什么？",
+              "hint": "默认值只在 key 缺失时启用。",
+              "answer": "返回 null，而不是 0；getOrDefault 只判断 key 是否存在。"
+            }
           ],
           "code": [
             "import java.util.Map;",
@@ -543,6 +1135,30 @@
             "List.of / Set.of / Map.of 创建不可变集合，copyOf 生成独立副本。",
             "遍历时删除元素要用 Iterator.remove 或 removeIf，直接调用集合 remove 会抛 ConcurrentModificationException。"
           ],
+          "knowledge": [
+            "fail-fast 机制：Iterator 在 next()/remove() 时比较 modCount 与 expectedModCount，不一致就抛 ConcurrentModificationException；它是尽力而为的检测，多线程下不保证一定抛出。",
+            "视图与副本：Collections.unmodifiableList 是包装视图，原集合变化仍可见；List.copyOf 生成独立不可变副本并拒绝 null 元素；subList 也是视图，修改会影响原列表。",
+            "Arrays.asList 返回固定大小列表（set 可以，add/remove 不行），且与原数组共享存储；需要可变列表用 new ArrayList<>(Arrays.asList(...))。",
+            "并发集合：ConcurrentHashMap（CAS 加桶级锁）、CopyOnWriteArrayList（写时复制，适合读多写少）、Collections.synchronizedList（每个方法加锁，复合操作仍需手动同步）。"
+          ],
+          "pitfalls": [
+            "对 Arrays.asList(arr) 的结果调用 add 抛 UnsupportedOperationException；应包装成 new ArrayList<>(Arrays.asList(arr))。",
+            "以为 ConcurrentHashMap 的「先检查再写入」是原子的（if (!map.containsKey(k)) map.put(k, v) 仍可能被并发覆盖）；应使用 putIfAbsent、computeIfAbsent 或 merge。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "用一行代码删除 List 中所有偶数。",
+              "hint": "Collection 上的默认方法。",
+              "answer": "list.removeIf(n -> n % 2 == 0);"
+            },
+            {
+              "level": "进阶",
+              "question": "List<Integer> base = new ArrayList<>(List.of(1, 2, 3)); List<Integer> sub = base.subList(0, 2); sub.set(0, 9); System.out.println(base); 输出什么？",
+              "hint": "subList 返回的是视图。",
+              "answer": "输出 [9, 2, 3]：subList 是原列表的视图，修改会反映到 base。"
+            }
+          ],
           "code": [
             "import java.util.ArrayList;",
             "import java.util.Iterator;",
@@ -565,6 +1181,22 @@
       "title": "第 8 章 · 异常与资源管理",
       "level": "核心",
       "summary": "异常体系、受检异常、自定义异常和 try-with-resources。",
+      "outline": [
+        "Throwable 体系与受检、非受检异常的划分",
+        "try-catch-finally 的执行顺序与返回值覆盖",
+        "自定义异常、异常链与异常转换",
+        "try-with-resources 与 suppressed 异常",
+        "异常使用的常见反模式",
+        "lambda 与 Stream 中的受检异常处理"
+      ],
+      "examPoints": [
+        "finally 中的 return 会覆盖 try 中的返回值并吞掉异常",
+        "catch 中子类异常必须写在父类异常前面",
+        "受检异常必须捕获或用 throws 声明，否则编译不通过",
+        "包装异常要保留 cause：new XxxException(msg, e)",
+        "try-with-resources 逆序关闭，close 异常作为 suppressed 保留",
+        "NumberFormatException 是 IllegalArgumentException 的子类"
+      ],
       "sections": [
         {
           "title": "8.1 异常体系与 try/catch",
@@ -572,6 +1204,30 @@
             "Throwable 分为 Error 与 Exception，Exception 又分受检异常和运行时异常。",
             "catch 从上到下匹配，子类异常要写在父类前面。",
             "finally 无论是否异常都会执行，常用于释放资源。"
+          ],
+          "knowledge": [
+            "finally 与 return 的交互：try 中的 return 先算出返回值并暂存，finally 依然执行；若 finally 里也有 return/throw，会覆盖 try 的返回值或异常，所以不要在 finally 里 return。",
+            "异常分类：Error（OutOfMemoryError、StackOverflowError）表示 JVM 级严重问题，不应捕获；RuntimeException 及其子类是非受检异常；其余 Exception 子类是受检异常。",
+            "常见非受检异常：NullPointerException（Java 15 起默认开启的 Helpful NPE 会指出具体变量）、ArrayIndexOutOfBoundsException、ClassCastException、NumberFormatException、IllegalStateException。",
+            "catch 只执行第一个匹配分支，因此子类异常必须写在父类前面，否则编译报 exception X has already been caught；同层级可以用 multi-catch：catch (IOException | SQLException e)。"
+          ],
+          "pitfalls": [
+            "在 finally 中 return 或抛异常，导致 try 的返回值被覆盖、原异常被吞掉；应让 finally 只做清理，或改用 try-with-resources。",
+            "catch 后空实现或只 printStackTrace，把异常吞掉使上层无法感知失败；应记录日志并重抛或包装成新的异常（保留 cause）。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "int f() { try { return 1; } finally { return 2; } } 调用 f() 返回什么？",
+              "hint": "finally 中的 return 优先级如何？",
+              "answer": "返回 2，finally 中的 return 覆盖了 try 中的返回值。"
+            },
+            {
+              "level": "进阶",
+              "question": "try { throw new IOException(\"a\"); } 后面依次写 catch (Exception e) 和 catch (IOException e)，能编译通过吗？",
+              "hint": "考虑 catch 的匹配顺序与可达性。",
+              "answer": "不能。IOException 是 Exception 的子类，第二个 catch 永远不可达，编译报错；应把 catch (IOException e) 放在前面。"
+            }
           ],
           "code": [
             "try {",
@@ -590,6 +1246,30 @@
             "受检异常必须捕获或声明抛出，否则编译不通过。",
             "自定义异常继承 Exception 表示受检异常，继承 RuntimeException 表示运行时异常。",
             "抛出时保留 cause，能完整保留原始调用链。"
+          ],
+          "knowledge": [
+            "受检异常具有传染性：throws 会沿调用链向上传播，修改公共方法签名即破坏调用方；lambda 中不能直接抛受检异常，因为 Function/Supplier 等函数式接口没有声明 throws。",
+            "自定义异常实践：业务可恢复失败继承 Exception（强制调用方处理），编程错误或参数非法继承 RuntimeException；同时提供 (String) 与 (String, Throwable) 两个构造器。",
+            "异常转换要保留因果链：throw new ServiceException(\"查询失败\", e) 保留原类型与堆栈；只传 e.getMessage() 会丢失堆栈，排查时无法定位。",
+            "assert 默认为关闭状态（需 -ea 启用），不能用于参数校验；参数校验应抛 IllegalArgumentException 或用 Objects.requireNonNull，assert 只用于内部不变式。"
+          ],
+          "pitfalls": [
+            "包装异常时丢掉 cause：throw new RuntimeException(e.getMessage()) 丢失原始堆栈；应写 throw new RuntimeException(\"处理失败\", e)。",
+            "在 Stream.map 中调用会抛受检异常的方法（编译错误 unhandled exception）；应包装成 UncheckedIOException 或自定义运行时异常，或改用 for 循环。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "定义一个表示分数越界的受检异常，写出类声明与构造器。",
+              "hint": "受检异常继承 Exception。",
+              "answer": "class InvalidScoreException extends Exception { InvalidScoreException(String msg) { super(msg); } InvalidScoreException(String msg, Throwable cause) { super(msg, cause); } }"
+            },
+            {
+              "level": "进阶",
+              "question": "把可能抛 IOException 的调用包装成非受检异常并保留原始原因，写出关键代码行。",
+              "hint": "JDK 自带 UncheckedIOException。",
+              "answer": "try { ... } catch (IOException e) { throw new UncheckedIOException(\"读取失败\", e); }"
+            }
           ],
           "code": [
             "public class MyExceptionDemo {",
@@ -623,6 +1303,30 @@
             "BufferedReader、InputStream、JDBC 连接都实现了 AutoCloseable。",
             "try-with-resources 自动按逆序关闭资源，关闭异常会作为 suppressed 异常保留；AutoCloseable.close 可以抛异常。"
           ],
+          "knowledge": [
+            "try-with-resources 的异常语义：try 块抛出的异常是主异常，close 抛出的异常通过 addSuppressed 挂到主异常上，用 e.getSuppressed() 读取，因此关闭失败的信息不会丢失。",
+            "关闭顺序与初始化失败：资源按声明的逆序关闭；若某个资源初始化时抛异常，之前已成功创建的资源仍会被关闭，未创建的不会被关闭。",
+            "AutoCloseable.close() 声明 throws Exception，Closeable.close() 声明 throws IOException；自定义资源优先实现 AutoCloseable，并尽量让 close 不抛受检异常以便使用。",
+            "Java 19 起 ExecutorService 实现 AutoCloseable，close() 等价于 shutdown 并等待任务结束，因此线程池也可以放进 try-with-resources（Java 21 推荐写法）。"
+          ],
+          "pitfalls": [
+            "把 close() 手写在 try 块末尾：中途抛异常时 close 不会执行导致资源泄漏；应放进 finally 或使用 try-with-resources。",
+            "在 try 括号里引用外部变量而该变量之后被重新赋值（不是 effectively final），编译错误；应把变量声明移到 try 的括号内。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "try (A a = new A(); B b = new B()) { } 资源的关闭顺序是什么？",
+              "hint": "与声明顺序相反。",
+              "answer": "先关闭 b，再关闭 a。"
+            },
+            {
+              "level": "进阶",
+              "question": "try 块抛 AException，close 抛 BException，外层 catch (Exception e) 捕获到的异常和 suppressed 分别是什么？",
+              "hint": "try 块的异常是主异常。",
+              "answer": "主异常是 AException，BException 通过 e.getSuppressed()[0] 获取。"
+            }
+          ],
           "code": [
             "import java.io.StringReader;",
             "import java.io.BufferedReader;",
@@ -646,6 +1350,22 @@
       "title": "第 9 章 · 文件与 I/O",
       "level": "核心",
       "summary": "Path / Files 的现代文件操作、字符流与 Properties 配置读写。",
+      "outline": [
+        "字节流与字符流的区别及桥接方式",
+        "Path 与 Files 的现代文件 API",
+        "缓冲、字符编码与按行处理",
+        "Properties 配置读写的编码陷阱",
+        "资源关闭、异常处理与路径解析",
+        "NIO 与流式处理大文件"
+      ],
+      "examPoints": [
+        "Files.readString / writeString 默认使用 UTF-8",
+        "FileReader / FileWriter 使用平台默认编码，跨平台应显式指定 charset",
+        "Files.lines 与 Files.walk 返回的 Stream 必须关闭",
+        "Properties.load(InputStream) 按 ISO-8859-1 解析",
+        "相对路径依赖工作目录 user.dir，打包后容易失效",
+        "try-with-resources 保证 buffer 被 flush 并 close"
+      ],
       "sections": [
         {
           "title": "9.1 文件与 Path / Files",
@@ -654,6 +1374,30 @@
             "Files.readString / writeString 适合中小文件，大文件应使用流按行处理。",
             "临时文件用 Files.createTempFile 创建，用完及时删除。",
             "Path 是不可变路径抽象，Files 提供静态工具方法；读写大文件用 BufferedReader 或 Files.lines 流式处理。"
+          ],
+          "knowledge": [
+            "Files.readString 与 writeString 默认使用 UTF-8，可传 Charset 覆盖；readAllLines 会一次性把文件全部读进内存，大文件应使用 Files.lines（流式、需关闭）或 BufferedReader。",
+            "Path API：Paths.get 与 Path.of（Java 11）等价；resolve 拼接子路径、relativize 求相对路径、normalize 只在字符串层面规整（不访问文件系统），toRealPath 才会解析符号链接并抛 IOException。",
+            "Files.walk / Files.list / Files.lines 返回的 Stream 都实现了 AutoCloseable，必须放在 try-with-resources 中，否则会泄漏目录句柄或文件句柄。",
+            "常用选项与工具：StandardCopyOption.REPLACE_EXISTING、COPY_ATTRIBUTES、ATOMIC_MOVE；Files.createDirectories 会创建缺失的父目录，Files.createDirectory 在父目录不存在时抛异常。"
+          ],
+          "pitfalls": [
+            "用 Files.readAllLines 读 GB 级日志导致 OutOfMemoryError；应改用 Files.lines 或 BufferedReader 逐行流式处理。",
+            "先 Files.exists 再创建/删除存在 TOCTOU 竞态；创建应直接 Files.createFile 并捕获 FileAlreadyExistsException，删除用 Files.deleteIfExists。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "用一行代码读取 UTF-8 文本文件的全部内容（Java 11+）。",
+              "hint": "Files.readString 的默认编码就是 UTF-8。",
+              "answer": "String s = Files.readString(Path.of(\"a.txt\")); 需要显式指定时写 Files.readString(Path.of(\"a.txt\"), StandardCharsets.UTF_8);"
+            },
+            {
+              "level": "进阶",
+              "question": "统计文件中非空行数，要求不把整个文件读进内存。",
+              "hint": "Files.lines 配合 try-with-resources。",
+              "answer": "try (var lines = Files.lines(path, StandardCharsets.UTF_8)) { long n = lines.filter(l -> !l.isBlank()).count(); }"
+            }
           ],
           "code": [
             "import java.io.IOException;",
@@ -676,6 +1420,30 @@
             "BufferedReader.readLine 按行读取，适合日志和大文本。",
             "BufferedWriter 配合 try-with-resources 保证缓冲区被正确刷新和关闭。",
             "字符流默认使用平台编码，跨平台交换数据时应显式指定 StandardCharsets.UTF_8。"
+          ],
+          "knowledge": [
+            "字节流与字符流的分工：InputStream/OutputStream 处理原始字节，Reader/Writer 按 Charset 编解码；桥接用 InputStreamReader / OutputStreamWriter。文本处理不要用字节流强转 char。",
+            "缓冲的作用：BufferedReader 默认 8192 字符缓冲，把多次小读取合并成少量系统调用；Files.newBufferedReader 已自带缓冲，可直接使用。",
+            "编码：FileReader / FileWriter 使用平台默认编码（JEP 400 后 Java 18+ 默认为 UTF-8，旧环境可能是 GBK），跨平台交换数据必须显式指定 StandardCharsets.UTF_8。",
+            "readLine 返回不含行尾符的一行，文件末尾没有换行也能读到，读完返回 null；BufferedWriter.newLine 写平台行分隔符，需要固定 LF 时显式 write(\"\\n\")。"
+          ],
+          "pitfalls": [
+            "用 in.read() 逐字节读取 UTF-8 中文再强转 char，出现乱码（一个汉字占 3 字节）；应使用 Reader 或按 Charset 解码。",
+            "忘记 close/flush BufferedWriter 导致缓冲区数据没有写入文件；应使用 try-with-resources，它会自动 flush 并 close。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "复制一个二进制文件（如图片）应该用哪类流？",
+              "hint": "字符流会做编解码。",
+              "answer": "字节流：Files.copy，或 BufferedInputStream 配合 BufferedOutputStream；字符流会破坏二进制数据。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 new FileReader(\"a.txt\") 在不同机器上可能读到不同结果？如何修正？",
+              "hint": "平台默认编码可能不同。",
+              "answer": "它使用平台默认编码（如 GBK 与 UTF-8）。修正：Files.newBufferedReader(Path.of(\"a.txt\"), StandardCharsets.UTF_8)，或 new InputStreamReader(new FileInputStream(f), UTF_8)。"
+            }
           ],
           "code": [
             "import java.io.BufferedReader;",
@@ -711,6 +1479,30 @@
             "store 输出带时间戳注释，load 读取时忽略注释与空行。",
             "敏感配置不要硬编码在源码里，应从环境变量或外部配置文件注入。"
           ],
+          "knowledge": [
+            "Properties 的编码规则：load(InputStream)/store(OutputStream) 按 ISO-8859-1 处理，非 Latin-1 字符写出时会转成 \\uXXXX 转义；要读写 UTF-8 文件应使用 load(Reader)/store(Writer)。",
+            "Properties 继承 Hashtable，方法带同步；getProperty 返回 String，get 返回 Object，stringPropertyNames 只返回值为 String 的键并包含默认属性表中的键。",
+            "默认值机制：new Properties(defaults) 时 getProperty 找不到键会查默认表；getProperty(key, defValue) 只有在当前表与默认表都不存在该键时才返回 defValue。",
+            "配置文件位置：优先用 ClassLoader.getResourceAsStream(\"/app.properties\") 从 classpath 读取（打成 jar 仍有效），避免 new File(\"config.properties\") 依赖工作目录；ResourceBundle 可按 Locale 查找 .properties。"
+          ],
+          "pitfalls": [
+            "用 load(InputStream) 读含中文的 UTF-8 配置出现乱码；应使用 load(new InputStreamReader(in, StandardCharsets.UTF_8))（Java 9+ 也可 Properties.load(Reader)）。",
+            "用 new File(\"config.properties\") 读配置，在 IDE 里能跑、打成 jar 后找不到文件；应使用 getResourceAsStream，或基于明确的绝对路径配置。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "Properties p = new Properties(); System.out.println(p.getProperty(\"x\", \"默认\")); 输出什么？",
+              "hint": "键不存在时返回第二个参数。",
+              "answer": "输出 默认。"
+            },
+            {
+              "level": "进阶",
+              "question": "写出把 Properties 以 UTF-8 写入文件、且不产生 \\uXXXX 转义的正确方式。",
+              "hint": "使用 Writer 重载。",
+              "answer": "try (Writer w = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) { props.store(w, \"demo\"); }"
+            }
+          ],
           "code": [
             "import java.io.StringReader;",
             "import java.io.StringWriter;",
@@ -735,6 +1527,22 @@
       "title": "第 10 章 · Lambda 与 Stream",
       "level": "进阶",
       "summary": "函数式接口、Stream 流水线与 Collectors 归约。",
+      "outline": [
+        "函数式接口家族与原始类型特化",
+        "lambda 的变量捕获与方法引用四种形式",
+        "Stream 的惰性求值、短路与一次性",
+        "中间操作、终端操作与基本类型流",
+        "Collectors 归约、分组与 toMap 冲突",
+        "并行流的适用条件与陷阱"
+      ],
+      "examPoints": [
+        "中间操作惰性执行，只有终端操作才真正运行",
+        "流只能消费一次，复用抛 IllegalStateException",
+        "Collectors.toMap 键重复默认抛 IllegalStateException",
+        "parallelStream 使用 ForkJoinPool.commonPool",
+        "mapToInt 避免装箱，可直接 sum / average / summaryStatistics",
+        "IntStream.range 左闭右开，rangeClosed 为闭区间"
+      ],
       "sections": [
         {
           "title": "10.1 Lambda 与函数式接口",
@@ -742,6 +1550,30 @@
             "函数式接口只有一个抽象方法，可以用 lambda 或方法引用实现。",
             "Function 负责转换，Predicate 负责判断，Consumer 负责消费，Supplier 负责提供。",
             "Comparator.comparing 与 thenComparing 可以组合出稳定的多级排序。"
+          ],
+          "knowledge": [
+            "函数式接口家族：Function<T,R>、BiFunction、UnaryOperator、BinaryOperator、Predicate、BiPredicate、Consumer、Supplier；还有 IntPredicate、ToIntFunction 等原始类型特化，用来避免装箱开销。",
+            "lambda 捕获的是值：只能引用 effectively final 的局部变量，本质是复制；实例方法中的 this 仍指外部对象，lambda 也不能用同名参数遮蔽外部局部变量。",
+            "方法引用的四种形式：类名::静态方法、实例::实例方法、类名::实例方法（第一个参数作接收者，如 String::compareTo）、类名::new。",
+            "lambda 与匿名类的差异：this 语义不同（匿名类的 this 指自身）、lambda 没有独立字段与作用域、实现方式是 invokedynamic 加 LambdaMetafactory 而不生成 InnerClass 文件。"
+          ],
+          "pitfalls": [
+            "在 lambda 里修改外部局部变量（编译错误 local variables referenced from a lambda expression must be final or effectively final）；应改用对象字段、AtomicInteger 或让 lambda 返回新值。",
+            "把需要接收者的逻辑写成 String::compareTo 传给 Comparator 位置导致类型不匹配；应写成 (a, b) -> a.compareTo(b) 或使用 Comparator.naturalOrder()。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "把 (String s) -> s.length() 改写为方法引用。",
+              "hint": "实例方法引用形式。",
+              "answer": "String::length（可赋给 Function<String,Integer> 或 ToIntFunction<String>）。"
+            },
+            {
+              "level": "进阶",
+              "question": "list.sort(Comparator.comparing(Person::age).reversed()) 的效果是什么？",
+              "hint": "reversed() 返回的是新比较器。",
+              "answer": "按 age 升序的比较器取反，从而按 age 降序排序；reversed() 返回新比较器，不修改原比较器对象。"
+            }
           ],
           "code": [
             "import java.util.Comparator;",
@@ -764,6 +1596,30 @@
             "流只能消费一次，终端操作执行后需要重新创建。",
             "mapToInt / mapToDouble 转成数值流后可以直接使用 sum、average、max。"
           ],
+          "knowledge": [
+            "惰性求值：filter/map 等中间操作只是构建流水线，只有遇到终端操作（collect、forEach、count）才真正执行，所以中间操作里的打印不会提前发生。",
+            "短路操作：anyMatch、findFirst、limit、takeWhile 在满足条件时提前终止，可能根本不遍历全部元素，可用于优化大数据流。",
+            "流是一次性的：执行过终端操作后再次使用同一流抛 IllegalStateException（stream has already been operated upon or closed）；需要多次使用就每次 list.stream() 或保存 Supplier<Stream<T>>。",
+            "有状态操作：sorted、distinct、limit、skip 需要缓冲元素；并行流的 forEach 不保证顺序，需要顺序用 forEachOrdered；IntStream.range(0, n) 左闭右开，rangeClosed 为闭区间。"
+          ],
+          "pitfalls": [
+            "把同一个 Stream 变量用于两次终端操作（第二次抛 IllegalStateException）；应每次重新调用 stream() 创建新流。",
+            "在 forEach 中修改源集合（如 list.remove）导致 ConcurrentModificationException；应先 collect 出新集合再处理，或用 filter 生成结果。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "Stream.of(1, 2, 3).map(x -> { System.out.print(x); return x; }); 会打印什么？",
+              "hint": "有没有终端操作？",
+              "answer": "什么都不打印。map 是中间操作，没有终端操作触发就不会执行。"
+            },
+            {
+              "level": "进阶",
+              "question": "List<Integer> nums = List.of(3, 1, 2); nums.stream().sorted(); System.out.println(nums); 输出什么？",
+              "hint": "sorted 返回新流，且 List.of 不可变。",
+              "answer": "输出 [3, 1, 2]。sorted 返回新流且没有终端操作收集，原列表不会改变（List.of 也不可修改）。"
+            }
+          ],
           "code": [
             "import java.util.List;",
             "",
@@ -785,6 +1641,30 @@
             "joining 拼接字符串，可以指定分隔符、前缀和后缀。",
             "toMap 需要保证键唯一，否则会抛 IllegalStateException。",
             "Stream 只能消费一次；中间操作惰性执行，终端操作才触发；parallelStream 不适合有共享可变状态的任务。"
+          ],
+          "knowledge": [
+            "toMap 的两个坑：键重复默认抛 IllegalStateException（需提供合并函数 (a, b) -> b）；返回 HashMap 无序，要保序需传 LinkedHashMap::new 作为 mapFactory。",
+            "groupingBy 的下游收集器可嵌套：groupingBy(city, mapping(name, toList()))、counting()、averagingInt、reducing；partitioningBy 固定返回只有 true/false 两个键的 Map。",
+            "并行流的执行者是 ForkJoinPool.commonPool（默认并行度为 CPU 核数 - 1），不会为阻塞 I/O 做特殊优化；数据量小、有共享可变状态或依赖顺序时不要用。",
+            "reduce 的 identity 必须是单位元（满足 identity op x == x），否则并行结果会出错；三参数版本的 combiner 只在并行时使用。Collectors.toUnmodifiableList() 返回不可变列表并拒绝 null。"
+          ],
+          "pitfalls": [
+            "直接用 Collectors.toMap 处理可能重复的键（抛 Duplicate key 异常）；应在第三个参数给出合并函数，或改用 groupingBy。",
+            "在并行流中向非线程安全的 ArrayList add（数据丢失或抛异常）；应使用 collect(Collectors.toList()) 或并发集合。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "按城市分组统计人数，写出 collect 表达式。",
+              "hint": "groupingBy 配 counting 下游收集器。",
+              "answer": "people.stream().collect(Collectors.groupingBy(Person::city, Collectors.counting()));"
+            },
+            {
+              "level": "进阶",
+              "question": "把 List<Person> 转成 Map<String, Integer>（name → score），同名时保留较高分数，写出 collect 表达式。",
+              "hint": "toMap 的第三个参数是合并函数。",
+              "answer": "people.stream().collect(Collectors.toMap(Person::name, Person::score, Math::max));"
+            }
           ],
           "code": [
             "import java.util.List;",
@@ -813,6 +1693,22 @@
       "title": "第 11 章 · 并发",
       "level": "进阶",
       "summary": "线程、同步、原子类和线程池，理解共享状态与任务调度。",
+      "outline": [
+        "线程的创建、状态转换与中断协作",
+        "JMM 三大性质与 happens-before 规则",
+        "synchronized / volatile / 原子类的适用边界",
+        "ThreadPoolExecutor 参数与拒绝策略",
+        "CompletableFuture 的组合与异常处理",
+        "死锁、ThreadLocal 与常见并发陷阱"
+      ],
+      "examPoints": [
+        "volatile 保证可见性与有序性，但不保证 i++ 的原子性",
+        "start() 才启动新线程，直接调 run() 只是普通方法调用",
+        "wait/notify 必须在持有同一把锁时调用，条件判断用 while",
+        "线程池先填满核心线程，再入队列，队列满才扩容到 maximumPoolSize",
+        "无界队列会让 maximumPoolSize 失效，并可能 OOM",
+        "shutdown 不再接收新任务，但会等待已提交任务完成"
+      ],
       "sections": [
         {
           "title": "11.1 线程与 Runnable",
@@ -820,6 +1716,30 @@
             "创建线程推荐传 Runnable 或 lambda，而不是继承 Thread。",
             "start 才会启动新线程，直接调用 run 只是普通方法调用。",
             "join 等待线程结束；中断协作通过 interrupt 与 InterruptedException 完成。"
+          ],
+          "knowledge": [
+            "线程状态：NEW → RUNNABLE → BLOCKED（等待 monitor 锁）/ WAITING（wait、join、park）/ TIMED_WAITING → TERMINATED；getState() 可用于诊断卡死问题。",
+            "中断是协作式的：interrupt() 只设置中断标志，sleep/wait/join 会抛 InterruptedException 并清除标志；捕获后应恢复中断（Thread.currentThread().interrupt()）或向上抛出。",
+            "守护线程必须在 start 之前 setDaemon(true)，它不阻止 JVM 退出；后台心跳、监视任务适合用守护线程。",
+            "创建方式：Thread、Runnable、Callable 配合 Future（有返回值且可抛异常）、线程池、虚拟线程；Thread.stop/suspend/destroy 已废弃，会破坏对象一致性。"
+          ],
+          "pitfalls": [
+            "直接调用 thread.run() 而不是 start()：任务在当前线程同步执行，不会创建新线程；启动线程必须调用 start()。",
+            "捕获 InterruptedException 后只打印日志而不恢复中断标志，导致上层取消失效；应调用 Thread.currentThread().interrupt() 或继续 throws。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "new Thread(() -> System.out.println(Thread.currentThread().getName())).run(); 会创建新线程吗？",
+              "hint": "run 与 start 的区别。",
+              "answer": "不会。run() 只是普通方法调用，代码在主线程中执行，输出的是主线程名。"
+            },
+            {
+              "level": "进阶",
+              "question": "写出 catch (InterruptedException e) 中正确处理中断的关键代码。",
+              "hint": "要么恢复标志，要么继续抛出。",
+              "answer": "Thread.currentThread().interrupt();（或该方法声明 throws InterruptedException 时直接 throw e）。不要吞掉异常。"
+            }
           ],
           "code": [
             "Thread worker = new Thread(() -> {",
@@ -842,6 +1762,30 @@
             "synchronized 保证同一时刻只有一个线程进入临界区，同时建立可见性。",
             "AtomicInteger 用 CAS 实现无锁计数，适合简单的高频累加。",
             "锁的范围要尽量小，避免在锁内做 I/O 或调用外部服务。"
+          ],
+          "knowledge": [
+            "happens-before 规则：同一线程的程序顺序、同一把锁的解锁先于加锁、volatile 写先于后续读、线程 start 先于其任务执行、任务结束先于 join 返回；满足 happens-before 才有可见性保证。",
+            "volatile 只保证可见性与禁止指令重排（通过内存屏障），不保证复合操作原子性：volatile int i; i++ 仍会丢更新，应改用 AtomicInteger 或加锁。",
+            "synchronized 的锁对象：实例方法锁 this、静态方法锁 Class 对象、同步块锁指定对象；它是可重入的，同一线程重复进入不会死锁。",
+            "CAS 与优化：compareAndSet 失败说明值被改过，需要自旋重试；ABA 问题用 AtomicStampedReference 解决；高竞争场景 LongAdder 的分段累加优于 AtomicLong。"
+          ],
+          "pitfalls": [
+            "用 volatile int 当计数器并执行 count++（读-改-写三步不原子，最终值偏小）；应使用 AtomicInteger.incrementAndGet() 或 synchronized。",
+            "等待条件写成 if (flag) wait() 而不是 while (flag) wait()，虚假唤醒后会继续执行错误逻辑；必须用 while 循环判条件，并配合 notifyAll 或超时版本。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "volatile int n = 0; 两个线程各执行 1000 次 n++，结果一定是 2000 吗？",
+              "hint": "n++ 是几步操作？",
+              "answer": "不一定。volatile 只保证可见性，n++ 不是原子操作，会出现丢失更新；应使用 AtomicInteger 或加锁。"
+            },
+            {
+              "level": "进阶",
+              "question": "用 AtomicInteger 改写计数器，使两个线程各自增 1000 次后结果一定是 2000。",
+              "hint": "只用一行方法调用即可。",
+              "answer": "static final AtomicInteger c = new AtomicInteger(); 线程体里只需 c.incrementAndGet(); 结束时 c.get() == 2000。"
+            }
           ],
           "code": [
             "import java.util.concurrent.atomic.AtomicInteger;",
@@ -873,6 +1817,30 @@
             "CompletableFuture 支持链式组合异步任务，thenApply / thenAccept / exceptionally 描述数据流。",
             "线程池不要用 Executors.newCachedThreadPool 处理无界任务；CompletableFuture 用 thenApply / thenCompose 组合异步结果。"
           ],
+          "knowledge": [
+            "ThreadPoolExecutor 七个参数：corePoolSize、maximumPoolSize、keepAliveTime、unit、workQueue、threadFactory、handler；任务调度顺序是核心线程 → 阻塞队列 → 非核心线程 → 拒绝策略。",
+            "队列与拒绝策略：无界 LinkedBlockingQueue 会让 maximumPoolSize 失效并可能 OOM；推荐有界队列加明确策略（AbortPolicy 抛异常、CallerRunsPolicy 形成背压）。",
+            "关闭线程池：shutdown() 不再接收新任务并等待已提交任务完成；shutdownNow() 中断工作线程并返回未执行的任务队列；配合 awaitTermination 等待终止。",
+            "CompletableFuture：thenApply（转换）、thenCompose（扁平化嵌套异步）、thenCombine（合并两个结果）、exceptionally/handle/whenComplete（异常处理）；默认使用 commonPool，也可传入自定义 Executor；get 抛 ExecutionException 包装原异常，join 抛 CompletionException。"
+          ],
+          "pitfalls": [
+            "创建线程池后从不 shutdown（非守护线程让 JVM 无法退出，任务堆积造成泄漏）；应在 finally 中 shutdown，或用 Java 19+ 的 try-with-resources。",
+            "异步链中不做异常处理：异常被包装进 CompletableFuture，join 抛 CompletionException 且原异常只作为 cause；应显式加 exceptionally/handle 记录并降级。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "CPU 密集型任务的线程池大小通常怎么设置？I/O 密集型呢？",
+              "hint": "考虑等待时间占比。",
+              "answer": "CPU 密集型约为 CPU 核数 + 1；I/O 密集型按 核数 × (1 + 平均等待时间 / 计算时间) 估算，经验值常取 2 × 核数，虚拟线程可更激进。"
+            },
+            {
+              "level": "进阶",
+              "question": "用 CompletableFuture 并行取得 10 和 20 并相加得到 30，写出关键链式代码。",
+              "hint": "thenCombine 合并两个异步结果。",
+              "answer": "CompletableFuture.supplyAsync(() -> 10).thenCombine(CompletableFuture.supplyAsync(() -> 20), Integer::sum).join();"
+            }
+          ],
           "code": [
             "import java.util.concurrent.CompletableFuture;",
             "import java.util.concurrent.ExecutorService;",
@@ -902,6 +1870,22 @@
       "title": "第 12 章 · 现代 Java 与工程实践",
       "level": "进阶",
       "summary": "record、枚举、Optional、日期时间，以及调试与项目结构。",
+      "outline": [
+        "record 的自动成员、限制与紧凑构造器",
+        "enum 的字段、方法与策略实现",
+        "Optional 的适用边界与 orElse / orElseGet 差异",
+        "java.time 的不可变时间模型与格式化",
+        "工程结构与构建工具的依赖作用域",
+        "日志、断言与单元测试规范"
+      ],
+      "examPoints": [
+        "record 隐式 final，访问器名为 x()，不能声明实例字段",
+        "record 的数组组件 equals 比较引用，需自定义或改用 List",
+        "枚举持久化用 name()，不要用 ordinal()",
+        "Optional 只用于返回值，orElse 的参数总会被求值",
+        "SimpleDateFormat 非线程安全，DateTimeFormatter 线程安全",
+        "assert 默认关闭，不能用于参数校验"
+      ],
       "sections": [
         {
           "title": "12.1 record 与枚举",
@@ -910,6 +1894,30 @@
             "record 的访问器是 name() 而不是 getName()，字段隐含 final。",
             "枚举可以有字段、构造器和方法，switch 对枚举可以做穷尽检查。",
             "record 自动生成构造器、访问器、equals / hashCode / toString，适合 DTO；需要可变状态时用普通类。"
+          ],
+          "knowledge": [
+            "record 的限制：隐式 final 不能被继承、不能 extends 其他类（但可实现接口）、不能声明实例字段（可写 static 字段）、访问器名与组件同名；可以重写访问器，也可以自定义 equals/hashCode。",
+            "紧凑构造器只负责参数校验与规范化，不能给组件赋值（赋值由编译器在末尾自动生成）；但可以重新给参数赋值来规整数据，例如 name = name.strip()。",
+            "record 的 equals/hashCode 由组件生成：引用类型组件按 equals 比较，数组组件按引用比较；含数组时应重写 equals 用 Arrays.equals，或直接把组件改成 List。",
+            "enum 本质是 final class Xxx extends Enum<Xxx>：可以有字段、构造器、方法，可实现接口，也可写抽象方法让每个常量实现（策略枚举）；EnumSet / EnumMap 基于位向量和数组，效率高于 HashSet / HashMap。"
+          ],
+          "pitfalls": [
+            "把枚举的 ordinal() 存进数据库或协议：新增常量后顺序改变，历史数据错位；应存 name()，并用 valueOf 反解。",
+            "对 record 的数组组件依赖生成的 equals（比较引用，两个内容相同的对象判定为不相等）；应重写 equals 用 Arrays.equals，或改用不可变 List 组件。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写一个 Point record，构造时校验 x、y 都不为负数。",
+              "hint": "使用紧凑构造器。",
+              "answer": "record Point(int x, int y) { Point { if (x < 0 || y < 0) throw new IllegalArgumentException(\"坐标不能为负\"); } }"
+            },
+            {
+              "level": "进阶",
+              "question": "record Range(int[] data) 中，new Range(new int[]{1}) 与另一个内容相同的对象 equals 为 true 吗？如何修正？",
+              "hint": "数组组件的比较方式。",
+              "answer": "为 false，数组组件按引用比较。修正：重写 equals/hashCode，使用 Arrays.equals 与 Arrays.hashCode；或把组件改为 List<Integer>。"
+            }
           ],
           "code": [
             "public class ModernDemo {",
@@ -941,6 +1949,30 @@
             "orElse、orElseGet、orElseThrow 是读取可能缺失值的三种方式。",
             "java.time 不可变且线程安全，格式化用 DateTimeFormatter，不要用 SimpleDateFormat 共享实例。"
           ],
+          "knowledge": [
+            "Optional 的构造：of 遇 null 抛 NPE、ofNullable 允许 null、empty 表示空；get 在无值时抛 NoSuchElementException；推荐 map/filter/flatMap/orElseThrow 链式处理。",
+            "orElse 与 orElseGet 的区别：orElse 的参数在调用前就已求值（即使 Optional 有值），orElseGet 的 Supplier 只在需要时才执行。",
+            "java.time 类型选择：Instant（时间戳/UTC）、LocalDate / LocalTime / LocalDateTime（无时区）、ZonedDateTime（带时区与夏令时）、Duration（秒加纳秒的时间量）、Period（年月日的日期量）。",
+            "java.time 全部不可变且线程安全（plusDays 返回新对象），DateTimeFormatter 也不可变、可共享；Date 与 SimpleDateFormat 可变且非线程安全，新代码不要使用。"
+          ],
+          "pitfalls": [
+            "用 orElse(expensiveInit()) 期望惰性求值：实参每次都会被求值，可能带来无谓开销甚至副作用；应改为 orElseGet(() -> expensiveInit())。",
+            "比较时间用 ==，或把 Date 与 LocalDate 混用后再比较；应统一类型并用 isEqual / isBefore / compareTo 比较，== 只在同一对象时为 true。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "Optional.ofNullable(null).map(String::length).orElse(0) 的结果是什么？",
+              "hint": "空 Optional 的 map 不会执行。",
+              "answer": "0。ofNullable(null) 得到空 Optional，map 不执行，最后 orElse 返回默认值 0。"
+            },
+            {
+              "level": "进阶",
+              "question": "LocalDate.of(2026, 1, 31).plusMonths(1) 的结果是什么？",
+              "hint": "2 月没有 31 日。",
+              "answer": "2026-02-28。plusMonths 会把日期调整到目标月份的最后有效日，不会溢出到 3 月。"
+            }
+          ],
           "code": [
             "import java.time.LocalDate;",
             "import java.time.format.DateTimeFormatter;",
@@ -960,6 +1992,30 @@
             "标准项目结构是 src/main/java 与 src/test/java，用 Maven 或 Gradle 管理依赖和构建。",
             "断言用 -ea 开启，生产代码用日志框架而不是 System.out。",
             "JUnit 5 测试放在 test 目录，用 @Test 标记，assertEquals 校验结果。"
+          ],
+          "knowledge": [
+            "标准布局：Maven/Gradle 约定 src/main/java（源码）、src/main/resources（资源）、src/test/java（测试）；package 与目录结构一致，构建产物在 target/ 或 build/。",
+            "依赖作用域：compile（默认，处处可见）、provided（编译期需要、运行期由容器提供）、runtime（运行期才需要，如 JDBC 驱动）、test（仅测试）；误用会污染生产包或引发 NoClassDefFoundError。",
+            "日志：面向 SLF4J 门面编程，用占位符 log.debug(\"id={}, cost={}ms\", id, cost) 延迟格式化；不要用 System.out 或 e.printStackTrace()（没有级别与上下文，还写到 stderr）。",
+            "断言与测试：assert 需要 -ea 才生效，只用于内部不变式；参数校验用 IllegalArgumentException / Objects.requireNonNull。JUnit 5 用 @Test、@BeforeEach、@ParameterizedTest 与 assertEquals(expected, actual)，测试代码放在 test 目录。"
+          ],
+          "pitfalls": [
+            "用 assert 做公共方法的参数校验（生产环境未开 -ea 时完全失效，非法参数被静默接受）；应显式 throw new IllegalArgumentException(...)。",
+            "在日志里写 log.debug(\"x=\" + x)，即使该级别被过滤也会先执行字符串拼接；应使用参数化占位符。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "public void setAge(int age) { assert age >= 0; } 在未加 -ea 运行时传 -1 会怎样？",
+              "hint": "assert 默认是否开启？",
+              "answer": "不会有任何异常，assert 默认禁用。应改为 if (age < 0) throw new IllegalArgumentException(\"age 不能为负\");"
+            },
+            {
+              "level": "进阶",
+              "question": "用 JUnit 5 写一个测试，校验 Calc.add(1, 2) 等于 3。",
+              "hint": "@Test 加 assertEquals(expected, actual)。",
+              "answer": "@Test void addWorks() { assertEquals(3, new Calc().add(1, 2)); }（假定 Calc 有 public int add(int a, int b)）"
+            }
           ],
           "code": [
             "public class DebugDemo {",
@@ -982,6 +2038,22 @@
       "title": "第 13 章 · 注解、反射与现代 Java",
       "level": "进阶",
       "summary": "补齐注解与反射、sealed 类型、模式匹配 switch、虚拟线程、JPMS 与 BigDecimal 等 Java 17–21 的关键能力。",
+      "outline": [
+        "注解定义、元注解与保留策略",
+        "反射 API、访问检查与模块封装限制",
+        "sealed 类型与 switch 穷尽性检查",
+        "模式匹配 switch、record 解构与 when 守卫",
+        "虚拟线程的调度模型与适用场景",
+        "JPMS 模块化与 BigDecimal / BigInteger 精度"
+      ],
+      "examPoints": [
+        "注解默认 RetentionPolicy.CLASS，反射读取必须声明 RUNTIME",
+        "getMethod 只找 public（含继承），getDeclaredMethod 找本类所有方法",
+        "sealed 的子类必须声明 final、sealed 或 non-sealed",
+        "switch 模式匹配对 sealed 类型可穷尽、无需 default",
+        "虚拟线程阻塞时让出载体线程，不能池化",
+        "BigDecimal 用字符串构造，比较数值用 compareTo"
+      ],
       "sections": [
         {
           "title": "13.1 注解与反射",
@@ -991,6 +2063,30 @@
             "反射适合框架、序列化和依赖注入，但会失去编译期检查并影响性能，业务代码优先用接口与直接调用。",
             "常用内置注解：@Override、@Deprecated、@SuppressWarnings、@FunctionalInterface。",
             "注解本身不执行逻辑，需要编译期注解处理器或运行时反射读取并处理。"
+          ],
+          "knowledge": [
+            "元注解：@Retention（默认 CLASS，只有 RUNTIME 才能在运行时被反射读到）、@Target（限制可标注位置）、@Documented、@Inherited（只对类继承生效）、@Repeatable（配合容器注解实现可重复注解）。",
+            "获取 Class 与成员的差异：Class.forName 会触发类初始化（执行静态块），ClassLoader.loadClass 不会；getMethod 只返回 public 方法（含继承），getDeclaredMethod 返回本类声明的所有方法（含 private）但不含继承。",
+            "反射的开销与替代：Method.invoke 有访问检查、参数装箱与数组包装开销，可缓存 Method 并 setAccessible(true) 降低；高频场景可用 MethodHandle / VarHandle 或直接生成代码。",
+            "模块化下的反射限制：Java 16 起默认强封装 JDK 内部 API，对非导出包 setAccessible(true) 抛 InaccessibleObjectException，需要 --add-opens，或在自己的 module-info 中用 opens 开放包。"
+          ],
+          "pitfalls": [
+            "自定义注解忘记写 @Retention(RetentionPolicy.RUNTIME)（默认是 CLASS），运行时 getAnnotation 返回 null；需要反射读取时必须显式声明 RUNTIME。",
+            "用 getMethod 查找 private 或包级方法（抛 NoSuchMethodException）；应使用 getDeclaredMethod 加 setAccessible(true)，并注意模块封装限制。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写一个可在运行时读取、只能标注在方法上的注解声明。",
+              "hint": "需要 @Retention 与 @Target 两个元注解。",
+              "answer": "@Retention(RetentionPolicy.RUNTIME) @Target(ElementType.METHOD) @interface Label { String value(); }"
+            },
+            {
+              "level": "进阶",
+              "question": "通过反射调用方法时，被调方法内部抛出异常，invoke 会抛什么？如何取出原始异常？",
+              "hint": "反射会包装目标异常。",
+              "answer": "invoke 抛 InvocationTargetException，原始异常通过 e.getCause() 获取。"
+            }
           ],
           "code": "import java.lang.annotation.ElementType;\nimport java.lang.annotation.Retention;\nimport java.lang.annotation.RetentionPolicy;\nimport java.lang.annotation.Target;\nimport java.lang.reflect.Method;\n\n@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\n@interface Label {\n    String value();\n}\n\nclass Demo {\n    @Label(\"hello\")\n    public void greet(String name) {\n        System.out.println(\"Hi, \" + name);\n    }\n\n    public static void main(String[] args) throws Exception {\n        Method method = Demo.class.getMethod(\"greet\", String.class);\n        Label label = method.getAnnotation(Label.class);\n        System.out.println(label.value());\n        method.invoke(new Demo(), \"Java\");\n    }\n}"
         },
@@ -1003,6 +2099,30 @@
             "switch 表达式用 -> 分支和 yield 返回值，不会贯穿；case null 需要显式处理。",
             "record 模式 case Point(int x, int y) 递归解构 record 组件，让数据导向代码更简洁。"
           ],
+          "knowledge": [
+            "sealed 约束：permits 列出的子类必须与密封父类在同一模块（命名模块）或同一包（类路径）；每个子类必须显式声明 final、sealed（并继续 permits）或 non-sealed，否则编译错误。",
+            "穷尽性：switch 模式匹配对 sealed 类型覆盖全部子类型时不需要 default；一旦加了 default，新增子类型不会报编译错误，穷尽检查失效，因此 sealed 场景建议省略 default。",
+            "模式匹配细节：使用模式匹配的 switch 在选择器为 null 且没有 case null 时抛 NullPointerException（Java 21 允许 case null 显式处理）；when 守卫在模式匹配成功后求值，返回 true 才进入该分支。",
+            "record 模式可递归解构：case Point(int x, int y) 直接绑定组件，也能嵌套如 case Line(Point(var x1, var y1), Point(var x2, var y2))；模式与 instanceof 模式一样有作用域与支配性（dominance）检查。"
+          ],
+          "pitfalls": [
+            "sealed 的子类漏写修饰符（报错 class is not allowed to extend sealed class）；必须写 final、sealed 或 non-sealed 三者之一。",
+            "在 sealed 类型的 switch 表达式上加 default 分支，后续新增子类型时静默走 default 而不报错，丧失穷尽性保护；应删掉 default，让编译器在新增子类时报错。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "把 if (o instanceof String) { String s = (String) o; ... } 改写成模式匹配写法。",
+              "hint": "Java 16 起 instanceof 支持类型模式。",
+              "answer": "if (o instanceof String s) { ... }，条件成立后可直接使用 s，无需强转。"
+            },
+            {
+              "level": "进阶",
+              "question": "sealed interface Shape permits Circle, Rect {} 配合 record Circle(double r) 与 record Rect(double w, double h)，写出 area 的 switch 表达式，并说明能否省略 default。",
+              "hint": "sealed 的子类型是已知且封闭的。",
+              "answer": "return switch (s) { case Circle(double r) -> Math.PI * r * r; case Rect(double w, double h) -> w * h; }; 可以省略 default：已覆盖全部密封子类型；省略后新增子类会编译报错，反而更安全。"
+            }
+          ],
           "code": "sealed interface Shape permits Circle, Rect {}\n\nrecord Circle(double r) implements Shape {}\n\nrecord Rect(double w, double h) implements Shape {}\n\npublic class Demo {\n    static double area(Shape shape) {\n        return switch (shape) {\n            case Circle(double r) -> Math.PI * r * r;\n            case Rect(double w, double h) -> w * h;\n        };\n    }\n\n    static String kind(Object value) {\n        return switch (value) {\n            case null -> \"null\";\n            case Integer i when i < 0 -> \"negative\";\n            case Integer i -> \"int \" + i;\n            case String s -> \"string \" + s;\n            default -> \"other\";\n        };\n    }\n\n    public static void main(String[] args) {\n        System.out.println(area(new Circle(2)));\n        System.out.println(area(new Rect(3, 4)));\n        System.out.println(kind(-1));\n        System.out.println(kind(\"ok\"));\n    }\n}"
         },
         {
@@ -1013,6 +2133,30 @@
             "JPMS 用 module-info.java 的 module / requires / exports / opens 描述模块边界，opens 是反射访问的前提。",
             "BigDecimal 表示任意精度十进制数，金额计算必须用字符串构造并 setScale，不要用 double。",
             "BigInteger 处理超出 long 范围的整数；Optional 用于返回值表达“可能没有”，不要用它替代字段或参数。"
+          ],
+          "knowledge": [
+            "虚拟线程（JEP 444，Java 21 正式）：由 JVM 调度、运行在 ForkJoinPool 的载体线程上，遇到阻塞 I/O 会卸载（unmount）并释放载体，创建成本极低，适合成千上万的高并发 I/O 任务。",
+            "虚拟线程注意事项：不要池化（每个任务新建即可）；CPU 密集型任务没有收益；在 synchronized 块中阻塞会 pin 住载体线程（JDK 21 的限制，可用 ReentrantLock 规避）；虚拟线程数量巨大时要慎用 ThreadLocal。",
+            "JPMS：module-info.java 中用 module 声明模块，requires 声明依赖，exports 导出包（编译期与运行期可见），opens 只开放反射访问，uses / provides...with 配合 ServiceLoader 做服务发现。",
+            "BigDecimal 不可变、任意精度十进制；除法必须指定 scale 与 RoundingMode，否则除不尽时抛 ArithmeticException；equals 比较值与 scale（2.0 与 2.00 不相等），比较数值要用 compareTo(...) == 0。"
+          ],
+          "pitfalls": [
+            "用 new BigDecimal(0.1) 构造（double 会带入二进制误差，得到 0.1000000000000000055511151231257827...）；应使用 new BigDecimal(\"0.1\") 或 BigDecimal.valueOf(0.1)。",
+            "用 equals 比较两个 BigDecimal 的数值大小（new BigDecimal(\"2.0\").equals(new BigDecimal(\"2.00\")) 为 false）；应使用 compareTo(...) == 0。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "为什么不应把虚拟线程放进线程池复用？",
+              "hint": "虚拟线程的创建成本与调度方式。",
+              "answer": "虚拟线程创建与销毁成本极低，池化只会引入额外排队和状态管理开销，还浪费其可扩展性；按任务创建即可，如 Executors.newVirtualThreadPerTaskExecutor()。"
+            },
+            {
+              "level": "进阶",
+              "question": "new BigDecimal(\"100\").divide(new BigDecimal(\"3\")) 会发生什么？如何修正为保留 2 位小数并四舍五入？",
+              "hint": "结果是无限循环小数。",
+              "answer": "抛 ArithmeticException（non-terminating decimal expansion，没有精确的十进制结果）。修正：new BigDecimal(\"100\").divide(new BigDecimal(\"3\"), 2, RoundingMode.HALF_UP) 得到 33.33。"
+            }
           ],
           "code": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.concurrent.ExecutorService;\nimport java.util.concurrent.Executors;\n\npublic class Demo {\n    public static void main(String[] args) throws Exception {\n        BigDecimal price = new BigDecimal(\"19.90\");\n        BigDecimal total = price.multiply(new BigDecimal(\"3\"))\n                               .setScale(2, RoundingMode.HALF_UP);\n        System.out.println(total);\n\n        try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {\n            for (int i = 0; i < 3; i++) {\n                int id = i;\n                pool.submit(() -> System.out.println(\"task \" + id));\n            }\n        }\n    }\n}"
         }

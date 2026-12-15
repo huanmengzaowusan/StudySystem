@@ -1,0 +1,862 @@
+{
+  "id": "html-problems",
+  "title": "HTML 练习",
+  "description": "24 道 HTML5 练习，覆盖文档结构、文本、链接、表格、表单、语义化、媒体、可访问性、元信息、响应式、Web Components 与工程实践。每题只对应系统学习中的一个章节。",
+  "difficulties": [
+    "入门",
+    "简单",
+    "中等"
+  ],
+  "problems": [
+    {
+      "id": "html-skeleton",
+      "title": "写出最小可用的 HTML5 文档",
+      "difficulty": "入门",
+      "tags": [
+        "文档结构",
+        "DOCTYPE",
+        "lang"
+      ],
+      "knowledge": "html-base",
+      "statement": "写出一个最小可用的 HTML5 文档骨架：声明文档类型，页面语言为简体中文，声明 UTF-8 字符集，标题为「我的第一个页面」，正文输出一行文字。",
+      "input": "无，从零开始写文档。",
+      "output": "浏览器打开后标题栏显示「我的第一个页面」，页面正文显示一行文字。",
+      "sample": [
+        "文档类型：<!DOCTYPE html>",
+        "语言：zh-CN",
+        "字符集：utf-8"
+      ],
+      "hint": "按 DOCTYPE、html、head、body 的顺序书写；head 内放 charset 与 title。",
+      "code": [
+        "<!DOCTYPE html>",
+        "<html lang=\"zh-CN\">",
+        "<head>",
+        "  <meta charset=\"utf-8\">",
+        "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        "  <title>我的第一个页面</title>",
+        "</head>",
+        "<body>",
+        "  <h1>你好，HTML</h1>",
+        "  <p>这是一个最小可用的 HTML5 文档。</p>",
+        "</body>",
+        "</html>"
+      ],
+      "explain": [
+        "<!DOCTYPE html> 是文档类型声明，不是标签，必须放在文档第一行，浏览器据此进入标准模式。",
+        "lang=\"zh-CN\" 声明页面语言，影响屏幕阅读器发音、浏览器断词与翻译策略。",
+        "meta charset 应尽量放在 head 最前面，让浏览器尽早确定解码方式，避免中文乱码。"
+      ]
+    },
+    {
+      "id": "html-void-elements",
+      "title": "识别空元素并修正嵌套错误",
+      "difficulty": "简单",
+      "tags": [
+        "空元素",
+        "嵌套规则",
+        "语法"
+      ],
+      "knowledge": "html-base",
+      "statement": "下面这段 HTML 有三处结构错误：img 写成闭合标签、p 嵌套了块级元素 div、ul 直接放了文本。请指出错误并给出修正后的代码。",
+      "input": "原始片段：<img src=\"a.png\"></img><p>说明<div>区块</div></p><ul>文字</ul>",
+      "output": "修正后的合法片段，空元素不写结束标签，块级元素不放进 p，列表项包在 li 内。",
+      "sample": [
+        "img 是空元素，不需要结束标签",
+        "p 内不能放 div",
+        "ul 的直接子元素必须是 li"
+      ],
+      "hint": "空元素包括 img、br、hr、input、meta、link、source、track；p 的内容模型是 phrasing content。",
+      "code": [
+        "<img src=\"a.png\" alt=\"示例图片\">",
+        "<p>说明</p>",
+        "<div>区块</div>",
+        "<ul>",
+        "  <li>文字</li>",
+        "</ul>"
+      ],
+      "explain": [
+        "img 属于空元素（void element），没有内容也没有结束标签，写成 </img> 是无效的。",
+        "p 只能包含行内内容，浏览器遇到 div 时会自动闭合 p，实际 DOM 与源码不一致。",
+        "ul / ol 的直接子元素只能是 li，裸文本会被浏览器包进隐式的 li，结构不可控。"
+      ]
+    },
+    {
+      "id": "html-heading-outline",
+      "title": "用标题层级组织文章大纲",
+      "difficulty": "入门",
+      "tags": [
+        "标题",
+        "大纲",
+        "语义"
+      ],
+      "knowledge": "html-text",
+      "statement": "为一篇「前端入门」文章写出标题结构：页面主标题、两个二级小节「HTML」「CSS」，其中「HTML」下再分「标签」和「属性」两个三级小节。要求不跳级。",
+      "input": "无，直接写标题结构。",
+      "output": "一个 h1、两个 h2、两个 h3，层级连续。",
+      "sample": [
+        "h1 前端入门",
+        "h2 HTML",
+        "h3 标签",
+        "h3 属性",
+        "h2 CSS"
+      ],
+      "hint": "标题从 h1 开始，逐级递增，不要因为字号好看而跳级。",
+      "code": [
+        "<h1>前端入门</h1>",
+        "<h2>HTML</h2>",
+        "<h3>标签</h3>",
+        "<p>标签决定内容的结构与语义。</p>",
+        "<h3>属性</h3>",
+        "<p>属性为标签补充信息与行为。</p>",
+        "<h2>CSS</h2>",
+        "<p>CSS 负责页面的表现与布局。</p>"
+      ],
+      "explain": [
+        "标题层级构成文档大纲，屏幕阅读器和搜索引擎都依赖它理解页面结构。",
+        "一个页面通常只有一个 h1，作为主标题；其余标题按层级组织内容。",
+        "跳级（h1 直接到 h4）会破坏大纲，需要小字号时用 CSS 调整，而不是降级标题。"
+      ]
+    },
+    {
+      "id": "html-inline-semantics",
+      "title": "选择正确的行内语义标签",
+      "difficulty": "简单",
+      "tags": [
+        "strong",
+        "em",
+        "mark",
+        "语义"
+      ],
+      "knowledge": "html-text",
+      "statement": "把下面这段话中的「必须」「今天」「已经取消」分别用表示重要性、强调和标记的语义标签包起来，不要使用 b / i 这类纯样式标签。",
+      "input": "原文：提交前必须核对信息，今天 18:00 截止，原定会议已经取消。",
+      "output": "使用 strong、em、mark 等语义标签表达强调层级。",
+      "sample": [
+        "<strong>必须</strong>",
+        "<em>今天</em>",
+        "<mark>已经取消</mark>"
+      ],
+      "hint": "strong 表示重要性，em 表示重音强调，mark 表示与上下文相关的标记。",
+      "code": [
+        "<p>提交前 <strong>必须</strong> 核对信息，",
+        "  <em>今天</em> 18:00 截止，",
+        "  原定会议 <mark>已经取消</mark>。</p>"
+      ],
+      "explain": [
+        "strong 表示内容重要，屏幕阅读器可能加重语气；b 只是视觉加粗，没有语义。",
+        "em 表示重音强调，会改变句子的语气；i 只是斜体样式，常用于术语或外语。",
+        "mark 表示与当前情境相关的标记，如搜索结果高亮；不要用它替代样式高亮。"
+      ]
+    },
+    {
+      "id": "html-link-target",
+      "title": "外链在新窗口打开并加固安全",
+      "difficulty": "入门",
+      "tags": [
+        "a",
+        "target",
+        "rel",
+        "安全"
+      ],
+      "knowledge": "html-links",
+      "statement": "写一个指向 https://example.com 的链接，要求在新标签页打开，并阻止新页面通过 window.opener 反向控制当前页面。链接文字为「访问示例站」。",
+      "input": "目标地址：https://example.com。",
+      "output": "点击后在新标签页打开，原页面无法被新页面操控。",
+      "sample": [
+        "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">访问示例站</a>"
+      ],
+      "hint": "target=\"_blank\" 配合 rel=\"noopener noreferrer\"。",
+      "code": [
+        "<a href=\"https://example.com\"",
+        "   target=\"_blank\"",
+        "   rel=\"noopener noreferrer\">访问示例站</a>"
+      ],
+      "explain": [
+        "target=\"_blank\" 让链接在新标签页打开，不打断用户当前页面。",
+        "noopener 切断新页面对 window.opener 的访问，防止反向跳转或钓鱼。",
+        "noreferrer 不回传 Referer，进一步保护来源信息；现代浏览器对 target=\"_blank\" 默认加 noopener，但显式声明更稳妥。"
+      ]
+    },
+    {
+      "id": "html-img-alt",
+      "title": "为图片写出有效的替代文本",
+      "difficulty": "简单",
+      "tags": [
+        "img",
+        "alt",
+        "可访问性"
+      ],
+      "knowledge": "html-links",
+      "statement": "页面上有一张展示「登录流程图」的示意图和一张纯装饰性分隔线图片。请分别写 img 标签，并给出合适的 alt 取值，说明为什么两者不同。",
+      "input": "示意图地址 diagram.png，装饰图地址 divider.png。",
+      "output": "示意图有描述性 alt，装饰图 alt 为空。",
+      "sample": [
+        "<img src=\"diagram.png\" alt=\"登录流程图：输入账号、校验、进入首页\">",
+        "<img src=\"divider.png\" alt=\"\">"
+      ],
+      "hint": "有信息量的图片写描述，纯装饰图片 alt=\"\" 让辅助技术跳过。",
+      "code": [
+        "<img src=\"diagram.png\"",
+        "     alt=\"登录流程图：输入账号、校验通过后进入首页\"",
+        "     width=\"640\" height=\"360\">",
+        "<img src=\"divider.png\" alt=\"\" width=\"800\" height=\"2\">"
+      ],
+      "explain": [
+        "alt 是图片的文本替代，图片加载失败或屏幕阅读器朗读时都会用到。",
+        "装饰性图片使用空 alt，辅助技术会直接忽略，避免朗读无意义内容。",
+        "width 与 height 能预留占位，减少图片加载引起的布局偏移（CLS）。"
+      ]
+    },
+    {
+      "id": "html-table-structure",
+      "title": "搭建带表头与说明的表格",
+      "difficulty": "入门",
+      "tags": [
+        "table",
+        "thead",
+        "caption"
+      ],
+      "knowledge": "html-lists",
+      "statement": "创建一个课程表：列为「课程」「教师」「学分」，两行数据分别是 HTML / 张老师 / 3 和 CSS / 李老师 / 2。要求有表格标题、表头分区和表体分区。",
+      "input": "无，直接写表格。",
+      "output": "包含 caption、thead、tbody，表头使用 th。",
+      "sample": [
+        "caption 课程表",
+        "thead: 课程 | 教师 | 学分",
+        "tbody: 两行课程数据"
+      ],
+      "hint": "caption 放在 table 内最前面；表头行放进 thead，数据行放进 tbody。",
+      "code": [
+        "<table>",
+        "  <caption>课程表</caption>",
+        "  <thead>",
+        "    <tr><th scope=\"col\">课程</th><th scope=\"col\">教师</th><th scope=\"col\">学分</th></tr>",
+        "  </thead>",
+        "  <tbody>",
+        "    <tr><td>HTML</td><td>张老师</td><td>3</td></tr>",
+        "    <tr><td>CSS</td><td>李老师</td><td>2</td></tr>",
+        "  </tbody>",
+        "</table>"
+      ],
+      "explain": [
+        "caption 为表格提供可朗读的标题，应作为 table 的第一个子元素。",
+        "thead 与 tbody 让表头和数据分离，打印长表格时表头可重复。",
+        "th 的 scope=\"col\" 明确表头作用范围，屏幕阅读器会把列标题与单元格关联起来。"
+      ]
+    },
+    {
+      "id": "html-table-span",
+      "title": "用 colspan 与 rowspan 合并单元格",
+      "difficulty": "中等",
+      "tags": [
+        "table",
+        "colspan",
+        "rowspan"
+      ],
+      "knowledge": "html-lists",
+      "statement": "创建一个 3 列的排班表：第一行表头为「姓名」「周一」「周二」；数据行中「张三」的周一、周二合并为一个单元格显示「全天」。写出完整表格。",
+      "input": "无。",
+      "output": "张三一行的周一列跨 2 列，表格每行有效列数一致。",
+      "sample": [
+        "<td colspan=\"2\">全天</td>"
+      ],
+      "hint": "跨列用 colspan，跨行用 rowspan，合并后该行 td 数量要相应减少。",
+      "code": [
+        "<table>",
+        "  <caption>排班表</caption>",
+        "  <thead>",
+        "    <tr><th scope=\"col\">姓名</th><th scope=\"col\">周一</th><th scope=\"col\">周二</th></tr>",
+        "  </thead>",
+        "  <tbody>",
+        "    <tr><th scope=\"row\">张三</th><td colspan=\"2\">全天</td></tr>",
+        "    <tr><th scope=\"row\">李四</th><td>上午</td><td>下午</td></tr>",
+        "  </tbody>",
+        "</table>"
+      ],
+      "explain": [
+        "colspan=\"2\" 让一个单元格横跨两列，因此该行只需要写 1 个数据单元格而不是 2 个。",
+        "合并后仍要保证每行的有效列数一致，否则表格会出现错位。",
+        "行标题使用 th scope=\"row\"，与列标题配合，辅助技术才能正确朗读单元格上下文。"
+      ]
+    },
+    {
+      "id": "html-form-basic",
+      "title": "创建可提交的登录表单",
+      "difficulty": "入门",
+      "tags": [
+        "form",
+        "label",
+        "input"
+      ],
+      "knowledge": "html-forms",
+      "statement": "创建一个登录表单，提交到 /login，使用 POST 方法。包含用户名和密码两个字段，每个输入框都要有关联的 label，密码框内容以圆点隐藏，提交按钮文字为「登录」。",
+      "input": "无。",
+      "output": "点击 label 能聚焦对应输入框，提交时以 POST 发送两个字段。",
+      "sample": [
+        "<form action=\"/login\" method=\"post\">",
+        "<label for=\"username\">用户名</label>",
+        "<input type=\"password\" id=\"password\" name=\"password\">"
+      ],
+      "hint": "label 的 for 要与 input 的 id 一致；密码用 type=\"password\"。",
+      "code": [
+        "<form action=\"/login\" method=\"post\">",
+        "  <p>",
+        "    <label for=\"username\">用户名</label>",
+        "    <input id=\"username\" name=\"username\" type=\"text\" autocomplete=\"username\" required>",
+        "  </p>",
+        "  <p>",
+        "    <label for=\"password\">密码</label>",
+        "    <input id=\"password\" name=\"password\" type=\"password\" autocomplete=\"current-password\" required>",
+        "  </p>",
+        "  <button type=\"submit\">登录</button>",
+        "</form>"
+      ],
+      "explain": [
+        "label 的 for 与 input 的 id 绑定，点击文字即可聚焦输入框，也方便屏幕阅读器朗读。",
+        "name 决定提交时的字段名，没有 name 的控件不会被提交。",
+        "autocomplete 帮助浏览器正确填充账号密码；required 提供基础的原生校验。"
+      ]
+    },
+    {
+      "id": "html-input-types",
+      "title": "按数据类型选择合适的 input",
+      "difficulty": "简单",
+      "tags": [
+        "input",
+        "type",
+        "校验"
+      ],
+      "knowledge": "html-forms",
+      "statement": "为「邮箱」「年龄」「预约日期」三个字段选择正确的 input type，并加上必要的约束：邮箱必填、年龄范围 1 到 120、日期不能早于今天。写出三个输入框。",
+      "input": "无。",
+      "output": "三个输入框在移动端能唤起对应键盘，并具备原生约束。",
+      "sample": [
+        "type=\"email\" required",
+        "type=\"number\" min=\"1\" max=\"120\"",
+        "type=\"date\" min=\"2026-11-22\""
+      ],
+      "hint": "email、number、date 是语义化类型；数值范围用 min / max。",
+      "code": [
+        "<label for=\"email\">邮箱</label>",
+        "<input id=\"email\" name=\"email\" type=\"email\" required autocomplete=\"email\">",
+        "",
+        "<label for=\"age\">年龄</label>",
+        "<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\" step=\"1\">",
+        "",
+        "<label for=\"date\">预约日期</label>",
+        "<input id=\"date\" name=\"date\" type=\"date\" min=\"2026-11-22\">"
+      ],
+      "explain": [
+        "type=\"email\" 在移动端唤起邮箱键盘，提交时浏览器会做格式校验。",
+        "type=\"number\" 配合 min / max 提供范围约束，但服务端仍必须重新校验。",
+        "type=\"date\" 使用 YYYY-MM-DD 格式，min 属性可以限制最早可选日期。"
+      ]
+    },
+    {
+      "id": "html-landmarks",
+      "title": "用语义标签搭建页面骨架",
+      "difficulty": "入门",
+      "tags": [
+        "header",
+        "nav",
+        "main",
+        "footer"
+      ],
+      "knowledge": "html-semantic",
+      "statement": "用语义标签搭建一个页面骨架：顶部页头、主导航、页面主内容区、侧边栏和页脚。主内容区只能有一个，导航里放三个链接。不要只用 div。",
+      "input": "无。",
+      "output": "页面具备 header、nav、main、aside、footer 五个地标。",
+      "sample": [
+        "<header>",
+        "<nav>",
+        "<main>",
+        "<aside>",
+        "<footer>"
+      ],
+      "hint": "main 每个页面只能有一个，且不能放进 header / nav / aside / footer 里。",
+      "code": [
+        "<header>",
+        "  <h1>我的站点</h1>",
+        "  <nav aria-label=\"主导航\">",
+        "    <a href=\"/\">首页</a>",
+        "    <a href=\"/html\">HTML</a>",
+        "    <a href=\"/css\">CSS</a>",
+        "  </nav>",
+        "</header>",
+        "<main>",
+        "  <h2>最新文章</h2>",
+        "  <p>内容正文……</p>",
+        "</main>",
+        "<aside>",
+        "  <h2>推荐阅读</h2>",
+        "</aside>",
+        "<footer>",
+        "  <p>© 2026 我的站点</p>",
+        "</footer>"
+      ],
+      "explain": [
+        "语义标签会被辅助技术识别为地标（landmark），用户可以按地标快速跳转。",
+        "main 表示页面的唯一主内容，每页只能有一个，且不能嵌套在 header、nav、aside、footer 中。",
+        "nav 有多个时应通过 aria-label 区分，例如「主导航」「面包屑」。"
+      ]
+    },
+    {
+      "id": "html-article-section",
+      "title": "区分 article 与 section",
+      "difficulty": "中等",
+      "tags": [
+        "article",
+        "section",
+        "大纲"
+      ],
+      "knowledge": "html-semantic",
+      "statement": "一个博客列表页包含三篇独立文章，每篇文章有标题、正文和「阅读全文」链接。请用 article 组织每篇文章、用 section 组织列表区域，并说明为什么不能全用 section。",
+      "input": "无。",
+      "output": "列表区为 section，每篇文章为 article，各自带标题。",
+      "sample": [
+        "<section aria-labelledby=\"list-title\">",
+        "<article>",
+        "<h2>文章标题</h2>",
+        "</article>"
+      ],
+      "hint": "article 强调可独立分发；section 强调主题分组，通常需要标题。",
+      "code": [
+        "<section aria-labelledby=\"list-title\">",
+        "  <h2 id=\"list-title\">最新文章</h2>",
+        "  <article>",
+        "    <h3>HTML 语义化</h3>",
+        "    <p>语义标签让结构更清晰……</p>",
+        "    <a href=\"/posts/html-semantic\">阅读全文</a>",
+        "  </article>",
+        "  <article>",
+        "    <h3>CSS 布局</h3>",
+        "    <p>Flex 与 Grid 的分工……</p>",
+        "    <a href=\"/posts/css-layout\">阅读全文</a>",
+        "  </article>",
+        "</section>"
+      ],
+      "explain": [
+        "article 表示可以独立成篇、单独分发或聚合的内容，如帖子、新闻、评论。",
+        "section 表示按主题分组的区域，通常应带标题；它不强调独立性。",
+        "aria-labelledby 把区域与标题关联，屏幕阅读器朗读地标时会带上名称。"
+      ]
+    },
+    {
+      "id": "html-responsive-img",
+      "title": "用 srcset 与 sizes 适配不同屏幕",
+      "difficulty": "中等",
+      "tags": [
+        "img",
+        "srcset",
+        "sizes",
+        "响应式"
+      ],
+      "knowledge": "html-media",
+      "statement": "一张横幅图有 480w、960w、1440w 三个尺寸。请写出 img 标签，让浏览器按视口宽度选择合适资源，并设置 sizes 描述布局宽度，同时提供兜底 src 与 alt。",
+      "input": "图片地址：banner-480.jpg、banner-960.jpg、banner-1440.jpg。",
+      "output": "浏览器根据 DPR 与视口宽度选择最合适的一张。",
+      "sample": [
+        "srcset=\"banner-480.jpg 480w, banner-960.jpg 960w, banner-1440.jpg 1440w\"",
+        "sizes=\"(max-width: 600px) 100vw, 50vw\""
+      ],
+      "hint": "宽度描述符用 w；sizes 告诉浏览器图片在布局中占多宽。",
+      "code": [
+        "<img src=\"banner-960.jpg\"",
+        "     srcset=\"banner-480.jpg 480w,",
+        "             banner-960.jpg 960w,",
+        "             banner-1440.jpg 1440w\"",
+        "     sizes=\"(max-width: 600px) 100vw, 50vw\"",
+        "     alt=\"产品横幅：新版本已上线\"",
+        "     width=\"1440\" height=\"480\">"
+      ],
+      "explain": [
+        "srcset 中的 w 描述符表示图片固有宽度，浏览器结合 sizes 与设备像素比挑选资源。",
+        "sizes 用媒体条件描述图片在布局中的显示宽度，不写时默认 100vw。",
+        "src 作为不支持 srcset 时的兜底；width / height 用于预留比例，减少布局偏移。"
+      ]
+    },
+    {
+      "id": "html-video-track",
+      "title": "为视频添加字幕轨道",
+      "difficulty": "中等",
+      "tags": [
+        "video",
+        "track",
+        "字幕"
+      ],
+      "knowledge": "html-media",
+      "statement": "在页面中嵌入一个视频 course.mp4，带封面 course-poster.jpg，显示播放控件，并添加中文字幕 course.zh.vtt。视频默认不自动播放。",
+      "input": "视频与字幕文件与页面同目录。",
+      "output": "视频带控件、封面和可切换的中文字幕。",
+      "sample": [
+        "<video controls poster=\"course-poster.jpg\">",
+        "<source src=\"course.mp4\" type=\"video/mp4\">",
+        "<track kind=\"subtitles\" src=\"course.zh.vtt\" srclang=\"zh\" label=\"中文\">"
+      ],
+      "hint": "track 要写在 video 内部；字幕文件使用 WebVTT 格式。",
+      "code": [
+        "<video controls",
+        "       poster=\"course-poster.jpg\"",
+        "       width=\"960\" height=\"540\"",
+        "       preload=\"metadata\">",
+        "  <source src=\"course.mp4\" type=\"video/mp4\">",
+        "  <track kind=\"subtitles\" src=\"course.zh.vtt\"",
+        "         srclang=\"zh\" label=\"中文\" default>",
+        "  你的浏览器不支持视频标签。",
+        "</video>"
+      ],
+      "explain": [
+        "controls 显示原生播放控件；poster 是未播放时的封面图。",
+        "track 提供字幕、章节或描述，srclang 声明语言，default 表示默认开启。",
+        "preload=\"metadata\" 只预加载元信息，减少首屏流量；video 内的文字是不支持时的兜底。"
+      ]
+    },
+    {
+      "id": "html-a11y-label",
+      "title": "为无文字图标按钮补充可访问名称",
+      "difficulty": "简单",
+      "tags": [
+        "aria-label",
+        "button",
+        "可访问性"
+      ],
+      "knowledge": "html-a11y",
+      "statement": "一个工具栏按钮只显示搜索图标，没有可见文字。请写出按钮，让屏幕阅读器读作「搜索」，并让按钮在键盘聚焦时有清晰焦点。不要依赖 title 提供名称。",
+      "input": "图标使用内联 SVG。",
+      "output": "按钮的无障碍名称为「搜索」，可用 Tab 聚焦。",
+      "sample": [
+        "<button type=\"button\" aria-label=\"搜索\">",
+        "<svg aria-hidden=\"true\">"
+      ],
+      "hint": "aria-label 为元素提供可访问名称；装饰图标加 aria-hidden=\"true\"。",
+      "code": [
+        "<button type=\"button\" aria-label=\"搜索\">",
+        "  <svg aria-hidden=\"true\" focusable=\"false\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\">",
+        "    <circle cx=\"9\" cy=\"9\" r=\"6\"></circle>",
+        "    <line x1=\"13\" y1=\"13\" x2=\"18\" y2=\"18\"></line>",
+        "  </svg>",
+        "</button>"
+      ],
+      "explain": [
+        "按钮没有可见文字时，必须通过 aria-label 或 visually-hidden 文本提供可访问名称。",
+        "装饰性 SVG 加 aria-hidden=\"true\"，避免屏幕阅读器读出无意义的图形信息。",
+        "原生 button 天生可聚焦、可回车触发，比给 div 加 role=\"button\" 更可靠。"
+      ]
+    },
+    {
+      "id": "html-aria-live",
+      "title": "用 live region 播报表单结果",
+      "difficulty": "中等",
+      "tags": [
+        "aria-live",
+        "role",
+        "状态"
+      ],
+      "knowledge": "html-a11y",
+      "statement": "表单提交后要在页面上显示「保存成功」或「保存失败」的提示，并要求屏幕阅读器自动播报。请写出提示区域的标记与动态更新方式。",
+      "input": "提示由 JavaScript 在提交后写入。",
+      "output": "提示内容变化时，屏幕阅读器无需聚焦即可播报。",
+      "sample": [
+        "<div role=\"status\" aria-live=\"polite\"></div>",
+        "更新 textContent 即可触发播报"
+      ],
+      "hint": "状态提示用 role=\"status\" 或 aria-live=\"polite\"；紧急错误可用 alert。",
+      "code": [
+        "<div id=\"form-status\" role=\"status\" aria-live=\"polite\"></div>",
+        "<script>",
+        "  const status = document.getElementById(\"form-status\");",
+        "  form.addEventListener(\"submit\", async (event) => {",
+        "    event.preventDefault();",
+        "    try {",
+        "      await save(new FormData(form));",
+        "      status.textContent = \"保存成功\";",
+        "    } catch (error) {",
+        "      status.textContent = \"保存失败，请重试\";",
+        "    }",
+        "  });",
+        "</script>"
+      ],
+      "explain": [
+        "role=\"status\" 隐含 aria-live=\"polite\"，内容变化时会等当前朗读结束后播报。",
+        "容器必须一开始就在 DOM 中，不能等提示出现时才插入，否则可能不触发播报。",
+        "用 textContent 更新文本即可；紧急错误可改用 role=\"alert\" 以获得更高优先级。"
+      ]
+    },
+    {
+      "id": "html-meta-seo",
+      "title": "补全页面的标题与描述",
+      "difficulty": "入门",
+      "tags": [
+        "title",
+        "meta",
+        "SEO"
+      ],
+      "knowledge": "html-meta",
+      "statement": "为「HTML 入门教程」页面补全 head 中的基础元信息：唯一标题、150 字以内的页面描述、字符集、视口和 canonical 链接。",
+      "input": "页面地址：https://example.com/tutorial/html。",
+      "output": "head 中包含 title、description、charset、viewport 与 canonical。",
+      "sample": [
+        "<title>HTML 入门教程 | 示例站</title>",
+        "<meta name=\"description\" content=\"……\">",
+        "<link rel=\"canonical\" href=\"https://example.com/tutorial/html\">"
+      ],
+      "hint": "title 要具体；description 是搜索结果摘要，不是关键词堆砌。",
+      "code": [
+        "<meta charset=\"utf-8\">",
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        "<title>HTML 入门教程 | 示例站</title>",
+        "<meta name=\"description\" content=\"从文档结构、语义标签到表单与可访问性，系统讲解 HTML5 的核心用法。\">",
+        "<link rel=\"canonical\" href=\"https://example.com/tutorial/html\">"
+      ],
+      "explain": [
+        "title 是搜索结果和浏览器标签页的标题，应唯一且能概括页面内容。",
+        "description 影响搜索摘要的展示，建议 80 到 150 字，避免堆砌关键词。",
+        "canonical 指向页面的规范地址，用于处理带参数或多域名重复内容。"
+      ]
+    },
+    {
+      "id": "html-og",
+      "title": "配置 Open Graph 分享卡片",
+      "difficulty": "中等",
+      "tags": [
+        "Open Graph",
+        "meta",
+        "社交分享"
+      ],
+      "knowledge": "html-meta",
+      "statement": "让页面分享到社交平台时显示标题、描述、封面图和页面地址。请写出完整的 Open Graph 元信息，并为 Twitter / X 补充卡片类型。",
+      "input": "页面地址 https://example.com/tutorial/html，封面 https://example.com/assets/html-cover.png。",
+      "output": "分享时展示指定标题、描述与封面。",
+      "sample": [
+        "<meta property=\"og:title\" content=\"HTML 入门教程\">",
+        "<meta property=\"og:image\" content=\"https://example.com/assets/html-cover.png\">",
+        "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+      ],
+      "hint": "OG 用 property 属性，name 属性用于 twitter 卡片。",
+      "code": [
+        "<meta property=\"og:type\" content=\"article\">",
+        "<meta property=\"og:title\" content=\"HTML 入门教程\">",
+        "<meta property=\"og:description\" content=\"从文档结构到可访问性的 HTML5 系统教程。\">",
+        "<meta property=\"og:url\" content=\"https://example.com/tutorial/html\">",
+        "<meta property=\"og:image\" content=\"https://example.com/assets/html-cover.png\">",
+        "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+      ],
+      "explain": [
+        "Open Graph 由 Facebook 提出，被多数社交平台用于生成分享卡片。",
+        "og:image 建议使用绝对地址，尺寸至少 1200×630，避免分享时留白或被裁剪。",
+        "twitter:card 控制 X 的卡片样式；没有单独配置时会回退到 OG 信息。"
+      ]
+    },
+    {
+      "id": "html-viewport",
+      "title": "设置移动端视口与页面缩放",
+      "difficulty": "入门",
+      "tags": [
+        "viewport",
+        "移动端"
+      ],
+      "knowledge": "html-responsive",
+      "statement": "为移动端页面设置视口：布局宽度跟随设备宽度、初始缩放为 1。说明为什么不能写 width=1024，也不要禁用用户缩放。",
+      "input": "无。",
+      "output": "移动端页面按设备宽度布局，用户仍可双指缩放。",
+      "sample": [
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+      ],
+      "hint": "width=device-width 让布局视口等于设备宽度；不要写 user-scalable=no。",
+      "code": [
+        "<meta name=\"viewport\"",
+        "      content=\"width=device-width, initial-scale=1\">",
+        "",
+        "<!-- 反例：禁止用户缩放，损害可访问性 -->",
+        "<!-- <meta name=\"viewport\" content=\"width=1024, user-scalable=no\"> -->"
+      ],
+      "explain": [
+        "width=device-width 把布局视口设为设备宽度，页面才能按真实屏幕宽度排版。",
+        "initial-scale=1 让初始缩放比例为 1，避免页面被整体放大或缩小。",
+        "禁用缩放会让低视力用户无法放大文字，不符合 WCAG 要求，应保留用户缩放能力。"
+      ]
+    },
+    {
+      "id": "html-media-query",
+      "title": "用媒体查询实现两档布局",
+      "difficulty": "简单",
+      "tags": [
+        "media query",
+        "响应式",
+        "CSS"
+      ],
+      "knowledge": "html-responsive",
+      "statement": "写一段样式：屏幕宽度小于 600px 时，卡片列表单列显示；600px 及以上时两列显示。使用移动优先的媒体查询。",
+      "input": "卡片容器 class 为 cards。",
+      "output": "窄屏单列，宽屏两列。",
+      "sample": [
+        "@media (min-width: 600px) { .cards { grid-template-columns: repeat(2, 1fr); } }"
+      ],
+      "hint": "移动优先先写单列默认样式，再用 min-width 增强。",
+      "code": [
+        "<style>",
+        "  .cards {",
+        "    display: grid;",
+        "    grid-template-columns: 1fr;",
+        "    gap: 16px;",
+        "  }",
+        "  @media (min-width: 600px) {",
+        "    .cards { grid-template-columns: repeat(2, 1fr); }",
+        "  }",
+        "</style>"
+      ],
+      "explain": [
+        "移动优先先写最小屏幕的默认样式，再用 min-width 逐步增强，规则更少也更好维护。",
+        "min-width 媒体查询在视口达到阈值时生效，符合「从小到大」的渐进思路。",
+        "断点应根据内容决定，而不是照搬某个设备的固定宽度。"
+      ]
+    },
+    {
+      "id": "html-data-attr",
+      "title": "用 data-* 属性携带业务数据",
+      "difficulty": "简单",
+      "tags": [
+        "data-*",
+        "dataset",
+        "脚本"
+      ],
+      "knowledge": "html-components",
+      "statement": "一个商品卡片按钮需要携带商品 id 和价格，供 JavaScript 读取。请写出按钮标记，并用 dataset 读取这两个值。",
+      "input": "商品 id 为 42，价格为 99.5。",
+      "output": "按钮的 dataset.productId 为 \"42\"，dataset.price 为 \"99.5\"。",
+      "sample": [
+        "<button data-product-id=\"42\" data-price=\"99.5\">加入购物车</button>",
+        "button.dataset.productId"
+      ],
+      "hint": "data-* 名称在 dataset 中转成驼峰；属性值始终是字符串。",
+      "code": [
+        "<button type=\"button\"",
+        "        data-product-id=\"42\"",
+        "        data-price=\"99.5\">",
+        "  加入购物车",
+        "</button>",
+        "<script>",
+        "  const button = document.querySelector(\"button\");",
+        "  const id = Number(button.dataset.productId);",
+        "  const price = Number(button.dataset.price);",
+        "  console.log({ id, price });",
+        "</script>"
+      ],
+      "explain": [
+        "data-* 用于存放页面私有数据，不会污染全局自定义属性，也不影响样式语义。",
+        "dataset 把 data-product-id 映射为 productId，读取到的值都是字符串，需要自行转数字。",
+        "不要用 data-* 存敏感信息，它在源码和开发者工具中都可见。"
+      ]
+    },
+    {
+      "id": "html-template-slot",
+      "title": "用 template 与 slot 组合自定义元素",
+      "difficulty": "中等",
+      "tags": [
+        "template",
+        "slot",
+        "Web Components"
+      ],
+      "knowledge": "html-components",
+      "statement": "定义一个自定义元素 user-card，内部模板包含头像插槽和姓名插槽，并给出实际使用时的 HTML。要求说明 light DOM 与 shadow DOM 的关系。",
+      "input": "user-card 元素在页面中传入姓名与头像。",
+      "output": "页面显示传入的姓名与头像，模板本身不直接渲染。",
+      "sample": [
+        "<template id=\"user-card-tpl\">",
+        "<slot name=\"avatar\"></slot>",
+        "<slot name=\"name\"></slot>"
+      ],
+      "hint": "template 内容默认不渲染；slot 负责把外部内容投影进 shadow DOM。",
+      "code": [
+        "<template id=\"user-card-tpl\">",
+        "  <style>",
+        "    :host { display: flex; gap: 8px; align-items: center; }",
+        "  </style>",
+        "  <slot name=\"avatar\"></slot>",
+        "  <slot name=\"name\"></slot>",
+        "</template>",
+        "<script>",
+        "  customElements.define(\"user-card\", class extends HTMLElement {",
+        "    constructor() {",
+        "      super();",
+        "      const tpl = document.getElementById(\"user-card-tpl\");",
+        "      this.attachShadow({ mode: \"open\" })",
+        "          .appendChild(tpl.content.cloneNode(true));",
+        "    }",
+        "  });",
+        "</script>",
+        "<user-card>",
+        "  <img slot=\"avatar\" src=\"avatar.png\" alt=\"用户头像\">",
+        "  <span slot=\"name\">张三</span>",
+        "</user-card>"
+      ],
+      "explain": [
+        "<template> 内的内容不会渲染，也不会执行脚本，适合存放可复用的模板片段。",
+        "shadow DOM 提供样式与结构隔离；<slot> 把 light DOM 中的子节点投影进组件内部。",
+        "自定义元素名必须包含连字符，避免与未来的原生标签冲突。"
+      ]
+    },
+    {
+      "id": "html-defer-async",
+      "title": "正确加载阻塞解析的脚本",
+      "difficulty": "中等",
+      "tags": [
+        "script",
+        "defer",
+        "async"
+      ],
+      "knowledge": "html-practice",
+      "statement": "页面需要引入 analytics.js 和 app.js。analytics.js 独立运行、不依赖 DOM；app.js 需要操作 DOM 且依赖页面结构。请为两个脚本选择合适的加载方式并说明理由。",
+      "input": "两个脚本都放在 head 中。",
+      "output": "analytics.js 使用 async，app.js 使用 defer，二者都不阻塞 HTML 解析。",
+      "sample": [
+        "<script src=\"analytics.js\" async></script>",
+        "<script src=\"app.js\" defer></script>"
+      ],
+      "hint": "async 下载完立即执行、顺序不定；defer 在解析完成后按顺序执行。",
+      "code": [
+        "<script src=\"analytics.js\" async></script>",
+        "<script src=\"app.js\" defer></script>",
+        "",
+        "<!-- defer 脚本在 DOMContentLoaded 之前按文档顺序执行 -->",
+        "<!-- async 脚本执行时机不确定，不应依赖 DOM 或其它脚本 -->"
+      ],
+      "explain": [
+        "普通 script 会阻塞 HTML 解析；async 与 defer 都能异步下载脚本。",
+        "async 下载完成后立即执行，多个 async 脚本顺序不确定，适合独立的统计脚本。",
+        "defer 在文档解析完成后按出现顺序执行，适合依赖 DOM 或存在依赖关系的应用脚本。"
+      ]
+    },
+    {
+      "id": "html-csp",
+      "title": "用 CSP 限制内联脚本执行",
+      "difficulty": "简单",
+      "tags": [
+        "CSP",
+        "安全",
+        "meta"
+      ],
+      "knowledge": "html-practice",
+      "statement": "页面需要限制资源来源：默认只允许同源资源，脚本只允许同源，图片额外允许 https://cdn.example.com。请写出 CSP meta 标签，并说明它不能替代服务端响应头。",
+      "input": "页面通过 meta 配置策略。",
+      "output": "浏览器按策略拦截未授权资源，控制台出现 CSP 报告。",
+      "sample": [
+        "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self'; img-src 'self' https://cdn.example.com\">"
+      ],
+      "hint": "使用 http-equiv=\"Content-Security-Policy\"，各指令用分号分隔。",
+      "code": [
+        "<meta http-equiv=\"Content-Security-Policy\"",
+        "      content=\"default-src 'self';",
+        "               script-src 'self';",
+        "               img-src 'self' https://cdn.example.com;",
+        "               object-src 'none';",
+        "               base-uri 'self'\">"
+      ],
+      "explain": [
+        "CSP 通过白名单限制脚本、样式、图片等资源来源，显著降低 XSS 危害。",
+        "script-src 'self' 禁止内联脚本与未授权外域脚本，需要内联时改用 nonce 或 hash。",
+        "meta 方式无法覆盖 frame-ancestors、report-uri 等指令，且容易被注入绕过，生产环境应以服务端响应头为主。"
+      ]
+    }
+  ]
+}

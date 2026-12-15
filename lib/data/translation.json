@@ -1,0 +1,689 @@
+{
+  "id": "translation",
+  "name": "英语翻译",
+  "description": "四六级与考研段落翻译题库：中文原文、参考译文、逐句拆解、表达积累、句式结构与常见易错点，支持草稿保存和自评分。所有材料均为原创模拟。",
+  "levels": [
+    { "id": "cet4", "name": "四级", "description": "以文化、生活、科技类短段落为主，重点考查基本句式和常用表达。" },
+    { "id": "cet6", "name": "六级", "description": "段落更长、信息更密，涉及社会、生态与文化话题，强调语篇衔接。" },
+    { "id": "kaoyan", "name": "考研", "description": "偏学术与社会议题，长句多、逻辑关系复杂，强调准确与书面化表达。" }
+  ],
+  "types": [
+    { "id": "culture", "name": "文化" },
+    { "id": "society", "name": "社会" },
+    { "id": "education", "name": "教育" },
+    { "id": "technology", "name": "科技" },
+    { "id": "ecology", "name": "生态" },
+    { "id": "economy", "name": "经济" },
+    { "id": "history", "name": "历史" },
+    { "id": "daily", "name": "生活" }
+  ],
+  "difficulties": ["简单", "中等", "困难"],
+  "passages": [
+    {
+      "id": "cet4-tea-culture",
+      "level": "cet4",
+      "type": "culture",
+      "title": "中国茶文化",
+      "difficulty": "简单",
+      "minutes": 8,
+      "source": "原创模拟",
+      "paragraphs": [
+        "中国是茶的故乡，饮茶的历史已有数千年。茶最初被当作药物使用，后来逐渐成为日常饮品。唐代以前，人们主要将茶与葱、姜、盐等一起煮饮；到了宋代，点茶和斗茶成为一种风尚。如今，茶不仅是一种饮品，更承载着中国人待客、修身与处世的生活哲学。",
+        "在中国，客人来访时，主人通常会先奉上一杯热茶，以表示欢迎与尊重。不同地区形成了各具特色的饮茶习俗：广东人喜欢早茶，福建人讲究工夫茶，西藏人则把茶与酥油结合，制成酥油茶。2019年，中国传统制茶技艺被列入联合国教科文组织人类非物质文化遗产代表作名录。"
+      ],
+      "reference": "China is the hometown of tea, and tea drinking there dates back thousands of years. Tea was first used as medicine and gradually became a daily beverage. Before the Tang Dynasty, people mainly boiled tea together with scallions, ginger and salt; by the Song Dynasty, whisking tea and tea competitions had become a fashion. Today, tea is not only a drink but also embodies the Chinese philosophy of hospitality, self-cultivation and social conduct.\n\nIn China, when guests visit, the host usually serves a cup of hot tea first to show welcome and respect. Different regions have developed distinctive tea-drinking customs: people in Guangdong enjoy morning tea, those in Fujian value Gongfu tea, and Tibetans combine tea with butter to make butter tea. In 2019, China's traditional tea-making techniques were inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity.",
+      "segments": [
+        { "zh": "中国是茶的故乡，饮茶的历史已有数千年。", "en": "China is the hometown of tea, and tea drinking there dates back thousands of years.", "note": "“故乡”可译为 hometown；表示“追溯到”用 date back to。" },
+        { "zh": "茶最初被当作药物使用，后来逐渐成为日常饮品。", "en": "Tea was first used as medicine and gradually became a daily beverage.", "note": "两个分句共用主语 tea，用被动语态保持客观。" },
+        { "zh": "唐代以前，人们主要将茶与葱、姜、盐等一起煮饮；到了宋代，点茶和斗茶成为一种风尚。", "en": "Before the Tang Dynasty, people mainly boiled tea together with scallions, ginger and salt; by the Song Dynasty, whisking tea and tea competitions had become a fashion.", "note": "“点茶”译作 whisking tea，“斗茶”译作 tea competitions，不能逐字直译。" },
+        { "zh": "如今，茶不仅是一种饮品，更承载着中国人待客、修身与处世的生活哲学。", "en": "Today, tea is not only a drink but also embodies the Chinese philosophy of hospitality, self-cultivation and social conduct.", "note": "not only ... but also ... 保持前后结构对称；承载用 embody / carry。" },
+        { "zh": "不同地区形成了各具特色的饮茶习俗。", "en": "Different regions have developed distinctive tea-drinking customs.", "note": "“各具特色”用 distinctive，避免重复 different。" },
+        { "zh": "中国传统制茶技艺被列入联合国教科文组织人类非物质文化遗产代表作名录。", "en": "China's traditional tea-making techniques were inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity.", "note": "“列入名录”用 be inscribed on the list，是较正式的表达。" }
+      ],
+      "phrases": [
+        { "zh": "茶的故乡", "en": "the hometown of tea" },
+        { "zh": "日常饮品", "en": "a daily beverage" },
+        { "zh": "待客之道", "en": "hospitality" },
+        { "zh": "修身", "en": "self-cultivation" },
+        { "zh": "处世", "en": "social conduct" },
+        { "zh": "非物质文化遗产", "en": "intangible cultural heritage" },
+        { "zh": "列入名录", "en": "be inscribed on the list" }
+      ],
+      "structures": [
+        { "pattern": "A 不仅是 B，更是 C", "note": "用 not only ... but also ... 或 more than ...", "example": "Tea is not only a drink but also a way of life." },
+        { "pattern": "……的历史可追溯到……", "note": "用 date back to / trace back to", "example": "The history of tea dates back thousands of years." },
+        { "pattern": "被列为……", "note": "be listed as / be inscribed on", "example": "The site was inscribed on the World Heritage List." }
+      ],
+      "tips": [
+        "先抓主干（谁 + 做什么 + 结果），再补时间、地点和修饰成分。",
+        "文化专有名词优先用约定俗成的译法，没有把握时用拼音加简要解释。",
+        "历史叙述用过去时，描述现状和普遍现象用现在时。"
+      ],
+      "pitfalls": [
+        "“点茶”不是 order tea，而是 whisking tea。",
+        "“工夫茶”是 Gongfu tea，不是 time tea。",
+        "“斗茶”不是 fight tea，而是 tea competitions。"
+      ],
+      "checklist": [
+        "历史事实是否使用了过去时？",
+        "并列成分的词性是否一致？",
+        "专有名词是否首字母大写且译法统一？"
+      ],
+      "keywords": ["茶文化", "非物质文化遗产", "待客", "工夫茶"]
+    },
+    {
+      "id": "cet4-high-speed-rail",
+      "level": "cet4",
+      "type": "technology",
+      "title": "中国高铁",
+      "difficulty": "简单",
+      "minutes": 8,
+      "source": "原创模拟",
+      "paragraphs": [
+        "中国高速铁路的发展始于21世纪初。2008年，京津城际铁路开通运营，标志着中国进入高铁时代。此后十余年间，中国建成了世界上规模最大的高铁网络，运营里程超过4万公里，连接了全国绝大多数大中城市。",
+        "高铁不仅缩短了城市之间的时空距离，也改变了人们的生活方式。许多年轻人选择在相邻城市工作、生活，形成“同城效应”。与此同时，中国高铁技术也走出国门，参与了多个国家的铁路建设项目。"
+      ],
+      "reference": "The development of China's high-speed railway began in the early 21st century. In 2008, the Beijing-Tianjin Intercity Railway opened to traffic, marking China's entry into the high-speed rail era. In the following decade or so, China built the world's largest high-speed rail network, with more than 40,000 kilometers in operation, connecting the vast majority of large and medium-sized cities across the country.\n\nHigh-speed rail has not only shortened the time and space between cities but also changed people's way of life. Many young people choose to work and live in neighboring cities, creating a \"same-city effect\". Meanwhile, China's high-speed rail technology has also gone global, taking part in railway construction projects in many countries.",
+      "segments": [
+        { "zh": "中国高速铁路的发展始于21世纪初。", "en": "The development of China's high-speed railway began in the early 21st century.", "note": "“始于”用 begin in；“21世纪初”译作 the early 21st century。" },
+        { "zh": "2008年，京津城际铁路开通运营，标志着中国进入高铁时代。", "en": "In 2008, the Beijing-Tianjin Intercity Railway opened to traffic, marking China's entry into the high-speed rail era.", "note": "用现在分词 marking 作结果状语，避免另起一句。" },
+        { "zh": "此后十余年间，中国建成了世界上规模最大的高铁网络，运营里程超过4万公里，连接了全国绝大多数大中城市。", "en": "In the following decade or so, China built the world's largest high-speed rail network, with more than 40,000 kilometers in operation, connecting the vast majority of large and medium-sized cities across the country.", "note": "with 复合结构补充里程；connecting 作伴随状语。" },
+        { "zh": "高铁不仅缩短了城市之间的时空距离，也改变了人们的生活方式。", "en": "High-speed rail has not only shortened the time and space between cities but also changed people's way of life.", "note": "“时空距离”可处理为 the time and space between cities。" },
+        { "zh": "许多年轻人选择在相邻城市工作、生活，形成“同城效应”。", "en": "Many young people choose to work and live in neighboring cities, creating a \"same-city effect\".", "note": "“同城效应”用引号保留概念感，译作 same-city effect。" },
+        { "zh": "与此同时，中国高铁技术也走出国门，参与了多个国家的铁路建设项目。", "en": "Meanwhile, China's high-speed rail technology has also gone global, taking part in railway construction projects in many countries.", "note": "“走出国门”用 go global；“参与”用 take part in。" }
+      ],
+      "phrases": [
+        { "zh": "高速铁路", "en": "high-speed railway" },
+        { "zh": "开通运营", "en": "open to traffic" },
+        { "zh": "运营里程", "en": "kilometers in operation" },
+        { "zh": "大中城市", "en": "large and medium-sized cities" },
+        { "zh": "时空距离", "en": "the time and space between cities" },
+        { "zh": "同城效应", "en": "the same-city effect" },
+        { "zh": "走出国门", "en": "go global" }
+      ],
+      "structures": [
+        { "pattern": "……，标志着……", "note": "用现在分词 marking 作结果状语", "example": "The project was completed, marking a new stage." },
+        { "pattern": "……，运营里程超过……", "note": "用 with + 名词 + 介词短语补充数据", "example": "The network has 40,000 kilometers in operation." },
+        { "pattern": "不仅……也……", "note": "not only ... but also ...，注意倒装与非倒装的选择", "example": "It has not only saved time but also changed habits." }
+      ],
+      "tips": [
+        "数字和年代要准确，单位与介词搭配要一致（more than / over）。",
+        "多个动作并列时，确定一个谓语，其余用分词或 with 结构。",
+        "“标志着”常处理为现在分词短语，避免句子过于零碎。"
+      ],
+      "pitfalls": [
+        "“开通运营”不要直译为 open and operate，用 open to traffic。",
+        "“十余年”是 more than ten years / a decade or so，不是 ten more years。",
+        "“大中城市”不能只写 big cities，会丢失中等城市的信息。"
+      ],
+      "checklist": [
+        "年代、里程等数字是否与原文一致？",
+        "分词状语的主语是否与主句主语一致？",
+        "专有线路名称是否使用官方译法？"
+      ],
+      "keywords": ["高铁", "城际铁路", "同城效应", "基础设施"]
+    },
+    {
+      "id": "cet4-campus-food-waste",
+      "level": "cet4",
+      "type": "ecology",
+      "title": "校园食物浪费",
+      "difficulty": "中等",
+      "minutes": 8,
+      "source": "原创模拟",
+      "paragraphs": [
+        "食堂里，学生排队打饭时常常一次取用过多，最后吃不完只能倒掉。据调查，一些高校每天产生的厨余垃圾中，有相当一部分是几乎未动过的饭菜。",
+        "为了减少浪费，越来越多的高校开始推行“小份菜”“半份饭”，并鼓励学生按需取餐。有的学校还组织志愿者在餐盘回收处提醒同学，把“光盘行动”落到实处。"
+      ],
+      "reference": "In campus canteens, students often take too much food when queuing for meals and end up throwing away what they cannot finish. According to surveys, a considerable part of the food waste produced by some universities every day consists of dishes that have barely been touched.\n\nTo reduce waste, more and more universities have begun to offer \"small portions\" and \"half portions\" and to encourage students to take only as much as they need. Some schools also organize volunteers to remind students at the tray collection point, putting the \"Clean Plate Campaign\" into practice.",
+      "segments": [
+        { "zh": "食堂里，学生排队打饭时常常一次取用过多，最后吃不完只能倒掉。", "en": "In campus canteens, students often take too much food when queuing for meals and end up throwing away what they cannot finish.", "note": "“最后只能”用 end up doing，体现结果。" },
+        { "zh": "据调查，一些高校每天产生的厨余垃圾中，有相当一部分是几乎未动过的饭菜。", "en": "According to surveys, a considerable part of the food waste produced by some universities every day consists of dishes that have barely been touched.", "note": "“由……构成”用 consist of；produced by 作后置定语。" },
+        { "zh": "为了减少浪费，越来越多的高校开始推行“小份菜”“半份饭”，并鼓励学生按需取餐。", "en": "To reduce waste, more and more universities have begun to offer \"small portions\" and \"half portions\" and to encourage students to take only as much as they need.", "note": "目的状语用 To do；两个不定式并列时第二个可保留 to。" },
+        { "zh": "有的学校还组织志愿者在餐盘回收处提醒同学，把“光盘行动”落到实处。", "en": "Some schools also organize volunteers to remind students at the tray collection point, putting the \"Clean Plate Campaign\" into practice.", "note": "“落到实处”用 put ... into practice。" }
+      ],
+      "phrases": [
+        { "zh": "厨余垃圾", "en": "food waste" },
+        { "zh": "按需取餐", "en": "take only as much as one needs" },
+        { "zh": "小份菜", "en": "small portions" },
+        { "zh": "餐盘回收处", "en": "the tray collection point" },
+        { "zh": "光盘行动", "en": "the Clean Plate Campaign" },
+        { "zh": "落到实处", "en": "put into practice" }
+      ],
+      "structures": [
+        { "pattern": "越来越多的……开始……", "note": "more and more + 复数名词 + have begun to do", "example": "More and more students have begun to eat healthily." },
+        { "pattern": "据调查，……", "note": "According to surveys, ... 独立作状语", "example": "According to surveys, most students skip breakfast." },
+        { "pattern": "……中，有相当一部分是……", "note": "A considerable part of ... consists of ...", "example": "A considerable part of the waste consists of paper." }
+      ],
+      "tips": [
+        "“光盘行动”是专有活动名，采用官方英文名更稳妥。",
+        "中文的短句可合并为一句，用分词或定语从句衔接。",
+        "避免把“打饭”直译为 beat rice，用 queue for meals / get food。"
+      ],
+      "pitfalls": [
+        "“厨余垃圾”不是 kitchen garbage，用 food waste 更准确。",
+        "“半份饭”不是 half rice，用 half portions。",
+        "“落到实处”不要直译为 fall to the real place。"
+      ],
+      "checklist": [
+        "专有活动名称是否统一？",
+        "目的状语与主句逻辑是否一致？",
+        "可数名词是否使用了正确的单复数？"
+      ],
+      "keywords": ["食物浪费", "光盘行动", "高校", "志愿者"]
+    },
+    {
+      "id": "cet4-spring-festival",
+      "level": "cet4",
+      "type": "culture",
+      "title": "春节",
+      "difficulty": "简单",
+      "minutes": 8,
+      "source": "原创模拟",
+      "paragraphs": [
+        "春节是中国最重要的传统节日，通常在农历正月初一。节前，人们会打扫房屋、贴春联、准备年货；除夕夜，全家人围坐在一起吃年夜饭，共同守岁。",
+        "春节期间，人们走亲访友，互相拜年，长辈还会给孩子们压岁钱。近年来，虽然过年方式不断变化，比如电子红包和旅游过年越来越流行，但团圆和祝福始终是春节不变的主题。"
+      ],
+      "reference": "The Spring Festival is the most important traditional festival in China, usually falling on the first day of the first lunar month. Before the festival, people clean their houses, put up Spring Festival couplets and prepare festival goods; on New Year's Eve, the whole family sits around the table for the reunion dinner and stays up late together to see in the new year.\n\nDuring the Spring Festival, people visit relatives and friends and exchange New Year greetings, and elders give children lucky money. In recent years, although the ways of celebrating have kept changing—for example, electronic red envelopes and traveling during the holiday have become increasingly popular—reunion and good wishes have always remained the unchanging theme of the festival.",
+      "segments": [
+        { "zh": "春节是中国最重要的传统节日，通常在农历正月初一。", "en": "The Spring Festival is the most important traditional festival in China, usually falling on the first day of the first lunar month.", "note": "用现在分词 falling on 补充时间，避免重复谓语。" },
+        { "zh": "节前，人们会打扫房屋、贴春联、准备年货。", "en": "Before the festival, people clean their houses, put up Spring Festival couplets and prepare festival goods.", "note": "三个动作用并列谓语，保持结构一致。" },
+        { "zh": "除夕夜，全家人围坐在一起吃年夜饭，共同守岁。", "en": "On New Year's Eve, the whole family sits around the table for the reunion dinner and stays up late together to see in the new year.", "note": "“守岁”意译为 stay up late to see in the new year。" },
+        { "zh": "春节期间，人们走亲访友，互相拜年，长辈还会给孩子们压岁钱。", "en": "During the Spring Festival, people visit relatives and friends and exchange New Year greetings, and elders give children lucky money.", "note": "“拜年”用 exchange New Year greetings；“压岁钱”用 lucky money。" },
+        { "zh": "虽然过年方式不断变化，但团圆和祝福始终是春节不变的主题。", "en": "Although the ways of celebrating have kept changing, reunion and good wishes have always remained the unchanging theme of the festival.", "note": "although 引导让步状语从句，主句用现在完成时。" }
+      ],
+      "phrases": [
+        { "zh": "传统节日", "en": "traditional festival" },
+        { "zh": "农历正月初一", "en": "the first day of the first lunar month" },
+        { "zh": "贴春联", "en": "put up Spring Festival couplets" },
+        { "zh": "年夜饭", "en": "the reunion dinner" },
+        { "zh": "守岁", "en": "stay up late to see in the new year" },
+        { "zh": "压岁钱", "en": "lucky money" },
+        { "zh": "走亲访友", "en": "visit relatives and friends" }
+      ],
+      "structures": [
+        { "pattern": "……通常在……", "note": "用现在分词 falling on 补充说明日期", "example": "The festival usually falls on a weekend." },
+        { "pattern": "虽然……但……", "note": "although / though 引导从句，主句不再加 but", "example": "Although times change, the tradition remains." },
+        { "pattern": "……始终是……的主题", "note": "remain the unchanging theme of ...", "example": "Family remains the central theme of the holiday." }
+      ],
+      "tips": [
+        "节日名、农历日期要用固定译法，避免逐字翻译。",
+        "中文的流水句可保留并列，也可用分词短语合并。",
+        "描述习俗用一般现在时，描述近年变化可用现在完成时。"
+      ],
+      "pitfalls": [
+        "“正月初一”不能译成 January 1st，那是公历。",
+        "“守岁”不是 keep the year。",
+        "although 与 but 不能同时出现在一个句子里。"
+      ],
+      "checklist": [
+        "农历与公历表达是否区分清楚？",
+        "并列谓语的时态是否一致？",
+        "让步从句是否避免了双重连词？"
+      ],
+      "keywords": ["春节", "年夜饭", "守岁", "压岁钱"]
+    },
+    {
+      "id": "cet6-rural-tourism",
+      "level": "cet6",
+      "type": "economy",
+      "title": "乡村旅游",
+      "difficulty": "中等",
+      "minutes": 10,
+      "source": "原创模拟",
+      "paragraphs": [
+        "近年来，乡村旅游在中国迅速发展。越来越多的城市居民利用周末和假期走进乡村，体验田园生活，品尝农家饭菜，感受不同于城市的宁静。",
+        "乡村旅游的发展不仅增加了农民收入，也促进了乡村基础设施的改善。不过，一些地方也出现了过度商业化、生态环境遭到破坏等问题。如何在发展与保护之间取得平衡，成为乡村旅游必须面对的课题。"
+      ],
+      "reference": "In recent years, rural tourism has developed rapidly in China. More and more urban residents are heading to the countryside on weekends and holidays to experience pastoral life, taste home-cooked farm food and enjoy the tranquility that differs from city life.\n\nThe growth of rural tourism has not only increased farmers' incomes but also improved rural infrastructure. However, some places have also seen problems such as excessive commercialization and damage to the ecological environment. How to strike a balance between development and conservation has become an issue that rural tourism must address.",
+      "segments": [
+        { "zh": "近年来，乡村旅游在中国迅速发展。", "en": "In recent years, rural tourism has developed rapidly in China.", "note": "In recent years 常与现在完成时连用。" },
+        { "zh": "越来越多的城市居民利用周末和假期走进乡村，体验田园生活，品尝农家饭菜，感受不同于城市的宁静。", "en": "More and more urban residents are heading to the countryside on weekends and holidays to experience pastoral life, taste home-cooked farm food and enjoy the tranquility that differs from city life.", "note": "三个不定式并列作目的；用定语从句处理“不同于城市”。" },
+        { "zh": "乡村旅游的发展不仅增加了农民收入，也促进了乡村基础设施的改善。", "en": "The growth of rural tourism has not only increased farmers' incomes but also improved rural infrastructure.", "note": "not only ... but also 连接两个过去分词，结构对称。" },
+        { "zh": "不过，一些地方也出现了过度商业化、生态环境遭到破坏等问题。", "en": "However, some places have also seen problems such as excessive commercialization and damage to the ecological environment.", "note": "“出现”用 see，比 appear 更自然；such as 后接名词短语。" },
+        { "zh": "如何在发展与保护之间取得平衡，成为乡村旅游必须面对的课题。", "en": "How to strike a balance between development and conservation has become an issue that rural tourism must address.", "note": "疑问词 + 不定式作主语，谓语用单数。" }
+      ],
+      "phrases": [
+        { "zh": "乡村旅游", "en": "rural tourism" },
+        { "zh": "城市居民", "en": "urban residents" },
+        { "zh": "田园生活", "en": "pastoral life" },
+        { "zh": "农家饭菜", "en": "home-cooked farm food" },
+        { "zh": "过度商业化", "en": "excessive commercialization" },
+        { "zh": "取得平衡", "en": "strike a balance" },
+        { "zh": "生态环境", "en": "the ecological environment" }
+      ],
+      "structures": [
+        { "pattern": "不仅……也……", "note": "not only ... but also ...，连接成分要对称", "example": "It has not only raised incomes but also improved services." },
+        { "pattern": "如何在 A 与 B 之间取得平衡", "note": "How to strike a balance between A and B", "example": "How to balance work and life is a common question." },
+        { "pattern": "……成为必须面对的课题", "note": "has become an issue that ... must address", "example": "Privacy has become an issue that companies must address." }
+      ],
+      "tips": [
+        "“走进乡村”可用 head to / visit，避免逐字译成 walk into。",
+        "问题列举时保持名词短语平行，不要混入完整句子。",
+        "“课题”在此处不是 school subject，而是 issue / challenge。"
+      ],
+      "pitfalls": [
+        "“农家饭菜”不是 farmer rice，可用 home-cooked farm food。",
+        "“保护”与 development 对应时用 conservation，比 protection 更贴切。",
+        "How to ... 作主语时谓语用单数 has。"
+      ],
+      "checklist": [
+        "列举项是否保持名词短语平行？",
+        "主语从句的谓语是否用了单数？",
+        "现在完成时与 In recent years 是否匹配？"
+      ],
+      "keywords": ["乡村旅游", "农民收入", "商业化", "生态保护"]
+    },
+    {
+      "id": "cet6-ai-education",
+      "level": "cet6",
+      "type": "education",
+      "title": "人工智能与教育",
+      "difficulty": "中等",
+      "minutes": 10,
+      "source": "原创模拟",
+      "paragraphs": [
+        "人工智能正在深刻改变教育领域。智能辅导系统可以根据学生的学习进度提供个性化练习，语音识别技术帮助学生纠正发音，自动批改工具则为教师节省了大量时间。",
+        "然而，技术的应用也带来了新的问题。过度依赖智能工具可能削弱学生独立思考的能力，学生数据的收集与使用也引发了隐私方面的担忧。因此，在推广人工智能教育的同时，如何制定合理的规则显得尤为重要。"
+      ],
+      "reference": "Artificial intelligence is profoundly changing the field of education. Intelligent tutoring systems can provide personalized exercises based on students' progress, speech recognition technology helps students correct their pronunciation, and automated grading tools save teachers a great deal of time.\n\nHowever, the application of technology has also brought new problems. Over-reliance on smart tools may weaken students' ability to think independently, and the collection and use of student data have raised concerns about privacy. Therefore, while promoting AI education, it is particularly important to establish reasonable rules.",
+      "segments": [
+        { "zh": "人工智能正在深刻改变教育领域。", "en": "Artificial intelligence is profoundly changing the field of education.", "note": "现在进行时体现正在发生的变化。" },
+        { "zh": "智能辅导系统可以根据学生的学习进度提供个性化练习。", "en": "Intelligent tutoring systems can provide personalized exercises based on students' progress.", "note": "“根据”用 based on 作状语。" },
+        { "zh": "语音识别技术帮助学生纠正发音，自动批改工具则为教师节省了大量时间。", "en": "Speech recognition technology helps students correct their pronunciation, and automated grading tools save teachers a great deal of time.", "note": "两个分句用 and 连接，注意主谓一致。" },
+        { "zh": "过度依赖智能工具可能削弱学生独立思考的能力。", "en": "Over-reliance on smart tools may weaken students' ability to think independently.", "note": "“过度依赖”名词化为 over-reliance on。" },
+        { "zh": "学生数据的收集与使用也引发了隐私方面的担忧。", "en": "The collection and use of student data have raised concerns about privacy.", "note": "并列主语视为复数，谓语用 have。" },
+        { "zh": "在推广人工智能教育的同时，如何制定合理的规则显得尤为重要。", "en": "While promoting AI education, it is particularly important to establish reasonable rules.", "note": "while doing 作时间状语；it 作形式主语。" }
+      ],
+      "phrases": [
+        { "zh": "人工智能", "en": "artificial intelligence (AI)" },
+        { "zh": "智能辅导系统", "en": "intelligent tutoring systems" },
+        { "zh": "个性化练习", "en": "personalized exercises" },
+        { "zh": "语音识别", "en": "speech recognition" },
+        { "zh": "自动批改", "en": "automated grading" },
+        { "zh": "过度依赖", "en": "over-reliance on" },
+        { "zh": "隐私担忧", "en": "concerns about privacy" }
+      ],
+      "structures": [
+        { "pattern": "……根据……", "note": "based on / according to，注意区分依据与来源", "example": "The plan was made based on the survey." },
+        { "pattern": "……引发了……的担忧", "note": "have raised concerns about ...", "example": "The policy has raised concerns about fairness." },
+        { "pattern": "在……的同时，……尤为重要", "note": "While doing ..., it is particularly important to ...", "example": "While encouraging innovation, it is important to manage risks." }
+      ],
+      "tips": [
+        "术语首次出现可写全称并加缩写，后文再用缩写。",
+        "中文的无主句可转为被动语态或 it 形式主语。",
+        "注意并列主语的单复数，collection and use 视为复数。"
+      ],
+      "pitfalls": [
+        "“批改”不是 change，用 grading / marking。",
+        "“独立思考”是 think independently，不是 think alone。",
+        "过度依赖不要写成 depend too much on 反复出现，可名词化。"
+      ],
+      "checklist": [
+        "术语译法是否前后一致？",
+        "并列主语的谓语单复数是否正确？",
+        "形式主语 it 后的不定式是否完整？"
+      ],
+      "keywords": ["人工智能", "个性化学习", "隐私", "教育技术"]
+    },
+    {
+      "id": "cet6-plastic-pollution",
+      "level": "cet6",
+      "type": "ecology",
+      "title": "塑料污染治理",
+      "difficulty": "中等",
+      "minutes": 10,
+      "source": "原创模拟",
+      "paragraphs": [
+        "塑料制品因轻便、耐用、价格低廉而被广泛使用，但大量废弃塑料也给环境带来了沉重负担。塑料在自然环境中难以降解，往往需要数百年才能分解。",
+        "近年来，中国出台了一系列措施减少塑料污染，包括禁止生产和销售一次性塑料吸管，在超市和商场推广可降解购物袋。许多消费者也开始自带购物袋和水杯。减少塑料污染，需要政府、企业和公众的共同努力。"
+      ],
+      "reference": "Plastic products are widely used because they are light, durable and inexpensive, but the huge amount of plastic waste has also placed a heavy burden on the environment. Plastic is difficult to degrade in the natural environment and often takes hundreds of years to break down.\n\nIn recent years, China has introduced a series of measures to reduce plastic pollution, including banning the production and sale of disposable plastic straws and promoting biodegradable shopping bags in supermarkets and shopping malls. Many consumers have also begun to bring their own bags and cups. Reducing plastic pollution requires the joint efforts of the government, businesses and the public.",
+      "segments": [
+        { "zh": "塑料制品因轻便、耐用、价格低廉而被广泛使用，但大量废弃塑料也给环境带来了沉重负担。", "en": "Plastic products are widely used because they are light, durable and inexpensive, but the huge amount of plastic waste has also placed a heavy burden on the environment.", "note": "原因状语用 because 从句；place a burden on 是固定搭配。" },
+        { "zh": "塑料在自然环境中难以降解，往往需要数百年才能分解。", "en": "Plastic is difficult to degrade in the natural environment and often takes hundreds of years to break down.", "note": "degrade 与 break down 都可表示降解，可交替使用避免重复。" },
+        { "zh": "近年来，中国出台了一系列措施减少塑料污染。", "en": "In recent years, China has introduced a series of measures to reduce plastic pollution.", "note": "“出台措施”用 introduce / roll out measures。" },
+        { "zh": "包括禁止生产和销售一次性塑料吸管，在超市和商场推广可降解购物袋。", "en": "including banning the production and sale of disposable plastic straws and promoting biodegradable shopping bags in supermarkets and shopping malls.", "note": "including 后接动名词，保持两项结构平行。" },
+        { "zh": "许多消费者也开始自带购物袋和水杯。", "en": "Many consumers have also begun to bring their own bags and cups.", "note": "“自带”用 bring one's own，简洁自然。" },
+        { "zh": "减少塑料污染，需要政府、企业和公众的共同努力。", "en": "Reducing plastic pollution requires the joint efforts of the government, businesses and the public.", "note": "动名词作主语，谓语用单数 requires。" }
+      ],
+      "phrases": [
+        { "zh": "塑料制品", "en": "plastic products" },
+        { "zh": "废弃塑料", "en": "plastic waste" },
+        { "zh": "沉重负担", "en": "a heavy burden" },
+        { "zh": "难以降解", "en": "difficult to degrade" },
+        { "zh": "一次性塑料吸管", "en": "disposable plastic straws" },
+        { "zh": "可降解购物袋", "en": "biodegradable shopping bags" },
+        { "zh": "共同努力", "en": "joint efforts" }
+      ],
+      "structures": [
+        { "pattern": "因……而被广泛使用", "note": "be widely used because ...", "example": "The material is widely used because it is cheap." },
+        { "pattern": "给……带来沉重负担", "note": "place a heavy burden on ...", "example": "The growing population places a burden on resources." },
+        { "pattern": "减少……需要……的共同努力", "note": "Reducing ... requires the joint efforts of ...", "example": "Reducing waste requires the joint efforts of all citizens." }
+      ],
+      "tips": [
+        "同一段中避免重复使用同一个动词，可用同义词替换。",
+        "列举措施时优先使用动名词短语，保持平行。",
+        "动名词作主语时，谓语动词用单数。"
+      ],
+      "pitfalls": [
+        "“一次性”是 disposable / single-use，不是 one time。",
+        "“降解”用 degrade / break down，不是 disappear。",
+        "“公众”用 the public，谓语视作单数或复数需根据语境。"
+      ],
+      "checklist": [
+        "列举项的词性是否一致？",
+        "固定搭配的介词是否正确？",
+        "动名词主语的谓语是否用了单数？"
+      ],
+      "keywords": ["塑料污染", "可降解", "一次性用品", "环保"]
+    },
+    {
+      "id": "cet6-traditional-opera",
+      "level": "cet6",
+      "type": "culture",
+      "title": "传统戏曲的传承",
+      "difficulty": "困难",
+      "minutes": 12,
+      "source": "原创模拟",
+      "paragraphs": [
+        "中国戏曲历史悠久，融合了唱、念、做、打等多种表演形式，是中华传统文化的重要组成部分。不同地区形成了各具特色的地方剧种，其中京剧被誉为“国粹”。",
+        "然而，随着现代娱乐方式的兴起，传统戏曲面临着观众老龄化、年轻演员流失等挑战。为了让戏曲焕发新的生命力，一些院团开始尝试将传统唱腔与现代舞台技术相结合，并通过短视频平台吸引年轻观众。"
+      ],
+      "reference": "Chinese opera has a long history and integrates various performance forms such as singing, recitation, acting and acrobatic fighting, making it an important part of traditional Chinese culture. Different regions have developed distinctive local operas, among which Peking Opera is known as the \"national quintessence\".\n\nHowever, with the rise of modern forms of entertainment, traditional opera faces challenges such as an aging audience and the loss of young performers. To give opera new vitality, some troupes have begun to combine traditional vocal styles with modern stage technology and to attract younger audiences through short-video platforms.",
+      "segments": [
+        { "zh": "中国戏曲历史悠久，融合了唱、念、做、打等多种表演形式，是中华传统文化的重要组成部分。", "en": "Chinese opera has a long history and integrates various performance forms such as singing, recitation, acting and acrobatic fighting, making it an important part of traditional Chinese culture.", "note": "“唱、念、做、打”用四个名词对应；making 作结果状语。" },
+        { "zh": "不同地区形成了各具特色的地方剧种，其中京剧被誉为“国粹”。", "en": "Different regions have developed distinctive local operas, among which Peking Opera is known as the \"national quintessence\".", "note": "among which 引导非限制性定语从句。" },
+        { "zh": "然而，随着现代娱乐方式的兴起，传统戏曲面临着观众老龄化、年轻演员流失等挑战。", "en": "However, with the rise of modern forms of entertainment, traditional opera faces challenges such as an aging audience and the loss of young performers.", "note": "with 短语表示伴随；such as 后接名词短语。" },
+        { "zh": "为了让戏曲焕发新的生命力，一些院团开始尝试将传统唱腔与现代舞台技术相结合。", "en": "To give opera new vitality, some troupes have begun to combine traditional vocal styles with modern stage technology.", "note": "“焕发新的生命力”意译为 give ... new vitality。" },
+        { "zh": "并通过短视频平台吸引年轻观众。", "en": "and to attract younger audiences through short-video platforms.", "note": "与前一个不定式并列，保留 to 使结构清晰。" }
+      ],
+      "phrases": [
+        { "zh": "中国戏曲", "en": "Chinese opera" },
+        { "zh": "表演形式", "en": "performance forms" },
+        { "zh": "地方剧种", "en": "local operas" },
+        { "zh": "国粹", "en": "the national quintessence" },
+        { "zh": "观众老龄化", "en": "an aging audience" },
+        { "zh": "年轻演员流失", "en": "the loss of young performers" },
+        { "zh": "焕发新的生命力", "en": "give new vitality" }
+      ],
+      "structures": [
+        { "pattern": "……，其中……", "note": "among which 引导非限制性定语从句", "example": "There are many dialects, among which Cantonese is well known." },
+        { "pattern": "随着……的兴起", "note": "with the rise of ...", "example": "With the rise of online shopping, stores face new pressure." },
+        { "pattern": "将 A 与 B 相结合", "note": "combine A with B", "example": "The course combines theory with practice." }
+      ],
+      "tips": [
+        "戏曲术语要查证固定译法，不能凭字面拼凑。",
+        "长句先确定主句，再用分词或定语从句处理附加信息。",
+        "“国粹”这类文化概念可用引号加解释性译法。"
+      ],
+      "pitfalls": [
+        "“唱、念、做、打”不是 sing, read, do, fight 四个动词的机械罗列。",
+        "“院团”指剧团，用 troupes，不是 institutes。",
+        "“老龄化”修饰观众时用 aging，不是 old。"
+      ],
+      "checklist": [
+        "文化专有名词是否查证过？",
+        "非限制性定语从句的先行词是否明确？",
+        "并列不定式的结构是否对称？"
+      ],
+      "keywords": ["戏曲", "京剧", "国粹", "非遗传承"]
+    },
+    {
+      "id": "kaoyan-urban-public-space",
+      "level": "kaoyan",
+      "type": "society",
+      "title": "城市公共空间",
+      "difficulty": "困难",
+      "minutes": 12,
+      "source": "原创模拟",
+      "paragraphs": [
+        "城市的公共空间不仅是居民日常活动的场所，也是城市文化和社会生活的重要载体。公园、广场、图书馆和街边绿地，为人们提供了休闲、交流和亲近自然的机会。",
+        "在快速城市化的过程中，一些城市过度追求土地的经济价值，导致公共空间被挤压。如何在有限的城市用地中为居民保留足够的公共空间，是城市规划者需要认真思考的问题。高质量的公共空间，往往能够提升居民的幸福感和城市的整体活力。"
+      ],
+      "reference": "Urban public space is not only a place for residents' daily activities but also an important carrier of urban culture and social life. Parks, squares, libraries and roadside green spaces offer people opportunities to relax, communicate and get close to nature.\n\nIn the process of rapid urbanization, some cities have pursued the economic value of land excessively, squeezing out public space. How to preserve sufficient public space for residents within limited urban land is a question that urban planners need to consider carefully. High-quality public space can often enhance residents' sense of well-being and the overall vitality of a city.",
+      "segments": [
+        { "zh": "城市的公共空间不仅是居民日常活动的场所，也是城市文化和社会生活的重要载体。", "en": "Urban public space is not only a place for residents' daily activities but also an important carrier of urban culture and social life.", "note": "not only ... but also 连接两个名词短语，结构对称。" },
+        { "zh": "公园、广场、图书馆和街边绿地，为人们提供了休闲、交流和亲近自然的机会。", "en": "Parks, squares, libraries and roadside green spaces offer people opportunities to relax, communicate and get close to nature.", "note": "三个不定式并列作 opportunities 的后置定语。" },
+        { "zh": "在快速城市化的过程中，一些城市过度追求土地的经济价值，导致公共空间被挤压。", "en": "In the process of rapid urbanization, some cities have pursued the economic value of land excessively, squeezing out public space.", "note": "squeezing out 作结果状语；现在完成时呼应过程。" },
+        { "zh": "如何在有限的城市用地中为居民保留足够的公共空间，是城市规划者需要认真思考的问题。", "en": "How to preserve sufficient public space for residents within limited urban land is a question that urban planners need to consider carefully.", "note": "How to ... 作主语，谓语用单数。" },
+        { "zh": "高质量的公共空间，往往能够提升居民的幸福感和城市的整体活力。", "en": "High-quality public space can often enhance residents' sense of well-being and the overall vitality of a city.", "note": "“幸福感”用 sense of well-being；“整体活力”用 overall vitality。" }
+      ],
+      "phrases": [
+        { "zh": "公共空间", "en": "public space" },
+        { "zh": "重要载体", "en": "an important carrier" },
+        { "zh": "街边绿地", "en": "roadside green spaces" },
+        { "zh": "亲近自然", "en": "get close to nature" },
+        { "zh": "城市化", "en": "urbanization" },
+        { "zh": "经济价值", "en": "economic value" },
+        { "zh": "幸福感", "en": "sense of well-being" }
+      ],
+      "structures": [
+        { "pattern": "不仅是……也是……", "note": "not only ... but also ...，注意成分对称", "example": "The library is not only a study place but also a community center." },
+        { "pattern": "在……的过程中", "note": "in the process of ...", "example": "In the process of reform, new problems emerged." },
+        { "pattern": "如何……是……的问题", "note": "How to ... is a question that ...", "example": "How to allocate funds is a question that the committee must answer." }
+      ],
+      "tips": [
+        "抽象名词作主语时注意谓语单数，如 public space。",
+        "“导致”可用现在分词表示自然结果，避免总用 lead to。",
+        "城市规划类词汇要准确，如 land use、public facilities。"
+      ],
+      "pitfalls": [
+        "“载体”不是 vehicle，此处用 carrier。",
+        "“挤压”在此是抽象含义，用 squeeze out 而非 press。",
+        "“幸福感”不要直译为 happiness feeling。"
+      ],
+      "checklist": [
+        "抽象名词主语的谓语是否用了单数？",
+        "结果状语的主语是否与主句一致？",
+        "专业术语的译法是否准确？"
+      ],
+      "keywords": ["公共空间", "城市化", "城市规划", "幸福感"]
+    },
+    {
+      "id": "kaoyan-tcm",
+      "level": "kaoyan",
+      "type": "culture",
+      "title": "中医药",
+      "difficulty": "困难",
+      "minutes": 12,
+      "source": "原创模拟",
+      "paragraphs": [
+        "中医药是中华民族在长期实践中形成的医学体系，强调人与自然的和谐，注重整体观念和辨证论治。针灸、草药和推拿等疗法，至今仍在临床中广泛使用。",
+        "近年来，中医药逐渐走向世界。越来越多的国家开始认可针灸的疗效，一些中药也通过了当地的药品审批。与此同时，中医药的标准化和现代化仍面临诸多挑战，需要在继承传统的基础上不断创新。"
+      ],
+      "reference": "Traditional Chinese medicine (TCM) is a medical system developed by the Chinese nation through long-term practice. It emphasizes harmony between humanity and nature and attaches importance to holistic thinking and syndrome differentiation. Therapies such as acupuncture, herbal medicine and tuina are still widely used in clinical practice today.\n\nIn recent years, TCM has gradually gone global. More and more countries have begun to recognize the efficacy of acupuncture, and some Chinese herbal medicines have passed local drug approval. At the same time, the standardization and modernization of TCM still face many challenges, requiring continuous innovation on the basis of inheriting tradition.",
+      "segments": [
+        { "zh": "中医药是中华民族在长期实践中形成的医学体系。", "en": "Traditional Chinese medicine (TCM) is a medical system developed by the Chinese nation through long-term practice.", "note": "developed by 作后置定语；首次出现给出缩写。" },
+        { "zh": "强调人与自然的和谐，注重整体观念和辨证论治。", "en": "It emphasizes harmony between humanity and nature and attaches importance to holistic thinking and syndrome differentiation.", "note": "两个谓语并列；辨证论治用 syndrome differentiation。" },
+        { "zh": "针灸、草药和推拿等疗法，至今仍在临床中广泛使用。", "en": "Therapies such as acupuncture, herbal medicine and tuina are still widely used in clinical practice today.", "note": "被动语态保持客观；tuina 用拼音。" },
+        { "zh": "近年来，中医药逐渐走向世界。", "en": "In recent years, TCM has gradually gone global.", "note": "go global 比 go to the world 更地道。" },
+        { "zh": "越来越多的国家开始认可针灸的疗效，一些中药也通过了当地的药品审批。", "en": "More and more countries have begun to recognize the efficacy of acupuncture, and some Chinese herbal medicines have passed local drug approval.", "note": "“疗效”用 efficacy；“药品审批”用 drug approval。" },
+        { "zh": "中医药的标准化和现代化仍面临诸多挑战，需要在继承传统的基础上不断创新。", "en": "The standardization and modernization of TCM still face many challenges, requiring continuous innovation on the basis of inheriting tradition.", "note": "requiring 作结果状语；on the basis of 表示基础。" }
+      ],
+      "phrases": [
+        { "zh": "中医药", "en": "traditional Chinese medicine (TCM)" },
+        { "zh": "医学体系", "en": "a medical system" },
+        { "zh": "人与自然和谐", "en": "harmony between humanity and nature" },
+        { "zh": "整体观念", "en": "holistic thinking" },
+        { "zh": "辨证论治", "en": "syndrome differentiation" },
+        { "zh": "针灸", "en": "acupuncture" },
+        { "zh": "临床实践", "en": "clinical practice" }
+      ],
+      "structures": [
+        { "pattern": "强调……，注重……", "note": "两个动词并列，注意搭配不同介词", "example": "The approach emphasizes balance and focuses on prevention." },
+        { "pattern": "……等疗法", "note": "therapies such as ...", "example": "Treatments such as massage are widely used." },
+        { "pattern": "在……的基础上", "note": "on the basis of / building on", "example": "Innovation should be built on tradition." }
+      ],
+      "tips": [
+        "中医术语优先使用国际通行译法，必要时保留拼音。",
+        "抽象概念的谓语常用单数，注意主谓一致。",
+        "长句可拆成两句，避免一个句子承载过多信息。"
+      ],
+      "pitfalls": [
+        "“辨证论治”不是 argue treatment，是 syndrome differentiation。",
+        "“疗效”用 efficacy / effectiveness，不是 effect。",
+        "“走向世界”用 go global，不要直译 go to the world。"
+      ],
+      "checklist": [
+        "术语首次出现是否给出全称或缩写？",
+        "并列谓语的介词搭配是否正确？",
+        "分句之间是否有清晰的逻辑连接？"
+      ],
+      "keywords": ["中医药", "针灸", "辨证论治", "国际化"]
+    },
+    {
+      "id": "kaoyan-digital-economy",
+      "level": "kaoyan",
+      "type": "economy",
+      "title": "数字经济",
+      "difficulty": "中等",
+      "minutes": 12,
+      "source": "原创模拟",
+      "paragraphs": [
+        "数字经济已成为推动经济增长的重要力量。电子商务、移动支付和共享经济等新业态，深刻改变了人们的生产和生活方式。在中国，一部手机几乎可以完成购物、出行、缴费等各种日常事务。",
+        "数字经济的发展也带来了新的挑战，例如数字鸿沟、数据安全和个人信息保护等问题。只有完善相关法律法规，缩小不同群体之间的数字差距，才能让数字技术更好地惠及每一个人。"
+      ],
+      "reference": "The digital economy has become an important force driving economic growth. New business forms such as e-commerce, mobile payment and the sharing economy have profoundly changed the way people produce and live. In China, a single smartphone can be used for almost all kinds of daily tasks, from shopping and travel to paying bills.\n\nThe development of the digital economy has also brought new challenges, such as the digital divide, data security and the protection of personal information. Only by improving relevant laws and regulations and narrowing the digital gap between different groups can digital technology better benefit everyone.",
+      "segments": [
+        { "zh": "数字经济已成为推动经济增长的重要力量。", "en": "The digital economy has become an important force driving economic growth.", "note": "driving 作后置定语，简洁有力。" },
+        { "zh": "电子商务、移动支付和共享经济等新业态，深刻改变了人们的生产和生活方式。", "en": "New business forms such as e-commerce, mobile payment and the sharing economy have profoundly changed the way people produce and live.", "note": "such as 列举；the way 后接定语从句可省略 that。" },
+        { "zh": "在中国，一部手机几乎可以完成购物、出行、缴费等各种日常事务。", "en": "In China, a single smartphone can be used for almost all kinds of daily tasks, from shopping and travel to paying bills.", "note": "from ... to ... 结构使列举更紧凑。" },
+        { "zh": "数字经济的发展也带来了新的挑战，例如数字鸿沟、数据安全和个人信息保护等问题。", "en": "The development of the digital economy has also brought new challenges, such as the digital divide, data security and the protection of personal information.", "note": "such as 后接名词短语，三项并列。" },
+        { "zh": "只有完善相关法律法规，缩小不同群体之间的数字差距，才能让数字技术更好地惠及每一个人。", "en": "Only by improving relevant laws and regulations and narrowing the digital gap between different groups can digital technology better benefit everyone.", "note": "Only by ... 置于句首引起部分倒装。" }
+      ],
+      "phrases": [
+        { "zh": "数字经济", "en": "the digital economy" },
+        { "zh": "经济增长", "en": "economic growth" },
+        { "zh": "新业态", "en": "new business forms" },
+        { "zh": "移动支付", "en": "mobile payment" },
+        { "zh": "数字鸿沟", "en": "the digital divide" },
+        { "zh": "个人信息保护", "en": "the protection of personal information" },
+        { "zh": "惠及", "en": "benefit" }
+      ],
+      "structures": [
+        { "pattern": "已成为……的重要力量", "note": "has become an important force driving ...", "example": "Technology has become a key force driving change." },
+        { "pattern": "从……到……", "note": "from ... to ...，用于紧凑列举", "example": "The app covers everything from banking to dining." },
+        { "pattern": "只有……才能……", "note": "Only by doing ... can ...，注意部分倒装", "example": "Only by working together can we solve the problem." }
+      ],
+      "tips": [
+        "Only + 状语置于句首时，主句要部分倒装。",
+        "such as 与 for example 用法不同，前者接名词或短语。",
+        "“惠及”可用 benefit 作动词，避免生硬的名词化。"
+      ],
+      "pitfalls": [
+        "“数字鸿沟”是 the digital divide，不是 digital gap（后者也可用但不如前者固定）。",
+        "“新业态”不是 new industry，用 new business forms。",
+        "Only by ... 后不要忘记倒装 can digital technology ...。"
+      ],
+      "checklist": [
+        "Only 引导状语时是否完成倒装？",
+        "such as 后的列举是否保持名词性？",
+        "术语译法是否统一？"
+      ],
+      "keywords": ["数字经济", "移动支付", "数字鸿沟", "数据安全"]
+    },
+    {
+      "id": "kaoyan-intangible-heritage",
+      "level": "kaoyan",
+      "type": "history",
+      "title": "非物质文化遗产",
+      "difficulty": "困难",
+      "minutes": 12,
+      "source": "原创模拟",
+      "paragraphs": [
+        "非物质文化遗产是指各族人民世代相传的传统文化表现形式，包括传统技艺、民俗、音乐、舞蹈和戏剧等。它们承载着一个民族的历史记忆和文化认同。",
+        "截至2024年，中国已有四十多个项目列入联合国教科文组织非物质文化遗产名录，数量居世界前列。保护非物质文化遗产，不仅要记录和保存，更要让它们在当代生活中继续发挥作用。"
+      ],
+      "reference": "Intangible cultural heritage refers to traditional cultural expressions passed down from generation to generation by people of various ethnic groups, including traditional skills, folk customs, music, dance and drama. They carry a nation's historical memory and cultural identity.\n\nBy 2024, China had more than 40 items inscribed on UNESCO's Intangible Cultural Heritage lists, ranking among the top in the world. Protecting intangible cultural heritage requires not only recording and preserving it but also enabling it to continue to play a role in contemporary life.",
+      "segments": [
+        { "zh": "非物质文化遗产是指各族人民世代相传的传统文化表现形式。", "en": "Intangible cultural heritage refers to traditional cultural expressions passed down from generation to generation by people of various ethnic groups.", "note": "passed down 作后置定语；refer to 表示定义。" },
+        { "zh": "包括传统技艺、民俗、音乐、舞蹈和戏剧等。", "en": "including traditional skills, folk customs, music, dance and drama.", "note": "including 后接名词短语，保持并列。" },
+        { "zh": "它们承载着一个民族的历史记忆和文化认同。", "en": "They carry a nation's historical memory and cultural identity.", "note": "“承载”用 carry，简洁准确。" },
+        { "zh": "截至2024年，中国已有四十多个项目列入联合国教科文组织非物质文化遗产名录，数量居世界前列。", "en": "By 2024, China had more than 40 items inscribed on UNESCO's Intangible Cultural Heritage lists, ranking among the top in the world.", "note": "By + 过去时间用过去完成时；ranking 作伴随状语。" },
+        { "zh": "保护非物质文化遗产，不仅要记录和保存，更要让它们在当代生活中继续发挥作用。", "en": "Protecting intangible cultural heritage requires not only recording and preserving it but also enabling it to continue to play a role in contemporary life.", "note": "动名词作主语；not only ... but also 连接两个动名词。" }
+      ],
+      "phrases": [
+        { "zh": "非物质文化遗产", "en": "intangible cultural heritage" },
+        { "zh": "世代相传", "en": "passed down from generation to generation" },
+        { "zh": "传统文化表现形式", "en": "traditional cultural expressions" },
+        { "zh": "传统技艺", "en": "traditional skills" },
+        { "zh": "文化认同", "en": "cultural identity" },
+        { "zh": "列入名录", "en": "be inscribed on the list" },
+        { "zh": "当代生活", "en": "contemporary life" }
+      ],
+      "structures": [
+        { "pattern": "……是指……", "note": "refers to ... / is defined as ...", "example": "Sustainability refers to meeting needs without harming the future." },
+        { "pattern": "截至……，已……", "note": "By + 时间，主句用过去完成时", "example": "By 2020, the number had doubled." },
+        { "pattern": "不仅要……更要……", "note": "not only ... but also ...，可加强为 but also 后用更具体的动作", "example": "We should not only remember but also apply what we learn." }
+      ],
+      "tips": [
+        "定义类句子可用 refers to，避免重复 is。",
+        "By + 过去时间要搭配过去完成时，这是常见考点。",
+        "动名词并列作主语时，谓语保持单数。"
+      ],
+      "pitfalls": [
+        "“非物质文化遗产”是 intangible cultural heritage，不是 non-material culture。",
+        "“截至”在表示过去时间点时用 by，不是 until。",
+        "“发挥作用”用 play a role，不是 make a function。"
+      ],
+      "checklist": [
+        "定义句的主谓搭配是否正确？",
+        "By + 过去时间是否使用了过去完成时？",
+        "动名词主语后的谓语是否用了单数？"
+      ],
+      "keywords": ["非物质文化遗产", "文化认同", "传承", "名录"]
+    },
+    {
+      "id": "cet4-food-delivery",
+      "level": "cet4",
+      "type": "daily",
+      "title": "外卖与日常生活",
+      "difficulty": "简单",
+      "minutes": 8,
+      "source": "原创模拟",
+      "paragraphs": [
+        "如今，点外卖已经成为许多中国人日常生活的一部分。人们只需在手机上选择餐厅和菜品，几十分钟后，热腾腾的饭菜就会送到家门口。",
+        "外卖的流行改变了人们的用餐方式，也为许多人提供了就业机会。不过，外卖包装带来的垃圾问题和骑手的安全问题也引起了社会的关注。如何在便利与环保之间找到平衡，值得每个人思考。"
+      ],
+      "reference": "Today, ordering food delivery has become part of many Chinese people's daily life. People only need to choose a restaurant and dishes on their phone, and within a few tens of minutes, hot meals will be delivered to their door.\n\nThe popularity of food delivery has changed the way people eat and has also provided job opportunities for many people. However, the waste caused by delivery packaging and the safety of delivery riders have also drawn public attention. How to find a balance between convenience and environmental protection is worth thinking about for everyone.",
+      "segments": [
+        { "zh": "如今，点外卖已经成为许多中国人日常生活的一部分。", "en": "Today, ordering food delivery has become part of many Chinese people's daily life.", "note": "“点外卖”用 order food delivery，避免逐字直译。" },
+        { "zh": "人们只需在手机上选择餐厅和菜品，几十分钟后，热腾腾的饭菜就会送到家门口。", "en": "People only need to choose a restaurant and dishes on their phone, and within a few tens of minutes, hot meals will be delivered to their door.", "note": "only need to ... and ... 保持两个动作并列；“送到”用被动语态。" },
+        { "zh": "外卖的流行改变了人们的用餐方式，也为许多人提供了就业机会。", "en": "The popularity of food delivery has changed the way people eat and has also provided job opportunities for many people.", "note": "现在完成时体现持续影响；the way 后省略 that。" },
+        { "zh": "外卖包装带来的垃圾问题和骑手的安全问题也引起了社会的关注。", "en": "The waste caused by delivery packaging and the safety of delivery riders have also drawn public attention.", "note": "并列主语视为复数，谓语用 have；draw attention 表示引起关注。" },
+        { "zh": "如何在便利与环保之间找到平衡，值得每个人思考。", "en": "How to find a balance between convenience and environmental protection is worth thinking about for everyone.", "note": "How to ... 作主语，谓语用单数 is。" }
+      ],
+      "phrases": [
+        { "zh": "点外卖", "en": "order food delivery" },
+        { "zh": "日常生活", "en": "daily life" },
+        { "zh": "就业机会", "en": "job opportunities" },
+        { "zh": "外卖包装", "en": "delivery packaging" },
+        { "zh": "骑手", "en": "delivery riders" },
+        { "zh": "引起关注", "en": "draw public attention" },
+        { "zh": "找到平衡", "en": "find a balance" }
+      ],
+      "structures": [
+        { "pattern": "只需……就……", "note": "only need to ... and ... 或 as long as ...", "example": "You only need to scan the code and the payment is done." },
+        { "pattern": "……也引起了……的关注", "note": "have also drawn ... attention", "example": "The issue has drawn widespread attention." },
+        { "pattern": "如何在 A 与 B 之间找到平衡，值得……", "note": "How to find a balance between A and B is worth ...", "example": "How to balance cost and quality is worth discussing." }
+      ],
+      "tips": [
+        "“点外卖”不要直译为 call takeout，用 order food delivery 更自然。",
+        "并列主语用 and 连接时，谓语通常用复数，注意 have / has。",
+        "动名词或疑问词加不定式作主语时，谓语用单数。"
+      ],
+      "pitfalls": [
+        "“骑手”不是 rider 单独使用，最好写 delivery riders 明确语境。",
+        "“环保”译作 environmental protection，不是 environment protection。",
+        "“热腾腾的”不必逐字翻译，hot meals 已足够。"
+      ],
+      "checklist": [
+        "并列主语的谓语单复数是否正确？",
+        "动名词主语的谓语是否用了单数？",
+        "固定表达是否避免了中式直译？"
+      ],
+      "keywords": ["外卖", "便利", "环保", "骑手"]
+    }
+  ]
+}

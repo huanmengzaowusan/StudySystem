@@ -1,0 +1,768 @@
+{
+  "id": "css-library",
+  "title": "CSS 属性速查",
+  "description": "按基础语法、选择器、盒模型、颜色、排版、布局、动画与现代特性八类整理的 CSS 速查，覆盖 48 个核心属性与规则。",
+  "headers": [
+    {
+      "id": "syntax",
+      "name": "基础语法",
+      "summary": "规则集、声明、注释、简写、继承与计算值，是读懂任何 CSS 的前提。",
+      "functions": [
+        {
+          "name": "规则集",
+          "prototype": "选择器 { 属性: 值; 属性: 值; }",
+          "category": "语法结构",
+          "desc": "规则集由选择器和声明块组成，浏览器把声明块中的样式应用到匹配的元素上。",
+          "params": "选择器可以是类型、类、ID、属性或伪类组合；声明块内每条声明以分号结束。",
+          "returns": "无。",
+          "example": [
+            ".card {",
+            "  padding: 16px;",
+            "  border-radius: 8px;",
+            "}"
+          ],
+          "notes": "最后一条声明的分号建议保留，后续追加声明时不会因为漏分号导致整条失效。"
+        },
+        {
+          "name": "声明与分号",
+          "prototype": "属性: 值;",
+          "category": "语法结构",
+          "desc": "声明是 CSS 的最小生效单位，属性与值之间用冒号分隔，多条声明之间用分号分隔。",
+          "params": "属性名大小写不敏感；自定义属性（--x）区分大小写。",
+          "returns": "无。",
+          "example": [
+            ".badge {",
+            "  color: #fff;",
+            "  background: #2563eb;",
+            "}"
+          ],
+          "notes": "漏写分号时，浏览器通常会把下一条声明当作当前值的一部分并丢弃，表现为“样式莫名不生效”。"
+        },
+        {
+          "name": "注释",
+          "prototype": "/* 注释内容 */",
+          "category": "语法结构",
+          "desc": "CSS 只支持块注释，注释内容不会被解析，可跨行书写。",
+          "params": "注释不能嵌套；出现 */ 即结束。",
+          "returns": "无。",
+          "example": [
+            "/* 主按钮样式 */",
+            ".btn-primary {",
+            "  background: #2563eb;",
+            "}"
+          ],
+          "notes": "构建工具常利用 /*! ... */ 保留版权注释；生产环境压缩时普通注释会被移除。"
+        },
+        {
+          "name": "简写属性",
+          "prototype": "margin: 上 右 下 左;",
+          "category": "声明写法",
+          "desc": "简写属性用一个声明同时设置多个子属性，值按上、右、下、左的顺序展开。",
+          "params": "1 个值复制到四边；2 个值是上下 / 左右；3 个值是上 / 左右 / 下；4 个值是上右下左。",
+          "returns": "无。",
+          "example": [
+            ".box {",
+            "  padding: 8px 16px;   /* 上下 8px，左右 16px */",
+            "  margin: 0 auto;      /* 上下 0，左右自动 */",
+            "}"
+          ],
+          "notes": "简写会把未写出的子属性重置为初始值，覆盖写法要留意，必要时改用长写属性。"
+        },
+        {
+          "name": "继承",
+          "prototype": "属性: inherit;",
+          "category": "层叠规则",
+          "desc": "部分属性（如 color、font-family）默认从父元素继承，显式写 inherit 可强制继承。",
+          "params": "inherit 表示取父元素的计算值；initial 表示恢复初始值；unset 按是否可继承决定。",
+          "returns": "无。",
+          "example": [
+            ".panel {",
+            "  color: #1f2937;",
+            "}",
+            ".panel button {",
+            "  color: inherit;",
+            "}"
+          ],
+          "notes": "border、padding、background 等不继承；表单控件常需显式 font: inherit 才能与正文一致。"
+        },
+        {
+          "name": "初始值与计算值",
+          "prototype": "属性: initial | unset;",
+          "category": "层叠规则",
+          "desc": "每个属性都有规范定义的初始值；计算值是继承与相对单位解析后的最终结果。",
+          "params": "initial 还原初始值；revert 回退到用户代理或用户样式；unset 等价于继承或不继承的初始值。",
+          "returns": "无。",
+          "example": [
+            ".reset {",
+            "  all: unset;",
+            "}",
+            ".title {",
+            "  display: revert;",
+            "}"
+          ],
+          "notes": "调试时用 getComputedStyle(el) 读取计算值，比在样式面板里猜继承链更可靠。"
+        }
+      ]
+    },
+    {
+      "id": "selectors",
+      "name": "选择器",
+      "summary": "类型、类、ID、属性、组合器、伪类与伪元素，以及决定胜负的优先级。",
+      "functions": [
+        {
+          "name": "类型 / 类 / ID 选择器",
+          "prototype": "tag | .class | #id",
+          "category": "基础选择器",
+          "desc": "类型选择器匹配标签，类选择器匹配 class，ID 选择器匹配页面中唯一的 id。",
+          "params": "类名和 ID 区分大小写；一个元素可有多个类名。",
+          "returns": "无。",
+          "example": [
+            "p { margin: 0; }",
+            ".card { padding: 16px; }",
+            "#app { min-height: 100vh; }"
+          ],
+          "notes": "优先用类选择器组织样式；ID 优先级过高，后期覆盖困难，也容易与锚点冲突。"
+        },
+        {
+          "name": "属性选择器",
+          "prototype": "[attr] | [attr=\"value\"] | [attr^=\"prefix\"]",
+          "category": "基础选择器",
+          "desc": "根据元素是否拥有某个属性或属性值的模式来匹配。",
+          "params": "= 精确匹配；^= 前缀；$= 后缀；*= 包含；~= 空白分隔的词；|= 连字符前缀。",
+          "returns": "无。",
+          "example": [
+            "a[href^=\"https://\"] { color: #2563eb; }",
+            "input[type=\"checkbox\"] { accent-color: #2563eb; }"
+          ],
+          "notes": "属性选择器很适合给外链、下载链接加图标，无需额外类名。"
+        },
+        {
+          "name": "组合器",
+          "prototype": "A B | A > B | A + B | A ~ B",
+          "category": "关系选择器",
+          "desc": "描述两个选择器之间的结构关系：后代、子代、相邻兄弟与通用兄弟。",
+          "params": "空格为后代；> 为直接子元素；+ 为紧邻的下一个兄弟；~ 为之后所有兄弟。",
+          "returns": "无。",
+          "example": [
+            ".menu > li { display: inline-block; }",
+            "h2 + p { margin-top: 0; }",
+            ".form input ~ label { color: #6b7280; }"
+          ],
+          "notes": "子代组合器能避免样式穿透到深层嵌套；后代选择器过深会拖慢匹配并降低可维护性。"
+        },
+        {
+          "name": "伪类",
+          "prototype": ":hover | :focus-visible | :nth-child() | :has()",
+          "category": "状态选择器",
+          "desc": "基于元素状态、位置或结构关系匹配，不需要额外的类名。",
+          "params": ":hover 悬停；:focus-visible 键盘聚焦；:nth-child(an+b) 位置；:has(选择器) 反向匹配。",
+          "returns": "无。",
+          "example": [
+            ".btn:hover { background: #1d4ed8; }",
+            ".btn:focus-visible { outline: 2px solid #93c5fd; }",
+            "li:nth-child(odd) { background: #f8fafc; }"
+          ],
+          "notes": "交互样式要同时考虑 :focus-visible；:has() 在较新浏览器可用，需评估兼容范围。"
+        },
+        {
+          "name": "伪元素",
+          "prototype": "::before | ::after | ::first-line | ::selection",
+          "category": "状态选择器",
+          "desc": "创建或选中元素的一部分来装饰，不改变 DOM 结构。",
+          "params": "::before / ::after 必须配合 content 才有可见效果；可用 position 定位装饰。",
+          "returns": "无。",
+          "example": [
+            ".required::after {",
+            "  content: \" *\";",
+            "  color: #dc2626;",
+            "}"
+          ],
+          "notes": "伪元素内容不会被读屏稳定朗读，重要信息不要只放在 content 里。"
+        },
+        {
+          "name": "优先级",
+          "prototype": "(内联, ID, 类/属性/伪类, 类型/伪元素)",
+          "category": "层叠规则",
+          "desc": "同一元素上冲突的声明，按优先级四元组逐位比较，数值大的胜出。",
+          "params": "内联样式最高；!important 单独提升；来源与层叠层（@layer）先于优先级比较。",
+          "returns": "无。",
+          "example": [
+            "/* (0,1,0) 与 (0,0,1) 冲突时类选择器胜出 */",
+            ".notice { color: #b45309; }",
+            "p { color: #1f2937; }"
+          ],
+          "notes": "不要靠堆 ID 或 !important 解决问题，优先降低选择器复杂度或调整层叠层顺序。"
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "name": "盒模型",
+      "summary": "尺寸、内边距、外边距、边框、box-sizing 与溢出，决定元素占多少空间。",
+      "functions": [
+        {
+          "name": "width / height",
+          "prototype": "width: <length-percentage> | auto | min-content | max-content | fit-content;",
+          "category": "尺寸",
+          "desc": "设置元素内容盒的宽高；百分比相对包含块，auto 由内容与布局算法决定。",
+          "params": "可用 px、rem、%、vw/vh、min-content、max-content、fit-content 等。",
+          "returns": "无。",
+          "example": [
+            ".card {",
+            "  width: min(100%, 480px);",
+            "  height: auto;",
+            "}"
+          ],
+          "notes": "默认 height: auto 更安全；写死高度遇到内容变多时容易溢出或裁切。"
+        },
+        {
+          "name": "padding",
+          "prototype": "padding: 上 右 下 左;",
+          "category": "内边距",
+          "desc": "内容与边框之间的内边距，背景会延伸到 padding 区域。",
+          "params": "接受长度或百分比；百分比相对包含块的宽度计算，上下也一样。",
+          "returns": "无。",
+          "example": [
+            ".button {",
+            "  padding: 10px 18px;",
+            "}"
+          ],
+          "notes": "padding 不能为负值；百分比 padding 常用于制作等比占位。"
+        },
+        {
+          "name": "margin",
+          "prototype": "margin: 上 右 下 左;",
+          "category": "外边距",
+          "desc": "元素边框外的外边距，用于拉开与相邻元素的间距。",
+          "params": "可为负值；auto 在块级元素水平方向可居中；百分比相对包含块宽度。",
+          "returns": "无。",
+          "example": [
+            ".container {",
+            "  max-width: 960px;",
+            "  margin: 0 auto;",
+            "}"
+          ],
+          "notes": "相邻块级元素的上下 margin 会合并（外边距折叠），取较大值而不是相加。"
+        },
+        {
+          "name": "border",
+          "prototype": "border: 宽度 样式 颜色;",
+          "category": "边框",
+          "desc": "设置边框的粗细、样式与颜色，是简写属性，也可分方向单独设置。",
+          "params": "样式常用 solid、dashed、dotted；不写样式时边框不可见。",
+          "returns": "无。",
+          "example": [
+            ".divider {",
+            "  border-top: 1px solid #e5e7eb;",
+            "}"
+          ],
+          "notes": "border 会增加元素尺寸（content-box 下）；用 outline 做聚焦样式不占布局空间。"
+        },
+        {
+          "name": "box-sizing",
+          "prototype": "box-sizing: content-box | border-box;",
+          "category": "盒模型",
+          "desc": "决定 width / height 是否包含 padding 与 border。",
+          "params": "content-box 为默认值，只算内容；border-box 的宽高包含内边距与边框。",
+          "returns": "无。",
+          "example": [
+            "*, *::before, *::after {",
+            "  box-sizing: border-box;",
+            "}"
+          ],
+          "notes": "全局 border-box 能让百分比布局与栅格更好预测，是常见工程约定。"
+        },
+        {
+          "name": "overflow",
+          "prototype": "overflow: visible | hidden | scroll | auto;",
+          "category": "溢出",
+          "desc": "控制内容超出盒子时的处理方式，可分别设置 x / y 轴。",
+          "params": "visible 溢出可见；hidden 裁切；scroll 总是显示滚动条；auto 按需显示。",
+          "returns": "无。",
+          "example": [
+            ".scroll-area {",
+            "  max-height: 320px;",
+            "  overflow-y: auto;",
+            "}"
+          ],
+          "notes": "一个方向设为 hidden 而另一个为 visible 时，visible 会被计算为 auto，需注意副作用。"
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "name": "颜色与背景",
+      "summary": "颜色表示、背景层、渐变、阴影与透明度，构成页面的视觉基调。",
+      "functions": [
+        {
+          "name": "color",
+          "prototype": "color: <color>;",
+          "category": "颜色",
+          "desc": "设置文字与 currentColor 相关属性的前景色，可被后代继承。",
+          "params": "支持关键字、#hex、rgb()/rgba()、hsl()/hsla()、oklch() 与现代空格语法。",
+          "returns": "无。",
+          "example": [
+            ".text-muted {",
+            "  color: rgb(107 114 128 / 0.9);",
+            "}"
+          ],
+          "notes": "正文与背景的对比度建议不低于 4.5:1，可用浏览器的对比度检查辅助确认。"
+        },
+        {
+          "name": "background",
+          "prototype": "background: 颜色 图片 位置 / 尺寸 重复 附着;",
+          "category": "背景",
+          "desc": "简写设置背景颜色、图片、位置、尺寸、重复方式与附着方式。",
+          "params": "位置与尺寸之间用斜杠分隔；多背景用逗号分隔，靠前的图层在上。",
+          "returns": "无。",
+          "example": [
+            ".hero {",
+            "  background: #0f172a url(\"./hero.jpg\") center / cover no-repeat;",
+            "}"
+          ],
+          "notes": "简写会重置未写出的背景子属性；只想改颜色时用 background-color 更安全。"
+        },
+        {
+          "name": "linear-gradient",
+          "prototype": "linear-gradient(方向, 色标1, 色标2, ...)",
+          "category": "渐变",
+          "desc": "生成沿直线过渡的渐变图像，可作为 background-image 使用。",
+          "params": "方向可为角度或 to 关键字；色标可带位置，如 #fff 0%、#2563eb 100%。",
+          "returns": "一个渐变图像。",
+          "example": [
+            ".banner {",
+            "  background-image: linear-gradient(135deg, #2563eb, #7c3aed);",
+            "}"
+          ],
+          "notes": "渐变属于图像不是颜色，要写在 background-image 或 background 的图片位置。"
+        },
+        {
+          "name": "radial-gradient",
+          "prototype": "radial-gradient(形状 大小 at 位置, 色标...)",
+          "category": "渐变",
+          "desc": "从中心向外辐射的渐变，适合光晕、聚光灯与背景装饰。",
+          "params": "形状可用 circle / ellipse；大小可用 closest-side、farthest-corner 等。",
+          "returns": "一个渐变图像。",
+          "example": [
+            ".glow {",
+            "  background-image: radial-gradient(circle at 30% 30%, #93c5fd, transparent 60%);",
+            "}"
+          ],
+          "notes": "中心点用 at 指定；透明色标建议写 transparent 对应的同色系透明值，避免灰边。"
+        },
+        {
+          "name": "box-shadow",
+          "prototype": "box-shadow: 水平偏移 垂直偏移 模糊 扩散 颜色;",
+          "category": "阴影",
+          "desc": "给元素盒子添加外阴影或内阴影，可叠加多层。",
+          "params": "前三至四个长度依次为 x、y、模糊半径、扩散半径；inset 表示内阴影。",
+          "returns": "无。",
+          "example": [
+            ".card {",
+            "  box-shadow: 0 10px 30px rgb(15 23 42 / 0.12);",
+            "}"
+          ],
+          "notes": "阴影不占布局空间；大模糊半径在长列表里叠加会明显增加绘制成本。"
+        },
+        {
+          "name": "opacity",
+          "prototype": "opacity: <number 0-1>;",
+          "category": "透明度",
+          "desc": "设置整个元素（含子元素）的不透明度。",
+          "params": "0 完全透明，1 完全不透明；可写小数或百分比。",
+          "returns": "无。",
+          "example": [
+            ".disabled {",
+            "  opacity: 0.5;",
+            "  pointer-events: none;",
+            "}"
+          ],
+          "notes": "opacity 会影响整个子树；只想让背景透明请使用带 alpha 的颜色。"
+        }
+      ]
+    },
+    {
+      "id": "typography",
+      "name": "文本与字体",
+      "summary": "字体族、字号、行高、对齐、空白处理与溢出省略，决定文字的可读性。",
+      "functions": [
+        {
+          "name": "font-family",
+          "prototype": "font-family: 字体1, 字体2, 通用族;",
+          "category": "字体",
+          "desc": "按顺序声明候选字体，浏览器使用第一个可用字体。",
+          "params": "含空格的字体名要加引号；结尾建议写通用族，如 system-ui、sans-serif。",
+          "returns": "无。",
+          "example": [
+            "body {",
+            "  font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif;",
+            "}"
+          ],
+          "notes": "中文字体体积大，优先系统字体栈；自定义字体配合 font-display: swap 避免文字长时间不可见。"
+        },
+        {
+          "name": "font-size",
+          "prototype": "font-size: <length-percentage> | 关键字;",
+          "category": "字体",
+          "desc": "设置字号，是 em、rem 等相对单位的参照基础。",
+          "params": "可用 px、rem、em、%、larger/smaller 以及 clamp() 等函数。",
+          "returns": "无。",
+          "example": [
+            ".title {",
+            "  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);",
+            "}"
+          ],
+          "notes": "正文建议不小于 16px；用 rem 作为字号单位能尊重用户的浏览器设置。"
+        },
+        {
+          "name": "line-height",
+          "prototype": "line-height: <number> | <length> | normal;",
+          "category": "排版",
+          "desc": "设置行盒的高度，影响多行文本的疏密与可读性。",
+          "params": "无单位数字按自身字号计算并可被继承，最推荐；长度与百分比会被固定。",
+          "returns": "无。",
+          "example": [
+            "body {",
+            "  line-height: 1.6;",
+            "}"
+          ],
+          "notes": "正文常用 1.5–1.7；标题可略小。用无单位值避免子元素继承到固定像素行高。"
+        },
+        {
+          "name": "text-align",
+          "prototype": "text-align: left | right | center | justify | start | end;",
+          "category": "排版",
+          "desc": "设置行内内容在行盒中的水平对齐方式。",
+          "params": "start / end 跟随书写方向，适合多语言页面。",
+          "returns": "无。",
+          "example": [
+            ".article p {",
+            "  text-align: start;",
+            "}"
+          ],
+          "notes": "justify 在窄屏和中文标点下容易产生大间隙，正文谨慎使用。"
+        },
+        {
+          "name": "white-space",
+          "prototype": "white-space: normal | nowrap | pre | pre-wrap;",
+          "category": "空白处理",
+          "desc": "控制空白字符与换行符如何被折叠，以及是否允许自动换行。",
+          "params": "nowrap 禁止换行；pre 保留空白且不换行；pre-wrap 保留空白但允许换行。",
+          "returns": "无。",
+          "example": [
+            ".code {",
+            "  white-space: pre-wrap;",
+            "  word-break: break-word;",
+            "}"
+          ],
+          "notes": "配合 text-overflow: ellipsis 使用时通常需要同时设置 overflow: hidden。"
+        },
+        {
+          "name": "text-overflow",
+          "prototype": "text-overflow: clip | ellipsis;",
+          "category": "溢出",
+          "desc": "单行文本溢出时显示省略号或直接裁切。",
+          "params": "需要同时满足 overflow: hidden 与 white-space: nowrap 才生效。",
+          "returns": "无。",
+          "example": [
+            ".ellipsis {",
+            "  overflow: hidden;",
+            "  white-space: nowrap;",
+            "  text-overflow: ellipsis;",
+            "}"
+          ],
+          "notes": "多行省略可用 -webkit-line-clamp 配合 display: -webkit-box，兼容性需评估。"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "name": "布局",
+      "summary": "display、position、z-index、float、Flexbox 与 Grid，决定元素如何排布。",
+      "functions": [
+        {
+          "name": "display",
+          "prototype": "display: block | inline | inline-block | flex | grid | none;",
+          "category": "显示类型",
+          "desc": "决定元素生成何种盒子以及子元素的布局上下文。",
+          "params": "现代写法可用两值语法，如 display: inline flex、block grid。",
+          "returns": "无。",
+          "example": [
+            ".toolbar {",
+            "  display: flex;",
+            "  gap: 8px;",
+            "}"
+          ],
+          "notes": "display: none 会移出布局且不可聚焦；只想视觉隐藏可考虑 clip-path 等方案。"
+        },
+        {
+          "name": "position",
+          "prototype": "position: static | relative | absolute | fixed | sticky;",
+          "category": "定位",
+          "desc": "设置元素的定位方式，配合 top / right / bottom / left 与 inset 调整位置。",
+          "params": "absolute 相对最近的已定位祖先；fixed 相对视口；sticky 在滚动到阈值时粘住。",
+          "returns": "无。",
+          "example": [
+            ".card { position: relative; }",
+            ".card__badge {",
+            "  position: absolute;",
+            "  top: 8px;",
+            "  right: 8px;",
+            "}"
+          ],
+          "notes": "absolute 元素脱离文档流，父元素可能高度坍塌，必要时给父元素设置尺寸或清除浮动。"
+        },
+        {
+          "name": "z-index",
+          "prototype": "z-index: <integer> | auto;",
+          "category": "层叠",
+          "desc": "在同一层叠上下文中比较元素的绘制顺序，数值大的在上。",
+          "params": "只在定位元素或 flex/grid 子项等可层叠元素上生效；auto 不创建新层叠上下文。",
+          "returns": "无。",
+          "example": [
+            ".modal {",
+            "  position: fixed;",
+            "  inset: 0;",
+            "  z-index: 100;",
+            "}"
+          ],
+          "notes": "祖先创建了层叠上下文时，子元素的 z-index 无法超越祖先整体层级，先检查上下文。"
+        },
+        {
+          "name": "float",
+          "prototype": "float: left | right | none;",
+          "category": "传统布局",
+          "desc": "让元素脱离常规流并靠向一侧，文字环绕其周围。",
+          "params": "常与 clear 配合；现代布局优先使用 Flexbox 与 Grid。",
+          "returns": "无。",
+          "example": [
+            ".figure {",
+            "  float: left;",
+            "  margin: 0 16px 8px 0;",
+            "}"
+          ],
+          "notes": "浮动父元素需要清除浮动（clearfix 或 display: flow-root），否则高度坍塌。"
+        },
+        {
+          "name": "flex",
+          "prototype": "display: flex; flex-direction / justify-content / align-items / gap",
+          "category": "一维布局",
+          "desc": "Flexbox 在主轴上排列子项，适合导航、工具栏、卡片行与垂直居中。",
+          "params": "flex-direction 主轴方向；justify-content 主轴对齐；align-items 交叉轴对齐；gap 间距。",
+          "returns": "无。",
+          "example": [
+            ".center {",
+            "  display: flex;",
+            "  align-items: center;",
+            "  justify-content: center;",
+            "  gap: 12px;",
+            "}"
+          ],
+          "notes": "子项可用 flex: 1 1 0 分配剩余空间；注意 min-width: auto 可能阻止收缩。"
+        },
+        {
+          "name": "grid",
+          "prototype": "display: grid; grid-template-columns / gap / grid-area",
+          "category": "二维布局",
+          "desc": "Grid 同时控制行与列，适合页面骨架、卡片网格与复杂对齐。",
+          "params": "grid-template-columns 定义列；repeat()、minmax()、auto-fit 可写弹性网格。",
+          "returns": "无。",
+          "example": [
+            ".cards {",
+            "  display: grid;",
+            "  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));",
+            "  gap: 16px;",
+            "}"
+          ],
+          "notes": "auto-fit 会折叠空轨道，auto-fill 会保留；需要子项铺满时优先 auto-fit。"
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "变换与动画",
+      "summary": "transform、transition、animation、关键帧、缓动与性能提示。",
+      "functions": [
+        {
+          "name": "transform",
+          "prototype": "transform: translate() rotate() scale() skew();",
+          "category": "变换",
+          "desc": "对元素做平移、旋转、缩放与倾斜，不影响文档流中其他元素的位置。",
+          "params": "多个函数按从左到右组合；可用 translate3d 或 translateZ(0) 触发合成层。",
+          "returns": "无。",
+          "example": [
+            ".card:hover {",
+            "  transform: translateY(-4px);",
+            "}"
+          ],
+          "notes": "transform 会创建包含块，影响 absolute 子元素的定位参照。"
+        },
+        {
+          "name": "transition",
+          "prototype": "transition: 属性 时长 缓动 延迟;",
+          "category": "过渡",
+          "desc": "在属性值变化时自动插值，形成平滑过渡。",
+          "params": "多个属性用逗号分隔；all 会监听所有可动画属性，建议显式列出。",
+          "returns": "无。",
+          "example": [
+            ".btn {",
+            "  transition: background-color 160ms ease, transform 160ms ease;",
+            "}"
+          ],
+          "notes": "不要给 display 做过渡；高度自动变化可用 grid-template-rows 或 max-height 技巧。"
+        },
+        {
+          "name": "animation",
+          "prototype": "animation: 名称 时长 缓动 延迟 次数 方向 填充;",
+          "category": "动画",
+          "desc": "把关键帧动画应用到元素，可循环、反向与暂停。",
+          "params": "iteration-count 可为数字或 infinite；fill-mode 决定动画前后是否保留样式。",
+          "returns": "无。",
+          "example": [
+            ".spinner {",
+            "  animation: spin 1s linear infinite;",
+            "}"
+          ],
+          "notes": "装饰性动画要尊重 prefers-reduced-motion，必要时降级为静态状态。"
+        },
+        {
+          "name": "@keyframes",
+          "prototype": "@keyframes 名称 { from {...} to {...} }",
+          "category": "关键帧",
+          "desc": "定义动画在时间轴上的关键状态，由 animation 引用。",
+          "params": "可用 from / to 或百分比；同一元素多个动画可分别命名。",
+          "returns": "无。",
+          "example": [
+            "@keyframes spin {",
+            "  to { transform: rotate(360deg); }",
+            "}"
+          ],
+          "notes": "只写 to 时 from 取元素当前样式；关键帧名区分大小写。"
+        },
+        {
+          "name": "timing-function",
+          "prototype": "ease | linear | ease-in-out | cubic-bezier() | steps()",
+          "category": "缓动",
+          "desc": "控制动画在时间上的速度曲线，影响观感与节奏。",
+          "params": "cubic-bezier(x1, y1, x2, y2) 可自定义；steps(n, end) 适合逐帧效果。",
+          "returns": "无。",
+          "example": [
+            ".drawer {",
+            "  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);",
+            "}"
+          ],
+          "notes": "进入可用 ease-out，离开可用 ease-in；统一节奏能减少界面“忽快忽慢”的感觉。"
+        },
+        {
+          "name": "will-change",
+          "prototype": "will-change: transform | opacity | auto;",
+          "category": "性能",
+          "desc": "提示浏览器提前为即将变化的属性做优化准备。",
+          "params": "只写真正会变的属性；动画结束后应移除，避免长期占用内存。",
+          "returns": "无。",
+          "example": [
+            ".dragging {",
+            "  will-change: transform;",
+            "}"
+          ],
+          "notes": "滥用 will-change 会创建过多合成层，反而降低性能；优先优化动画属性本身。"
+        }
+      ]
+    },
+    {
+      "id": "modern",
+      "name": "响应式与现代特性",
+      "summary": "媒体查询、容器查询、自定义属性、var()、clamp() 与层叠层。",
+      "functions": [
+        {
+          "name": "@media",
+          "prototype": "@media (条件) { 规则 }",
+          "category": "响应式",
+          "desc": "按视口或设备特性应用样式，是响应式布局的基础。",
+          "params": "常用条件：min-width、max-width、prefers-color-scheme、prefers-reduced-motion、orientation。",
+          "returns": "无。",
+          "example": [
+            "@media (min-width: 768px) {",
+            "  .grid { grid-template-columns: repeat(3, 1fr); }",
+            "}"
+          ],
+          "notes": "用 min-width 向上叠加（mobile first）比 max-width 向下覆盖更容易维护。"
+        },
+        {
+          "name": "@container",
+          "prototype": "@container 名称 (条件) { 规则 }",
+          "category": "响应式",
+          "desc": "按最近的容器尺寸而不是视口应用样式，适合组件级响应式。",
+          "params": "父元素需设置 container-type: inline-size 与可选 container-name。",
+          "returns": "无。",
+          "example": [
+            ".card-list { container-type: inline-size; }",
+            "@container (min-width: 480px) {",
+            "  .card { display: grid; grid-template-columns: 120px 1fr; }",
+            "}"
+          ],
+          "notes": "容器查询让同一组件在不同栏宽下自适应，比全局媒体查询更内聚。"
+        },
+        {
+          "name": "自定义属性",
+          "prototype": "--name: 值;",
+          "category": "变量",
+          "desc": "在任意元素上声明可复用的变量，参与层叠与继承。",
+          "params": "名称以 -- 开头且区分大小写；值在声明时不做求值，使用时才解析。",
+          "returns": "无。",
+          "example": [
+            ":root {",
+            "  --brand: #2563eb;",
+            "  --radius: 10px;",
+            "}"
+          ],
+          "notes": "主题切换只需改 :root 或局部容器的变量值，是设计令牌的常用实现方式。"
+        },
+        {
+          "name": "var()",
+          "prototype": "var(--name, 回退值)",
+          "category": "变量",
+          "desc": "读取自定义属性的值，可提供回退值。",
+          "params": "第一个参数必须是自定义属性名；回退值可包含逗号与嵌套 var()。",
+          "returns": "解析后的属性值。",
+          "example": [
+            ".btn {",
+            "  background: var(--brand, #2563eb);",
+            "  border-radius: var(--radius, 8px);",
+            "}"
+          ],
+          "notes": "变量不存在且没有回退值时，整条声明在计算值阶段失效，表现为样式不生效。"
+        },
+        {
+          "name": "clamp()",
+          "prototype": "clamp(最小值, 首选值, 最大值)",
+          "category": "函数",
+          "desc": "在最小值与最大值之间取首选值，常用于流式字号与间距。",
+          "params": "三个参数都需是长度或可比较的值；首选值可用 vw 等相对单位。",
+          "returns": "一个长度值。",
+          "example": [
+            "h1 {",
+            "  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);",
+            "}"
+          ],
+          "notes": "最小值与最大值写反时浏览器会按最小值处理；流式字号仍需检查极端宽度下的可读性。"
+        },
+        {
+          "name": "@layer",
+          "prototype": "@layer 名称 { 规则 }",
+          "category": "层叠层",
+          "desc": "声明层叠层，按层的声明顺序决定胜负，降低对优先级和 !important 的依赖。",
+          "params": "先用 @layer reset, base, components, utilities; 定义顺序，再分别填充规则。",
+          "returns": "无。",
+          "example": [
+            "@layer reset, base, components;",
+            "@layer components {",
+            "  .btn { padding: 10px 18px; }",
+            "}"
+          ],
+          "notes": "未分层的样式优先于所有分层样式；层顺序一旦确定，后写的层不会改变胜负关系。"
+        }
+      ]
+    }
+  ]
+}

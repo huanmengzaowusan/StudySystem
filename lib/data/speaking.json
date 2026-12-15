@@ -1,0 +1,573 @@
+{
+  "id": "speaking",
+  "name": "英语口语",
+  "description": "四级 / 六级 / 考研复试口语话题卡：题目要求、准备要点、表达框架、示范回答、常用句型与录音复盘清单，支持复盘笔记和自评分。",
+  "levels": [
+    { "id": "cet4", "name": "四级口语", "description": "1 分钟自我介绍与简短陈述，侧重清楚、完整、不冷场。" },
+    { "id": "cet6", "name": "六级口语", "description": "观点陈述与情景应对，侧重论证展开和自然衔接。" },
+    { "id": "kaoyan", "name": "考研复试", "description": "专业相关问题与深度问答，侧重逻辑、准确与学术表达。" }
+  ],
+  "types": [
+    { "id": "self-intro", "name": "自我介绍", "description": "姓名、背景、特点与动机，控制在一分钟左右。" },
+    { "id": "opinion", "name": "观点陈述", "description": "表明立场，给出理由和例子，最后总结。" },
+    { "id": "narrative", "name": "经历叙述", "description": "按时间顺序讲清一件事情的起因、经过和结果。" },
+    { "id": "situation", "name": "情景应对", "description": "对假设场景作出得体、具体的回应。" },
+    { "id": "description", "name": "描述描绘", "description": "有条理地描述人物、地点或事物，突出细节。" },
+    { "id": "debate", "name": "辩论反驳", "description": "先承认对方合理处，再给出有力反驳与替代观点。" }
+  ],
+  "difficulties": ["简单", "中等", "困难"],
+  "topics": [
+    {
+      "id": "cet4-self-intro",
+      "level": "cet4",
+      "type": "self-intro",
+      "title": "Introduce Yourself in One Minute",
+      "zhTitle": "一分钟自我介绍",
+      "difficulty": "简单",
+      "minutes": 1,
+      "prompt": "Please introduce yourself briefly. You should talk about your name, your major, one thing you enjoy, and why you are here today.",
+      "situation": "四级口语考试第一环节，考官要求考生做简短自我介绍。",
+      "outline": [
+        "用一句话介绍姓名与年级 / 专业。",
+        "说一个具体的兴趣或习惯，并解释为什么喜欢。",
+        "用一句话说明今天参加考试或交流的目的。"
+      ],
+      "framework": [
+        { "name": "开场", "pattern": "My name is ... and I am a ... major.", "note": "先给基本信息，不要一上来就讲故事。" },
+        { "name": "展开", "pattern": "In my free time, I really enjoy ... because ...", "note": "兴趣后补一句原因，避免只罗列名词。" },
+        { "name": "收尾", "pattern": "I am here today because I want to ...", "note": "用目的句自然收尾，不要说 That's all。" }
+      ],
+      "sample": "My name is Li Hua and I am a sophomore majoring in business administration. In my free time, I really enjoy running, because it helps me clear my mind after a long day of classes. I usually run three times a week with a few friends from my dormitory. I am here today because I want to improve my spoken English and become more confident when I talk with people from other countries. I know my English is not perfect yet, but I practice a little every day, and I enjoy the process of getting better.",
+      "sentences": [
+        { "en": "I am a sophomore majoring in business administration.", "zh": "我是工商管理专业的大二学生。" },
+        { "en": "In my free time, I really enjoy running with friends.", "zh": "课余时间我很喜欢和朋友一起跑步。" },
+        { "en": "I am here today because I want to improve my spoken English.", "zh": "我今天来到这里是因为我想提高口语。" }
+      ],
+      "expressions": [
+        { "en": "a sophomore majoring in", "zh": "……专业的大二学生" },
+        { "en": "clear my mind", "zh": "放松大脑、理清思路" },
+        { "en": "practice a little every day", "zh": "每天练一点" },
+        { "en": "become more confident", "zh": "变得更自信" },
+        { "en": "enjoy the process", "zh": "享受这个过程" }
+      ],
+      "pitfalls": [
+        "不要背太长的简历式内容，一分钟能说完即可。",
+        "避免 I am very very like…，正确说法是 I really enjoy ...。",
+        "不要以 That's all, thank you 草草收尾。"
+      ],
+      "checklist": [
+        "有没有在开头说清姓名和专业？",
+        "兴趣后面有没有补一句原因？",
+        "有没有出现卡壳超过三秒的地方？",
+        "结尾有没有说明来意，而不是突然停住？"
+      ],
+      "keywords": ["self-introduction", "major", "hobby", "confidence", "improve", "campus"]
+    },
+    {
+      "id": "cet4-hometown",
+      "level": "cet4",
+      "type": "description",
+      "title": "Describe Your Hometown",
+      "zhTitle": "描述你的家乡",
+      "difficulty": "简单",
+      "minutes": 1,
+      "prompt": "Describe your hometown. You should say where it is, what it is famous for, and what you like most about it.",
+      "situation": "两人对话环节，考官请考生描述自己的家乡。",
+      "outline": [
+        "说明家乡的位置和规模。",
+        "举一个有代表性的特点，例如食物、风景或节日。",
+        "说自己最喜欢的一点并给出理由。"
+      ],
+      "framework": [
+        { "name": "位置", "pattern": "My hometown is a city in the south of ...", "note": "用一句方位句定位，不要罗列行政信息。" },
+        { "name": "特点", "pattern": "It is best known for ...", "note": "只讲一个特点，讲具体一点。" },
+        { "name": "感受", "pattern": "What I like most is ... because ...", "note": "用感受句收尾，语气自然。" }
+      ],
+      "sample": "My hometown is a small city in the south of China, near the coast. It is best known for its seafood and its old streets, which are still well preserved. Every summer, many visitors come to the old town to try the local food and take photos of the old buildings. What I like most about my hometown is the slow pace of life. People there are friendly, and I can always find a quiet place to read or take a walk. Even though it is not a big city, I feel relaxed and at home whenever I go back.",
+      "sentences": [
+        { "en": "My hometown is a small city near the coast.", "zh": "我的家乡是海边的一座小城。" },
+        { "en": "It is best known for its seafood and old streets.", "zh": "它以海鲜和老街闻名。" },
+        { "en": "What I like most is the slow pace of life.", "zh": "我最喜欢的是那里慢节奏的生活。" }
+      ],
+      "expressions": [
+        { "en": "be best known for", "zh": "以……最为出名" },
+        { "en": "well preserved", "zh": "保存完好的" },
+        { "en": "the pace of life", "zh": "生活节奏" },
+        { "en": "feel at home", "zh": "感到自在、像在家一样" },
+        { "en": "take a walk", "zh": "散步" }
+      ],
+      "pitfalls": [
+        "不要把家乡介绍变成一串地名，要有具体细节。",
+        "注意 islands / streets 等复数形式的发音。",
+        "避免通篇使用 very beautiful，换成具体描述。"
+      ],
+      "checklist": [
+        "有没有说清家乡在哪里？",
+        "举的特点是不是具体到能让人记住？",
+        "有没有出现反复使用的简单形容词？",
+        "整体是不是在两分钟内自然结束？"
+      ],
+      "keywords": ["hometown", "coast", "local food", "old streets", "pace of life", "relaxed"]
+    },
+    {
+      "id": "cet4-favorite-course",
+      "level": "cet4",
+      "type": "opinion",
+      "title": "Your Favorite Course",
+      "zhTitle": "你最喜欢的一门课",
+      "difficulty": "简单",
+      "minutes": 1,
+      "prompt": "Talk about your favorite course at university. Say what it is, why you like it, and what you have learned from it.",
+      "situation": "课堂口语练习，老师请每位同学介绍一门喜欢的课程。",
+      "outline": [
+        "说出课程名称与上课时间。",
+        "给两个喜欢的理由：老师、内容或同学。",
+        "说一门课带给自己的具体收获。"
+      ],
+      "framework": [
+        { "name": "点题", "pattern": "My favorite course is ...", "note": "第一句直接说出课程名。" },
+        { "name": "理由", "pattern": "There are two reasons why I like it. First, ... Second, ...", "note": "两条理由就够，每条配一个例子。" },
+        { "name": "收获", "pattern": "From this course, I have learned how to ...", "note": "用具体技能收尾。" }
+      ],
+      "sample": "My favorite course is English listening, which we have on Tuesday mornings. There are two reasons why I like it. First, the teacher plays short videos and asks us to discuss them, so the class is never boring. Second, the material is useful in real life, such as news reports and short interviews. From this course, I have learned how to catch key words even when I cannot understand every sentence. Last month, I watched a short news video without subtitles and understood most of it. That moment made me feel proud and kept me practicing.",
+      "sentences": [
+        { "en": "My favorite course is English listening.", "zh": "我最喜欢的课是英语听力。" },
+        { "en": "There are two reasons why I like it.", "zh": "我喜欢它有两个原因。" },
+        { "en": "I have learned how to catch key words.", "zh": "我学会了抓关键词。" }
+      ],
+      "expressions": [
+        { "en": "catch key words", "zh": "抓住关键词" },
+        { "en": "without subtitles", "zh": "没有字幕" },
+        { "en": "in real life", "zh": "在现实生活中" },
+        { "en": "feel proud", "zh": "感到自豪" },
+        { "en": "keep doing something", "zh": "坚持做某事" }
+      ],
+      "pitfalls": [
+        "理由不要只说 interesting 和 useful，要举例。",
+        "注意 favorite 的发音，不要读成 fav-rite。",
+        "避免全程只用 I think，可以换成 In my view。"
+      ],
+      "checklist": [
+        "有没有在开头点出课程名？",
+        "两条理由是否各带一个例子？",
+        "有没有读到长句时气息不够？",
+        "结尾的收获是否具体？"
+      ],
+      "keywords": ["course", "listening", "reason", "key words", "practice", "subtitles"]
+    },
+    {
+      "id": "cet4-weekend-plan",
+      "level": "cet4",
+      "type": "situation",
+      "title": "Plan a Weekend Activity",
+      "zhTitle": "安排周末活动",
+      "difficulty": "简单",
+      "minutes": 1,
+      "prompt": "Your friend asks you to plan a weekend activity. Tell him what you suggest, when and where you will meet, and what he should bring.",
+      "situation": "情景对话：朋友请你安排一次周末活动，你需要给出具体方案。",
+      "outline": [
+        "提出一个具体活动，例如爬山或看展。",
+        "约定时间和地点。",
+        "提醒对方带什么东西。"
+      ],
+      "framework": [
+        { "name": "提议", "pattern": "Why don't we ... this weekend?", "note": "用提议句型开头，语气自然。" },
+        { "name": "安排", "pattern": "Let's meet at ... at ...", "note": "时间和地点要具体。" },
+        { "name": "提醒", "pattern": "Remember to bring ...", "note": "用一个小提醒让对话更真实。" }
+      ],
+      "sample": "Why don't we go hiking this Saturday? The weather is supposed to be nice, and there is a trail near the city that takes only two hours. Let's meet at the school gate at eight in the morning and take the bus together. Remember to bring a bottle of water and a pair of comfortable shoes, because part of the trail is a little steep. If we start early, we can have lunch at the top and be back before dinner. I think it will be a nice break from studying all week, and we can take some photos as well.",
+      "sentences": [
+        { "en": "Why don't we go hiking this Saturday?", "zh": "我们这周六去爬山怎么样？" },
+        { "en": "Let's meet at the school gate at eight.", "zh": "我们八点在校门口见。" },
+        { "en": "Remember to bring a bottle of water.", "zh": "记得带一瓶水。" }
+      ],
+      "expressions": [
+        { "en": "be supposed to be nice", "zh": "预计天气不错" },
+        { "en": "a pair of comfortable shoes", "zh": "一双舒服的鞋" },
+        { "en": "a little steep", "zh": "有点陡" },
+        { "en": "a nice break", "zh": "一次不错的放松" },
+        { "en": "start early", "zh": "早点出发" }
+      ],
+      "pitfalls": [
+        "只说 let's go out 太笼统，要给出具体活动。",
+        "注意时间表达顺序：at eight in the morning。",
+        "避免全程命令语气，适当加 I think / How about。"
+      ],
+      "checklist": [
+        "活动、时间、地点是否都说清了？",
+        "有没有给出带什么东西的提醒？",
+        "语气是商量还是命令？",
+        "有没有因为想细节而卡住超过三秒？"
+      ],
+      "keywords": ["hiking", "weekend", "meet", "weather", "bring", "trail"]
+    },
+    {
+      "id": "cet4-online-shopping",
+      "level": "cet4",
+      "type": "opinion",
+      "title": "Online Shopping or Real Stores",
+      "zhTitle": "网购还是实体店",
+      "difficulty": "中等",
+      "minutes": 1,
+      "prompt": "Some people prefer shopping online, while others enjoy real stores. Which do you prefer? Give reasons and examples.",
+      "situation": "四级口语观点陈述题，需要表明立场并展开理由。",
+      "outline": [
+        "明确选择网购或实体店。",
+        "给出两个理由，各配一个生活例子。",
+        "承认另一种方式的好处，再重申自己的选择。"
+      ],
+      "framework": [
+        { "name": "立场", "pattern": "I prefer ... for two main reasons.", "note": "先亮观点，不要先讲两边。" },
+        { "name": "论证", "pattern": "To begin with, ... For example, ...", "note": "每条理由后面跟一个具体例子。" },
+        { "name": "让步", "pattern": "Admittedly, ... but ...", "note": "让步一句能显得更成熟。" }
+      ],
+      "sample": "I prefer shopping online for two main reasons. To begin with, it saves me a lot of time. Last month I needed a textbook for my course, and I found it online in five minutes instead of walking around several bookstores. In addition, online shops usually offer more choices and better prices, so I can compare different products before I decide. Admittedly, real stores let you touch the product and get it immediately, which is useful for things like shoes. However, for most of my daily purchases, the convenience of online shopping matters more, so I will keep using it.",
+      "sentences": [
+        { "en": "I prefer shopping online for two main reasons.", "zh": "我更喜欢网购，主要有两个原因。" },
+        { "en": "It saves me a lot of time.", "zh": "这帮我省了很多时间。" },
+        { "en": "Admittedly, real stores have their advantages.", "zh": "诚然，实体店有它的优势。" }
+      ],
+      "expressions": [
+        { "en": "save time", "zh": "节省时间" },
+        { "en": "compare different products", "zh": "比较不同商品" },
+        { "en": "daily purchases", "zh": "日常采购" },
+        { "en": "admittedly", "zh": "诚然、不可否认" },
+        { "en": "matter more", "zh": "更重要" }
+      ],
+      "pitfalls": [
+        "不要两边各讲一半却不表明立场。",
+        ".compare 的发音是 /kəmˈpeə/，注意重音。",
+        "避免重复使用 I think，可以换成 In my view / To my mind。"
+      ],
+      "checklist": [
+        "开头是否清楚表明立场？",
+        "两条理由是否各有例子？",
+        "有没有做一句让步再回到观点？",
+        "录音里有没有频繁的 um / ah？"
+      ],
+      "keywords": ["online shopping", "convenience", "price", "compare", "admittedly", "purchase"]
+    },
+    {
+      "id": "cet6-study-abroad",
+      "level": "cet6",
+      "type": "opinion",
+      "title": "Should Students Study Abroad",
+      "zhTitle": "该不该出国留学",
+      "difficulty": "中等",
+      "minutes": 2,
+      "prompt": "Some students choose to study abroad after graduation. Do you think it is a good idea? Explain your view with reasons.",
+      "situation": "六级口语观点题，要求结构完整、论证有时间感。",
+      "outline": [
+        "给出总体判断：是否值得。",
+        "分别从语言环境、独立生活和就业三个角度展开。",
+        "指出前提或代价，使观点更平衡。"
+      ],
+      "framework": [
+        { "name": "观点", "pattern": "On the whole, I believe studying abroad is worthwhile if ...", "note": "加上 if 条件，观点更有层次。" },
+        { "name": "展开", "pattern": "The first benefit is ... Another one is ...", "note": "每点一句解释加一句例子。" },
+        { "name": "平衡", "pattern": "Of course, it is not suitable for everyone, because ...", "note": "指出适用条件，避免绝对化。" }
+      ],
+      "sample": "On the whole, I believe studying abroad is worthwhile if a student is well prepared. The first benefit is language. When you live in another country, English is no longer a subject but a tool you use every day, so improvement is much faster. Another benefit is independence. Students who study abroad have to manage money, housing and daily decisions on their own, and this builds confidence that is hard to gain in a familiar environment. Of course, it is not suitable for everyone, because it can be expensive and lonely at first. But for students who are curious and willing to adapt, the experience often shapes both their career and their character.",
+      "sentences": [
+        { "en": "On the whole, I believe studying abroad is worthwhile.", "zh": "总的来说，我认为出国留学是值得的。" },
+        { "en": "English is no longer a subject but a tool you use every day.", "zh": "英语不再是一门科目，而是每天使用的工具。" },
+        { "en": "It is not suitable for everyone.", "zh": "这并不适合所有人。" }
+      ],
+      "expressions": [
+        { "en": "be well prepared", "zh": "准备充分" },
+        { "en": "on a daily basis", "zh": "每天、日常地" },
+        { "en": "build confidence", "zh": "建立自信" },
+        { "en": "be willing to adapt", "zh": "愿意适应" },
+        { "en": "shape one's character", "zh": "塑造性格" }
+      ],
+      "pitfalls": [
+        "不要只列好处，要有一句适用条件或代价。",
+        "注意 worthwhile 的重音在第二音节。",
+        "避免 benefit 后面重复用 is，可换成 brings / offers。"
+      ],
+      "checklist": [
+        "观点是否在一开始就清楚？",
+        "是否从至少两个角度展开？",
+        "长句的断句是否自然、不喘不上气？",
+        "有没有出现口头禅或重复词？"
+      ],
+      "keywords": ["study abroad", "language environment", "independence", "career", "adapt", "worthwhile"]
+    },
+    {
+      "id": "cet6-books-or-screens",
+      "level": "cet6",
+      "type": "debate",
+      "title": "Books Will Not Disappear",
+      "zhTitle": "纸质书不会消失",
+      "difficulty": "困难",
+      "minutes": 2,
+      "prompt": "Some people say e-books will completely replace paper books. Do you agree? Give reasons to support your view.",
+      "situation": "六级口语辩论式题目，需要先回应对方观点再给出反驳。",
+      "outline": [
+        "先承认电子书的合理之处。",
+        "给出两到三条反驳理由：阅读体验、专注度、收藏价值。",
+        "提出更可能的趋势：两者共存。"
+      ],
+      "framework": [
+        { "name": "让步", "pattern": "It is true that e-books are convenient, but ...", "note": "先接住对方观点，显得理性。" },
+        { "name": "反驳", "pattern": "However, this does not mean that ...", "note": "反驳要针对对方的逻辑，不要另起话题。" },
+        { "name": "趋势", "pattern": "In all likelihood, the two will coexist.", "note": "用更平衡的结论收尾。" }
+      ],
+      "sample": "It is true that e-books are convenient: you can carry a whole library on a single device and buy a new book in seconds. However, this does not mean that paper books will disappear. For many readers, the experience of turning pages and marking a favorite passage is part of reading itself. Studies also suggest that people remember details better from paper when the text is long and difficult. In addition, books are often kept as gifts and collections, which a file on a screen can hardly replace. In all likelihood, the two formats will coexist: e-books for travel and quick reading, and paper books for the texts we want to return to again and again.",
+      "sentences": [
+        { "en": "It is true that e-books are convenient, but ...", "zh": "电子书确实方便，但是……" },
+        { "en": "This does not mean that paper books will disappear.", "zh": "这并不意味着纸质书会消失。" },
+        { "en": "In all likelihood, the two formats will coexist.", "zh": "这两种形式很可能共存。" }
+      ],
+      "expressions": [
+        { "en": "carry a whole library", "zh": "随身携带一整座图书馆" },
+        { "en": "turn pages", "zh": "翻页" },
+        { "en": "mark a passage", "zh": "标记段落" },
+        { "en": "in all likelihood", "zh": "很可能" },
+        { "en": "coexist", "zh": "共存" }
+      ],
+      "pitfalls": [
+        "不要直接否定对方，先让步再反驳更有说服力。",
+        "注意 coexist 的重音和 -x- 的发音。",
+        "避免用 e-books are bad 这类空洞判断。"
+      ],
+      "checklist": [
+        "有没有先回应对方观点？",
+        "反驳是否针对对方的逻辑？",
+        "是否给出了共存式的结论？",
+        "是否出现因紧张而重复的句式？"
+      ],
+      "keywords": ["e-book", "paper book", "replace", "coexist", "reading experience", "memory"]
+    },
+    {
+      "id": "cet6-group-conflict",
+      "level": "cet6",
+      "type": "situation",
+      "title": "Handle a Group Project Conflict",
+      "zhTitle": "处理小组项目分歧",
+      "difficulty": "中等",
+      "minutes": 2,
+      "prompt": "In a group project, one member never finishes his part on time. What would you say to him and what would you do next?",
+      "situation": "六级口语情景题，考察沟通与解决问题的能力。",
+      "outline": [
+        "先私下沟通，了解原因而不是指责。",
+        "提出具体的解决办法：拆任务、定时间。",
+        "说明如果仍无改善会如何应对。"
+      ],
+      "framework": [
+        { "name": "沟通", "pattern": "I would first talk to him privately and ask ...", "note": "强调 privately，体现成熟做法。" },
+        { "name": "解决", "pattern": "Then we could break the task into ...", "note": "给出可执行的方案。" },
+        { "name": "兜底", "pattern": "If that still does not work, I would ...", "note": "给出最后手段，但语气要克制。" }
+      ],
+      "sample": "I would first talk to him privately rather than complain in front of the whole group, because there may be a reason I do not know about. I would ask whether he is too busy with other courses or whether the task is unclear. Then we could break his part into smaller pieces and agree on two short deadlines, so it feels less overwhelming. I would also offer to help with the first step, which makes it easier for him to start. If that still does not work, I would tell the group honestly and suggest dividing his tasks among the rest of us, so that our final work is not delayed. I think being calm and specific is more useful than getting angry.",
+      "sentences": [
+        { "en": "I would first talk to him privately.", "zh": "我会先私下和他谈。" },
+        { "en": "We could break the task into smaller pieces.", "zh": "我们可以把任务拆成更小的部分。" },
+        { "en": "Being calm and specific is more useful than getting angry.", "zh": "冷静具体比生气更有用。" }
+      ],
+      "expressions": [
+        { "en": "in private", "zh": "私下地" },
+        { "en": "feel overwhelming", "zh": "让人觉得难以承受" },
+        { "en": "agree on a deadline", "zh": "约定截止时间" },
+        { "en": "divide tasks", "zh": "分任务" },
+        { "en": "delay the final work", "zh": "耽误最终成果" }
+      ],
+      "pitfalls": [
+        "不要上来就指责，要先了解原因。",
+        "注意 would 的弱读，不要每个词都重读。",
+        "避免只说 talk to him，要说出谈什么、怎么谈。"
+      ],
+      "checklist": [
+        "是否体现了先沟通、后解决的顺序？",
+        "解决办法是否具体到可执行？",
+        "有没有出现抱怨式语气？",
+        "长段落是否一口气读完而缺少停顿？"
+      ],
+      "keywords": ["group project", "conflict", "private talk", "deadline", "divide", "calm"]
+    },
+    {
+      "id": "cet6-memory-methods",
+      "level": "cet6",
+      "type": "narrative",
+      "title": "How I Improved My Memory",
+      "zhTitle": "我是怎样改善记忆的",
+      "difficulty": "中等",
+      "minutes": 2,
+      "prompt": "Tell us about a method you use to remember new English words. Explain how you started, what you did, and what happened in the end.",
+      "situation": "六级口语叙述题，要求按时间顺序讲清一个改变。",
+      "outline": [
+        "交代起点：以前背单词的困难。",
+        "讲清方法的具体做法与坚持过程。",
+        "给出结果和感受。"
+      ],
+      "framework": [
+        { "name": "起点", "pattern": "I used to ..., and it never worked well.", "note": "用 used to 交代过去习惯。" },
+        { "name": "做法", "pattern": "Then I started to ... every day.", "note": "按时间顺序讲，避免跳来跳去。" },
+        { "name": "结果", "pattern": "After a few weeks, ...", "note": "用具体变化收尾，不要空说 improved a lot。" }
+      ],
+      "sample": "I used to memorize word lists before exams, and it never worked well because I forgot most of them the next day. Last term, I started to learn words in sentences instead. Every morning I chose five new words, wrote one short sentence for each, and read them aloud on my way to class. In the evening, I tried to recall the sentences without looking at my notes. At first it felt slow, but after a few weeks I noticed that I could use those words in writing naturally. I also made a small card of my most common mistakes and reviewed it on the bus. By the end of the term, my vocabulary quiz scores had gone up, and more importantly, memorizing no longer felt like a punishment.",
+      "sentences": [
+        { "en": "I used to memorize word lists before exams.", "zh": "我以前考试前背单词表。" },
+        { "en": "Then I started to learn words in sentences.", "zh": "后来我开始在句子中学单词。" },
+        { "en": "My scores had gone up by the end of the term.", "zh": "到学期末我的分数提高了。" }
+      ],
+      "expressions": [
+        { "en": "used to do something", "zh": "过去常常做某事" },
+        { "en": "recall without looking", "zh": "不看内容回忆" },
+        { "en": "feel like a punishment", "zh": "感觉像一种惩罚" },
+        { "en": "go up", "zh": "上升、提高" },
+        { "en": "most common mistakes", "zh": "最常见的错误" }
+      ],
+      "pitfalls": [
+        "叙述题要按时间顺序，不要先讲结果。",
+        "注意 used to 后接动词原形。",
+        "避免通篇一般现在时，过去的事要用过去时。"
+      ],
+      "checklist": [
+        "是否讲清了起点、做法和结果？",
+        "时态是否一致地使用了过去时？",
+        "结果是否具体到可以让人相信？",
+        "录音里有没有反复的 and then？"
+      ],
+      "keywords": ["memory", "vocabulary", "sentences", "recall", "review", "improve"]
+    },
+    {
+      "id": "kaoyan-research-interest",
+      "level": "kaoyan",
+      "type": "self-intro",
+      "title": "Introduce Your Research Interest",
+      "zhTitle": "介绍你的研究兴趣",
+      "difficulty": "困难",
+      "minutes": 2,
+      "prompt": "In a postgraduate interview, introduce your academic background and explain why you are interested in this research direction.",
+      "situation": "考研复试英文自我介绍环节，考察学术表达与动机。",
+      "outline": [
+        "简要介绍本科专业与一项相关训练。",
+        "说明具体研究兴趣及来源（课程、论文或项目）。",
+        "讲清为什么选择该方向和本校。"
+      ],
+      "framework": [
+        { "name": "背景", "pattern": "I majored in ... and took a course in ...", "note": "只选一项最相关的经历。" },
+        { "name": "兴趣", "pattern": "My interest in ... began when ...", "note": "给出兴趣的具体触发点。" },
+        { "name": "动机", "pattern": "I chose this program because ...", "note": "把研究方向和学校特色结合起来。" }
+      ],
+      "sample": "I majored in computer science, and in my third year I took a course in data mining, which changed the way I think about problems. My interest in natural language processing began when I wrote a small program to classify news articles for a course project. I noticed that even a simple model could find patterns I had missed, and I wanted to understand why. I chose this program because your laboratory has published several papers on Chinese text understanding, which is exactly the area I hope to explore. I am not an expert yet, but I have been reading papers in this field for six months, and I am eager to learn from the professors here.",
+      "sentences": [
+        { "en": "I majored in computer science.", "zh": "我的专业是计算机科学。" },
+        { "en": "My interest in natural language processing began when ...", "zh": "我对自然语言处理的兴趣始于……" },
+        { "en": "I am eager to learn from the professors here.", "zh": "我很渴望向这里的老师学习。" }
+      ],
+      "expressions": [
+        { "en": "take a course in", "zh": "选修……课程" },
+        { "en": "research direction", "zh": "研究方向" },
+        { "en": "course project", "zh": "课程项目" },
+        { "en": "be eager to", "zh": "渴望做某事" },
+        { "en": " explore an area", "zh": "探索一个领域" }
+      ],
+      "pitfalls": [
+        "不要泛泛说 I like AI，要说出具体方向。",
+        "注意 major 作动词时的发音与用法。",
+        "避免夸大经历，复试问答会被追问细节。"
+      ],
+      "checklist": [
+        "背景、兴趣、动机是否都被覆盖？",
+        "兴趣是否有具体来源？",
+        "是否提到与目标方向的匹配？",
+        "有没有不确定的经历被说得太满？"
+      ],
+      "keywords": ["postgraduate", "research interest", "natural language processing", "laboratory", "motivation", "papers"]
+    },
+    {
+      "id": "kaoyan-failure-lesson",
+      "level": "kaoyan",
+      "type": "narrative",
+      "title": "A Failure That Taught Me a Lot",
+      "zhTitle": "一次让我学到很多的失败",
+      "difficulty": "困难",
+      "minutes": 2,
+      "prompt": "Describe a failure in your academic life. What happened, what did you learn, and how did it change your approach?",
+      "situation": "考研复试常见问题，考察自我反思与成长。",
+      "outline": [
+        "交代失败的具体事件和背景。",
+        "分析原因，重点是自身可改进的地方。",
+        "说明之后的改变与结果。"
+      ],
+      "framework": [
+        { "name": "事件", "pattern": "In my second year, I failed ...", "note": "一句话交代事件，不要铺垫过多。" },
+        { "name": "归因", "pattern": "Looking back, the main reason was that ...", "note": "归因到自己可控的方面。" },
+        { "name": "改变", "pattern": "Since then, I have ...", "note": "用可见的行动收尾。" }
+      ],
+      "sample": "In my second year, I failed a course project because our team submitted the report three days late. At first I blamed the other members, but looking back, the main reason was that I did not set a clear schedule at the beginning. I assumed everyone would work at the same speed, and I did not check progress until the last week. Since then, I have changed the way I work with teams. I now write a simple timetable on the first day, divide tasks by name, and hold a short check-in twice a week. In my next project, we finished two days early and got an excellent grade. That failure taught me that being responsible means planning ahead, not just working hard at the end.",
+      "sentences": [
+        { "en": "Looking back, the main reason was that ...", "zh": "回想起来，主要原因是……" },
+        { "en": "Since then, I have changed the way I work.", "zh": "从那以后我改变了做事方式。" },
+        { "en": "Being responsible means planning ahead.", "zh": "负责任意味着提前规划。" }
+      ],
+      "expressions": [
+        { "en": "look back", "zh": "回顾、回想" },
+        { "en": "set a clear schedule", "zh": "制定清晰的时间表" },
+        { "en": "check progress", "zh": "检查进度" },
+        { "en": "hold a check-in", "zh": "进行一次简短碰头" },
+        { "en": "plan ahead", "zh": "提前规划" }
+      ],
+      "pitfalls": [
+        "不要把失败全归因于外部因素。",
+        "注意 submitted 的结尾 -ted 发音。",
+        "避免只讲教训不讲具体改变。"
+      ],
+      "checklist": [
+        "事件是否具体、可核查？",
+        "归因是否落在自己能改进的地方？",
+        "改变是否有随后的结果支撑？",
+        "叙述时有没有明显卡顿或自我纠正？"
+      ],
+      "keywords": ["failure", "reflection", "teamwork", "schedule", "responsibility", "improve"]
+    },
+    {
+      "id": "kaoyan-ai-and-jobs",
+      "level": "kaoyan",
+      "type": "debate",
+      "title": "AI Will Create More Jobs Than It Replaces",
+      "zhTitle": "人工智能创造的岗位多于取代的岗位",
+      "difficulty": "困难",
+      "minutes": 2,
+      "prompt": "Some people fear that AI will take away most jobs. Do you agree? Defend your position with clear reasoning.",
+      "situation": "考研复试思辨题，考察观点深度与表达条理。",
+      "outline": [
+        "界定论点：技术替代任务而非职业本身。",
+        "举出被创造的新岗位与新增需求。",
+        "承认转型期的阵痛，提出应对方式。"
+      ],
+      "framework": [
+        { "name": "界定", "pattern": "The key point is that AI replaces tasks, not entire jobs.", "note": "先厘清概念，避免泛泛争论。" },
+        { "name": "论证", "pattern": "History shows that ... For instance, ...", "note": "用历史或现实例子支撑。" },
+        { "name": "补充", "pattern": "The transition will be painful, but ...", "note": "承认代价并提出应对，显得全面。" }
+      ],
+      "sample": "The key point is that AI replaces tasks, not entire jobs. Most professions are a bundle of tasks, and only the repetitive ones can be automated. History shows that similar fears appeared when computers were introduced, yet new roles such as data analysis and software testing were created. Today we are already seeing demand for people who can train models, check their outputs, and apply them in specific industries like healthcare and education. The transition will be painful, of course, because workers need time and support to learn new skills. That is why I believe universities and companies should invest in retraining. If we focus on skills that require judgment and empathy, technology is more likely to extend our work than to end it.",
+      "sentences": [
+        { "en": "AI replaces tasks, not entire jobs.", "zh": "人工智能取代的是任务，而不是整个职业。" },
+        { "en": "History shows that similar fears appeared before.", "zh": "历史上出现过类似的担忧。" },
+        { "en": "Technology is more likely to extend our work than to end it.", "zh": "技术更可能延展我们的工作，而不是终结它。" }
+      ],
+      "expressions": [
+        { "en": "a bundle of tasks", "zh": "一系列任务的集合" },
+        { "en": "be automated", "zh": "被自动化" },
+        { "en": "repetitive tasks", "zh": "重复性任务" },
+        { "en": "invest in retraining", "zh": "投入再培训" },
+        { "en": "require judgment and empathy", "zh": "需要判断力与同理心" }
+      ],
+      "pitfalls": [
+        "不要把话题讲成技术科普，要始终回应立场。",
+        "注意 automated 的重音在第一音节。",
+        "避免给出过于绝对的判断，保留限定条件。"
+      ],
+      "checklist": [
+        "是否先界定了核心概念？",
+        "是否给了历史或现实的例子？",
+        "是否承认了转型代价？",
+        "是否因追求复杂句式而出现语法错误？"
+      ],
+      "keywords": ["artificial intelligence", "automation", "jobs", "transition", "retraining", "judgment"]
+    }
+  ]
+}

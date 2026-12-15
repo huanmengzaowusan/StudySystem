@@ -16,8 +16,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
 const TOOL = path.join(ROOT, 'tools', 'study.mjs')
 
-const subjects = await import('../lib/subjects.js')
-const cdb = await import('../lib/cdb.js')
+const subjects = await import('../lib/core/subjects.js')
+const cdb = await import('../lib/computer/cdb.js')
 
 function cli(...args) {
   const out = execFileSync(process.execPath, [TOOL, ...args, '--json'], {
@@ -27,16 +27,18 @@ function cli(...args) {
   return JSON.parse(out)
 }
 
-test('C++ 是计算机科目下 C 语言之后的第二个模块', () => {
+test('C++ 已并入计算机科目的编程语言模块', () => {
   const subject = subjects.getSubject('computer')
   assert.ok(subject)
-  assert.deepEqual(subject.modules.map((module) => module.id), ['c-lang', 'cpp-lang', 'py-lang', 'java-lang', 'go-lang', 'competition'])
+  assert.deepEqual(subject.modules.map((module) => module.id), ['programming', 'competition'])
 
-  const cpp = subjects.getModule('computer', 'cpp-lang')
-  assert.ok(cpp)
-  assert.equal(cpp.name, 'C++')
-  assert.equal(cpp.short, 'C++')
-  assert.match(cpp.intro, /系统学习/)
+  const programming = subjects.getModule('computer', 'programming')
+  assert.ok(programming)
+  assert.equal(programming.name, '编程语言')
+  assert.match(programming.intro, /C\+\+/)
+
+  // 语言不再作为独立模块出现在注册表里，改为进入「编程语言」后选择。
+  assert.equal(subjects.getModule('computer', 'cpp-lang'), null)
 })
 
 test('C++ 系统学习数据完整：13 章 / 39 节', () => {
@@ -102,7 +104,7 @@ test('C++ 题目数据完整，难度筛选与搜索可用', () => {
 
 test('C++ 题目进度独立存储，不影响 C 语言', () => {
   cdb.updateCppProblemProgress('cpp-hello', { status: 'done', star: true })
-  let stats = cdb.cppdbStats()
+  const stats = cdb.cppdbStats()
   assert.equal(stats.problems.done, 1)
   assert.equal(stats.problems.starred, 1)
 
@@ -125,29 +127,35 @@ test('C++ 题目进度独立存储，不影响 C 语言', () => {
 
 test('C++ 标准库速查按头文件分组并可筛选', () => {
   const stats = cdb.cppdbStats()
-  assert.equal(stats.library.headers, 8)
-  assert.equal(stats.library.functions, 48)
+  assert.equal(stats.library.headers, 31)
+  assert.equal(stats.library.functions, 235)
 
   const headers = cdb.listCppHeaders()
-  assert.equal(headers.length, 8)
+  assert.equal(headers.length, 31)
   assert.deepEqual(
     headers.map((item) => item.id),
-    ['iostream', 'string', 'vector', 'map', 'set', 'algorithm', 'memory', 'fstream'],
+    [
+      'iostream', 'iomanip', 'string', 'cctype', 'cstring', 'cstdio', 'cmath', 'climits',
+      'vector', 'deque', 'list', 'stack', 'queue', 'priority_queue',
+      'map', 'unordered_map', 'set', 'unordered_set', 'multiset', 'bitset',
+      'iterator', 'algorithm', 'numeric', 'utility', 'tuple', 'functional',
+      'memory', 'thread', 'mutex', 'stdexcept', 'fstream',
+    ],
   )
-  assert.ok(headers.every((item) => item.count === 6))
+  assert.ok(headers.every((item) => item.count >= 4 && item.summary))
 
   const algorithm = cdb.listCppFunctions({ header: 'algorithm', pageSize: 200 })
-  assert.equal(algorithm.total, 6)
+  assert.equal(algorithm.total, 21)
   assert.ok(algorithm.functions.every((item) => item.headerId === 'algorithm'))
 
   const search = cdb.listCppFunctions({ query: '排序', pageSize: 200 })
   assert.ok(search.total > 0)
 
-  const fn = cdb.getCppFunction('std::sort', 'algorithm')
+  const fn = cdb.getCppFunction('sort', 'algorithm')
   assert.ok(fn)
   assert.equal(fn.headerId, 'algorithm')
   assert.match(fn.prototype, /sort/)
-  assert.equal(cdb.getCppFunction('std::sort', 'vector'), null)
+  assert.equal(cdb.getCppFunction('sort', 'vector'), null)
   assert.equal(cdb.getCppFunction('missing'), null)
 })
 
@@ -156,7 +164,7 @@ test('命令行入口可查询 C++ 数据库并更新题目进度', () => {
   assert.equal(stats.ok, true)
   assert.equal(stats.stats.basics.chapters, 13)
   assert.equal(stats.stats.problems.total, 24)
-  assert.equal(stats.stats.library.functions, 48)
+  assert.equal(stats.stats.library.functions, 235)
 
   const chapter = cli('cpp-chapter', '--id', 'classes')
   assert.equal(chapter.chapter.id, 'classes')
@@ -166,8 +174,8 @@ test('命令行入口可查询 C++ 数据库并更新题目进度', () => {
   assert.equal(problem.problem.id, 'cpp-sort-array')
   assert.match(problem.problem.code, /int main/)
 
-  const fn = cli('cpp-function', '--name', 'std::sort', '--header', 'algorithm')
-  assert.equal(fn.function.name, 'std::sort')
+  const fn = cli('cpp-function', '--name', 'sort', '--header', 'algorithm')
+  assert.equal(fn.function.name, 'sort')
 
   const marked = cli('cpp-progress', '--id', 'cpp-hello', '--status', 'done', '--star')
   assert.equal(marked.progress.status, 'done')
@@ -177,7 +185,7 @@ test('命令行入口可查询 C++ 数据库并更新题目进度', () => {
 
 test('宿主接口可读取 C++ 数据库', async () => {
   const { EventEmitter } = await import('node:events')
-  const plugin = (await import('../lib/index.js')).default
+  const plugin = (await import('../index.js')).default
   const routes = new Map()
   const connection = { isTrusted: () => true, requestRejection: () => false }
   const ctx = {
@@ -240,13 +248,13 @@ test('宿主接口可读取 C++ 数据库', async () => {
   assert.match(problem.body.problem.code, /int main/)
 
   const headers = await call('GET', '/dsh-study/api/cppdb/headers')
-  assert.equal(headers.body.headers.length, 8)
+  assert.equal(headers.body.headers.length, 31)
 
   const functions = await call('GET', '/dsh-study/api/cppdb/functions?q=sort')
-  assert.ok(functions.body.functions.some((item) => item.name === 'std::sort'))
+  assert.ok(functions.body.functions.some((item) => item.name === 'sort'))
 
-  const fn = await call('GET', '/dsh-study/api/cppdb/function?name=std%3A%3Asort&header=algorithm')
-  assert.equal(fn.body.function.name, 'std::sort')
+  const fn = await call('GET', '/dsh-study/api/cppdb/function?name=sort&header=algorithm')
+  assert.equal(fn.body.function.name, 'sort')
 
   const marked = await call('POST', '/dsh-study/api/cppdb/problem/progress', { id: 'cpp-hello', status: 'done' })
   assert.equal(marked.body.progress.status, 'done')
@@ -257,7 +265,7 @@ test('客户端注册 C++ 面板', async () => {
   let captured = null
   globalThis.window = { __ModuleLoader__: { load: (def) => { captured = def } } }
   globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
-  await import('../lib/client.js')
+  await import('../client.js')
   assert.ok(captured, 'client.js 应该通过 ModuleLoader 注册')
 
   const React = {

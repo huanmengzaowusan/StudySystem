@@ -10,11 +10,11 @@ const tempHome = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-study-test-'))
 process.env.DSH_HOME = tempHome
 const dataDir = fileURLToPath(new URL('../lib/data', import.meta.url))
 
-const subjects = await import('../lib/subjects.js')
-const store = await import('../lib/store.js')
-const config = await import('../lib/config.js')
-const vocab = await import('../lib/vocab.js')
-const audio = await import('../lib/audio.js')
+const subjects = await import('../lib/core/subjects.js')
+const store = await import('../lib/core/store.js')
+const config = await import('../lib/core/config.js')
+const vocab = await import('../lib/english/vocab.js')
+const audio = await import('../lib/english/audio.js')
 
 const cfg = {
   ...config.DEFAULTS,
@@ -36,17 +36,17 @@ test('科目注册表包含大学英语的八个模块', () => {
   }
 })
 
-test('计算机科目排在首位，C 语言模块排在竞赛之前', () => {
+test('计算机科目排在首位，编程语言模块排在竞赛之前', () => {
   const list = subjects.listSubjects()
   assert.equal(list[0].id, 'computer')
   assert.equal(list[0].name, '计算机')
   assert.deepEqual(
     list[0].modules.map((module) => module.id),
-    ['c-lang', 'cpp-lang', 'py-lang', 'java-lang', 'go-lang', 'competition'],
+    ['programming', 'competition'],
   )
   assert.deepEqual(
     list[0].modules.map((module) => module.name),
-    ['C 语言', 'C++', 'Python', 'Java', 'Go', '竞赛'],
+    ['编程语言', '竞赛'],
   )
   // 首位只影响 UI 顺序，默认科目仍保持大学英语。
   assert.equal(subjects.defaultSubjectId(), 'english')
@@ -185,12 +185,16 @@ test('配置读写与默认科目校验', () => {
 test('四六级词库可用且词数正确', () => {
   const books = vocab.listBooks()
   assert.deepEqual(books.map((book) => book.id), ['cet4', 'cet6'])
-  assert.equal(books[0].count, 2607)
-  assert.equal(books[1].count, 5905)
+  // 词数以词库文件为准推导，词库扩充时无需改测试。
+  const cet4 = JSON.parse(fs.readFileSync(path.join(dataDir, 'cet4.json'), 'utf8'))
+  const cet6 = JSON.parse(fs.readFileSync(path.join(dataDir, 'cet6.json'), 'utf8'))
+  assert.equal(books[0].count, cet4.words.length)
+  assert.equal(books[1].count, cet6.words.length)
   assert.ok(books[1].count > books[0].count)
   for (const book of books) {
     assert.match(book.source, /kajweb\/dict/)
   }
+  assert.match(books[0].source, /ECDICT/)
   assert.match(books[1].source, /ECDICT/)
 })
 
@@ -260,7 +264,7 @@ test('词条详情包含音标、释义与例句', () => {
 })
 
 test('单词学习状态与收藏可更新并统计', () => {
-  let result = vocab.updateWordProgress('cet4', 'abandon', { status: 'learning', star: true })
+  const result = vocab.updateWordProgress('cet4', 'abandon', { status: 'learning', star: true })
   assert.equal(result.status, 'learning')
   assert.equal(result.star, true)
 
@@ -305,9 +309,9 @@ test('随机抽词可按状态过滤', () => {
 test('四六级音频索引覆盖全部词条', () => {
   const books = audio.listAudioBooks()
   assert.deepEqual(books.map((book) => book.id), ['cet4', 'cet6'])
-  assert.equal(books[0].count, 2607)
-  assert.equal(books[1].count, 5905)
   for (const book of books) {
+    const expectedCount = JSON.parse(fs.readFileSync(path.join(dataDir, `${book.id}.json`), 'utf8')).words.length
+    assert.equal(book.count, expectedCount)
     assert.match(book.source, /youdao/)
     assert.equal(book.accents.us.type, 2)
     assert.equal(book.accents.uk.type, 1)
@@ -345,7 +349,8 @@ test('音频缓存统计能识别已下载文件', () => {
   try {
     assert.equal(audio.audioFor('cet4', 'abandon').accents.uk.cached, true)
     const stats = audio.audioStats('cet4')
-    assert.equal(stats.total, 2607)
+    const expectedTotal = JSON.parse(fs.readFileSync(path.join(dataDir, 'cet4.json'), 'utf8')).words.length
+    assert.equal(stats.total, expectedTotal)
     assert.equal(stats.accents.uk.cached, 1)
     assert.equal(stats.accents.us.cached, 0)
   } finally {

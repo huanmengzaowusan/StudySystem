@@ -16,7 +16,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
 const TOOL = path.join(ROOT, 'tools', 'study.mjs')
 
-const politicsdb = await import('../lib/politicsdb.js')
+const politicsdb = await import('../lib/politics/politicsdb.js')
 
 function cli(...args) {
   const out = execFileSync(process.execPath, [TOOL, ...args, '--json'], {
@@ -148,7 +148,7 @@ test('命令行可读取习概统计、章节、详情与课后思考', () => {
 
 test('宿主接口可读取习概知识库', async () => {
   const { EventEmitter } = await import('node:events')
-  const plugin = (await import('../lib/index.js')).default
+  const plugin = (await import('../index.js')).default
   const routes = new Map()
   const connection = { isTrusted: () => true, requestRejection: () => false }
   const ctx = {
@@ -217,7 +217,7 @@ test('宿主接口可读取习概知识库', async () => {
 })
 
 test('客户端注册习概面板并导出组件', async () => {
-  const code = fs.readFileSync(path.join(ROOT, 'lib/client.js'), 'utf8')
+  const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
   assert.ok(code.includes("moduleId === 'xi-gai'"), '模块路由应包含 xi-gai')
   assert.ok(code.includes('/politicsdb'), '面板应使用 politicsdb 接口')
   assert.ok(code.includes('核心表述'), '专题应渲染核心表述')
@@ -234,7 +234,7 @@ test('客户端注册习概面板并导出组件', async () => {
       },
     },
   }
-  await import('../lib/client.js')
+  await import('../client.js')
   assert.ok(captured, 'client.js 应该通过 ModuleLoader 注册')
 
   const React = {
@@ -255,7 +255,7 @@ test('客户端注册习概面板并导出组件', async () => {
 })
 
 test('习概科目排在大学英语之后', async () => {
-  const { listSubjects } = await import('../lib/subjects.js')
+  const { listSubjects } = await import('../lib/core/subjects.js')
   const ids = listSubjects().map((subject) => subject.id)
   assert.equal(ids.indexOf('politics'), ids.indexOf('english') + 1)
   const politics = listSubjects().find((subject) => subject.id === 'politics')

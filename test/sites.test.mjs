@@ -131,6 +131,19 @@ test('已知站点与自定义难度不发起网络请求', async () => {
   assert.deepEqual(custom.site.tiers.map((tier) => tier.label), ['A', 'B'])
 })
 
+test('蓝桥云课使用内置的难度等级划分', async () => {
+  const result = await detectSite('https://www.lanqiao.cn/problems/', {
+    fetchImpl: failFetch,
+    lookupImpl: publicLookup,
+  })
+  assert.equal(result.ok, true)
+  assert.equal(result.site.source, 'adapter')
+  assert.equal(result.site.name, '蓝桥云课')
+  assert.equal(result.site.adapter, 'lanqiao')
+  assert.deepEqual(result.site.tiers.map((tier) => tier.label),
+    ['LV1', 'LV2', 'LV3', 'LV4', 'LV5', 'LV6', 'LV7', 'LV8'])
+})
+
 test('网址里的用户名密码会被剥离', async () => {
   let fetched = ''
   const result = await detectSite('https://user:pass@example.com/', {

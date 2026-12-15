@@ -21,6 +21,8 @@ const { writeEntry, listNotebook, readNotebookFile, listSites, exportNotebookMar
 const { verifyCode, javaClassName } = await import('../lib/competition/verify.js')
 const { readJob, writeJob, patchJob, listJobs, pruneJobs, summarizeJob } = await import('../lib/competition/jobs.js')
 const { registerCompetition } = await import('../lib/competition/host.js')
+const { saveProblem, readProblem, upsertProblems } = await import('../lib/competition/bank.js')
+const { workDir } = await import('../lib/competition/paths.js')
 
 const CONFIG_FILE = path.join(TMP, 'question.config.json')
 let clientTestApi = null
@@ -43,11 +45,11 @@ writeCfg({
 const routes = new Map()
 let promptImpl = async () => {}
 const promptCalls = []
-let selectModelCalls = 0
+let _selectModelCalls = 0
 
 const sessionController = {
   async create({ sessionId }) { return { sessionId: sessionId || 'created-session' } },
-  async selectModel() { selectModelCalls += 1 },
+  async selectModel() { _selectModelCalls += 1 },
   async prompt(args) {
     promptCalls.push(args)
     return promptImpl(args)
@@ -212,7 +214,7 @@ test('C++ 分词器保留 /* 且跨行不丢字符', async () => {
   let captured = null
   globalThis.window = { __ModuleLoader__: { load: (def) => { captured = def } } }
   globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
-  await import('../lib/client.js')
+  await import('../client.js')
   assert.ok(captured, 'client.js 应该通过 ModuleLoader 注册')
   const React = {
     createElement: () => null,
@@ -749,10 +751,10 @@ test('插件启动时把遗留的运行中任务标记为失败', () => {
     difficulty: '简单',
   })
   // 顺带验证启动时会清掉过期的临时 JSON
-  const workDir = path.join(TMP, 'question-work')
-  fs.mkdirSync(workDir, { recursive: true })
-  const staleFile = path.join(workDir, 'stale-job-01-1.json')
-  const freshFile = path.join(workDir, 'fresh-job-01-1.json')
+  const staleDir = path.join(TMP, 'question-work')
+  fs.mkdirSync(staleDir, { recursive: true })
+  const staleFile = path.join(staleDir, 'stale-job-01-1.json')
+  const freshFile = path.join(staleDir, 'fresh-job-01-1.json')
   fs.writeFileSync(staleFile, '{}', 'utf8')
   fs.writeFileSync(freshFile, '{}', 'utf8')
   const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
@@ -987,6 +989,217 @@ test('跨站 Origin 请求被拒绝', async () => {
   // 没有 Origin 的本地客户端（curl / CLI / 插件自身）照常放行
   const none = await call('GET', '/dsh-question/api/jobs')
   assert.equal(none.status, 200)
+})
+
+// ── 12. 刷题工作台：题库 / 评测 / AI 求助 / AI 抓题 ──────────────────────
+test('题库接口：meta / 蓝桥缓存列表 / 详情', async () => {
+  const meta = await call('GET', '/dsh-question/api/bank/meta')
+  assert.equal(meta.status, 200)
+  assert.ok(meta.json.sites.some((s) => s.id === 'luogu' && s.mode === 'remote'))
+  assert.ok(meta.json.sites.some((s) => s.id === 'lanqiao' && s.mode === 'remote'))
+  assert.ok(Array.isArray(meta.json.luoguDifficulty) && meta.json.luoguDifficulty.length === 9)
+
+  upsertProblems('lanqiao', [{ pid: 'LT1', title: '区间和', difficulty: 'LV2', tags: [] }])
+  const originalFetch = globalThis.fetch
+  globalThis.fetch = async () => ({ ok: false, status: 503, text: async () => '' })
+  let list
+  try {
+    list = await call('GET', '/dsh-question/api/bank/list?site=lanqiao&difficulty=LV2')
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+  assert.equal(list.status, 200)
+  assert.equal(list.json.mode, 'cache')
+  assert.equal(list.json.total, 1)
+  assert.equal(list.json.problems[0].pid, 'LT1')
+
+  saveProblem('lanqiao', { pid: 'LT1', title: '区间和', statement: '题面', samples: [{ input: '1', output: '1' }] })
+  const problem = await call('GET', '/dsh-question/api/bank/problem?site=lanqiao&pid=LT1')
+  assert.equal(problem.status, 200)
+  assert.equal(problem.json.problem.title, '区间和')
+
+  const missing = await call('GET', '/dsh-question/api/bank/problem?site=lanqiao&pid=NOPE')
+  assert.equal(missing.status, 400)
+
+  const noPid = await call('GET', '/dsh-question/api/bank/problem?site=lanqiao')
+  assert.equal(noPid.status, 400)
+})
+
+test('洛谷 Cookie 不回显、可更新、可清除', async () => {
+  const set = await call('POST', '/dsh-question/api/settings', { config: { luoguCookie: '__client_id=abc; __uid=1;' } })
+  assert.equal(set.status, 200)
+  const got = await call('GET', '/dsh-question/api/settings')
+  assert.equal(got.json.config.luoguCookie, '', '明文 Cookie 不回传')
+  assert.equal(got.json.config.hasLuoguCookie, true)
+  const onDisk = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'))
+  assert.equal(onDisk.luoguCookie, '__client_id=abc; __uid=1;')
+
+  // 前端整包回传时 Cookie 字段是空的：不能把已存的清掉
+  await call('POST', '/dsh-question/api/settings', { config: { language: 'C++17' } })
+  const still = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'))
+  assert.equal(still.luoguCookie, '__client_id=abc; __uid=1;')
+
+  const cleared = await call('POST', '/dsh-question/api/luogu/cookie', { clear: true })
+  assert.equal(cleared.status, 200)
+  assert.equal(cleared.json.hasCookie, false)
+  const afterClear = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'))
+  assert.equal(afterClear.luoguCookie, '')
+  const gotAfter = await call('GET', '/dsh-question/api/settings')
+  assert.equal(gotAfter.json.config.hasLuoguCookie, false)
+})
+
+test('评测接口：落草稿、返回逐测试点报告、参数校验', async () => {
+  const gpp = (() => {
+    try { execFileSync('g++', ['--version'], { timeout: 5000, stdio: 'ignore' }); return true } catch { return false }
+  })()
+  saveProblem('luogu', {
+    pid: 'PJP1', title: '评测测试', statement: 'A+B',
+    samples: [{ input: '1 2\n', output: '3\n' }, { input: '3 4\n', output: '7\n' }],
+  })
+  const code = '#include <bits/stdc++.h>\nint main(){int a,b;std::cin>>a>>b;std::cout<<a+b<<std::endl;}'
+  const res = await call('POST', '/dsh-question/api/bank/judge', { site: 'luogu', pid: 'PJP1', code })
+  assert.equal(res.status, 200)
+  assert.equal(readProblem('luogu', 'PJP1').draft, code, '评测前代码要落成草稿')
+  if (gpp) {
+    assert.equal(res.json.ok, true)
+    assert.equal(res.json.passed, 2)
+    const wrong = await call('POST', '/dsh-question/api/bank/judge', {
+      site: 'luogu', pid: 'PJP1',
+      code: '#include <bits/stdc++.h>\nint main(){int a,b;std::cin>>a>>b;std::cout<<a-b<<std::endl;}',
+    })
+    assert.equal(wrong.status, 200)
+    assert.equal(wrong.json.ok, false)
+    assert.equal(wrong.json.results[0].pass, false)
+    assert.equal(wrong.json.results[0].expected.trim(), '3')
+    assert.equal(wrong.json.results[0].actual.trim(), '-1', '报告要带实际输出')
+  } else {
+    assert.equal(res.json.compileOk, false)
+    assert.match(res.json.compileMessage, /编译器/)
+  }
+
+  const empty = await call('POST', '/dsh-question/api/bank/judge', { site: 'luogu', pid: 'PJP1', code: '  ' })
+  assert.equal(empty.status, 400)
+  const noProblem = await call('POST', '/dsh-question/api/bank/judge', { site: 'luogu', pid: 'P-NOPE', code: 'int main(){}' })
+  assert.equal(noProblem.status, 404)
+})
+
+test('编译器接口：自测运行、交卷计分、提交历史与详情', async () => {
+  const gpp = (() => {
+    try { execFileSync('g++', ['--version'], { timeout: 5000, stdio: 'ignore' }); return true } catch { return false }
+  })()
+  saveProblem('luogu', {
+    pid: 'PSUB1', title: '交卷测试', statement: 'A+B',
+    samples: [{ input: '1 2\n', output: '3\n' }, { input: '4 5\n', output: '9\n' }],
+  })
+  const code = '#include <bits/stdc++.h>\nint main(){int a,b;std::cin>>a>>b;std::cout<<a+b<<std::endl;}'
+
+  const run = await call('POST', '/dsh-question/api/bank/run', { code, language: 'C++17', input: '1 2\n' })
+  assert.equal(run.status, 200)
+  if (gpp) {
+    assert.equal(run.json.verdict, 'RUN_OK')
+    assert.equal(run.json.stdout.trim(), '3')
+  }
+
+  const submit = await call('POST', '/dsh-question/api/bank/submit', { site: 'luogu', pid: 'PSUB1', code, language: 'C++17' })
+  assert.equal(submit.status, 200)
+  assert.equal(submit.json.submission.code, undefined, '列表/提交返回不带大段代码')
+  if (gpp) {
+    assert.equal(submit.json.score, 100)
+    assert.equal(submit.json.verdict, 'AC')
+    assert.equal(submit.json.best.accepted, true)
+  }
+
+  const list = await call('GET', '/dsh-question/api/bank/submissions?site=luogu&pid=PSUB1')
+  assert.equal(list.status, 200)
+  assert.equal(list.json.submissions.length, 1)
+  const id = list.json.submissions[0].id
+  const detail = await call('GET', `/dsh-question/api/bank/submission?site=luogu&pid=PSUB1&id=${id}`)
+  assert.equal(detail.status, 200)
+  assert.equal(detail.json.submission.pid, 'PSUB1')
+  assert.ok(detail.json.submission.code.includes('int main'))
+  const missing = await call('GET', '/dsh-question/api/bank/submission?site=luogu&pid=PSUB1&id=nope')
+  assert.equal(missing.status, 404)
+
+  const noProblem = await call('POST', '/dsh-question/api/bank/submit', { site: 'luogu', pid: 'P-NOPE', code })
+  assert.equal(noProblem.status, 404)
+})
+
+test('AI 求助：hint 只给提示、solution 给题解、支持追问', async () => {
+  saveProblem('luogu', { pid: 'PJP2', title: '求助测试', statement: '题面内容', samples: [{ input: '1', output: '1' }] })
+  const written = []
+  const oldImpl = promptImpl
+  promptImpl = async (args) => {
+    const text = args.content?.[0]?.text || ''
+    written.push(text)
+    const m = text.match(/写入文件 "([^"]+)"/)
+    assert.ok(m, 'prompt 里要有回答文件路径')
+    fs.writeFileSync(m[1], '## 提示\n想想前缀和', 'utf8')
+    return {}
+  }
+  try {
+    const hint = await call('POST', '/dsh-question/api/bank/assist', { site: 'luogu', pid: 'PJP2', mode: 'hint', code: 'int main(){}' })
+    assert.equal(hint.status, 200)
+    assert.equal(hint.json.mode, 'hint')
+    assert.match(hint.json.text, /前缀和/)
+    assert.match(written[0], /不要直接给出完整代码/)
+    assert.match(written[0], /题面内容/)
+    assert.ok(!fs.existsSync(path.join(workDir, 'assist-luogu-PJP2.md')), '回答文件要清理')
+
+    const sol = await call('POST', '/dsh-question/api/bank/assist', {
+      site: 'luogu', pid: 'PJP2', mode: 'solution', code: '',
+      question: '为什么不用二分？',
+      history: [{ role: 'ai', text: '上次说了前缀和' }],
+    })
+    assert.equal(sol.status, 200)
+    assert.match(written[1], /完整题解/)
+    assert.match(written[1], /我的追问：为什么不用二分/)
+    assert.match(written[1], /上次说了前缀和/)
+  } finally {
+    promptImpl = oldImpl
+  }
+
+  const noProblem = await call('POST', '/dsh-question/api/bank/assist', { site: 'luogu', pid: 'P-NOPE2', mode: 'hint' })
+  assert.equal(noProblem.status, 404)
+})
+
+test('AI 抓题入库：解析 JSON（含围栏）并合并缓存', async () => {
+  const payload = [
+    { pid: 'LT10', title: '抓题一', difficulty: 'LV3', tags: ['贪心'], statement: '题面A', samples: [{ input: 'x', output: 'y' }] },
+    { title: '抓题二', statement: '题面B', samples: [] },
+  ]
+  const oldImpl = promptImpl
+  promptImpl = async (args) => {
+    const text = args.content?.[0]?.text || ''
+    const m = text.match(/写入文件 "([^"]+)"/)
+    if (m) fs.writeFileSync(m[1], '```json\n' + JSON.stringify(payload) + '\n```', 'utf8')
+    return {}
+  }
+  try {
+    const res = await call('POST', '/dsh-question/api/bank/ingest', { site: 'lanqiao', difficulty: 'LV3', count: 2 })
+    assert.equal(res.status, 200)
+    assert.equal(res.json.added, 2)
+    const originalFetch = globalThis.fetch
+    globalThis.fetch = async () => ({ ok: false, status: 503, text: async () => '' })
+    let list
+    try {
+      list = await call('GET', '/dsh-question/api/bank/list?site=lanqiao')
+    } finally {
+      globalThis.fetch = originalFetch
+    }
+    const titles = list.json.problems.map((p) => p.title)
+    assert.ok(titles.includes('抓题一'))
+    assert.ok(titles.includes('抓题二'), '没有 pid 的题目要用标题兜底入库')
+    const detail = await call('GET', '/dsh-question/api/bank/problem?site=lanqiao&pid=LT10')
+    assert.deepEqual(detail.json.problem.samples, [{ input: 'x', output: 'y' }])
+  } finally {
+    promptImpl = oldImpl
+  }
+
+  // promptImpl 已还原：AI 不写文件 → 抓题报错
+  const again = await call('POST', '/dsh-question/api/bank/ingest', { site: 'lanqiao', difficulty: 'LV3' })
+  assert.equal(again.status, 500)
+  const noDiff = await call('POST', '/dsh-question/api/bank/ingest', { site: 'lanqiao' })
+  assert.equal(noDiff.status, 400)
 })
 
 test.after(() => {

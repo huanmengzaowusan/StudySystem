@@ -16,8 +16,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
 const TOOL = path.join(ROOT, 'tools', 'study.mjs')
 
-const mathdb = await import('../lib/mathdb.js')
-const lineardb = await import('../lib/lineardb.js')
+const mathdb = await import('../lib/math/mathdb.js')
+const lineardb = await import('../lib/math/lineardb.js')
 
 function cli(...args) {
   const out = execFileSync(process.execPath, [TOOL, ...args, '--json'], {
@@ -162,7 +162,7 @@ test('命令行可查询题库、题目详情与更新进度', () => {
 
 test('宿主接口提供习题列表、详情与进度写入', async () => {
   const { EventEmitter } = await import('node:events')
-  const plugin = (await import('../lib/index.js')).default
+  const plugin = (await import('../index.js')).default
   const routes = new Map()
   const connection = { isTrusted: () => true, requestRejection: () => false }
   const ctx = {
@@ -232,7 +232,7 @@ test('宿主接口提供习题列表、详情与进度写入', async () => {
 })
 
 test('客户端提供独立习题页签和做题交互', () => {
-  const code = fs.readFileSync(path.join(ROOT, 'lib/client.js'), 'utf8')
+  const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
   assert.ok(code.includes('function MathProblemsView'))
   assert.ok(code.includes('problemApiBase'))
   assert.ok(code.includes('ds-math-tabs'))
@@ -254,7 +254,7 @@ test('客户端提供独立习题页签和做题交互', () => {
 })
 
 test('客户端可渲染行列式与矩阵，而不是裸文本', () => {
-  const code = fs.readFileSync(path.join(ROOT, 'lib/client.js'), 'utf8')
+  const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
   assert.ok(code.includes('function MathText'))
   assert.ok(code.includes('function MathMatrix'))
   assert.ok(code.includes('function parseLatexMatrix'))
