@@ -1,0 +1,1459 @@
+{
+  "id": "html-basics",
+  "title": "HTML 系统学习",
+  "description": "按 HTML5 规范组织的系统学习内容：文档结构、文本、链接、列表与表格、表单、语义化布局、媒体、可访问性、元信息、响应式、Web Components 与工程实践。",
+  "chapters": [
+    {
+      "id": "html-base",
+      "title": "第 1 章 · HTML 基础与文档结构",
+      "level": "入门",
+      "summary": "从文档骨架、标签与属性讲到字符编码，建立浏览器解析 HTML 的基本模型。",
+      "outline": [
+        "文档骨架：DOCTYPE、html、head、body",
+        "标签、元素、属性与嵌套规则",
+        "字符编码、实体、注释与空白处理",
+        "标准模式与怪异模式的差异",
+        "HTML 与 CSS、JavaScript 的职责边界"
+      ],
+      "examPoints": [
+        "<!DOCTYPE html> 触发标准模式，缺失时可能进入怪异模式",
+        "可见内容放在 body，元信息放在 head",
+        "空元素（void element）没有结束标签，如 img、br、input",
+        "charset 应尽早出现在 head 前 1024 字节内",
+        "HTML 负责结构，CSS 负责表现，JavaScript 负责行为"
+      ],
+      "sections": [
+        {
+          "title": "1.1 文档骨架与 DOCTYPE",
+          "body": [
+            "一个标准 HTML5 文档由 <!DOCTYPE html>、<html>、<head> 和 <body> 组成，浏览器据此进入标准模式。",
+            "head 放字符集、视口、标题、样式与脚本等元信息；body 放用户能看到的页面内容。",
+            "lang 属性声明页面语言，帮助屏幕阅读器选择发音、帮助浏览器断词与翻译。"
+          ],
+          "knowledge": [
+            "<!DOCTYPE html> 不是 HTML 标签，而是文档类型声明，必须位于文档最前面。",
+            "标准模式按 W3C 规范解析；怪异模式模拟旧浏览器行为，盒模型与行高计算可能不同。",
+            "<html lang=\"zh-CN\"> 中的语言代码使用 BCP 47，简体中文常用 zh-CN，英文用 en。",
+            "head 中通常包含 charset、viewport、title，以及 link、style、script 等资源引用。"
+          ],
+          "pitfalls": [
+            "漏写 DOCTYPE 时，浏览器可能按怪异模式渲染，导致宽度与行高和预期不一致。",
+            "把标题、段落等可见内容写进 head，浏览器会把它们提前移入 body，结构变得不可控。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出一个最小可用的 HTML5 文档骨架。",
+              "hint": "包含 DOCTYPE、html、head、body 与 title。",
+              "answer": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>页面标题</title>\n</head>\n<body>\n  页面内容\n</body>\n</html>"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 lang 属性对可访问性很重要？",
+              "hint": "从屏幕阅读器发音与翻译角度回答。",
+              "answer": "lang 告诉浏览器和辅助技术页面使用哪种语言。屏幕阅读器会据此选择发音规则；浏览器也会据此选择断词、字体与翻译策略。缺少 lang 时，中文内容可能被按英文发音朗读。"
+            }
+          ],
+          "code": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>我的第一个页面</title>\n</head>\n<body>\n  <h1>你好，HTML</h1>\n  <p>这是一个标准 HTML5 文档。</p>\n</body>\n</html>"
+        },
+        {
+          "title": "1.2 标签、元素与属性",
+          "body": [
+            "标签是源码中的标记，元素是开始标签、内容和结束标签组成的整体，属性写在开始标签内提供额外信息。",
+            "HTML 标签名和属性名大小写不敏感，但推荐统一小写；属性值通常用双引号包裹。",
+            "元素可以嵌套，但必须正确闭合；浏览器会容错修复，修复结果不一定符合你的本意。"
+          ],
+          "knowledge": [
+            "布尔属性只要出现即为真，如 disabled、checked、required，不需要写 disabled=\"true\"。",
+            "空元素没有内容和结束标签，常见的有 img、br、hr、input、meta、link、source、track。",
+            "自定义数据属性以 data- 开头，可通过 element.dataset 读取，适合存放与行为相关的配置。",
+            "同名属性重复出现时，浏览器通常只保留第一个，后写的值会被忽略。"
+          ],
+          "pitfalls": [
+            "依赖浏览器的容错能力不闭合标签，容易造成后续元素被错误嵌套。",
+            "把块级元素放进 p 等只能包含短语内容的元素，浏览器会自动拆开 p，DOM 结构与源码不同。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "下面哪些是空元素：div、img、br、span、input？",
+              "hint": "空元素没有结束标签。",
+              "answer": "img、br、input 是空元素；div 与 span 需要结束标签。"
+            },
+            {
+              "level": "进阶",
+              "question": "布尔属性 required 写成 required=\"false\" 会怎样？",
+              "hint": "布尔属性的判定规则。",
+              "answer": "仍然视为启用。布尔属性只要存在就为真，与属性值无关；要关闭应完全移除该属性。"
+            }
+          ],
+          "code": "<form>\n  <label for=\"nick\">昵称</label>\n  <input id=\"nick\" name=\"nick\" type=\"text\" required>\n  <button type=\"submit\" disabled>提交</button>\n</form>\n\n<img src=\"avatar.png\" alt=\"用户头像\" width=\"64\" height=\"64\">"
+        },
+        {
+          "title": "1.3 字符编码、实体与注释",
+          "body": [
+            "字符编码决定字节如何映射成字符；UTF-8 能覆盖中文、emoji 等绝大多数字符，是现代网页的默认选择。",
+            "HTML 实体用 &...; 表示特殊字符，例如 &lt; 表示小于号、&amp; 表示 &、&copy; 表示版权符号。",
+            "注释写作 <!-- 注释内容 -->，不会显示在页面上；注释不能嵌套，也不能用来隐藏敏感信息。"
+          ],
+          "knowledge": [
+            "<meta charset=\"utf-8\"> 应放在 head 开头，确保浏览器在解析正文前就知道编码。",
+            "&nbsp; 是不换行空格，会阻止在此处断行；不要用它批量做缩进或布局。",
+            "连续空白与换行在普通文本中会折叠成一个空格；需要保留格式时使用 pre。",
+            "HTML 注释会原样发送到浏览器，任何密钥、内部地址都不应写进注释。"
+          ],
+          "pitfalls": [
+            "页面使用 UTF-8 文件但声明成 GBK，中文会显示为乱码。",
+            "在属性值或文本中直接写未转义的 <、>、&，可能被解析成标签或实体。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "在页面上显示文字 <div> 应该怎么写？",
+              "hint": "使用实体转义尖括号。",
+              "answer": "写 &lt;div&gt;。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么不能在 HTML 注释中放数据库密码？",
+              "hint": "注释会随页面发送到客户端。",
+              "answer": "HTML 注释会原样包含在响应中，任何访问者都能通过查看源代码看到，不能作为保密手段。"
+            }
+          ],
+          "code": "<meta charset=\"utf-8\">\n\n<p>小于号写作 &lt;，& 写作 &amp;，版权符号写作 &copy;。</p>\n<p>这段文字&nbsp;不会被断行。</p>\n\n<!-- 这是注释，访问者可以在源码中看到 -->"
+        }
+      ]
+    },
+    {
+      "id": "html-text",
+      "title": "第 2 章 · 文本、标题与段落",
+      "level": "入门",
+      "summary": "掌握标题层级、段落、强调、引用与预格式文本，写出结构清晰、语义准确的正文。",
+      "outline": [
+        "标题层级与文档大纲",
+        "段落、强调与重要性",
+        "引用、缩写与上下标",
+        "换行、分隔线与预格式文本",
+        "代码、键盘输入与示例输出"
+      ],
+      "examPoints": [
+        "一个页面通常只有一个 h1，标题层级不要跳级",
+        "strong 表示重要性，b 只表示样式上的粗体",
+        "em 表示语气强调，i 常用于术语、外语或图标",
+        "blockquote 表示块引用，q 表示行内引用",
+        "pre 保留空白，常与 code 组合展示代码"
+      ],
+      "sections": [
+        {
+          "title": "2.1 标题层级与文档大纲",
+          "body": [
+            "h1 到 h6 表示六级标题，数字越小层级越高；标题共同构成文档的大纲。",
+            "标题应概括其下内容，不要为了字号而选择标题级别，字号交给 CSS 控制。",
+            "合理的层级是 h1 → h2 → h3，跳级会让屏幕阅读器和搜索引擎难以理解结构。"
+          ],
+          "knowledge": [
+            "一个页面通常只保留一个 h1，作为页面主标题；列表页的每张卡片可以用 h2 或 h3。",
+            "section 与 article 最好有标题，否则在文档大纲中只是一个无名的分区。",
+            "标题不能为空，也不要用标题包裹整段正文；标题是导航锚点，不是排版工具。",
+            "同一页面多个 h1 并非语法错误，但会削弱主标题的唯一性，工程中应统一约定。"
+          ],
+          "pitfalls": [
+            "用 h3 只是因为字号合适，导致大纲出现从 h1 直接跳到 h3。",
+            "把 logo、导航、正文全部塞进 h1，标题失去概括作用。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "页面主标题、章节标题、小节标题分别用哪级标题？",
+              "hint": "按层级从高到低。",
+              "answer": "主标题用 h1，章节标题用 h2，小节标题用 h3。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么不应该用标题标签控制字号？",
+              "hint": "结构与表现分离。",
+              "answer": "标题标签表达的是文档结构，字号属于表现。应使用 CSS 设置字号，否则为了视觉效果会破坏大纲层级。"
+            }
+          ],
+          "code": "<h1>前端学习指南</h1>\n<h2>一、HTML</h2>\n<h3>1.1 文档结构</h3>\n<p>HTML 负责页面的结构与语义。</p>\n<h3>1.2 常用标签</h3>\n<p>标题、段落、列表与链接是最基础的标签。</p>"
+        },
+        {
+          "title": "2.2 段落、强调与引用",
+          "body": [
+            "p 表示段落，是正文最常用的容器；每个段落应表达一个相对完整的意思。",
+            "strong 表示重要内容，em 表示语气强调；浏览器默认都加粗或倾斜，但语义不同。",
+            "blockquote 表示块引用，cite 属性可放来源 URL；q 表示行内引用，浏览器会自动加引号。"
+          ],
+          "knowledge": [
+            "b 只表示样式上的粗体，i 常用于术语、外语、图标；需要强调语义时优先 strong 与 em。",
+            "mark 表示高亮或与当前上下文相关的文本，small 表示附属说明与法律声明。",
+            "abbr 的 title 属性提供缩写全称，首次出现时使用；不要给所有缩写都加。",
+            "sub 与 sup 分别表示下标与上标，适合化学式、数学幂与脚注编号。"
+          ],
+          "pitfalls": [
+            "用 b 代替 strong 表达重要性，会让辅助技术丢失语义。",
+            "用多个 br 制造段落间距，结构上仍是一个段落，样式也难以统一。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "strong 与 b 的区别是什么？",
+              "hint": "从语义与默认样式两方面回答。",
+              "answer": "strong 表示内容重要，具有语义；b 只表示视觉上加粗，不传达重要性。两者默认都加粗。"
+            },
+            {
+              "level": "进阶",
+              "question": "blockquote 与 q 分别适合什么场景？",
+              "hint": "块级与行内。",
+              "answer": "blockquote 用于独立成段的块引用，q 用于句子中的行内引用。"
+            }
+          ],
+          "code": "<p>请务必在提交前<strong>备份数据</strong>。</p>\n<p>我<em>真的</em>不建议这样做。</p>\n<p>HTML 是 <abbr title=\"HyperText Markup Language\">HTML</abbr> 的缩写。</p>\n<blockquote cite=\"https://example.com/spec\">\n  <p>语义优先于样式。</p>\n</blockquote>\n<p>水分子写作 H<sub>2</sub>O，平方写作 m<sup>2</sup>。</p>"
+        },
+        {
+          "title": "2.3 换行、分隔与预格式文本",
+          "body": [
+            "br 表示文本中的强制换行，适合诗歌、地址等确实需要断行的内容；hr 表示主题之间的分隔。",
+            "pre 保留空格与换行，常与 code 组合展示代码；单独使用 pre 时要注意字体与横向滚动。",
+            "code 表示代码片段，kbd 表示键盘输入，samp 表示程序输出，var 表示变量名。"
+          ],
+          "knowledge": [
+            "br 是空元素，不产生段落间距；需要段落间距时应使用 p 与 CSS margin。",
+            "pre 中的内容会原样显示，尖括号仍需转义，否则会被当成标签解析。",
+            "hr 在 HTML5 中表示主题分隔，不再只是水平线；样式由 CSS 控制。",
+            "长代码块建议放在 pre > code 中，并给 pre 设置 overflow-x: auto。"
+          ],
+          "pitfalls": [
+            "用连续 br 控制布局，换主题或响应式时无法统一调整间距。",
+            "在 pre 中直接写 <div> 而不转义，浏览器会把它解析成真实元素。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "展示一段保留缩进的代码，应该用什么组合？",
+              "hint": "预格式 + 代码语义。",
+              "answer": "使用 <pre><code>...</code></pre>，并对代码中的 <、>、& 做实体转义。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 br 不适合做段落间距？",
+              "hint": "结构与表现分离。",
+              "answer": "br 只产生换行，不表达段落边界；用 CSS margin 控制间距更利于维护与响应式调整。"
+            }
+          ],
+          "code": "<p>第一行<br>第二行</p>\n<hr>\n<p>按下 <kbd>Ctrl</kbd> + <kbd>S</kbd> 保存。</p>\n<pre><code>function hello() {\n  return \"world\"\n}</code></pre>"
+        }
+      ]
+    },
+    {
+      "id": "html-links",
+      "title": "第 3 章 · 链接、路径与图片",
+      "level": "入门",
+      "summary": "掌握 a、href、相对路径、锚点与 img，理解链接安全、路径解析和替代文本。",
+      "outline": [
+        "链接目标、打开方式与安全属性",
+        "相对路径、绝对路径与锚点",
+        "图片、替代文本与图片说明",
+        "懒加载与宽高占位",
+        "下载、邮件与电话链接"
+      ],
+      "examPoints": [
+        "target=\"_blank\" 建议同时加 rel=\"noopener\"",
+        "./ 表示当前目录，../ 表示上一级目录，/ 表示站点根目录",
+        "img 的 alt 在图片无法显示时提供替代信息",
+        "装饰性图片使用 alt=\"\"，让辅助技术跳过",
+        "设置 width 与 height 可以减少布局偏移"
+      ],
+      "sections": [
+        {
+          "title": "3.1 链接目标、打开方式与安全",
+          "body": [
+            "a 的 href 指定目标地址，可以是页面、锚点、文件、邮件或电话号码。",
+            "target=\"_blank\" 在新标签页打开链接；rel 用于声明链接关系与安全策略。",
+            "download 属性提示浏览器下载资源，但跨域地址是否下载由服务器响应头决定。"
+          ],
+          "knowledge": [
+            "新标签页打开外部链接时加 rel=\"noopener noreferrer\"，避免新页面通过 window.opener 操作原页面。",
+            "mailto: 与 tel: 分别唤起邮件客户端与拨号应用，移动端体验差异较大。",
+            "href=\"#\" 会跳到页面顶部，容易与按钮混淆；没有目标时改用 button。",
+            "链接文本应能独立说明去向，避免“点击这里”这类无信息文本。"
+          ],
+          "pitfalls": [
+            "使用 javascript:void(0) 作为链接目标，破坏键盘与右键菜单行为。",
+            "把整块卡片做成 a 时，内部又嵌套链接或按钮，造成交互冲突。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "在新标签页打开外部链接，并防止 opener 攻击，应该怎么写？",
+              "hint": "target 与 rel 配合。",
+              "answer": "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">示例</a>"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么链接文本不建议写“点击这里”？",
+              "hint": "屏幕阅读器会列出所有链接。",
+              "answer": "屏幕阅读器常按链接列表导航，脱离上下文后“点击这里”无法说明目标；应写成有意义的描述。"
+            }
+          ],
+          "code": "<a href=\"/docs/\">文档</a>\n<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">外部站点</a>\n<a href=\"report.pdf\" download>下载报告</a>\n<a href=\"mailto:hi@example.com\">发邮件</a>\n<a href=\"tel:+8613800000000\">拨打电话</a>"
+        },
+        {
+          "title": "3.2 相对路径、绝对路径与锚点",
+          "body": [
+            "绝对路径从协议或站点根目录开始，相对路径根据当前文档位置解析。",
+            "./ 表示当前目录，../ 表示上一级目录，/ 表示站点根目录，路径分隔符使用正斜杠。",
+            "href=\"#section\" 跳到当前页面 id 为 section 的元素，跨页面锚点写成 page.html#section。"
+          ],
+          "knowledge": [
+            "base 元素可以改变所有相对链接的解析基准，使用后容易让路径变得难以理解。",
+            "URL 中的空格、中文与特殊字符应进行百分号编码，避免不同服务器解析不一致。",
+            "锚点目标需要唯一的 id，重复 id 会让跳转结果不可预测。",
+            "文件名大小写在不同服务器上可能敏感，部署到 Linux 时路径大小写要一致。"
+          ],
+          "pitfalls": [
+            "在 HTML 中写 Windows 反斜杠路径 images\\a.png，浏览器不会按目录解析。",
+            "相对路径层级写错，本地打开正常、部署到子目录后全部 404。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "从 /blog/post.html 链接到 /assets/logo.png，相对路径怎么写？",
+              "hint": "先回到站点根目录。",
+              "answer": "使用 /assets/logo.png；也可以写 ../assets/logo.png，但以根路径更清晰。"
+            },
+            {
+              "level": "进阶",
+              "question": "同一页面内跳转到 id=\"faq\" 的元素怎么写？",
+              "hint": "片段标识符。",
+              "answer": "<a href=\"#faq\">常见问题</a>"
+            }
+          ],
+          "code": "<a href=\"../index.html\">返回首页</a>\n<a href=\"/assets/logo.png\">站点 Logo</a>\n<a href=\"#faq\">跳到常见问题</a>\n\n<h2 id=\"faq\">常见问题</h2>"
+        },
+        {
+          "title": "3.3 图片、替代文本与说明",
+          "body": [
+            "img 是空元素，src 指定图片地址，alt 提供替代文本，width 与 height 声明显示尺寸。",
+            "替代文本应描述图片传达的信息；纯装饰图片使用 alt=\"\"，让屏幕阅读器忽略。",
+            "figure 与 figcaption 为图片、图表、代码等提供可关联的说明文字。"
+          ],
+          "knowledge": [
+            "alt 不是文件名，也不是“图片”二字；信息型图片要写出图中关键信息。",
+            "同时设置 width 与 height 可以让浏览器预留空间，减少累计布局偏移（CLS）。",
+            "loading=\"lazy\" 让首屏外图片延迟加载；首屏主图不建议懒加载。",
+            "图片上如果有文字，应把文字写进 alt，避免信息只存在于像素中。"
+          ],
+          "pitfalls": [
+            "所有图片都写 alt=\"image\"，等于没有提供有效信息。",
+            "用 img 承载按钮或链接的唯一文本，缺少 alt 时辅助技术无法识别。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "一张纯装饰的背景花纹图片，alt 应该怎么写？",
+              "hint": "装饰性图片的处理。",
+              "answer": "写 alt=\"\"，让辅助技术跳过这张图片。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么要给 img 同时写 width 和 height？",
+              "hint": "布局稳定性。",
+              "answer": "浏览器可以按比例预留空间，图片加载完成前不会发生明显跳动，从而减少布局偏移。"
+            }
+          ],
+          "code": "<img src=\"chart.png\" alt=\"2026 年各季度销售额：Q1 120 万，Q2 180 万\" width=\"640\" height=\"360\">\n\n<figure>\n  <img src=\"logo.png\" alt=\"公司 Logo\" width=\"120\" height=\"40\">\n  <figcaption>公司品牌标识</figcaption>\n</figure>"
+        }
+      ]
+    },
+    {
+      "id": "html-lists",
+      "title": "第 4 章 · 列表、表格与分组",
+      "level": "入门",
+      "summary": "用列表组织并列信息，用表格表达二维数据，并掌握表头、说明与合并单元格。",
+      "outline": [
+        "无序列表、有序列表与描述列表",
+        "列表嵌套与可访问性",
+        "表格结构：caption、thead、tbody、tfoot",
+        "表头 scope 与单元格合并",
+        "表格布局与数据表格的区别"
+      ],
+      "examPoints": [
+        "ul 用于无序列表，ol 用于有序列表，dl 用于名称与描述",
+        "表格只用于二维数据，不用于页面布局",
+        "th 表示表头单元格，scope 说明它作用于行还是列",
+        "caption 为表格提供标题，应作为 table 的第一个子元素",
+        "合并单元格时 colspan 控制列，rowspan 控制行"
+      ],
+      "sections": [
+        {
+          "title": "4.1 无序、有序与描述列表",
+          "body": [
+            "ul 与 ol 的每个直接子元素必须是 li；列表可以嵌套，用于表达层级。",
+            "ol 支持 start、reversed 与 li 的 value 属性，用于自定义编号。",
+            "dl 由 dt（名称）与 dd（描述）组成，适合术语表、元数据与问答。"
+          ],
+          "knowledge": [
+            "ul 与 ol 的直接子元素只能是 li，其他元素应放进 li 内部。",
+            "嵌套列表要放在 li 内，而不是与 li 平级，否则结构不合法。",
+            "列表的圆点、编号样式由 CSS 控制，列表语义不应被样式替代。",
+            "描述列表可以有多个 dt 对应一个 dd，也可以一个 dt 对应多个 dd。"
+          ],
+          "pitfalls": [
+            "用 div + 圆点字符模拟列表，屏幕阅读器无法识别列表结构。",
+            "嵌套列表直接写在 ul 下，浏览器会容错但 DOM 结构不符合预期。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出一个包含两项的有序列表。",
+              "hint": "ol 与 li。",
+              "answer": "<ol>\n  <li>第一步</li>\n  <li>第二步</li>\n</ol>"
+            },
+            {
+              "level": "进阶",
+              "question": "dl 适合什么场景？",
+              "hint": "名称与描述。",
+              "answer": "适合术语与解释、键值对、FAQ 等名称和描述成对出现的内容。"
+            }
+          ],
+          "code": "<ul>\n  <li>HTML</li>\n  <li>CSS\n    <ul>\n      <li>选择器</li>\n      <li>盒模型</li>\n    </ul>\n  </li>\n</ul>\n\n<dl>\n  <dt>HTML</dt>\n  <dd>负责页面结构与语义。</dd>\n</dl>"
+        },
+        {
+          "title": "4.2 表格结构",
+          "body": [
+            "table 内可以用 caption 写标题，用 thead、tbody、tfoot 划分表头、主体与表尾。",
+            "tr 表示行，th 表示表头单元格，td 表示数据单元格。",
+            "thead 与 tfoot 可以在长表格滚动时重复显示，也便于脚本与样式定位。"
+          ],
+          "knowledge": [
+            "caption 应放在 table 内、thead 之前，作为表格的标题。",
+            "th 的 scope=\"col\" 表示列标题，scope=\"row\" 表示行标题。",
+            "表格数据应按行书写，合并单元格后仍要保证每行逻辑完整。",
+            "colgroup 与 col 可以为整列设置样式或语义，但不要用来替代表头。"
+          ],
+          "pitfalls": [
+            "用表格做页面布局，导致语义混乱、响应式困难。",
+            "表头使用 td 加粗，屏幕阅读器无法建立表头与数据的关联。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "表格标题、表头、表体分别用什么元素？",
+              "hint": "caption、thead、tbody。",
+              "answer": "标题用 caption，表头用 thead（内部用 th），表体用 tbody（内部用 td）。"
+            },
+            {
+              "level": "进阶",
+              "question": "scope 属性的作用是什么？",
+              "hint": "表头与数据单元格的关联。",
+              "answer": "scope 说明表头单元格作用于哪些行列，帮助辅助技术正确朗读表格数据。"
+            }
+          ],
+          "code": "<table>\n  <caption>2026 年季度销售额</caption>\n  <thead>\n    <tr><th scope=\"col\">季度</th><th scope=\"col\">金额（万元）</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">Q1</th><td>120</td></tr>\n    <tr><th scope=\"row\">Q2</th><td>180</td></tr>\n  </tbody>\n</table>"
+        },
+        {
+          "title": "4.3 合并单元格与无障碍表格",
+          "body": [
+            "colspan 让单元格横向跨列，rowspan 让它纵向跨行；合并后要相应减少其他行的单元格数量。",
+            "复杂表格可用 headers 属性引用表头 id，建立更精确的关联。",
+            "表格应保持矩形网格：每一行的有效列数相同，否则无障碍工具难以解析。"
+          ],
+          "knowledge": [
+            "colspan 与 rowspan 的值是正整数，不能跨出表格边界。",
+            "合并单元格后，缺失的单元格不是自动补齐，而是被跨行/跨列单元格占据。",
+            "headers 属性接收一个或多个表头 id，适合多层表头。",
+            "响应式场景可以把表格包在可横向滚动的容器里，而不是删掉表头。"
+          ],
+          "pitfalls": [
+            "只给第一行写 colspan，忘记减少后续行的 td 数量，导致表格错位。",
+            "在移动端强行把表格改成卡片，却丢失了表头与数据的对应关系。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "一个单元格横跨两列，应该加什么属性？",
+              "hint": "column span。",
+              "answer": "加 colspan=\"2\"。"
+            },
+            {
+              "level": "进阶",
+              "question": "合并单元格后为什么要检查每行有效列数？",
+              "hint": "表格网格完整性。",
+              "answer": "合并单元格会占据多列或多行，后续行必须相应减少单元格，才能保持矩形网格，避免数据和表头错位。"
+            }
+          ],
+          "code": "<table>\n  <caption>课程安排</caption>\n  <thead>\n    <tr><th scope=\"col\">时间</th><th scope=\"col\">周一</th><th scope=\"col\">周二</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">上午</th><td colspan=\"2\">集中培训</td></tr>\n    <tr><th scope=\"row\">下午</th><td rowspan=\"2\">项目实践</td><td>答疑</td></tr>\n    <tr><th scope=\"row\">晚上</th><td>自习</td></tr>\n  </tbody>\n</table>"
+        }
+      ]
+    },
+    {
+      "id": "html-forms",
+      "title": "第 5 章 · 表单与用户输入",
+      "level": "入门",
+      "summary": "从 form 提交讲到输入类型、标签关联、选择控件与按钮，构建可用的用户输入界面。",
+      "outline": [
+        "form 的 action、method 与编码类型",
+        "input 类型、约束校验与输入提示",
+        "label、fieldset 与 legend",
+        "select、textarea 与 button",
+        "表单可访问性与移动端输入"
+      ],
+      "examPoints": [
+        "GET 把参数放 URL，POST 把数据放请求体",
+        "文件上传必须使用 enctype=\"multipart/form-data\"",
+        "每个可提交控件都应有 name，否则不会被提交",
+        "label 的 for 要与控件的 id 对应",
+        "button 在表单内默认是 submit，需要普通按钮时显式写 type=\"button\""
+      ],
+      "sections": [
+        {
+          "title": "5.1 表单提交与编码",
+          "body": [
+            "form 的 action 指定提交地址，method 指定 GET 或 POST，enctype 指定请求体编码。",
+            "GET 适合查询与幂等操作，参数暴露在 URL；POST 适合创建、修改和敏感数据。",
+            "带文件上传的表单必须设置 enctype=\"multipart/form-data\"，否则文件只会提交文件名。"
+          ],
+          "knowledge": [
+            "没有 name 的控件不会出现在提交数据中，仅靠 id 无法被提交。",
+            "GET 请求有长度限制，且参数会进入浏览器历史、日志与 Referer。",
+            "novalidate 可以关闭浏览器原生校验，但服务端校验永远不能省。",
+            "autocomplete 提示浏览器自动填充，登录与地址表单应保留有意义的字段名。"
+          ],
+          "pitfalls": [
+            "表单里嵌套另一个 form，浏览器会忽略内层 form，提交行为不可预期。",
+            "用 GET 提交密码，敏感信息直接出现在 URL 与服务器日志中。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "上传文件的表单需要设置什么 enctype？",
+              "hint": "multipart。",
+              "answer": "enctype=\"multipart/form-data\"。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么服务端仍要校验，即使 input 加了 required？",
+              "hint": "客户端校验可被绕过。",
+              "answer": "HTML 校验只是用户体验优化，请求可以被脚本、代理或手工构造绕过，服务端必须重新校验所有输入。"
+            }
+          ],
+          "code": "<form action=\"/upload\" method=\"post\" enctype=\"multipart/form-data\">\n  <label for=\"avatar\">头像</label>\n  <input id=\"avatar\" name=\"avatar\" type=\"file\" accept=\"image/*\">\n  <button type=\"submit\">上传</button>\n</form>"
+        },
+        {
+          "title": "5.2 输入类型与约束",
+          "body": [
+            "input 的 type 决定控件形态、键盘布局与基础校验，如 email、url、number、date、range、color。",
+            "required、pattern、min、max、minlength、maxlength 提供原生约束，提交时由浏览器校验。",
+            "inputmode 可以提示移动端键盘类型，type=\"text\" + inputmode=\"numeric\" 适合验证码等场景。"
+          ],
+          "knowledge": [
+            "type=\"number\" 不适合带前导零的编号，输入值会按数字处理。",
+            "pattern 使用 JavaScript 正则语法，但默认要求整体匹配，不要加 ^ 与 $。",
+            "checkbox 与 radio 的 value 是提交值，多个 radio 需要相同 name 才能互斥。",
+            "placeholder 只是提示，不能替代 label；输入后提示消失，可访问性也会下降。"
+          ],
+          "pitfalls": [
+            "用 type=\"text\" 收集邮箱，移动端不会弹出邮箱键盘，也失去基础校验。",
+            "给 radio 设置不同 name，导致多个选项可以同时选中。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "收集年龄应该用哪种 input 类型？",
+              "hint": "数字输入。",
+              "answer": "使用 type=\"number\"，并设置 min、max 与 step。"
+            },
+            {
+              "level": "进阶",
+              "question": "pattern 中的正则需要写 ^ 和 $ 吗？",
+              "hint": "HTML 的匹配规则。",
+              "answer": "不需要。HTML pattern 默认要求整个值匹配，写 ^ 与 $ 反而可能不符合预期。"
+            }
+          ],
+          "code": "<label for=\"email\">邮箱</label>\n<input id=\"email\" name=\"email\" type=\"email\" required autocomplete=\"email\">\n\n<label for=\"age\">年龄</label>\n<input id=\"age\" name=\"age\" type=\"number\" min=\"1\" max=\"120\" step=\"1\">\n\n<input type=\"radio\" id=\"a\" name=\"plan\" value=\"basic\" checked>\n<label for=\"a\">基础版</label>"
+        },
+        {
+          "title": "5.3 标签、分组与选择控件",
+          "body": [
+            "label 通过 for 关联控件 id，点击标签即可聚焦或切换控件，屏幕阅读器也能读出名称。",
+            "fieldset 将相关控件分组，legend 提供分组标题，适合单选组、地址组等。",
+            "select 内使用 option，optgroup 可以给选项分组；textarea 的内容写在标签之间。"
+          ],
+          "knowledge": [
+            "radio 与 checkbox 建议用 label 包裹或通过 for 关联，增大点击区域。",
+            "select 的 option 需要 value 才会提交有意义的值；没有 value 时提交显示文本。",
+            "textarea 的初始值写在开始与结束标签之间，不能用 value 属性。",
+            "button 默认 type 是 submit，表单内的普通按钮要写 type=\"button\"。"
+          ],
+          "pitfalls": [
+            "用 div 模拟下拉框，失去键盘操作、移动端选择器和辅助技术支持。",
+            "表单里所有 button 都不写 type，点击任意按钮都会提交表单。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "label 的 for 应该对应控件的什么属性？",
+              "hint": "唯一标识。",
+              "answer": "对应控件的 id。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么表单内的普通按钮要写 type=\"button\"？",
+              "hint": "button 的默认类型。",
+              "answer": "button 在表单内默认是 submit，点击会触发表单提交；普通按钮应显式设置 type=\"button\"。"
+            }
+          ],
+          "code": "<fieldset>\n  <legend>收货地址</legend>\n  <label for=\"city\">城市</label>\n  <select id=\"city\" name=\"city\">\n    <option value=\"\">请选择</option>\n    <option value=\"sh\">上海</option>\n    <option value=\"bj\">北京</option>\n  </select>\n  <label for=\"detail\">详细地址</label>\n  <textarea id=\"detail\" name=\"detail\" rows=\"3\"></textarea>\n  <button type=\"button\">定位</button>\n  <button type=\"submit\">保存</button>\n</fieldset>"
+        }
+      ]
+    },
+    {
+      "id": "html-semantic",
+      "title": "第 6 章 · 语义化布局与结构元素",
+      "level": "入门",
+      "summary": "用 header、nav、main、footer、article、section、aside 搭出可读、可导航的页面结构。",
+      "outline": [
+        "页面级区域：header、nav、main、footer",
+        "内容分区：article、section、aside",
+        "div 与 span 的使用边界",
+        "地标与文档大纲",
+        "语义化对 SEO 与可访问性的影响"
+      ],
+      "examPoints": [
+        "一个页面通常只有一个 main，且不应嵌套在 article 等元素内",
+        "article 表示可独立分发的内容，section 表示主题性分区",
+        "section 通常需要标题，否则更像一个普通 div",
+        "nav 用于主要导航链接组，不是所有链接都要放进 nav",
+        "div 与 span 没有语义，只用于布局或样式钩子"
+      ],
+      "sections": [
+        {
+          "title": "6.1 页面级区域与地标",
+          "body": [
+            "header 表示页面或区块的页眉，nav 表示导航链接组，main 表示页面主内容，footer 表示页脚。",
+            "这些元素会形成无障碍地标（landmark），屏幕阅读器用户可以快速在区域之间跳转。",
+            "header 与 footer 可以出现在 article、section 内部，表示该区块的页眉页脚。"
+          ],
+          "knowledge": [
+            "main 应唯一，且只包含页面特有内容，不包含全站导航与版权信息。",
+            "nav 适合主要导航；页脚里的一小段链接不一定需要 nav。",
+            "header 内通常包含标题、logo、搜索与导航，但不是必须包含 h1。",
+            "地标过多会降低导航效率，同一区域不需要重复包裹。"
+          ],
+          "pitfalls": [
+            "页面里出现多个 main，辅助技术无法判断哪个是主内容。",
+            "把整个页面所有内容都包进一个 div，浏览器无法提供区域导航。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "页面主内容应该用哪个元素？",
+              "hint": "唯一的主区域。",
+              "answer": "使用 main，并且一个页面通常只出现一次。"
+            },
+            {
+              "level": "进阶",
+              "question": "header 只能出现在页面顶部吗？",
+              "hint": "区块级页眉。",
+              "answer": "不是。header 也可以出现在 article 或 section 内部，表示该区块的页眉。"
+            }
+          ],
+          "code": "<header>\n  <h1>我的博客</h1>\n  <nav aria-label=\"主导航\">\n    <a href=\"/\">首页</a>\n    <a href=\"/archive/\">归档</a>\n  </nav>\n</header>\n<main>\n  <p>文章列表</p>\n</main>\n<footer>\n  <p>© 2026 我的博客</p>\n</footer>"
+        },
+        {
+          "title": "6.2 内容分区：article、section、aside",
+          "body": [
+            "article 表示可独立分发或复用的完整内容，如博客文章、新闻、论坛帖子、商品卡。",
+            "section 表示文档中的一个主题分区，通常带标题；它不强调独立性。",
+            "aside 表示与主内容相关但可独立存在的旁注，如侧边栏、广告、作者简介。"
+          ],
+          "knowledge": [
+            "article 可以嵌套，例如文章下的评论；每层都应能独立理解。",
+            "section 缺少标题时会退化成普通容器，文档大纲也无法体现其主题。",
+            "aside 放在 article 内表示文章旁注，放在 body 下表示页面级侧栏。",
+            "不要为了样式把所有块都写成 section，div 仍然是合法的布局容器。"
+          ],
+          "pitfalls": [
+            "把每段文字都包成 section，却没有标题，语义反而更混乱。",
+            "用 article 包裹导航、页脚等非独立内容，地标与大纲失真。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "一篇博客文章应该用 article 还是 section？",
+              "hint": "是否可独立分发。",
+              "answer": "使用 article，因为博客文章可以独立分发与复用。"
+            },
+            {
+              "level": "进阶",
+              "question": "section 为什么通常需要标题？",
+              "hint": "文档大纲。",
+              "answer": "section 表达主题分区，标题能说明该分区主题，并让文档大纲与辅助技术导航更清晰。"
+            }
+          ],
+          "code": "<main>\n  <article>\n    <header><h2>HTML 语义化</h2></header>\n    <p>语义化让结构更清晰。</p>\n    <section>\n      <h3>常见误区</h3>\n      <p>不要用 div 模拟所有元素。</p>\n    </section>\n    <aside>作者：前端团队</aside>\n  </article>\n</main>"
+        },
+        {
+          "title": "6.3 div、span 与语义优先级",
+          "body": [
+            "div 是无语义的块级容器，span 是无语义的行内容器，适合纯布局或样式钩子。",
+            "选择元素时先问“这段内容是什么”，再决定标签；不要先想样式。",
+            "语义元素不能完全替代 CSS，复杂布局仍需要 div 作为网格或弹性容器。"
+          ],
+          "knowledge": [
+            "div 与 span 本身不传达含义，滥用会让页面变成“div 汤”。",
+            "可点击的 div 不等于按钮，缺少键盘焦点、回车触发与角色信息。",
+            "span 默认是行内元素，设置宽高前通常需要 display 调整。",
+            "语义化不是“不能用 div”，而是“在合适的地方使用合适的元素”。"
+          ],
+          "pitfalls": [
+            "用 div 绑定 click 事件实现按钮，键盘用户无法操作。",
+            "为了语义而把简单布局拆成大量 section，增加无意义的嵌套。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "div 与 span 的核心区别是什么？",
+              "hint": "显示方式与语义。",
+              "answer": "两者都没有语义；div 默认块级，span 默认行内。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么不要用 div 模拟按钮？",
+              "hint": "可访问性与键盘。",
+              "answer": "div 不天然可聚焦、不能通过回车或空格触发，也没有按钮角色；应使用 button。"
+            }
+          ],
+          "code": "<div class=\"card\">\n  <h2 class=\"card__title\">标题</h2>\n  <p>正文中可以用 <span class=\"highlight\">高亮</span> 标记关键词。</p>\n  <button type=\"button\">查看详情</button>\n</div>"
+        }
+      ]
+    },
+    {
+      "id": "html-media",
+      "title": "第 7 章 · 图片、音视频与嵌入",
+      "level": "进阶",
+      "summary": "掌握 srcset、picture、video、audio、track 与 iframe，构建自适应且安全的媒体内容。",
+      "outline": [
+        "响应式图片：srcset、sizes 与 picture",
+        "视频、音频与字幕轨道",
+        "iframe 嵌入与 sandbox",
+        "媒体加载策略与占位",
+        "第三方内容的安全边界"
+      ],
+      "examPoints": [
+        "srcset 提供候选图片，sizes 告诉浏览器显示宽度",
+        "picture 用于艺术方向或不同格式回退，img 仍是必需的后备",
+        "video 的自动播放通常要求 muted",
+        "track 的 kind=\"captions\" 提供字幕",
+        "iframe 应设置 title，第三方内容建议加 sandbox"
+      ],
+      "sections": [
+        {
+          "title": "7.1 响应式图片：srcset、sizes 与 picture",
+          "body": [
+            "srcset 让浏览器根据设备像素比、视口宽度和网络条件选择合适图片。",
+            "sizes 描述图片在不同媒体条件下的显示宽度，帮助浏览器计算候选图的有效密度。",
+            "picture 配合 source 实现艺术方向切换或现代格式回退，内部的 img 是必需的后备。"
+          ],
+          "knowledge": [
+            "srcset 的 w 描述符表示图片固有宽度，x 描述符表示像素密度，二者不要混用。",
+            "sizes 写的是 CSS 显示宽度，不是图片文件宽度。",
+            "picture 中 source 的 media 与 type 按顺序匹配，第一个匹配的 source 生效。",
+            "格式回退时把 AVIF、WebP 放前面，JPEG 放最后的 img。"
+          ],
+          "pitfalls": [
+            "只写 srcset 不写 sizes，浏览器默认按 100vw 估算，可能选到过大的图片。",
+            "在 picture 中省略 img，导致不支持 source 的浏览器没有任何图片可显示。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "响应式图片中 srcset 与 sizes 各起什么作用？",
+              "hint": "候选图与显示宽度。",
+              "answer": "srcset 提供不同尺寸或密度的候选图片；sizes 告诉浏览器图片在不同条件下的显示宽度。"
+            },
+            {
+              "level": "进阶",
+              "question": "picture 中的 img 可以省略吗？",
+              "hint": "后备内容。",
+              "answer": "不可以。img 是实际渲染与回退元素，source 只提供候选资源。"
+            }
+          ],
+          "code": "<picture>\n  <source type=\"image/avif\" srcset=\"hero.avif\">\n  <source type=\"image/webp\" srcset=\"hero.webp\">\n  <img src=\"hero.jpg\" alt=\"团队合影\" width=\"1200\" height=\"630\">\n</picture>\n\n<img\n  src=\"photo-800.jpg\"\n  srcset=\"photo-400.jpg 400w, photo-800.jpg 800w, photo-1600.jpg 1600w\"\n  sizes=\"(max-width: 600px) 100vw, 50vw\"\n  alt=\"产品展示\"\n>"
+        },
+        {
+          "title": "7.2 视频、音频与字幕",
+          "body": [
+            "video 与 audio 通过 source 提供多个格式，controls 显示播放控件。",
+            "video 的 poster 指定封面图，preload 控制预加载策略，muted 与 autoplay 常一起使用。",
+            "track 为视频或音频提供字幕、章节与描述，kind=\"captions\" 是常见的字幕类型。"
+          ],
+          "knowledge": [
+            "浏览器通常禁止有声音的自动播放，自动播放视频应加 muted，并提供手动播放入口。",
+            "不要只依赖自动播放传达关键信息，用户可能关闭声音或阻止播放。",
+            "字幕文件通常是 WebVTT（.vtt），track 需要 srclang 与 label。",
+            "preload=\"none\" 可以节省流量，但用户点击播放时才会开始加载。"
+          ],
+          "pitfalls": [
+            "自动播放带声音的视频，被浏览器拦截后页面看起来像坏了。",
+            "视频没有字幕轨道，听障用户无法获取音频信息。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "给视频添加中文字幕，track 的关键属性有哪些？",
+              "hint": "kind、src、srclang、label。",
+              "answer": "<track kind=\"captions\" src=\"zh.vtt\" srclang=\"zh\" label=\"中文\" default>"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么自动播放视频通常要加 muted？",
+              "hint": "浏览器自动播放策略。",
+              "answer": "浏览器通常只允许静音视频自动播放，带声音的自动播放会被拦截。"
+            }
+          ],
+          "code": "<video controls width=\"640\" poster=\"cover.jpg\" preload=\"metadata\">\n  <source src=\"demo.mp4\" type=\"video/mp4\">\n  <source src=\"demo.webm\" type=\"video/webm\">\n  <track kind=\"captions\" src=\"demo-zh.vtt\" srclang=\"zh\" label=\"中文\" default>\n  你的浏览器不支持 video 元素。\n</video>\n\n<audio controls src=\"podcast.mp3\"></audio>"
+        },
+        {
+          "title": "7.3 iframe 嵌入与安全边界",
+          "body": [
+            "iframe 在当前页面中嵌入另一个文档，常用于地图、视频、支付与第三方组件。",
+            "sandbox 限制嵌入文档的能力，可以按需开放 allow-scripts、allow-forms 等权限。",
+            "iframe 应设置 title，描述嵌入内容，供屏幕阅读器识别。"
+          ],
+          "knowledge": [
+            "不要给不受信任的 iframe 同时加 allow-scripts 与 allow-same-origin，这会削弱沙箱隔离。",
+            "loading=\"lazy\" 可以延迟加载首屏外的 iframe，减少初始请求。",
+            "allow 属性控制摄像头、麦克风、全屏等权限，按最小权限原则配置。",
+            "object 与 embed 在现代页面中较少使用，优先选择语义更清晰的 iframe 或原生媒体元素。"
+          ],
+          "pitfalls": [
+            "嵌入第三方页面却不加 sandbox，等于把完整脚本权限交给对方。",
+            "iframe 没有 title，辅助技术只能读到一个无名的框架。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "iframe 的 title 属性有什么作用？",
+              "hint": "辅助技术识别。",
+              "answer": "title 描述嵌入内容，屏幕阅读器会把它作为框架名称读出。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 sandbox 不建议同时开放 allow-scripts 与 allow-same-origin？",
+              "hint": "沙箱隔离。",
+              "answer": "同时开放后，嵌入页面可以访问同源资源并执行脚本，沙箱的隔离效果会被大幅削弱。"
+            }
+          ],
+          "code": "<iframe\n  src=\"https://example.com/map\"\n  title=\"公司位置地图\"\n  width=\"600\"\n  height=\"400\"\n  loading=\"lazy\"\n  sandbox=\"allow-scripts allow-same-origin\"\n  referrerpolicy=\"no-referrer\"\n></iframe>"
+        }
+      ]
+    },
+    {
+      "id": "html-a11y",
+      "title": "第 8 章 · 可访问性与 ARIA",
+      "level": "进阶",
+      "summary": "从语义、标签、键盘与焦点出发，理解 ARIA 的正确用法与常见误区。",
+      "outline": [
+        "可访问性目标与语义优先原则",
+        "ARIA 角色、标签与状态",
+        "键盘操作与焦点管理",
+        "屏幕阅读器与实时区域",
+        "常见可访问性错误"
+      ],
+      "examPoints": [
+        "优先使用原生语义元素，ARIA 只用于补足缺失语义",
+        "每个可交互控件都应可通过键盘操作",
+        "aria-label 提供可访问名称，aria-labelledby 引用现有文本",
+        "tabindex=\"0\" 让元素可聚焦，tabindex=\"-1\" 只能通过脚本聚焦",
+        "aria-live 用于播报动态更新的内容"
+      ],
+      "sections": [
+        {
+          "title": "8.1 可访问性基础与语义优先",
+          "body": [
+            "可访问性让使用屏幕阅读器、键盘、放大镜或语音控制的用户也能完成任务。",
+            "原生元素自带角色、状态、键盘行为与焦点管理，优先使用 button、a、input、label。",
+            "图片替代文本、表单标签、合理标题层级与跳转链接，是最常见也最有效的改进。"
+          ],
+          "knowledge": [
+            "WCAG 的四个原则是感知、可操作、可理解与健壮（POUR）。",
+            "焦点顺序应遵循视觉与阅读顺序，避免用 CSS 改变顺序却不调整 DOM。",
+            "跳转链接（skip link）让键盘用户可以跳过导航直达主内容。",
+            "颜色不能是传达信息的唯一方式，错误状态还应配合文字或图标。"
+          ],
+          "pitfalls": [
+            "用 div 加 onclick 做按钮，键盘用户无法触发。",
+            "全局设置 outline: none 去掉焦点框，键盘用户不知道当前焦点在哪里。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "实现按钮时为什么优先用 button 而不是 div？",
+              "hint": "原生语义与键盘行为。",
+              "answer": "button 自带按钮角色、可聚焦、可用回车与空格触发，并会被辅助技术识别；div 需要手动补齐这些能力。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么不能只用颜色表示错误？",
+              "hint": "色觉差异。",
+              "answer": "部分用户无法区分颜色，错误信息应同时提供文字、图标或边框等非颜色线索。"
+            }
+          ],
+          "code": "<a class=\"skip-link\" href=\"#main\">跳到主内容</a>\n<main id=\"main\" tabindex=\"-1\">\n  <h1>页面标题</h1>\n  <button type=\"button\">保存</button>\n</main>"
+        },
+        {
+          "title": "8.2 ARIA 角色、标签与状态",
+          "body": [
+            "ARIA 通过 role、aria-* 属性补充语义，但不会自动增加键盘行为或样式。",
+            "aria-label 提供可访问名称，aria-labelledby 引用页面上已有文本，后者更利于翻译与复用。",
+            "aria-hidden=\"true\" 让辅助技术忽略元素，但不能用于仍可聚焦的内容。"
+          ],
+          "knowledge": [
+            "ARIA 第一原则：能用原生 HTML 解决，就不要加 ARIA。",
+            "role 要与元素实际行为一致，声明 role=\"button\" 却不处理键盘事件仍然是错的。",
+            "aria-expanded、aria-checked、aria-selected 等状态需要随交互同步更新。",
+            "aria-live 适合提示、计数、搜索结果等动态区域，滥用会频繁打断用户。"
+          ],
+          "pitfalls": [
+            "给普通 div 加 role=\"button\" 就以为完成了可访问性改造。",
+            "对 aria-hidden=\"true\" 的元素内部仍保留可聚焦链接，导致焦点进入不可见区域。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "aria-label 与 aria-labelledby 的区别是什么？",
+              "hint": "直接文本与引用。",
+              "answer": "aria-label 直接提供名称文本；aria-labelledby 引用页面上已有元素的 id，复用其文本。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么 aria-hidden 不能加在含可聚焦元素的容器上？",
+              "hint": "焦点与可见性冲突。",
+              "answer": "辅助技术会忽略该容器，但键盘仍可能聚焦内部元素，形成“看不见却能聚焦”的矛盾状态。"
+            }
+          ],
+          "code": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"menu\">\n  菜单\n</button>\n<ul id=\"menu\" hidden>\n  <li><a href=\"/profile\">个人资料</a></li>\n</ul>\n\n<div role=\"status\" aria-live=\"polite\">已保存</div>"
+        },
+        {
+          "title": "8.3 键盘操作与焦点管理",
+          "body": [
+            "所有交互都应支持 Tab 聚焦、Enter 或 Space 触发、Esc 关闭等常见键盘约定。",
+            "tabindex=\"0\" 把元素加入自然 Tab 顺序，tabindex=\"-1\" 只能通过脚本聚焦。",
+            "模态对话框打开时应把焦点移入，关闭时归还触发按钮，并限制焦点在对话框内循环。"
+          ],
+          "knowledge": [
+            "避免使用正数 tabindex，它会打乱自然焦点顺序并难以维护。",
+            ":focus-visible 可以只在键盘操作时显示焦点框，兼顾美观与可访问性。",
+            "inert 属性可以让一段 DOM 完全不可交互，适合模态框背景。",
+            "焦点样式要有足够对比度，不要只靠细微的颜色变化。"
+          ],
+          "pitfalls": [
+            "打开模态框后焦点仍停留在背景页面，键盘用户可以操作到被遮挡的内容。",
+            "为了“好看”删除所有焦点样式，键盘用户无法定位当前元素。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "tabindex=\"0\" 与 tabindex=\"-1\" 有什么区别？",
+              "hint": "是否进入自然 Tab 顺序。",
+              "answer": "tabindex=\"0\" 进入自然 Tab 顺序；tabindex=\"-1\" 不进入自然顺序，只能通过脚本聚焦。"
+            },
+            {
+              "level": "进阶",
+              "question": "模态框关闭后焦点应该回到哪里？",
+              "hint": "触发元素。",
+              "answer": "应回到打开模态框的触发按钮，让键盘用户从原来的位置继续操作。"
+            }
+          ],
+          "code": "<dialog id=\"confirm\">\n  <form method=\"dialog\">\n    <p>确认删除？</p>\n    <button value=\"cancel\">取消</button>\n    <button value=\"ok\">删除</button>\n  </form>\n</dialog>\n\n<style>\n  :focus-visible { outline: 2px solid #2563eb; }\n</style>"
+        }
+      ]
+    },
+    {
+      "id": "html-meta",
+      "title": "第 9 章 · 元信息、SEO 与分享",
+      "level": "进阶",
+      "summary": "配置 title、description、viewport、canonical、Open Graph 与结构化数据，让页面更容易被发现和分享。",
+      "outline": [
+        "head 中的基础元信息",
+        "SEO：标题、描述与规范链接",
+        "社交分享：Open Graph 与 Twitter Card",
+        "结构化数据与 JSON-LD",
+        "爬虫指令与站点地图"
+      ],
+      "examPoints": [
+        "title 应简洁、唯一并包含页面主题",
+        "meta description 影响搜索结果摘要，不直接提升排名",
+        "canonical 用于声明页面的规范 URL",
+        "og:image 建议使用绝对 URL",
+        "JSON-LD 通过 script type=\"application/ld+json\" 嵌入"
+      ],
+      "sections": [
+        {
+          "title": "9.1 head 中的基础元信息",
+          "body": [
+            "title 是页面标题，显示在标签页、搜索结果与分享卡片中，应简洁且唯一。",
+            "meta name=\"description\" 提供页面摘要，搜索引擎可能采用也可能不用。",
+            "meta charset 与 viewport 是移动端与多语言页面的基础配置。"
+          ],
+          "knowledge": [
+            "title 建议控制在 30 个汉字左右，核心信息放前面，避免关键词堆砌。",
+            "description 应概括页面内容，长度约 80–160 个字符，不同页面不要完全复制。",
+            "viewport 的 width=device-width 与 initial-scale=1 是响应式页面的常见起点。",
+            "theme-color 可以影响移动端浏览器地址栏配色，但不是所有浏览器都支持。"
+          ],
+          "pitfalls": [
+            "所有页面共用同一个 title，搜索结果无法区分页面主题。",
+            "缺少 viewport，移动端浏览器按桌面宽度缩放页面，文字变得很小。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "写出基础的 title 与 description 元信息。",
+              "hint": "title 元素与 meta name。",
+              "answer": "<title>HTML 学习指南</title>\n<meta name=\"description\" content=\"从文档结构到语义化布局，系统学习 HTML5。\">"
+            },
+            {
+              "level": "进阶",
+              "question": "meta description 会直接提升搜索排名吗？",
+              "hint": "摘要与排名。",
+              "answer": "不会直接提升排名，它主要用于生成搜索结果摘要，影响点击率。"
+            }
+          ],
+          "code": "<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>HTML 学习指南 · 前端基础</title>\n  <meta name=\"description\" content=\"从文档结构到语义化布局，系统学习 HTML5。\">\n  <meta name=\"theme-color\" content=\"#2563eb\">\n</head>"
+        },
+        {
+          "title": "9.2 SEO、规范链接与社交分享",
+          "body": [
+            "canonical 声明页面的规范 URL，帮助搜索引擎处理重复内容与带参数 URL。",
+            "Open Graph 用 og:title、og:description、og:image 控制社交平台分享卡片。",
+            "Twitter Card 使用 twitter:card、twitter:title 等属性，部分平台也兼容 Open Graph。"
+          ],
+          "knowledge": [
+            "canonical 应指向真实可访问的绝对 URL，且同一内容只保留一个规范地址。",
+            "og:image 建议使用绝对 URL，并保证图片可公开访问、尺寸足够。",
+            "hreflang 用于多语言页面互相关联，需要成对配置并包含自身语言。",
+            "robots meta 可以控制单页索引与链接跟踪，但不应依赖它隐藏敏感页面。"
+          ],
+          "pitfalls": [
+            "分页、筛选参数页都指向不同 canonical，导致重复内容分散权重。",
+            "og:image 写相对路径，分享平台抓取不到图片。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "分享到社交平台时，控制标题与图片的常用协议是什么？",
+              "hint": "Open Graph。",
+              "answer": "Open Graph，使用 og:title、og:description、og:image 等 meta 属性。"
+            },
+            {
+              "level": "进阶",
+              "question": "canonical 应该写相对路径还是绝对 URL？",
+              "hint": "规范地址。",
+              "answer": "建议写完整绝对 URL，避免不同页面解析基准不同造成歧义。"
+            }
+          ],
+          "code": "<link rel=\"canonical\" href=\"https://example.com/html-guide\">\n<meta property=\"og:type\" content=\"article\">\n<meta property=\"og:title\" content=\"HTML 学习指南\">\n<meta property=\"og:description\" content=\"系统学习 HTML5 的文档结构与语义化。\">\n<meta property=\"og:image\" content=\"https://example.com/cover.png\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">"
+        },
+        {
+          "title": "9.3 结构化数据与爬虫指令",
+          "body": [
+            "结构化数据用机器可读的格式描述页面内容，常见格式是 JSON-LD。",
+            "JSON-LD 放在 script type=\"application/ld+json\" 中，描述文章、商品、FAQ 等实体。",
+            "robots.txt 与 sitemap.xml 帮助爬虫发现和控制抓取范围。"
+          ],
+          "knowledge": [
+            "JSON-LD 的 @context 通常为 https://schema.org，@type 指定实体类型。",
+            "结构化数据必须与页面真实内容一致，不能标记不存在的信息。",
+            "meta name=\"robots\" content=\"noindex\" 阻止页面进入索引，但页面仍可能被抓取。",
+            "关键资源被 robots.txt 阻止抓取，会影响搜索引擎渲染与理解页面。"
+          ],
+          "pitfalls": [
+            "JSON-LD 语法错误或字段与页面不符，搜索引擎会忽略整段标记。",
+            "用 noindex 隐藏不想公开的页面，但页面本身仍可被直接访问。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "JSON-LD 应该放在什么 script 类型中？",
+              "hint": "application/ld+json。",
+              "answer": "<script type=\"application/ld+json\">...</script>"
+            },
+            {
+              "level": "进阶",
+              "question": "noindex 能阻止用户直接访问页面吗？",
+              "hint": "索引与访问是两件事。",
+              "answer": "不能。noindex 只告诉搜索引擎不要索引，页面仍可被直接访问；敏感内容必须做权限控制。"
+            }
+          ],
+          "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"HTML 学习指南\",\n  \"author\": { \"@type\": \"Person\", \"name\": \"前端团队\" }\n}\n</script>"
+        }
+      ]
+    },
+    {
+      "id": "html-responsive",
+      "title": "第 10 章 · 响应式与移动端",
+      "level": "进阶",
+      "summary": "从 viewport、媒体查询到流体布局与响应式图片，构建适配多尺寸屏幕的页面。",
+      "outline": [
+        "viewport 与移动优先",
+        "媒体查询与断点选择",
+        "流体布局、clamp 与 aspect-ratio",
+        "触控目标与可读性",
+        "深色模式与用户偏好"
+      ],
+      "examPoints": [
+        "响应式页面需要 viewport meta",
+        "断点应根据内容确定，而不是照抄设备尺寸",
+        "移动优先通常从 min-width 媒体查询开始",
+        "aspect-ratio 可以稳定媒体元素的占位比例",
+        "不要禁用用户缩放"
+      ],
+      "sections": [
+        {
+          "title": "10.1 viewport 与移动优先",
+          "body": [
+            "viewport meta 告诉移动端浏览器如何设置布局视口，width=device-width 让页面宽度等于设备宽度。",
+            "移动优先先设计窄屏样式，再通过 min-width 媒体查询逐步增强。",
+            "触控目标建议至少 44×44 CSS 像素，文字大小与行高要适合小屏阅读。"
+          ],
+          "knowledge": [
+            "initial-scale=1 让页面初始缩放为 1，配合 width=device-width 使用。",
+            "不要设置 user-scalable=no 或 maximum-scale=1，这会阻止用户放大内容。",
+            "移动优先的 CSS 先写基础样式，再用 min-width 覆盖，避免大量覆盖桌面样式。",
+            "视口单位 vh 在移动端可能受地址栏影响，关键布局可结合 dvh 或 min-height 使用。"
+          ],
+          "pitfalls": [
+            "使用固定 1200px 宽度，手机端出现横向滚动。",
+            "为了“还原设计稿”禁用缩放，低视力用户无法放大文字。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "响应式页面的 viewport 通常怎么写？",
+              "hint": "宽度与初始缩放。",
+              "answer": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么不应设置 user-scalable=no？",
+              "hint": "可访问性。",
+              "answer": "它会阻止用户双指缩放，低视力用户无法放大内容，违反可访问性要求。"
+            }
+          ],
+          "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n<style>\n  .card { padding: 1rem; }\n  @media (min-width: 48rem) {\n    .card { padding: 2rem; }\n  }\n</style>"
+        },
+        {
+          "title": "10.2 媒体查询与断点",
+          "body": [
+            "媒体查询根据视口宽度、方向、分辨率与用户偏好应用不同样式。",
+            "断点应选择内容开始变得拥挤的位置，而不是机械照搬 iPhone、iPad 的尺寸。",
+            "min-width 是移动优先的常用写法，max-width 适合从桌面样式向下覆盖。"
+          ],
+          "knowledge": [
+            "使用 em 或 rem 作为媒体查询单位，能更好地跟随用户字体设置。",
+            "范围语法 `(30em <= width < 60em)` 在現代浏览器中可读性更好。",
+            "prefers-color-scheme 与 prefers-reduced-motion 用于尊重系统偏好。",
+            "容器查询（container queries）让组件根据父容器宽度自适应，适合组件库。"
+          ],
+          "pitfalls": [
+            "为每台设备写一个断点，维护成本高且无法覆盖新设备。",
+            "媒体查询只改字号不改布局，窄屏仍然横向溢出。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "移动优先的媒体查询通常用 min-width 还是 max-width？",
+              "hint": "从小到大。",
+              "answer": "通常用 min-width，从窄屏样式逐步增强到宽屏。"
+            },
+            {
+              "level": "进阶",
+              "question": "断点应该如何选择？",
+              "hint": "内容驱动。",
+              "answer": "观察内容在什么宽度开始拥挤或留白过多，在该位置设置断点，而不是照抄设备尺寸。"
+            }
+          ],
+          "code": "<style>\n  .grid { display: grid; gap: 1rem; }\n  @media (min-width: 40em) {\n    .grid { grid-template-columns: repeat(2, 1fr); }\n  }\n  @media (min-width: 64em) {\n    .grid { grid-template-columns: repeat(3, 1fr); }\n  }\n  @media (prefers-reduced-motion: reduce) {\n    * { animation: none !important; }\n  }\n</style>"
+        },
+        {
+          "title": "10.3 流体布局、比例与响应式媒体",
+          "body": [
+            "流体布局使用百分比、fr、minmax 与 clamp，让内容随容器伸缩而不是依赖固定像素。",
+            "aspect-ratio 为图片、视频和占位框声明宽高比，避免加载时布局跳动。",
+            "object-fit 控制替换元素在固定框内的裁剪或缩放方式。"
+          ],
+          "knowledge": [
+            "clamp(最小值, 首选值, 最大值) 可以写出有上下限的流体字号或间距。",
+            "min()、max() 与 calc() 可以组合出更灵活的尺寸计算。",
+            "响应式图片的 sizes 要与 CSS 实际显示宽度一致，否则浏览器会选错资源。",
+            "横向滚动通常来自固定宽度、负边距或未换行的长文本，优先定位根因。"
+          ],
+          "pitfalls": [
+            "给媒体元素写死高度，导致不同比例内容被拉伸变形。",
+            "用 overflow-x: hidden 掩盖横向滚动，实际问题仍然存在。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "如何让视频在不同宽度下保持 16:9 比例？",
+              "hint": "宽高比。",
+              "answer": "设置 aspect-ratio: 16 / 9，并让宽度自适应，配合 object-fit 控制内容。"
+            },
+            {
+              "level": "进阶",
+              "question": "clamp() 的三个参数分别是什么？",
+              "hint": "下限、首选、上限。",
+              "answer": "clamp(最小值, 首选值, 最大值)，结果会被限制在最小与最大值之间。"
+            }
+          ],
+          "code": "<style>\n  .hero {\n    width: min(100% - 2rem, 72rem);\n    margin-inline: auto;\n  }\n  .title { font-size: clamp(1.5rem, 4vw, 3rem); }\n  .video { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }\n</style>"
+        }
+      ]
+    },
+    {
+      "id": "html-components",
+      "title": "第 11 章 · 数据属性、模板与 Web Components",
+      "level": "进阶",
+      "summary": "用 data-* 传递配置，用 template 与 slot 组织可复用结构，理解自定义元素的生命周期。",
+      "outline": [
+        "data-* 属性与 dataset",
+        "template 与内容克隆",
+        "slot 与 Shadow DOM 基础",
+        "自定义元素与生命周期",
+        "组件封装与样式隔离"
+      ],
+      "examPoints": [
+        "data-* 属性名只能包含字母、数字、连字符、点、冒号与下划线",
+        "dataset 会把 data-user-id 映射为 userId",
+        "template 内容不会渲染，需克隆后插入文档",
+        "slot 用于把外部内容分发到 Shadow DOM 中",
+        "自定义元素名称必须包含连字符"
+      ],
+      "sections": [
+        {
+          "title": "11.1 data-* 属性与 dataset",
+          "body": [
+            "data-* 属性用于在 HTML 上存放自定义数据，CSS 与 JavaScript 都可以读取。",
+            "element.dataset 返回一个对象，data-user-id 会映射为 dataset.userId。",
+            "data-* 适合存放配置、状态标记与行为参数，不适合存放大量结构化数据。"
+          ],
+          "knowledge": [
+            "属性值始终是字符串，数字与布尔值需要自行转换。",
+            "dataset 的驼峰映射只针对连字符，属性名中的点、冒号不会自动转换。",
+            "data-* 会出现在 DOM 与源码中，不能存放密钥、令牌等敏感信息。",
+            "大量 JSON 塞进属性会让 HTML 膨胀，复杂数据应通过接口或脚本获取。"
+          ],
+          "pitfalls": [
+            "把用户密码写进 data-password，任何查看源码的人都能看到。",
+            "读取 dataset.count 后直接做加法，忘记先转成数字。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "读取 <div data-user-id=\"42\"> 上的用户 id，应该怎么写？",
+              "hint": "dataset 驼峰映射。",
+              "answer": "document.querySelector(\"div\").dataset.userId，得到字符串 \"42\"，需要数字时再转换。"
+            },
+            {
+              "level": "进阶",
+              "question": "data-* 适合存放大段 JSON 吗？",
+              "hint": "体积与职责。",
+              "answer": "不适合。属性会进入 DOM 与源码，体积大且难维护；复杂数据应通过接口或脚本状态管理。"
+            }
+          ],
+          "code": "<button type=\"button\" data-action=\"delete\" data-id=\"42\">删除</button>\n\n<script>\n  const btn = document.querySelector(\"[data-action=delete]\");\n  console.log(btn.dataset.id); // \"42\"\n</script>"
+        },
+        {
+          "title": "11.2 template、slot 与 Shadow DOM",
+          "body": [
+            "template 定义一段惰性内容，浏览器会解析但不会渲染，直到脚本克隆并插入文档。",
+            "slot 是 Shadow DOM 中的占位符，用于接收外部传入的子节点。",
+            "Shadow DOM 提供样式与 DOM 封装，内部结构不会直接影响外部选择器。"
+          ],
+          "knowledge": [
+            "template.content 是文档片段，插入时应使用 cloneNode(true) 避免复用同一节点。",
+            "具名 slot 通过 name 与 slot 属性匹配，未匹配的内容进入默认 slot。",
+            "slot 可以提供后备内容，外部没有传入时显示。",
+            "Shadow DOM 外部样式默认不能穿透，CSS 自定义属性与 ::part 是常见的可控入口。"
+          ],
+          "pitfalls": [
+            "直接插入 template 元素本身，而不是它的 content，页面上什么也不会出现。",
+            "以为 Shadow DOM 是安全边界，用它存放敏感数据或替代权限控制。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "template 中的内容会直接显示在页面上吗？",
+              "hint": "惰性内容。",
+              "answer": "不会。template 内容不会渲染，需要脚本克隆 template.content 后插入文档。"
+            },
+            {
+              "level": "进阶",
+              "question": "slot 的作用是什么？",
+              "hint": "内容分发。",
+              "answer": "slot 是 Shadow DOM 中的占位符，用于接收并展示外部传入的子节点。"
+            }
+          ],
+          "code": "<template id=\"card-tpl\">\n  <article class=\"card\">\n    <h3><slot name=\"title\">默认标题</slot></h3>\n    <div><slot>默认内容</slot></div>\n  </article>\n</template>\n\n<script>\n  const tpl = document.getElementById(\"card-tpl\");\n  const node = tpl.content.cloneNode(true);\n  document.body.append(node);\n</script>"
+        },
+        {
+          "title": "11.3 自定义元素入门",
+          "body": [
+            "customElements.define 注册自定义元素，名称必须包含连字符，避免与原生标签冲突。",
+            "自定义元素有 connectedCallback、disconnectedCallback、attributeChangedCallback 等生命周期。",
+            "autonomous custom element 直接继承 HTMLElement；customized built-in 则扩展原生元素。"
+          ],
+          "knowledge": [
+            "构造函数中应避免做重活或读写子节点，初始化逻辑放在 connectedCallback。",
+            "observedAttributes 声明需要监听的属性，attributeChangedCallback 才会触发。",
+            "升级（upgrade）发生在元素被注册后，已存在的同名元素会获得类行为。",
+            "自定义元素不是框架替代品，复杂状态管理仍需要清晰的组件边界。"
+          ],
+          "pitfalls": [
+            "元素名写成 <mycard>，没有连字符，注册会失败。",
+            "在 constructor 中直接操作尚未解析的子节点，导致行为不稳定。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "自定义元素的名称有什么硬性要求？",
+              "hint": "连字符。",
+              "answer": "名称必须包含至少一个连字符，例如 my-card，以避免与原生元素冲突。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么初始化逻辑建议放在 connectedCallback？",
+              "hint": "生命周期与子节点。",
+              "answer": "constructor 执行时元素可能还没有子节点或尚未插入文档；connectedCallback 在元素插入文档时触发，更适合初始化 DOM 与副作用。"
+            }
+          ],
+          "code": "<script>\n  class UserBadge extends HTMLElement {\n    connectedCallback() {\n      this.textContent = `用户：${this.getAttribute(\"name\") || \"匿名\"}`;\n    }\n  }\n  customElements.define(\"user-badge\", UserBadge);\n</script>\n\n<user-badge name=\"小明\"></user-badge>"
+        }
+      ]
+    },
+    {
+      "id": "html-practice",
+      "title": "第 12 章 · 规范、调试与工程实践",
+      "level": "进阶",
+      "summary": "用校验工具发现结构问题，理解脚本加载顺序、资源提示与 CSP，把 HTML 写进真实工程。",
+      "outline": [
+        "HTML 校验与浏览器容错",
+        "脚本加载：defer、async 与 module",
+        "资源提示：preload、prefetch、preconnect",
+        "内容安全策略与内联脚本",
+        "组件拆分与构建流程"
+      ],
+      "examPoints": [
+        "HTML 校验能发现嵌套错误、重复 id 与无效属性",
+        "defer 脚本按顺序在解析完成后执行",
+        "async 脚本下载完立即执行，顺序不确定",
+        "type=\"module\" 默认具有 defer 行为",
+        "CSP 可以限制脚本来源，减少 XSS 风险"
+      ],
+      "sections": [
+        {
+          "title": "12.1 HTML 校验与调试",
+          "body": [
+            "W3C Nu HTML Checker 可以检查文档结构、属性与嵌套是否合法。",
+            "浏览器开发者工具可查看最终 DOM、可访问性树、网络请求与布局信息。",
+            "常见错误包括重复 id、块级元素嵌套在 p 内、缺少 alt、表单控件缺少标签。"
+          ],
+          "knowledge": [
+            "浏览器会容错修复错误 HTML，但修复后的 DOM 可能与源码结构不同。",
+            "重复 id 会导致 label、锚点与脚本选择器行为不可预测。",
+            "校验器报错不一定都影响显示，但结构错误会影响可访问性与维护。",
+            "调试布局时先看盒模型与计算样式，不要只盯着源码猜测。"
+          ],
+          "pitfalls": [
+            "依赖浏览器自动补全标签，提交的 DOM 与预期结构不一致。",
+            "同一个页面出现两个相同的 id，锚点跳转总是到第一个。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "重复 id 会带来哪些问题？",
+              "hint": "锚点、label、脚本选择。",
+              "answer": "锚点跳转与 label 关联可能指向第一个元素，脚本选择器也会出现歧义。"
+            },
+            {
+              "level": "进阶",
+              "question": "浏览器能修复错误 HTML，为什么还要校验？",
+              "hint": "修复结果不可控。",
+              "answer": "修复规则由浏览器决定，最终 DOM 可能不符合预期，影响样式、脚本与可访问性；校验能提前发现结构问题。"
+            }
+          ],
+          "code": "<!-- 推荐用校验器检查以下结构 -->\n<ul>\n  <li>合法：li 是 ul 的直接子元素</li>\n</ul>\n\n<p>\n  段落中不能直接放 <div>块级元素</div>。\n</p>"
+        },
+        {
+          "title": "12.2 脚本加载顺序与资源提示",
+          "body": [
+            "普通 script 会阻塞 HTML 解析，下载并执行完成后才继续解析。",
+            "defer 让脚本并行下载，在文档解析完成后按顺序执行；async 下载完立即执行，顺序不确定。",
+            "type=\"module\" 默认延迟执行，并支持 import / export 与严格模式。"
+          ],
+          "knowledge": [
+            "依赖 DOM 的脚本应放在 body 末尾或使用 defer，避免查询不到元素。",
+            "defer 脚本按文档顺序执行，适合有依赖关系的脚本。",
+            "async 适合统计、广告等独立脚本，不应依赖其他脚本的执行顺序。",
+            "preload 只用于当前页面很快需要的关键资源，滥用会抢占带宽。"
+          ],
+          "pitfalls": [
+            "所有脚本都放 head 且不加 defer，首屏渲染被阻塞。",
+            "对相互依赖的脚本使用 async，执行顺序随机导致报错。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "defer 与 async 的核心区别是什么？",
+              "hint": "执行时机与顺序。",
+              "answer": "defer 在解析完成后按文档顺序执行；async 下载完立即执行，顺序不确定。"
+            },
+            {
+              "level": "进阶",
+              "question": "type=\"module\" 的脚本默认是什么加载行为？",
+              "hint": "模块脚本。",
+              "answer": "默认具有 defer 行为，在文档解析完成后执行，并支持模块导入导出。"
+            }
+          ],
+          "code": "<script src=\"analytics.js\" async></script>\n<script src=\"app.js\" defer></script>\n<script type=\"module\" src=\"main.js\"></script>\n\n<link rel=\"preload\" href=\"hero.avif\" as=\"image\" type=\"image/avif\">\n<link rel=\"preconnect\" href=\"https://cdn.example.com\">"
+        },
+        {
+          "title": "12.3 内容安全策略与工程实践",
+          "body": [
+            "内容安全策略（CSP）通过响应头或 meta 限制脚本、样式、图片等资源来源，降低 XSS 风险。",
+            "CSP 可以禁止内联脚本，或要求内联脚本携带 nonce / hash。",
+            "工程中常通过模板、组件或静态站点生成器复用页头页脚，再经构建工具压缩与校验。"
+          ],
+          "knowledge": [
+            "meta 形式的 CSP 功能有限，完整策略应优先通过 HTTP 响应头下发。",
+            "开启严格 CSP 前要先清理内联事件处理器与内联脚本。",
+            "HTML 压缩只能去掉空白与注释，不能替代校验与可访问性检查。",
+            "组件拆分要围绕内容职责，而不是把每个标签都拆成模板。"
+          ],
+          "pitfalls": [
+            "一边启用禁止内联脚本的 CSP，一边保留 onclick 属性，功能全部失效。",
+            "把 CSP 当成 XSS 的唯一防线，忽略了输出转义与服务端校验。"
+          ],
+          "exercises": [
+            {
+              "level": "基础",
+              "question": "CSP 主要防御哪类问题？",
+              "hint": "脚本注入。",
+              "answer": "CSP 主要限制资源来源与内联脚本执行，降低 XSS 等脚本注入风险。"
+            },
+            {
+              "level": "进阶",
+              "question": "为什么启用严格 CSP 前要清理 onclick 属性？",
+              "hint": "内联事件处理器。",
+              "answer": "onclick 属于内联脚本，严格 CSP 会阻止其执行，导致交互失效；应改为 addEventListener。"
+            }
+          ],
+          "code": "<meta http-equiv=\"Content-Security-Policy\"\n      content=\"default-src 'self'; img-src 'self' https:; script-src 'self'\">\n\n<script src=\"/assets/app.js\" defer></script>"
+        }
+      ]
+    }
+  ]
+}

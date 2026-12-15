@@ -16,8 +16,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
 const TOOL = path.join(ROOT, 'tools', 'study.mjs')
 
-const subjects = await import('../lib/subjects.js')
-const cdb = await import('../lib/cdb.js')
+const subjects = await import('../lib/core/subjects.js')
+const cdb = await import('../lib/computer/cdb.js')
 
 function cli(...args) {
   const out = execFileSync(process.execPath, [TOOL, ...args, '--json'], {
@@ -27,19 +27,21 @@ function cli(...args) {
   return JSON.parse(out)
 }
 
-test('Java 是计算机科目下 Python 之后的模块', () => {
+test('Java 已并入计算机科目的编程语言模块', () => {
   const subject = subjects.getSubject('computer')
   assert.ok(subject)
   assert.deepEqual(
     subject.modules.map((module) => module.id),
-    ['c-lang', 'cpp-lang', 'py-lang', 'java-lang', 'go-lang', 'competition'],
+    ['programming', 'competition'],
   )
 
-  const java = subjects.getModule('computer', 'java-lang')
-  assert.ok(java)
-  assert.equal(java.name, 'Java')
-  assert.equal(java.short, 'Java')
-  assert.match(java.intro, /系统学习/)
+  const programming = subjects.getModule('computer', 'programming')
+  assert.ok(programming)
+  assert.equal(programming.name, '编程语言')
+  assert.match(programming.intro, /Java/)
+
+  // 语言不再作为独立模块出现在注册表里，改为进入「编程语言」后选择。
+  assert.equal(subjects.getModule('computer', 'java-lang'), null)
 })
 
 test('Java 系统学习数据完整：13 章 / 39 节', () => {
@@ -107,7 +109,7 @@ test('Java 题目数据完整，难度筛选与搜索可用', () => {
 
 test('Java 题目进度独立存储，不影响 C / C++ / Python', () => {
   cdb.updateJavaProblemProgress('java-hello', { status: 'done', star: true })
-  let stats = cdb.javadbStats()
+  const stats = cdb.javadbStats()
   assert.equal(stats.problems.done, 1)
   assert.equal(stats.problems.starred, 1)
 
@@ -185,7 +187,7 @@ test('命令行入口可查询 Java 数据库并更新题目进度', () => {
 
 test('宿主接口可读取 Java 数据库', async () => {
   const { EventEmitter } = await import('node:events')
-  const plugin = (await import('../lib/index.js')).default
+  const plugin = (await import('../index.js')).default
   const routes = new Map()
   const connection = { isTrusted: () => true, requestRejection: () => false }
   const ctx = {
@@ -265,7 +267,7 @@ test('客户端注册 Java 面板', async () => {
   let captured = null
   globalThis.window = { __ModuleLoader__: { load: (def) => { captured = def } } }
   globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
-  await import('../lib/client.js')
+  await import('../client.js')
   assert.ok(captured, 'client.js 应该通过 ModuleLoader 注册')
 
   const React = {

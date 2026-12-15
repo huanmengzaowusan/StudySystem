@@ -1,0 +1,747 @@
+{
+  "id": "mysql-problems",
+  "title": "MySQL 题目练习",
+  "description": "按 MySQL 系统学习目录组织的 SQL 练习题，每题只对应一个知识点，覆盖建表、查询、索引、事务与运维。",
+  "difficulties": [
+    "入门",
+    "简单",
+    "中等"
+  ],
+  "problems": [
+    {
+      "id": "my-version",
+      "title": "查看数据库版本与默认存储引擎",
+      "difficulty": "入门",
+      "tags": [
+        "系统信息",
+        "内置函数"
+      ],
+      "knowledge": "mysql-base",
+      "statement": "写一条查询，同时返回当前 MySQL 版本号和默认存储引擎，列名分别为 version 和 engine。",
+      "input": "无需建表，直接查询服务器信息。",
+      "output": "一行两列：version 为版本字符串，engine 为默认存储引擎名。",
+      "sample": [
+        "输出：8.0.36 | InnoDB"
+      ],
+      "hint": "版本用 VERSION()，默认存储引擎是系统变量 @@default_storage_engine。",
+      "code": [
+        "SELECT VERSION() AS version,",
+        "       @@default_storage_engine AS engine;"
+      ],
+      "explain": [
+        "VERSION() 返回服务器版本，8.0 及以上才有窗口函数、CTE 和 JSON 增强能力。",
+        "@@default_storage_engine 是系统变量，InnoDB 是 MySQL 5.5 之后的默认引擎。",
+        "线上排查问题时先确认版本，能避免使用不支持的语法。"
+      ]
+    },
+    {
+      "id": "my-schema-info",
+      "title": "统计当前库的表与引擎",
+      "difficulty": "简单",
+      "tags": [
+        "information_schema",
+        "元数据"
+      ],
+      "knowledge": "mysql-base",
+      "statement": "查询当前数据库下所有表的表名、存储引擎和估算行数，按表名升序排列。",
+      "input": "当前库中可能有多张表，也可能为空。",
+      "output": "每行三列：TABLE_NAME、ENGINE、TABLE_ROWS。",
+      "sample": [
+        "输出：orders | InnoDB | 1200",
+        "      products | InnoDB | 36"
+      ],
+      "hint": "information_schema.TABLES 用 TABLE_SCHEMA = DATABASE() 限定当前库；TABLE_ROWS 是 InnoDB 的估算值。",
+      "code": [
+        "SELECT TABLE_NAME,",
+        "       ENGINE,",
+        "       TABLE_ROWS",
+        "FROM information_schema.TABLES",
+        "WHERE TABLE_SCHEMA = DATABASE()",
+        "ORDER BY TABLE_NAME;"
+      ],
+      "explain": [
+        "DATABASE() 返回当前连接的默认库，避免把系统库的表一起查出来。",
+        "InnoDB 的 TABLE_ROWS 来自统计信息，是估算值，需要精确行数应使用 COUNT(*)。",
+        "information_schema 是虚拟库，适合做元数据巡检和自动化脚本。"
+      ]
+    },
+    {
+      "id": "my-create-products",
+      "title": "创建商品表（金额与字符集）",
+      "difficulty": "入门",
+      "tags": [
+        "CREATE TABLE",
+        "DECIMAL",
+        "utf8mb4"
+      ],
+      "knowledge": "mysql-types",
+      "statement": "创建商品表 products，包含自增主键 id、商品名 name、单价 price、库存 stock、上架状态 status 和创建时间 created_at。要求金额精确到分，商品名支持 emoji。",
+      "input": "表不存在，直接建表。",
+      "output": "建表成功后可通过 DESCRIBE products 查看结构。",
+      "sample": [
+        "输出：Query OK, 0 rows affected"
+      ],
+      "hint": "金额用 DECIMAL(10,2)，字符集用 utf8mb4，状态用 TINYINT，时间默认 CURRENT_TIMESTAMP。",
+      "code": [
+        "CREATE TABLE products (",
+        "  id INT UNSIGNED NOT NULL AUTO_INCREMENT,",
+        "  name VARCHAR(120) NOT NULL,",
+        "  price DECIMAL(10, 2) NOT NULL DEFAULT 0.00,",
+        "  stock INT NOT NULL DEFAULT 0,",
+        "  status TINYINT NOT NULL DEFAULT 1,",
+        "  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,",
+        "  PRIMARY KEY (id)",
+        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;"
+      ],
+      "explain": [
+        "金额不能用 FLOAT / DOUBLE，二进制浮点会产生精度误差，DECIMAL(10,2) 表示最多 10 位、保留 2 位小数。",
+        "utf8mb4 才能完整存储 4 字节字符（emoji），MySQL 里的 utf8 实际是 utf8mb3。",
+        "自增主键用 INT UNSIGNED 扩大上限；显式指定 InnoDB 与字符集，避免依赖服务器默认值。"
+      ]
+    },
+    {
+      "id": "my-create-users",
+      "title": "创建用户表（唯一索引与默认值）",
+      "difficulty": "简单",
+      "tags": [
+        "CREATE TABLE",
+        "唯一索引",
+        "默认值"
+      ],
+      "knowledge": "mysql-types",
+      "statement": "创建用户表 users，包含自增主键 id、用户名 username、手机号 phone、邮箱 email、余额 balance、状态 status 和更新时间 updated_at。要求 username 与 phone 唯一，email 可为空，balance 不能为负，updated_at 在更新时自动刷新。",
+      "input": "表不存在，直接建表。",
+      "output": "建表成功，唯一索引与默认值生效。",
+      "sample": [
+        "输出：Query OK, 0 rows affected"
+      ],
+      "hint": "唯一约束用 UNIQUE KEY；余额非负用 CHECK (balance >= 0)；自动刷新时间用 ON UPDATE CURRENT_TIMESTAMP。",
+      "code": [
+        "CREATE TABLE users (",
+        "  id INT UNSIGNED NOT NULL AUTO_INCREMENT,",
+        "  username VARCHAR(40) NOT NULL,",
+        "  phone CHAR(11) NOT NULL,",
+        "  email VARCHAR(120) DEFAULT NULL,",
+        "  balance DECIMAL(12, 2) NOT NULL DEFAULT 0.00,",
+        "  status TINYINT NOT NULL DEFAULT 1,",
+        "  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP",
+        "                        ON UPDATE CURRENT_TIMESTAMP,",
+        "  PRIMARY KEY (id),",
+        "  UNIQUE KEY uk_username (username),",
+        "  UNIQUE KEY uk_phone (phone),",
+        "  CONSTRAINT chk_balance CHECK (balance >= 0)",
+        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
+      ],
+      "explain": [
+        "唯一索引保证 username、phone 不重复；和主键不同，唯一索引允许多个 NULL（email 未加唯一约束）。",
+        "余额非负用 CHECK 约束表达，MySQL 8.0.16 起会真正执行；DECIMAL 的 UNSIGNED 属性已被废弃，不要再用。",
+        "ON UPDATE CURRENT_TIMESTAMP 让数据库自动维护更新时间，避免依赖应用层。"
+      ]
+    },
+    {
+      "id": "my-alter-add-column",
+      "title": "给商品表新增库存列",
+      "difficulty": "入门",
+      "tags": [
+        "ALTER TABLE",
+        "ADD COLUMN"
+      ],
+      "knowledge": "mysql-ddl",
+      "statement": "products 表已有 id、name、price，现需新增 stock 列：非空、默认 0，并放在 price 之后。",
+      "input": "products(id, name, price)",
+      "output": "执行后 products 增加 stock 列，已有行取默认值 0。",
+      "sample": [
+        "输出：Query OK, 0 rows affected",
+        "      Records: 0  Duplicates: 0  Warnings: 0"
+      ],
+      "hint": "ALTER TABLE ... ADD COLUMN ... NOT NULL DEFAULT 0 AFTER price。",
+      "code": [
+        "ALTER TABLE products",
+        "  ADD COLUMN stock INT NOT NULL DEFAULT 0 AFTER price;"
+      ],
+      "explain": [
+        "新增非空列必须给默认值，否则已有行无法填充。",
+        "AFTER price 只影响列顺序，不影响查询结果，但能让 DESCRIBE 和 SELECT * 更易读。",
+        "MySQL 8.0 支持 Instant ADD COLUMN，末尾加列可秒级完成；加在中间或改类型可能触发表重建。"
+      ]
+    },
+    {
+      "id": "my-create-index",
+      "title": "为商品表建立复合索引",
+      "difficulty": "简单",
+      "tags": [
+        "CREATE INDEX",
+        "复合索引",
+        "最左前缀"
+      ],
+      "knowledge": "mysql-ddl",
+      "statement": "商品表经常按分类筛选后再按价格排序，请创建复合索引 idx_category_price(category_id, price)，并写一条查看索引的语句。",
+      "input": "products(id, name, category_id, price, ...)",
+      "output": "索引创建成功，SHOW INDEX 能查到两列。",
+      "sample": [
+        "输出：products | 1 | idx_category_price | 1 | category_id",
+        "      products | 1 | idx_category_price | 2 | price"
+      ],
+      "hint": "CREATE INDEX 索引名 ON 表(列1, 列2)；查看索引用 SHOW INDEX FROM 表。",
+      "code": [
+        "CREATE INDEX idx_category_price",
+        "  ON products (category_id, price);",
+        "",
+        "SHOW INDEX FROM products;"
+      ],
+      "explain": [
+        "复合索引遵循最左前缀：能命中 (category_id)、(category_id, price)，单独按 price 查则用不上。",
+        "WHERE category_id = ? ORDER BY price 正好匹配索引顺序，可以避免额外排序。",
+        "索引不是越多越好，写入时每个索引都要维护，需按真实查询设计。"
+      ]
+    },
+    {
+      "id": "my-insert-batch",
+      "title": "批量插入商品",
+      "difficulty": "入门",
+      "tags": [
+        "INSERT",
+        "批量写入"
+      ],
+      "knowledge": "mysql-dml",
+      "statement": "向 products(name, price, stock) 一次插入三条记录：机械键盘 399.00 / 20、无线鼠标 129.00 / 50、显示器 1299.00 / 8。",
+      "input": "products(id, name, price, stock, ...)，id 自增。",
+      "output": "插入 3 行，返回受影响行数 3。",
+      "sample": [
+        "输出：Query OK, 3 rows affected"
+      ],
+      "hint": "INSERT INTO 表(列...) VALUES (...), (...), (...)。",
+      "code": [
+        "INSERT INTO products (name, price, stock) VALUES",
+        "  ('机械键盘', 399.00, 20),",
+        "  ('无线鼠标', 129.00, 50),",
+        "  ('显示器', 1299.00, 8);"
+      ],
+      "explain": [
+        "多值 INSERT 只解析一次、一次网络往返，比循环单条插入快很多。",
+        "自增主键不用显式赋值，MySQL 会自动生成。",
+        "大批量导入可再拆批（如每 500~1000 行），避免单条 SQL 过大和长事务。"
+      ]
+    },
+    {
+      "id": "my-upsert-stock",
+      "title": "存在则累加库存（UPSERT）",
+      "difficulty": "简单",
+      "tags": [
+        "INSERT",
+        "ON DUPLICATE KEY UPDATE"
+      ],
+      "knowledge": "mysql-dml",
+      "statement": "商品表 name 上有唯一索引。请写一条语句：商品已存在时把 stock 累加 5，不存在时插入新商品并设置 stock 为 5。",
+      "input": "products(id, name UNIQUE, price, stock)",
+      "output": "新商品插入，已有商品库存 +5，返回受影响行数。",
+      "sample": [
+        "输出：Query OK, 1 row affected"
+      ],
+      "hint": "INSERT ... ON DUPLICATE KEY UPDATE stock = stock + VALUES(stock)，MySQL 8.0.20 起也可用别名。",
+      "code": [
+        "INSERT INTO products (name, price, stock)",
+        "VALUES ('机械键盘', 399.00, 5)",
+        "ON DUPLICATE KEY UPDATE stock = stock + 5;"
+      ],
+      "explain": [
+        "ON DUPLICATE KEY UPDATE 依赖唯一索引或主键冲突触发，没有唯一约束就不会走更新分支。",
+        "新写法可用 VALUES 别名：INSERT ... AS new ON DUPLICATE KEY UPDATE stock = products.stock + new.stock。",
+        "UPSERT 是原子操作，比“先查再插/改”少一次往返，也避免并发竞态。"
+      ]
+    },
+    {
+      "id": "my-select-where",
+      "title": "筛选价格区间并按价格排序",
+      "difficulty": "入门",
+      "tags": [
+        "SELECT",
+        "WHERE",
+        "ORDER BY",
+        "LIMIT"
+      ],
+      "knowledge": "mysql-query",
+      "statement": "查询已上架（status = 1）且价格在 100 到 500 元之间的商品，按价格从高到低取前 5 条，返回 id、name、price。",
+      "input": "products(id, name, price, status)",
+      "output": "至多 5 行，按 price 降序。",
+      "sample": [
+        "输出：7 | 机械键盘 | 399.00",
+        "     9 | 无线鼠标 | 129.00"
+      ],
+      "hint": "BETWEEN 是闭区间；ORDER BY price DESC；LIMIT 5。",
+      "code": [
+        "SELECT id, name, price",
+        "FROM products",
+        "WHERE status = 1",
+        "  AND price BETWEEN 100 AND 500",
+        "ORDER BY price DESC",
+        "LIMIT 5;"
+      ],
+      "explain": [
+        "BETWEEN 100 AND 500 等价于 price >= 100 AND price <= 500，包含两端。",
+        "ORDER BY price DESC 让最贵的排前面；价格相同的行顺序不稳定，需要稳定分页时再加 id 作为第二排序键。",
+        "LIMIT 在排序之后生效，先取全量再截断，数据量大时要让 ORDER BY 走索引。"
+      ]
+    },
+    {
+      "id": "my-like-query",
+      "title": "模糊搜索商品名并转义通配符",
+      "difficulty": "简单",
+      "tags": [
+        "LIKE",
+        "转义",
+        "模糊查询"
+      ],
+      "knowledge": "mysql-query",
+      "statement": "查询商品名包含“无线”或“蓝牙”的商品。要求对用户输入中的 % 和 _ 做转义，避免被当成通配符。",
+      "input": "products(id, name)，用户关键词为变量 kw。",
+      "output": "返回匹配的商品 id 与 name。",
+      "sample": [
+        "输出：9 | 无线鼠标",
+        "     12 | 蓝牙耳机"
+      ],
+      "hint": "LIKE 用 ESCAPE 指定转义符，应用层先把 % _ \\ 替换为 \\% \\_ \\\\。",
+      "code": [
+        "SELECT id, name",
+        "FROM products",
+        "WHERE name LIKE '%无线%' ESCAPE '\\\\'",
+        "   OR name LIKE '%蓝牙%' ESCAPE '\\\\';"
+      ],
+      "explain": [
+        "前置通配符 %keyword% 无法使用普通 B+ 树索引，大表可考虑全文索引或搜索引擎。",
+        "% 和 _ 在 LIKE 中有特殊含义，用户输入必须转义，否则搜索“100%”会匹配到所有以 100 开头的字符串。",
+        "多个 LIKE 用 OR 连接时，优化器可能无法有效使用索引，需要结合 EXPLAIN 判断。"
+      ]
+    },
+    {
+      "id": "my-inner-join",
+      "title": "查询商品及其分类名",
+      "difficulty": "入门",
+      "tags": [
+        "INNER JOIN",
+        "多表查询"
+      ],
+      "knowledge": "mysql-join",
+      "statement": "products 表通过 category_id 关联 categories 表，查询商品 id、商品名和分类名，只返回有分类的商品。",
+      "input": "products(id, name, category_id)；categories(id, name)",
+      "output": "每行三列：商品 id、商品名、分类名。",
+      "sample": [
+        "输出：1 | 机械键盘 | 外设",
+        "     2 | 显示器 | 显示设备"
+      ],
+      "hint": "INNER JOIN categories c ON p.category_id = c.id。",
+      "code": [
+        "SELECT p.id, p.name, c.name AS category_name",
+        "FROM products p",
+        "INNER JOIN categories c ON p.category_id = c.id;"
+      ],
+      "explain": [
+        "INNER JOIN 只保留两表都匹配的行，category_id 为空或分类不存在时商品不会出现。",
+        "给表起别名 p、c 能缩短 SQL，也便于区分同名列。",
+        "连接列应建索引，categories.id 是主键天然有索引，products.category_id 建议加索引。"
+      ]
+    },
+    {
+      "id": "my-left-join-count",
+      "title": "统计每个分类的商品数（含空分类）",
+      "difficulty": "简单",
+      "tags": [
+        "LEFT JOIN",
+        "GROUP BY",
+        "COUNT"
+      ],
+      "knowledge": "mysql-join",
+      "statement": "统计每个分类下的商品数量，要求没有商品的分类也要显示，数量为 0，结果按数量降序。",
+      "input": "categories(id, name)；products(id, category_id)",
+      "output": "每行三列：分类 id、分类名、商品数。",
+      "sample": [
+        "输出：1 | 外设 | 8",
+        "     3 | 配件 | 0"
+      ],
+      "hint": "以 categories 为左表做 LEFT JOIN；COUNT(p.id) 不会把 NULL 算进去。",
+      "code": [
+        "SELECT c.id, c.name, COUNT(p.id) AS product_count",
+        "FROM categories c",
+        "LEFT JOIN products p ON p.category_id = c.id",
+        "GROUP BY c.id, c.name",
+        "ORDER BY product_count DESC;"
+      ],
+      "explain": [
+        "LEFT JOIN 保留左表全部行，右表无匹配时补 NULL。",
+        "COUNT(*) 会数到 NULL 行，COUNT(p.id) 只数非 NULL，能正确得到 0。",
+        "GROUP BY 建议包含 select 中所有非聚合列，MySQL 8.0 默认开启 ONLY_FULL_GROUP_BY。"
+      ]
+    },
+    {
+      "id": "my-group-count",
+      "title": "按分类统计数量与均价",
+      "difficulty": "入门",
+      "tags": [
+        "GROUP BY",
+        "HAVING",
+        "聚合函数"
+      ],
+      "knowledge": "mysql-aggregate",
+      "statement": "按分类统计已上架商品的数量与平均价格，只保留商品数不少于 2 的分类，按数量降序。",
+      "input": "products(id, category_id, price, status)",
+      "output": "每行三列：category_id、cnt、avg_price。",
+      "sample": [
+        "输出：1 | 5 | 268.40",
+        "     2 | 3 | 899.00"
+      ],
+      "hint": "WHERE 过滤行，HAVING 过滤分组后的聚合结果。",
+      "code": [
+        "SELECT category_id,",
+        "       COUNT(*) AS cnt,",
+        "       ROUND(AVG(price), 2) AS avg_price",
+        "FROM products",
+        "WHERE status = 1",
+        "GROUP BY category_id",
+        "HAVING COUNT(*) >= 2",
+        "ORDER BY cnt DESC;"
+      ],
+      "explain": [
+        "WHERE 在分组前过滤行，不能使用聚合函数；HAVING 在分组后过滤，可以用 COUNT、AVG 等。",
+        "AVG 会自动忽略 NULL；用 ROUND 控制展示精度，不要直接改 DECIMAL 存储精度。",
+        "按 category_id 分组比按分类名分组更稳，名称修改不会拆分统计。"
+      ]
+    },
+    {
+      "id": "my-top-n-per-group",
+      "title": "取每个分类价格最高的前两件商品",
+      "difficulty": "中等",
+      "tags": [
+        "窗口函数",
+        "ROW_NUMBER",
+        "分组 Top N"
+      ],
+      "knowledge": "mysql-aggregate",
+      "statement": "按分类分组，取每个分类中价格最高的前 2 件商品，返回分类 id、商品名、价格和组内排名。",
+      "input": "products(id, name, category_id, price)",
+      "output": "每组至多 2 行，rn 从 1 开始。",
+      "sample": [
+        "输出：1 | 机械键盘 | 399.00 | 1",
+        "     1 | 无线鼠标 | 129.00 | 2"
+      ],
+      "hint": "MySQL 8.0 用 ROW_NUMBER() OVER (PARTITION BY category_id ORDER BY price DESC)，再在外层筛选 rn <= 2。",
+      "code": [
+        "SELECT id, name, category_id, price, rn",
+        "FROM (",
+        "  SELECT id, name, category_id, price,",
+        "         ROW_NUMBER() OVER (",
+        "           PARTITION BY category_id",
+        "           ORDER BY price DESC, id",
+        "         ) AS rn",
+        "  FROM products",
+        ") AS t",
+        "WHERE rn <= 2",
+        "ORDER BY category_id, rn;"
+      ],
+      "explain": [
+        "窗口函数在分组内排序但不合并行，ROW_NUMBER 给每行唯一序号。",
+        "ORDER BY price DESC, id 让价格相同时结果稳定，避免每次运行顺序不同。",
+        "窗口函数不能直接写在 WHERE 中，必须用子查询或 CTE 包一层。"
+      ]
+    },
+    {
+      "id": "my-date-format",
+      "title": "按天统计订单金额",
+      "difficulty": "入门",
+      "tags": [
+        "DATE_FORMAT",
+        "GROUP BY",
+        "日期函数"
+      ],
+      "knowledge": "mysql-functions",
+      "statement": "orders 表包含 created_at 与 amount，请按天统计订单数和成交金额，输出格式为 YYYY-MM-DD。",
+      "input": "orders(id, created_at DATETIME, amount DECIMAL(10,2), status TINYINT)",
+      "output": "每行三列：day、orders、total_amount。",
+      "sample": [
+        "输出：2026-11-20 | 12 | 3560.00",
+        "     2026-11-21 | 9 | 2410.50"
+      ],
+      "hint": "DATE_FORMAT(created_at, '%Y-%m-%d') 作为分组键；只统计已支付订单。",
+      "code": [
+        "SELECT DATE_FORMAT(created_at, '%Y-%m-%d') AS day,",
+        "       COUNT(*) AS orders,",
+        "       SUM(amount) AS total_amount",
+        "FROM orders",
+        "WHERE status = 1",
+        "GROUP BY DATE_FORMAT(created_at, '%Y-%m-%d')",
+        "ORDER BY day;"
+      ],
+      "explain": [
+        "%Y 是四位年份，%m 是两位月份，%d 是两位日期；不要和 %i（分钟）、%s（秒）混淆。",
+        "在列上套函数后无法直接使用 created_at 索引，数据量大时可冗余一个 order_date 列并建索引。",
+        "SUM 对 NULL 返回 NULL，金额列应设置为 NOT NULL DEFAULT 0。"
+      ]
+    },
+    {
+      "id": "my-string-mask",
+      "title": "手机号脱敏输出",
+      "difficulty": "简单",
+      "tags": [
+        "字符串函数",
+        "CONCAT",
+        "REPEAT"
+      ],
+      "knowledge": "mysql-functions",
+      "statement": "把 users.phone（11 位手机号）输出为 138****8000 的形式，保留前 3 位和后 4 位。",
+      "input": "users(id, phone CHAR(11))",
+      "output": "每行两列：id、masked_phone。",
+      "sample": [
+        "输出：1 | 138****8000"
+      ],
+      "hint": "LEFT(phone, 3)、RIGHT(phone, 4) 与 REPEAT('*', 4) 拼接。",
+      "code": [
+        "SELECT id,",
+        "       CONCAT(LEFT(phone, 3), REPEAT('*', 4), RIGHT(phone, 4)) AS masked_phone",
+        "FROM users;"
+      ],
+      "explain": [
+        "LEFT / RIGHT 按字符截取，utf8mb4 下按字符而不是字节，中文也安全。",
+        "CONCAT 遇到 NULL 会让整个结果变成 NULL，可先用 IFNULL(phone, '') 兜底。",
+        "脱敏应在查询或展示层完成，不要把明文手机号写进日志和导出文件。"
+      ]
+    },
+    {
+      "id": "my-explain-query",
+      "title": "用 EXPLAIN 判断索引是否生效",
+      "difficulty": "中等",
+      "tags": [
+        "EXPLAIN",
+        "索引",
+        "执行计划"
+      ],
+      "knowledge": "mysql-index",
+      "statement": "orders 表有索引 idx_user_created(user_id, created_at)。请用 EXPLAIN 分析下面查询，并说明输出中哪些列能判断索引与扫描行数：SELECT id, amount FROM orders WHERE user_id = 42 AND created_at >= '2026-01-01';",
+      "input": "orders(id, user_id, created_at, amount)，索引 (user_id, created_at)",
+      "output": "EXPLAIN 结果中 type、key、rows、Extra 等列。",
+      "sample": [
+        "输出：ref | idx_user_created | 12 | Using index condition"
+      ],
+      "hint": "关注 type（访问类型）、key（实际使用的索引）、rows（预估扫描行数）和 Extra。",
+      "code": [
+        "EXPLAIN",
+        "SELECT id, amount",
+        "FROM orders",
+        "WHERE user_id = 42 AND created_at >= '2026-01-01';"
+      ],
+      "explain": [
+        "type = ref 表示按等值索引查找；ALL 表示全表扫描，需要优化。",
+        "key = idx_user_created 说明命中了复合索引，两个条件都能用上最左前缀。",
+        "rows 是优化器估算的扫描行数，越大越要警惕；Extra 出现 Using filesort / Using temporary 通常意味着额外开销。"
+      ]
+    },
+    {
+      "id": "my-index-design",
+      "title": "为订单列表设计索引",
+      "difficulty": "中等",
+      "tags": [
+        "索引设计",
+        "复合索引",
+        "最左前缀"
+      ],
+      "knowledge": "mysql-index",
+      "statement": "订单列表查询固定为：SELECT id, amount, status FROM orders WHERE user_id = ? AND status = ? ORDER BY created_at DESC LIMIT 20。请给出一个合适的复合索引，并解释列顺序的理由。",
+      "input": "orders(id, user_id, status, created_at, amount)",
+      "output": "建索引 SQL 与设计说明。",
+      "sample": [
+        "输出：Query OK, 0 rows affected"
+      ],
+      "hint": "等值条件放前面，排序/范围列放后面：user_id、status 等值，created_at 排序。",
+      "code": [
+        "CREATE INDEX idx_user_status_created",
+        "  ON orders (user_id, status, created_at);"
+      ],
+      "explain": [
+        "user_id 与 status 都是等值条件，放在前面能快速缩小范围。",
+        "created_at 放在最后，让 ORDER BY created_at DESC 可以按索引顺序读取，避免 filesort。",
+        "如果 status 选择性很低（例如只有 0/1），也可以考虑 (user_id, created_at)，需用真实数据 EXPLAIN 验证。"
+      ]
+    },
+    {
+      "id": "my-transaction-transfer",
+      "title": "转账事务：扣款与加款",
+      "difficulty": "中等",
+      "tags": [
+        "事务",
+        "COMMIT",
+        "ROLLBACK"
+      ],
+      "knowledge": "mysql-transaction",
+      "statement": "从账户 A 向账户 B 转 100 元：A 余额减 100，B 余额加 100，两步必须同成功或同失败。写出完整事务语句，并检查 A 余额充足。",
+      "input": "accounts(id, balance DECIMAL(12,2))，A id=1，B id=2",
+      "output": "事务提交后两账户余额同步变化；余额不足时回滚。",
+      "sample": [
+        "输出：Query OK, 2 rows affected",
+        "      Query OK, 0 rows affected"
+      ],
+      "hint": "START TRANSACTION 后用 SELECT ... FOR UPDATE 锁定 A，判断余额后再 UPDATE 两次并 COMMIT。",
+      "code": [
+        "START TRANSACTION;",
+        "",
+        "SELECT balance INTO @bal FROM accounts WHERE id = 1 FOR UPDATE;",
+        "",
+        "UPDATE accounts SET balance = balance - 100 WHERE id = 1;",
+        "UPDATE accounts SET balance = balance + 100 WHERE id = 2;",
+        "",
+        "COMMIT;"
+      ],
+      "explain": [
+        "InnoDB 事务保证原子性：两条 UPDATE 要么都生效，要么都不生效。",
+        "SELECT ... FOR UPDATE 锁住 A 行，防止并发转账同时读到相同余额造成透支。",
+        "应用层判断余额不足时应执行 ROLLBACK；长时间不提交会持有锁并阻塞其他事务。"
+      ]
+    },
+    {
+      "id": "my-stock-lock",
+      "title": "下单扣库存防止超卖",
+      "difficulty": "中等",
+      "tags": [
+        "行锁",
+        "FOR UPDATE",
+        "并发"
+      ],
+      "knowledge": "mysql-transaction",
+      "statement": "下单时需要先确认库存足够再扣减，写出一条在事务中锁定商品行并扣减库存的 SQL，要求库存不足时不会出现负库存。",
+      "input": "products(id, stock INT NOT NULL)",
+      "output": "库存足够则减 1；不足则影响 0 行。",
+      "sample": [
+        "输出：Query OK, 1 row affected"
+      ],
+      "hint": "UPDATE 加 stock >= 1 条件本身就是原子判断，也可先 SELECT ... FOR UPDATE。",
+      "code": [
+        "START TRANSACTION;",
+        "",
+        "UPDATE products",
+        "SET stock = stock - 1",
+        "WHERE id = 100 AND stock >= 1;",
+        "",
+        "COMMIT;"
+      ],
+      "explain": [
+        "UPDATE 的 WHERE 条件与扣减在同一语句中完成，InnoDB 行锁保证并发下不会超卖。",
+        "检查受影响行数：等于 0 表示库存不足，应回滚或提示用户。",
+        "热点商品可用“库存预扣 + 消息队列异步落库”，避免大量事务同时争抢同一行锁。"
+      ]
+    },
+    {
+      "id": "my-create-view",
+      "title": "创建商品销量汇总视图",
+      "difficulty": "中等",
+      "tags": [
+        "VIEW",
+        "CREATE OR REPLACE VIEW"
+      ],
+      "knowledge": "mysql-program",
+      "statement": "创建视图 v_product_sales，统计每个商品的订单数与销售总额，只包含已支付订单（status = 1），字段为 product_id、order_count、total_amount。",
+      "input": "order_items(order_id, product_id, price, qty)；orders(id, status)",
+      "output": "视图创建成功，可直接 SELECT * FROM v_product_sales。",
+      "sample": [
+        "输出：1 | 12 | 4788.00"
+      ],
+      "hint": "CREATE OR REPLACE VIEW 视图名 AS SELECT ...；用 JOIN 关联订单状态并按商品分组。",
+      "code": [
+        "CREATE OR REPLACE VIEW v_product_sales AS",
+        "SELECT oi.product_id,",
+        "       COUNT(DISTINCT oi.order_id) AS order_count,",
+        "       SUM(oi.price * oi.qty) AS total_amount",
+        "FROM order_items oi",
+        "JOIN orders o ON o.id = oi.order_id",
+        "WHERE o.status = 1",
+        "GROUP BY oi.product_id;"
+      ],
+      "explain": [
+        "视图只是保存的查询定义，不存储数据，查询时仍会展开执行。",
+        "COUNT(DISTINCT order_id) 避免同一订单多行商品把订单数重复计算。",
+        "视图能简化复杂查询和收敛权限，但嵌套过深会影响可读性与优化器改写的空间。"
+      ]
+    },
+    {
+      "id": "my-grant-select",
+      "title": "创建只读账号并授权",
+      "difficulty": "中等",
+      "tags": [
+        "CREATE USER",
+        "GRANT",
+        "权限"
+      ],
+      "knowledge": "mysql-program",
+      "statement": "创建用户 report@'%'，密码为只读账号的强密码占位，并只授予 shop 库的 SELECT 权限，最后刷新权限。",
+      "input": "需要具备 CREATE USER 与 GRANT 权限的管理员账号。",
+      "output": "账号创建成功，仅能查询 shop 库。",
+      "sample": [
+        "输出：Query OK, 0 rows affected"
+      ],
+      "hint": "CREATE USER ... IDENTIFIED BY ...；GRANT SELECT ON shop.* TO ...；FLUSH PRIVILEGES。",
+      "code": [
+        "CREATE USER 'report'@'%' IDENTIFIED BY 'ChangeMe_Str0ng!';",
+        "GRANT SELECT ON shop.* TO 'report'@'%';",
+        "FLUSH PRIVILEGES;"
+      ],
+      "explain": [
+        "最小权限原则：报表账号只给 SELECT，不给 INSERT / UPDATE / DELETE。",
+        "生产环境应限制来源主机（如 'report'@'10.0.%'），不要随意使用 %。",
+        "FLUSH PRIVILEGES 在直接修改权限表时才需要；使用 GRANT 语句时 MySQL 会自动刷新。"
+      ]
+    },
+    {
+      "id": "my-slow-query",
+      "title": "从慢查询日志找出最慢的 5 条 SQL",
+      "difficulty": "简单",
+      "tags": [
+        "慢查询",
+        "mysql.slow_log"
+      ],
+      "knowledge": "mysql-ops",
+      "statement": "已开启慢查询日志且 log_output = TABLE。请查询 mysql.slow_log 中执行时间最长的 5 条 SQL，返回 sql_text 与 query_time，按耗时降序。",
+      "input": "mysql.slow_log(start_time, query_time, sql_text, db)",
+      "output": "5 行，query_time 从大到小。",
+      "sample": [
+        "输出：SELECT ... | 00:00:03.42"
+      ],
+      "hint": "ORDER BY query_time DESC LIMIT 5。",
+      "code": [
+        "SELECT sql_text, query_time",
+        "FROM mysql.slow_log",
+        "ORDER BY query_time DESC",
+        "LIMIT 5;"
+      ],
+      "explain": [
+        "slow_query_log = ON 且 long_query_time 决定记录阈值，默认 10 秒，线上通常调到 1 秒以内。",
+        "log_output = TABLE 时写入 mysql.slow_log 表，便于直接用 SQL 分析；= FILE 时写入日志文件。",
+        "分析慢查询要结合 EXPLAIN、扫描行数和实际返回行数，不能只看耗时。"
+      ]
+    },
+    {
+      "id": "my-explain-analyze",
+      "title": "用 EXPLAIN ANALYZE 定位耗时算子",
+      "difficulty": "中等",
+      "tags": [
+        "EXPLAIN ANALYZE",
+        "性能分析"
+      ],
+      "knowledge": "mysql-ops",
+      "statement": "MySQL 8.0.18+ 支持 EXPLAIN ANALYZE，会实际执行查询并给出每个算子的耗时。请写出分析下面查询的语句，并说明应关注哪些数字：SELECT c.name, COUNT(*) FROM orders o JOIN customers c ON c.id = o.customer_id GROUP BY c.name;",
+      "input": "orders(id, customer_id)；customers(id, name)",
+      "output": "树形执行计划，含 actual time、rows、loops。",
+      "sample": [
+        "输出：-> Table scan on c (actual time=0.05..1.20 rows=1000 loops=1)"
+      ],
+      "hint": "EXPLAIN ANALYZE 放在 SELECT 前；重点看实际耗时和实际行数与估算行数的偏差。",
+      "code": [
+        "EXPLAIN ANALYZE",
+        "SELECT c.name, COUNT(*)",
+        "FROM orders o",
+        "JOIN customers c ON c.id = o.customer_id",
+        "GROUP BY c.name;"
+      ],
+      "explain": [
+        "EXPLAIN ANALYZE 会真正执行 SQL，只读查询才能安全使用，写操作要先在测试库验证。",
+        "actual time 是每个算子实际耗时，loops 是执行次数，rows 是实际返回行数。",
+        "如果估算 rows 与实际 rows 相差很大，说明统计信息过期，可执行 ANALYZE TABLE 更新。"
+      ]
+    }
+  ]
+}

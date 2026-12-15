@@ -1,0 +1,747 @@
+{
+  "id": "html-library",
+  "title": "HTML 标签与属性速查",
+  "description": "8 个分类 / 48 个条目，覆盖文档结构、文本、链接、媒体、列表表格、表单、语义布局与可访问性。",
+  "headers": [
+    {
+      "id": "document",
+      "name": "文档结构",
+      "summary": "DOCTYPE、html、head、body、title 与 meta，构成每个页面的骨架。",
+      "functions": [
+        {
+          "name": "<!DOCTYPE html>",
+          "prototype": "<!DOCTYPE html>",
+          "category": "文档声明",
+          "desc": "声明文档使用 HTML5 标准，浏览器据此进入标准模式（standards mode）。",
+          "params": "无参数；必须位于文档第一行，前面不能有内容。",
+          "returns": "无。它不是标签，没有结束标签。",
+          "example": [
+            "<!DOCTYPE html>",
+            "<html lang=\"zh-CN\">",
+            "  ...",
+            "</html>"
+          ],
+          "notes": "漏写或写错会进入怪异模式，盒模型、行高与百分比高度的计算可能与预期不同。"
+        },
+        {
+          "name": "<html>",
+          "prototype": "<html lang=\"语言代码\"> ... </html>",
+          "category": "根元素",
+          "desc": "文档的根元素，包裹 head 与 body；lang 属性声明页面主要语言。",
+          "params": "lang 使用 BCP 47 语言标签，如 zh-CN、en、ja；不写会影响朗读与翻译。",
+          "returns": "无；它是文档唯一根元素。",
+          "example": [
+            "<html lang=\"zh-CN\">",
+            "  <head>...</head>",
+            "  <body>...</body>",
+            "</html>"
+          ],
+          "notes": "lang 应写在 html 上而不是 body 上；局部不同语言的内容可再用 lang 标注。"
+        },
+        {
+          "name": "<head>",
+          "prototype": "<head> ... </head>",
+          "category": "元信息容器",
+          "desc": "存放不直接展示给用户的元信息：字符集、标题、视口、样式表、脚本、图标等。",
+          "params": "无；通常作为 html 的第一个子元素。",
+          "returns": "无。",
+          "example": [
+            "<head>",
+            "  <meta charset=\"utf-8\">",
+            "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+            "  <title>页面标题</title>",
+            "</head>"
+          ],
+          "notes": "head 中只放元信息；把可见内容写进去会被浏览器移到 body，结构不可控。"
+        },
+        {
+          "name": "<body>",
+          "prototype": "<body> ... </body>",
+          "category": "内容容器",
+          "desc": "承载页面所有可见内容，包括文本、图片、表单、脚本等。",
+          "params": "无必需属性；class、id 等全局属性可正常使用。",
+          "returns": "无。",
+          "example": [
+            "<body>",
+            "  <h1>页面标题</h1>",
+            "  <p>正文内容</p>",
+            "</body>"
+          ],
+          "notes": "一个文档只能有一个 body；不要用 body 承载布局容器，语义化标签更合适。"
+        },
+        {
+          "name": "<title>",
+          "prototype": "<title>页面标题</title>",
+          "category": "文档标题",
+          "desc": "定义文档标题，显示在浏览器标签页、书签和搜索结果中。",
+          "params": "纯文本，不应包含其它标签。",
+          "returns": "无。",
+          "example": [
+            "<title>HTML 入门教程 | 示例站</title>"
+          ],
+          "notes": "每个页面应有唯一且具体的标题；不要用「首页」「未命名」这类无信息量的文字。"
+        },
+        {
+          "name": "<meta>",
+          "prototype": "<meta name=\"名称\" content=\"值\"> / <meta charset=\"utf-8\">",
+          "category": "元信息",
+          "desc": "声明字符集、视口、页面描述、作者、分享卡片等无法由其它标签表达的元信息。",
+          "params": "charset 声明编码；name + content 描述页面；http-equiv 模拟 HTTP 响应头。",
+          "returns": "无；空元素，不写结束标签。",
+          "example": [
+            "<meta charset=\"utf-8\">",
+            "<meta name=\"description\" content=\"页面摘要\">",
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+          ],
+          "notes": "charset 应尽早出现；同一 name 重复声明时通常以第一个为准。"
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "name": "文本内容",
+      "summary": "标题、段落、强调、换行、分隔线与预格式化代码，组织可读的正文。",
+      "functions": [
+        {
+          "name": "h1 - h6",
+          "prototype": "<h1>一级标题</h1> ... <h6>六级标题</h6>",
+          "category": "标题",
+          "desc": "定义六级标题，构成文档大纲，数字越小层级越高。",
+          "params": "无专有属性；可配合 id 做锚点。",
+          "returns": "块级元素，默认独占一行并有不同字号。",
+          "example": [
+            "<h1>前端入门</h1>",
+            "<h2>HTML</h2>",
+            "<h3>标签</h3>"
+          ],
+          "notes": "按顺序使用，不要跳级；调整字号用 CSS，而不是为了视觉降级标题。"
+        },
+        {
+          "name": "p",
+          "prototype": "<p>段落文本</p>",
+          "category": "段落",
+          "desc": "表示一个段落，是正文最常用的块级容器。",
+          "params": "无专有属性。",
+          "returns": "块级元素，上下自带外边距。",
+          "example": [
+            "<p>HTML 负责结构，CSS 负责表现，JavaScript 负责行为。</p>"
+          ],
+          "notes": "p 内不能嵌套 div、section、ul 等块级元素；空 p 不应被用作间距。"
+        },
+        {
+          "name": "strong / em",
+          "prototype": "<strong>重要内容</strong> / <em>强调内容</em>",
+          "category": "语义强调",
+          "desc": "strong 表示重要性，em 表示重音强调；二者都带语义，而不只是样式。",
+          "params": "无专有属性。",
+          "returns": "行内元素。",
+          "example": [
+            "<p>提交前 <strong>必须</strong> 核对信息，<em>今天</em> 截止。</p>"
+          ],
+          "notes": "b / i 只是视觉样式，无强调语义；需要语义时优先用 strong / em。"
+        },
+        {
+          "name": "br",
+          "prototype": "<br>",
+          "category": "换行",
+          "desc": "在文本中插入强制换行，如诗歌、地址等需要保留换行语义的场景。",
+          "params": "无；空元素。",
+          "returns": "行内空元素。",
+          "example": [
+            "<p>北京市海淀区<br>中关村大街 1 号</p>"
+          ],
+          "notes": "不要用 br 制造段落间距；布局间距应交给 CSS 的 margin。"
+        },
+        {
+          "name": "hr",
+          "prototype": "<hr>",
+          "category": "主题分隔",
+          "desc": "表示段落级内容之间的主题分隔，默认渲染为一条水平线。",
+          "params": "无；空元素。",
+          "returns": "块级空元素。",
+          "example": [
+            "<p>第一部分</p>",
+            "<hr>",
+            "<p>第二部分</p>"
+          ],
+          "notes": "hr 表示语义上的主题转换，不只是装饰线；纯装饰线用 CSS border。"
+        },
+        {
+          "name": "pre / code / blockquote",
+          "prototype": "<pre><code>代码</code></pre> / <blockquote cite=\"来源\">引用</blockquote>",
+          "category": "预格式化与引用",
+          "desc": "pre 保留空白与换行，code 标记代码片段，blockquote 表示块级引用。",
+          "params": "code 可加 class 标明语言；blockquote 的 cite 属性填写来源地址。",
+          "returns": "pre 与 blockquote 为块级；code 为行内。",
+          "example": [
+            "<pre><code>const a = 1;",
+            "console.log(a);</code></pre>",
+            "<blockquote cite=\"https://example.com\">",
+            "  引用内容",
+            "</blockquote>"
+          ],
+          "notes": "pre 内的缩进会原样显示；代码中的 < 与 > 需要转义为 &lt; 与 &gt;。"
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "name": "链接与路径",
+      "summary": "a、href、target、rel、download 与锚点，处理页面跳转、外链安全与文件下载。",
+      "functions": [
+        {
+          "name": "<a>",
+          "prototype": "<a href=\"地址\">链接文字</a>",
+          "category": "链接",
+          "desc": "创建超链接，可跳转到其它页面、页面内锚点、文件或协议。",
+          "params": "href 是目标地址；链接文字应描述去向，避免「点击这里」。",
+          "returns": "行内元素。",
+          "example": [
+            "<a href=\"/about\">关于我们</a>",
+            "<a href=\"mailto:hi@example.com\">发送邮件</a>"
+          ],
+          "notes": "没有 href 的 a 只是占位，不可聚焦；不要用它模拟按钮。"
+        },
+        {
+          "name": "href",
+          "prototype": "href=\"相对路径 | 绝对路径 | #锚点 | 协议\"",
+          "category": "链接目标",
+          "desc": "指定链接目标：相对路径、完整 URL、#片段标识或 mailto / tel 等协议。",
+          "params": "相对路径相对于当前文档地址解析；以 / 开头相对于站点根。",
+          "returns": "无。",
+          "example": [
+            "<a href=\"guide.html\">同目录</a>",
+            "<a href=\"../index.html\">上一级</a>",
+            "<a href=\"#section-2\">跳到第二节</a>"
+          ],
+          "notes": "站内链接优先使用相对路径，便于迁移；锚点目标需要存在对应的 id。"
+        },
+        {
+          "name": "target",
+          "prototype": "target=\"_self | _blank | _parent | _top | 框架名\"",
+          "category": "打开方式",
+          "desc": "指定在何处打开链接，_blank 表示新标签页，_self 表示当前页面。",
+          "params": "_blank 最常用；其它取值主要用于 iframe 场景。",
+          "returns": "无。",
+          "example": [
+            "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">新窗口打开</a>"
+          ],
+          "notes": "使用 _blank 时应同时加 rel=\"noopener\"，防止新页面通过 window.opener 反向操作。"
+        },
+        {
+          "name": "rel",
+          "prototype": "rel=\"noopener noreferrer nofollow external\"",
+          "category": "链接关系",
+          "desc": "描述当前文档与目标地址的关系，也用于安全策略与 SEO 提示。",
+          "params": "noopener 切断 opener；noreferrer 不传 Referer；nofollow 提示不传递权重；external 表示外部链接。",
+          "returns": "无。",
+          "example": [
+            "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">示例站</a>"
+          ],
+          "notes": "现代浏览器对 target=\"_blank\" 默认加 noopener，但显式声明可兼容旧环境。"
+        },
+        {
+          "name": "download",
+          "prototype": "download=\"建议文件名\"",
+          "category": "下载",
+          "desc": "提示浏览器下载链接目标，而不是导航打开；同源资源可指定下载文件名。",
+          "params": "属性值可选，作为保存时的默认文件名；跨源时浏览器可能忽略。",
+          "returns": "无。",
+          "example": [
+            "<a href=\"/files/report.pdf\" download=\"季度报告.pdf\">下载报告</a>"
+          ],
+          "notes": "download 只对同源地址可靠；服务端设置 Content-Disposition 更稳妥。"
+        },
+        {
+          "name": "锚点 #id",
+          "prototype": "href=\"#元素id\"",
+          "category": "页内跳转",
+          "desc": "跳转到当前文档中 id 匹配的元素，浏览器会滚动到该位置。",
+          "params": "#top 可跳到页面顶部；id 应唯一。",
+          "returns": "无。",
+          "example": [
+            "<a href=\"#comments\">跳到评论</a>",
+            "<h2 id=\"comments\">评论</h2>"
+          ],
+          "notes": "固定页头可能遮挡锚点目标，可用 CSS scroll-margin-top 预留偏移。"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "name": "图片与媒体",
+      "summary": "img、srcset、picture、figure、video、audio 与 track，处理图片适配和无障碍媒体。",
+      "functions": [
+        {
+          "name": "<img>",
+          "prototype": "<img src=\"地址\" alt=\"替代文本\" width=\"\" height=\"\">",
+          "category": "图片",
+          "desc": "嵌入图片；alt 提供替代文本，width / height 预留尺寸减少布局偏移。",
+          "params": "src 必填；alt 必填（装饰图用空值）；width / height 写像素值。",
+          "returns": "行内空元素，不写结束标签。",
+          "example": [
+            "<img src=\"logo.png\" alt=\"示例站标志\" width=\"120\" height=\"40\">"
+          ],
+          "notes": "缺少 alt 会损害可访问性；图片加载失败时浏览器会显示 alt 文本。"
+        },
+        {
+          "name": "srcset",
+          "prototype": "srcset=\"图片 480w, 图片 960w, 图片 2x\"",
+          "category": "响应式图片",
+          "desc": "提供多个候选图片及宽度描述符或像素比描述符，由浏览器选择最合适的一张。",
+          "params": "w 描述固有宽度，x 描述设备像素比；同一 srcset 不应混用 w 与 x。",
+          "returns": "无。",
+          "example": [
+            "<img src=\"hero-960.jpg\"",
+            "     srcset=\"hero-480.jpg 480w, hero-960.jpg 960w, hero-1440.jpg 1440w\"",
+            "     sizes=\"(max-width: 600px) 100vw, 50vw\"",
+            "     alt=\"产品横幅\">"
+          ],
+          "notes": "使用 w 描述符时应配合 sizes；不写 sizes 默认按 100vw 计算。"
+        },
+        {
+          "name": "figure / figcaption",
+          "prototype": "<figure><img ...><figcaption>说明</figcaption></figure>",
+          "category": "图注",
+          "desc": "figure 包裹独立的内容单元（图片、代码、图表），figcaption 提供标题或说明。",
+          "params": "figcaption 必须是 figure 的第一个或最后一个子元素。",
+          "returns": "块级元素。",
+          "example": [
+            "<figure>",
+            "  <img src=\"chart.png\" alt=\"月度销量折线图\">",
+            "  <figcaption>图 1：2026 年月度销量</figcaption>",
+            "</figure>"
+          ],
+          "notes": "图注不是替代文本；img 仍需要 alt，figcaption 补充上下文说明。"
+        },
+        {
+          "name": "picture / source",
+          "prototype": "<picture><source media=\"...\" srcset=\"...\"><img ...></picture>",
+          "category": "条件图片",
+          "desc": "按媒体条件或格式支持选择图片源，用于艺术指导或现代格式降级。",
+          "params": "source 的 media 写媒体查询，type 写 MIME 类型，srcset 提供候选。",
+          "returns": "picture 为行内容器；内部 img 必须有。",
+          "example": [
+            "<picture>",
+            "  <source media=\"(min-width: 800px)\" srcset=\"wide.avif\" type=\"image/avif\">",
+            "  <source srcset=\"small.avif\" type=\"image/avif\">",
+            "  <img src=\"fallback.jpg\" alt=\"示例图\">",
+            "</picture>"
+          ],
+          "notes": "浏览器按顺序取第一个匹配的 source；最后的 img 是兜底，不能省略。"
+        },
+        {
+          "name": "video / audio",
+          "prototype": "<video src=\"...\" controls poster=\"...\"></video>",
+          "category": "媒体播放",
+          "desc": "嵌入视频或音频，controls 显示播放控件，poster 设置视频封面。",
+          "params": "controls、autoplay、loop、muted、preload、poster；autoplay 通常需要 muted。",
+          "returns": "块级（video）或行内（audio）媒体元素。",
+          "example": [
+            "<video controls poster=\"cover.jpg\" width=\"960\" height=\"540\">",
+            "  <source src=\"course.mp4\" type=\"video/mp4\">",
+            "</video>",
+            "<audio controls src=\"intro.mp3\"></audio>"
+          ],
+          "notes": "自动播放会被浏览器策略拦截，需静音；提供字幕与文字稿更友好。"
+        },
+        {
+          "name": "<track>",
+          "prototype": "<track kind=\"subtitles\" src=\"字幕.vtt\" srclang=\"zh\" label=\"中文\" default>",
+          "category": "字幕轨道",
+          "desc": "为 video / audio 添加字幕、章节、描述或元数据轨道，文件使用 WebVTT 格式。",
+          "params": "kind 取 subtitles、captions、descriptions、chapters、metadata；srclang 声明语言。",
+          "returns": "空元素，写在 media 内部。",
+          "example": [
+            "<video controls>",
+            "  <source src=\"course.mp4\" type=\"video/mp4\">",
+            "  <track kind=\"subtitles\" src=\"course.zh.vtt\" srclang=\"zh\" label=\"中文\" default>",
+            "</video>"
+          ],
+          "notes": "字幕文件需与页面同源或配置 CORS；default 表示默认启用该轨道。"
+        }
+      ]
+    },
+    {
+      "id": "lists",
+      "name": "列表与表格",
+      "summary": "ul、ol、dl 组织列表，table 系列标签组织二维数据并保证表头关联。",
+      "functions": [
+        {
+          "name": "ul / ol / li",
+          "prototype": "<ul><li>项目</li></ul> / <ol><li>步骤</li></ol>",
+          "category": "列表",
+          "desc": "ul 表示无序列表，ol 表示有序列表，li 表示列表项。",
+          "params": "ol 可加 start、reversed、type；li 可加 value。",
+          "returns": "块级元素。",
+          "example": [
+            "<ul>",
+            "  <li>HTML</li>",
+            "  <li>CSS</li>",
+            "</ul>",
+            "<ol>",
+            "  <li>打开编辑器</li>",
+            "  <li>编写页面</li>",
+            "</ol>"
+          ],
+          "notes": "ul / ol 的直接子元素只能是 li；导航菜单也常用 ul + a 组织。"
+        },
+        {
+          "name": "dl / dt / dd",
+          "prototype": "<dl><dt>术语</dt><dd>解释</dd></dl>",
+          "category": "描述列表",
+          "desc": "描述列表用于名称与值的配对，如术语表、元数据、问答。",
+          "params": "一个 dt 可以对应多个 dd；现代规范也允许 div 包裹分组。",
+          "returns": "块级元素。",
+          "example": [
+            "<dl>",
+            "  <dt>HTML</dt>",
+            "  <dd>负责页面结构的标记语言。</dd>",
+            "  <dt>CSS</dt>",
+            "  <dd>负责页面表现与布局。</dd>",
+            "</dl>"
+          ],
+          "notes": "dl 不适合做普通布局；键值对语义明确时再使用。"
+        },
+        {
+          "name": "table / tr / th / td",
+          "prototype": "<table><tr><th>表头</th><td>数据</td></tr></table>",
+          "category": "表格",
+          "desc": "table 表示二维数据，tr 为行，th 为表头单元格，td 为数据单元格。",
+          "params": "th 可加 scope=\"col|row\"；td 可加 colspan、rowspan。",
+          "returns": "块级（table）与表格内部显示类型。",
+          "example": [
+            "<table>",
+            "  <tr><th scope=\"col\">课程</th><th scope=\"col\">学分</th></tr>",
+            "  <tr><td>HTML</td><td>3</td></tr>",
+            "</table>"
+          ],
+          "notes": "表格只用于数据，不要用 table 做页面布局；表头应使用 th 而不是加粗的 td。"
+        },
+        {
+          "name": "thead / tbody / tfoot",
+          "prototype": "<table><thead>...</thead><tbody>...</tbody><tfoot>...</tfoot></table>",
+          "category": "表格分区",
+          "desc": "把表格分为表头、表体和表尾，便于样式控制、打印重复与辅助技术理解。",
+          "params": "无专有属性；顺序通常为 thead、tbody、tfoot。",
+          "returns": "表格内部显示类型。",
+          "example": [
+            "<table>",
+            "  <thead><tr><th scope=\"col\">月份</th><th scope=\"col\">销量</th></tr></thead>",
+            "  <tbody><tr><td>1 月</td><td>120</td></tr></tbody>",
+            "  <tfoot><tr><td>合计</td><td>120</td></tr></tfoot>",
+            "</table>"
+          ],
+          "notes": "长表格打印时 thead 可在每页重复；tfoot 适合放汇总行。"
+        },
+        {
+          "name": "<caption>",
+          "prototype": "<table><caption>表格标题</caption> ... </table>",
+          "category": "表格标题",
+          "desc": "为表格提供标题，是表格的第一个子元素，屏幕阅读器会优先朗读。",
+          "params": "无专有属性。",
+          "returns": "表格标题显示类型。",
+          "example": [
+            "<table>",
+            "  <caption>2026 年课程安排</caption>",
+            "  <thead>...</thead>",
+            "</table>"
+          ],
+          "notes": "caption 与 summary 不同；HTML5 已废弃 table 的 summary 属性，应使用 caption 或说明文字。"
+        },
+        {
+          "name": "colspan / rowspan",
+          "prototype": "<td colspan=\"2\">跨两列</td> / <td rowspan=\"3\">跨三行</td>",
+          "category": "单元格合并",
+          "desc": "让单元格横向跨列或纵向跨行，用于表头分组和合并相同数据。",
+          "params": "属性值为正整数，表示跨越的列数或行数。",
+          "returns": "无。",
+          "example": [
+            "<tr><th colspan=\"2\">联系方式</th></tr>",
+            "<tr><th>电话</th><th>邮箱</th></tr>",
+            "<tr><td rowspan=\"2\">张三</td><td>上午</td></tr>"
+          ],
+          "notes": "合并后每行的有效列数必须一致；过度合并会破坏表格的可读性与响应式表现。"
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "name": "表单与输入",
+      "summary": "form、input、label、select、textarea、button，收集并校验用户输入。",
+      "functions": [
+        {
+          "name": "<form>",
+          "prototype": "<form action=\"/submit\" method=\"post\"> ... </form>",
+          "category": "表单容器",
+          "desc": "包裹一组控件，定义提交地址、方法和编码方式。",
+          "params": "action 提交地址；method 取 get / post；enctype 控制文件上传编码。",
+          "returns": "块级容器。",
+          "example": [
+            "<form action=\"/login\" method=\"post\">",
+            "  <label for=\"name\">用户名</label>",
+            "  <input id=\"name\" name=\"name\">",
+            "  <button type=\"submit\">提交</button>",
+            "</form>"
+          ],
+          "notes": "含密码或会修改数据的表单应使用 post；文件上传需 enctype=\"multipart/form-data\"。"
+        },
+        {
+          "name": "input types",
+          "prototype": "<input type=\"text | email | password | number | date | checkbox | radio | file | search | tel | url\">",
+          "category": "输入控件",
+          "desc": "根据数据类型选择 type，可获得对应的移动端键盘、原生校验和自动填充。",
+          "params": "name 决定提交字段名；required、min、max、pattern 提供约束。",
+          "returns": "行内空元素。",
+          "example": [
+            "<input type=\"email\" name=\"email\" required>",
+            "<input type=\"number\" name=\"age\" min=\"1\" max=\"120\">",
+            "<input type=\"date\" name=\"date\">"
+          ],
+          "notes": "原生校验只是体验优化，服务端必须重新校验；type=\"text\" 不应承载所有类型。"
+        },
+        {
+          "name": "<label>",
+          "prototype": "<label for=\"控件id\">文字</label>",
+          "category": "控件标签",
+          "desc": "为表单控件提供可点击的文字标签，点击即可聚焦控件，也帮助辅助技术朗读。",
+          "params": "for 必须与目标控件的 id 一致；也可直接把控件包在 label 内。",
+          "returns": "行内元素。",
+          "example": [
+            "<label for=\"email\">邮箱</label>",
+            "<input id=\"email\" name=\"email\" type=\"email\">"
+          ],
+          "notes": "占位符 placeholder 不能替代 label；不要给 label 绑定多个控件。"
+        },
+        {
+          "name": "select / option",
+          "prototype": "<select name=\"city\"><option value=\"bj\">北京</option></select>",
+          "category": "下拉选择",
+          "desc": "select 创建下拉列表，option 定义选项，optgroup 可对选项分组。",
+          "params": "multiple 允许多选；size 控制可见行数；option 的 value 是提交值。",
+          "returns": "行内元素。",
+          "example": [
+            "<label for=\"city\">城市</label>",
+            "<select id=\"city\" name=\"city\">",
+            "  <option value=\"\">请选择</option>",
+            "  <option value=\"bj\">北京</option>",
+            "  <option value=\"sh\">上海</option>",
+            "</select>"
+          ],
+          "notes": "不写 value 时提交选项文本；多选下拉在移动端体验较差，可用复选框替代。"
+        },
+        {
+          "name": "<textarea>",
+          "prototype": "<textarea name=\"content\" rows=\"4\" cols=\"40\">默认文本</textarea>",
+          "category": "多行文本",
+          "desc": "创建多行文本输入框，适合留言、评论、备注等长文本。",
+          "params": "rows 控制可见行数，cols 控制宽度；maxlength 限制字符数。",
+          "returns": "行内块级元素。",
+          "example": [
+            "<label for=\"message\">留言</label>",
+            "<textarea id=\"message\" name=\"message\" rows=\"4\" maxlength=\"500\"></textarea>"
+          ],
+          "notes": "textarea 的默认值是标签间文本，不是 value 属性；不要用 input 模拟多行输入。"
+        },
+        {
+          "name": "<button>",
+          "prototype": "<button type=\"submit | button | reset\">按钮文字</button>",
+          "category": "按钮",
+          "desc": "可点击按钮，默认 type 在表单内为 submit，可包含图标与文本。",
+          "params": "type 明确行为；disabled 禁用；form 可关联表单外的按钮。",
+          "returns": "行内块级元素。",
+          "example": [
+            "<button type=\"submit\">保存</button>",
+            "<button type=\"button\" aria-label=\"关闭\">×</button>"
+          ],
+          "notes": "表单内的 button 默认会提交，纯交互按钮应显式写 type=\"button\"。"
+        }
+      ]
+    },
+    {
+      "id": "semantic",
+      "name": "语义与布局",
+      "summary": "header、nav、main、footer、article、section、aside、details、dialog 与 template。",
+      "functions": [
+        {
+          "name": "header / nav / main / footer",
+          "prototype": "<header>...</header><nav>...</nav><main>...</main><footer>...</footer>",
+          "category": "地标元素",
+          "desc": "定义页面或区块的页头、导航、主内容和页脚，形成可跳转的 landmark 结构。",
+          "params": "nav 多个时用 aria-label 区分；main 每页只能有一个。",
+          "returns": "块级元素。",
+          "example": [
+            "<header><h1>站点名</h1></header>",
+            "<nav aria-label=\"主导航\"><a href=\"/\">首页</a></nav>",
+            "<main><h2>内容</h2></main>",
+            "<footer>© 2026</footer>"
+          ],
+          "notes": "main 不能嵌套在 header、nav、aside、footer 中；不要用 div 替代地标元素。"
+        },
+        {
+          "name": "article / section / aside",
+          "prototype": "<article>...</article><section>...</section><aside>...</aside>",
+          "category": "内容分区",
+          "desc": "article 表示可独立分发的内容，section 表示主题分组，aside 表示与主内容弱相关的补充。",
+          "params": "每个 section 通常应有标题；可用 aria-labelledby 关联标题。",
+          "returns": "块级元素。",
+          "example": [
+            "<article>",
+            "  <h2>文章标题</h2>",
+            "  <p>正文</p>",
+            "</article>",
+            "<aside><h2>相关阅读</h2></aside>"
+          ],
+          "notes": "不要用 section 代替 div 做纯样式容器；没有标题的分组优先用 div。"
+        },
+        {
+          "name": "div / span",
+          "prototype": "<div>块级容器</div> / <span>行内容器</span>",
+          "category": "通用容器",
+          "desc": "无语义的通用容器，用于样式或脚本钩子；div 为块级，span 为行内。",
+          "params": "class、id、data-* 等全局属性。",
+          "returns": "div 块级，span 行内。",
+          "example": [
+            "<div class=\"card\">",
+            "  <span class=\"badge\">新</span>",
+            "</div>"
+          ],
+          "notes": "有更合适的语义标签时不要用 div；div 不应被用来模拟按钮或链接。"
+        },
+        {
+          "name": "details / summary",
+          "prototype": "<details><summary>标题</summary>展开内容</details>",
+          "category": "折叠面板",
+          "desc": "原生折叠组件，summary 是始终可见的标题，展开后显示其余内容。",
+          "params": "open 表示默认展开；name 可让多个 details 互斥（较新特性）。",
+          "returns": "块级元素。",
+          "example": [
+            "<details>",
+            "  <summary>什么是 HTML？</summary>",
+            "  <p>HTML 是描述网页结构的标记语言。</p>",
+            "</details>"
+          ],
+          "notes": "details 自带键盘与状态语义，比用 div + JS 模拟更可靠；样式定制能力有限。"
+        },
+        {
+          "name": "<dialog>",
+          "prototype": "<dialog open>对话框内容</dialog>",
+          "category": "对话框",
+          "desc": "原生对话框元素，配合 showModal() / close() 实现模态弹窗与焦点管理。",
+          "params": "open 控制显示；showModal() 会进入顶层并锁定背景交互。",
+          "returns": "块级元素，默认隐藏。",
+          "example": [
+            "<dialog id=\"confirm\">",
+            "  <p>确定删除？</p>",
+            "  <button type=\"button\" onclick=\"confirm.close()\">取消</button>",
+            "</dialog>",
+            "<script>confirm.showModal()</script>"
+          ],
+          "notes": "模态对话框需要处理 Esc 关闭与焦点返回；不要只靠 CSS 显示隐藏。"
+        },
+        {
+          "name": "<template>",
+          "prototype": "<template>不渲染的模板内容</template>",
+          "category": "模板",
+          "desc": "存放不立即渲染、可被脚本克隆的 HTML 片段，常用于 Web Components。",
+          "params": "无专有属性；内容位于 template.content 文档片段中。",
+          "returns": "无渲染；可通过 content.cloneNode(true) 使用。",
+          "example": [
+            "<template id=\"row\">",
+            "  <tr><td class=\"name\"></td><td class=\"score\"></td></tr>",
+            "</template>",
+            "<script>",
+            "  const row = document.getElementById(\"row\").content.cloneNode(true);",
+            "</script>"
+          ],
+          "notes": "template 内的脚本不会执行、图片不会加载；克隆后再插入文档才会生效。"
+        }
+      ]
+    },
+    {
+      "id": "a11y",
+      "name": "可访问性与元信息",
+      "summary": "alt、aria-label、role、tabindex、lang 与 viewport，让页面可被辅助技术和移动端正确理解。",
+      "functions": [
+        {
+          "name": "alt",
+          "prototype": "alt=\"替代文本\" / alt=\"\"",
+          "category": "图片替代",
+          "desc": "为图片提供文本替代；有信息量的图片写描述，纯装饰图片写空值。",
+          "params": "属性值应简洁描述图片传达的信息，而不是「图片」二字。",
+          "returns": "无。",
+          "example": [
+            "<img src=\"chart.png\" alt=\"2026 年月销量逐月上升\">",
+            "<img src=\"line.png\" alt=\"\">"
+          ],
+          "notes": "空 alt 与缺少 alt 不同：空 alt 表示装饰图，缺失会让屏幕阅读器朗读文件名。"
+        },
+        {
+          "name": "aria-label",
+          "prototype": "aria-label=\"可访问名称\"",
+          "category": "可访问名称",
+          "desc": "为没有可见文字的元素提供可访问名称，如纯图标按钮。",
+          "params": "值应简短明确；可见文字已足够时不要重复设置。",
+          "returns": "无。",
+          "example": [
+            "<button type=\"button\" aria-label=\"搜索\">",
+            "  <svg aria-hidden=\"true\">...</svg>",
+            "</button>"
+          ],
+          "notes": "aria-label 会覆盖元素内部文本；不要用它替代可见标签，二者应尽量一致。"
+        },
+        {
+          "name": "role",
+          "prototype": "role=\"button | navigation | status | alert | dialog\"",
+          "category": "ARIA 角色",
+          "desc": "显式声明元素的语义角色，用于原生标签无法表达的场景。",
+          "params": "优先使用原生语义标签；role 只补充缺失的语义。",
+          "returns": "无。",
+          "example": [
+            "<div role=\"status\" aria-live=\"polite\"></div>",
+            "<nav role=\"navigation\" aria-label=\"面包屑\">...</nav>"
+          ],
+          "notes": "给 div 加 role=\"button\" 仍需自行实现键盘、焦点与状态；能用 button 就不要模拟。"
+        },
+        {
+          "name": "tabindex",
+          "prototype": "tabindex=\"0 | -1 | 正整数\"",
+          "category": "焦点顺序",
+          "desc": "控制元素能否通过 Tab 聚焦以及焦点顺序。",
+          "params": "0 表示按文档顺序可聚焦；-1 表示可编程聚焦但不进入 Tab 序列；正整数值应避免。",
+          "returns": "无。",
+          "example": [
+            "<div tabindex=\"0\" role=\"button\">自定义按钮</div>",
+            "<dialog>...</dialog>"
+          ],
+          "notes": "正数 tabindex 会打乱自然焦点顺序，造成可访问性问题，应避免使用。"
+        },
+        {
+          "name": "lang",
+          "prototype": "lang=\"zh-CN\"",
+          "category": "语言声明",
+          "desc": "声明元素内容的语言，影响屏幕阅读器发音、浏览器断词、翻译与字体选择。",
+          "params": "使用 BCP 47 语言标签；局部外语内容可在子元素上覆盖。",
+          "returns": "无。",
+          "example": [
+            "<html lang=\"zh-CN\">",
+            "<p>这是中文，<span lang=\"en\">this is English</span>。</p>"
+          ],
+          "notes": "页面级 lang 写在 html 上；缺少 lang 时中文可能被按英文规则朗读。"
+        },
+        {
+          "name": "viewport",
+          "prototype": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+          "category": "移动端视口",
+          "desc": "控制移动端布局视口宽度与初始缩放，是响应式页面的基础配置。",
+          "params": "width=device-width；initial-scale=1；不要设置 user-scalable=no。",
+          "returns": "无。",
+          "example": [
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+          ],
+          "notes": "禁用缩放会妨碍低视力用户；固定 width=1024 会让页面在手机上整体缩小。"
+        }
+      ]
+    }
+  ]
+}

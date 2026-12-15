@@ -16,7 +16,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
 const PROGRESS_FILE = path.join(TMP, 'study', 'listening-progress.json')
 
-const listening = await import('../lib/listening.js')
+const listening = await import('../lib/english/listening.js')
 
 function resetProgress() {
   fs.rmSync(PROGRESS_FILE, { force: true })
@@ -229,7 +229,7 @@ test('孤儿进度不会污染听力统计', () => {
 test('宿主接口可读取听力数据库并写入答题分数', async () => {
   resetProgress()
   const { EventEmitter } = await import('node:events')
-  const plugin = (await import('../lib/index.js')).default
+  const plugin = (await import('../index.js')).default
   const routes = new Map()
   const connection = { isTrusted: () => true, requestRejection: () => false }
   const ctx = {
@@ -343,7 +343,7 @@ test('宿主接口可读取听力数据库并写入答题分数', async () => {
 })
 
 test('客户端注册听力面板并导出组件', async () => {
-  const code = fs.readFileSync(path.join(ROOT, 'lib/client.js'), 'utf8')
+  const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
   assert.ok(code.includes("moduleId === 'listening'"), '模块路由应包含 listening')
   assert.ok(code.includes('exports.ListeningPanel'), '应导出 ListeningPanel')
   assert.ok(code.includes('真人原声'), '听力面板应支持真人录音模式')
@@ -358,7 +358,7 @@ test('客户端注册听力面板并导出组件', async () => {
       },
     },
   }
-  await import('../lib/client.js')
+  await import('../client.js')
   assert.ok(captured, 'client.js 应该通过 ModuleLoader 注册')
 
   const React = {

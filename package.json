@@ -2,27 +2,29 @@
   "name": "dsh-study",
   "version": "0.1.0",
   "private": true,
-  "description": "智能学习系统：面向大学课程，包含计算机（C 语言、C++、Python、Java 与 Go 模块，各含系统学习 / 题目 / 速查三个子模块，竞赛刷题）、大学数学（高等数学、线性代数）、大学英语（词汇 / 语法 / 听力 / 口语 / 阅读 / 写作 / 翻译）与大学政治（习概）。提供科目注册、学习笔记、任务进度、竞赛刷题编排、英语语法知识库、英语听力材料库、英语阅读数据库、英语套题库（四级 10 套、六级 2 套、考研 2 套原创模拟，写作 + 阅读 + 翻译，支持导入本地真题 JSON）、C / C++ / Python / Java / Go 离线知识库、高等数学知识库（12 章 / 48 节 / 144 道配套练习，独立习题库 288 题，每题含分步解析）、线性代数知识库（6 章 / 30 节 / 90 道配套练习，独立习题库 180 题，每题含分步解析，含知识框架与常见考点）、习概知识库（导论 + 17 章 / 62 个专题 / 124 道课后思考，专题与教材 54 节对齐）、四六级词库与美音/英音发音缓存。",
+  "description": "智能学习系统：面向大学课程，包含计算机（C 语言、C++、Python、Java、Go、MySQL、HTML 与 CSS 模块，各含系统学习 / 题目 / 速查三个子模块，竞赛刷题）、大学数学（高等数学、线性代数）、大学英语（词汇 / 语法 / 听力 / 口语 / 阅读 / 写作 / 翻译）与大学政治（习概）。提供科目注册、学习笔记、任务进度、竞赛刷题编排、英语语法知识库、英语听力材料库、英语阅读数据库、英语套题库（四级 10 套、六级 2 套、考研 2 套原创模拟，写作 + 阅读 + 翻译，支持导入本地真题 JSON）、英语写作库（13 道原创模拟题，含提纲 / 模板 / 范文 / 草稿与自评分）、英语翻译库（13 篇原创模拟段落，含参考译文 / 逐句拆解 / 草稿与自评分）、C / C++ / Python / Java / Go 离线知识库（每章含知识框架与常见考点，每节含知识点、易错点与配套练习：C 19 章 / 65 节 / 260 条知识点，C++ 与 Python、Java、Go 各 13 章 / 39 节 / 156 条知识点）、MySQL 离线知识库（12 章 / 36 节 / 144 条知识点 / 72 道配套练习 / 24 道 SQL 练习 / 48 条语法速查）、HTML 离线知识库（12 章 / 36 节 / 144 条知识点 / 72 道配套练习 / 24 道 HTML 练习 / 48 条标签与属性速查）、CSS 离线知识库（12 章 / 36 节 / 144 条知识点 / 72 道配套练习 / 24 道 CSS 练习 / 48 条属性与规则速查）、高等数学知识库（12 章 / 48 节 / 192 条知识点 / 144 道配套练习，独立习题库 288 题，每题含分步解析）、线性代数知识库（6 章 / 30 节 / 208 条知识点 / 90 道配套练习，独立习题库 180 题，每题含分步解析，含知识框架与常见考点）、习概知识库（导论 + 17 章 / 62 个专题 / 187 条核心表述 / 124 道课后思考，专题与教材 54 节对齐）、四六级词库与美音/英音发音缓存。",
   "type": "module",
-  "main": "lib/index.js",
   "exports": {
-    ".": "./lib/index.js",
-    "./client": "./lib/client.js",
+    ".": "./index.js",
+    "./client": "./client.js",
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
+    "index.js",
+    "client.js",
     "lib",
     "tools",
-    "test",
     "cordis.patch.yml",
     "icon.svg",
     "README.md"
   ],
   "icon": "./icon.svg",
   "scripts": {
-    "check": "node tools/check.mjs",
-    "test": "node --test test/p0.test.mjs test/security.test.mjs test/sites.test.mjs test/competition.test.mjs test/cdb.test.mjs test/cppdb.test.mjs test/pydb.test.mjs test/javadb.test.mjs test/godb.test.mjs test/grammar.test.mjs test/listening.test.mjs test/reading.test.mjs test/papers.test.mjs test/mathdb.test.mjs test/lineardb.test.mjs test/exercisebank.test.mjs test/politicsdb.test.mjs",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "lint": "eslint . --max-warnings=0",
+    "check": "npm run lint && npm test",
     "audio:index": "node tools/build-audio-index.mjs"
   },
   "engines": {
@@ -40,5 +42,9 @@
       "platform": "web",
       "immediately": true
     }
+  },
+  "devDependencies": {
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0"
   }
 }

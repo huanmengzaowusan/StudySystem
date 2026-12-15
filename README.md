@@ -2,37 +2,46 @@
 
 面向大学课程的 DSH 学习插件。科目首页当前有四个卡片，顺序为计算机 → 大学数学 → 大学英语 → 大学政治：
 
-- **计算机**（排在最前，包含「C 语言」「C++」「Python」「Java」「Go」与「竞赛」六个模块，五门语言课排在竞赛前面）；
+- **计算机**（排在最前，包含「编程语言」与「竞赛」两个模块，编程语言内置 C / C++ / Python / Java / Go / MySQL / HTML / CSS 八门语言，进入后先选择具体语言）；
 - **大学数学**（排在计算机之后、大学英语之前，当前包含「高等数学」「线性代数」模块）；
-- **大学英语**（自带 **四级 / 六级词库**、**77 个语法专题**、**27 段听力材料**、**18 篇四级 / 六级 / 考研阅读文章（72 道题）**与 **14 套四级 / 六级 / 考研套题**，其中 3 段听力为 VOA 真人原声）；
-- **大学政治**（排在大学英语之后，当前包含「习概」模块，内置导论 + 17 章 / 62 个学习专题 / 124 道课后思考）。
+- **大学英语**（自带 **四级 / 六级词库**、**77 个语法专题**、**27 段听力材料**、**18 篇四级 / 六级 / 考研阅读文章（72 道题）**、**14 套四级 / 六级 / 考研套题**、**13 道写作题**与 **13 篇翻译练习**，其中 3 段听力为 VOA 真人原声）；
+- **大学政治**（排在大学英语之后，当前包含「习概」模块，内置导论 + 17 章 / 62 个学习专题 / 187 条核心表述 / 124 道课后思考）。
 
-界面按三层导航组织：
+界面按三层导航组织，主面板顶部提供「学习记录 / 学习模块 / 全局设置」三个页签（记住上次停留的页面，默认打开学习记录）：
 
 ```
-学习首页（科目卡片：计算机 / 大学数学 / 大学英语 / 大学政治）
-  → 科目页（计算机：C 语言 / C++ / Python / Java / Go / 竞赛；大学数学：高等数学 / 线性代数；大学英语：词汇 / 语法 / 听力 / 口语 / 阅读 / 套题 / 写作 / 翻译；大学政治：习概）
-    → 模块页（C 语言：系统学习 / 题目 / 库函数汇总；C++ / Python / Java / Go：系统学习 / 题目 / 标准库速查；竞赛：刷题 / 学习笔记 / 自刷笔记；高等数学 / 线性代数 / 习概：系统学习；词汇：四 / 六级词库；语法：77 个专题；听力：27 段材料；阅读：18 篇文章；套题：14 套整卷；其它模块：任务清单 + 学习笔记）
+主面板页签：学习记录（数据可视化仪表盘） | 学习模块 | 全局设置
+学习模块页签内（科目卡片：计算机 / 大学数学 / 大学英语 / 大学政治）
+  → 科目页（计算机：编程语言 / 竞赛；大学数学：高等数学 / 线性代数；大学英语：词汇 / 语法 / 听力 / 口语 / 阅读 / 套题 / 写作 / 翻译；大学政治：习概）
+    → 编程语言语言选择页（C 语言 / C++ / Python / Java / Go / MySQL / HTML / CSS）
+    → 模块页（C 语言：系统学习 / 题目 / 库函数汇总；C++ / Python / Java / Go：系统学习 / 题目 / 标准库速查；MySQL：系统学习 / SQL 练习 / SQL 速查；HTML：系统学习 / HTML 练习 / 标签速查；CSS：系统学习 / CSS 练习 / 属性速查；竞赛：刷题 / 学习笔记 / 自刷笔记；高等数学 / 线性代数 / 习概：系统学习；词汇：四 / 六级词库；语法：77 个专题；听力：27 段材料；阅读：18 篇文章；套题：14 套整卷；写作：13 道题；翻译：13 篇练习；其它模块：任务清单 + 学习笔记）
 ```
 
-- 点首页的「计算机」卡片进入科目页，前五张模块卡依次是「C 语言」「C++」「Python」「Java」「Go」，进入后再从三个子模块中选择。
+- 点首页的「计算机」卡片进入科目页，再点「编程语言」进入语言选择页，选择「C 语言」「C++」「Python」「Java」「Go」「MySQL」「HTML」或「CSS」后进入对应语言的学习界面，再从三个子模块中选择。
 - 点「竞赛」进入算法竞赛刷题界面。
-- 点首页的「大学英语」卡片进入科目页，再点「词汇」进入词库学习界面，点「语法」进入语法专题库，点「听力」进入听力材料库，点「阅读」进入英语阅读库，点「套题」进入整卷训练界面。
+- 点首页的「大学英语」卡片进入科目页，再点「词汇」进入词库学习界面，点「语法」进入语法专题库，点「听力」进入听力材料库，点「阅读」进入英语阅读库，点「套题」进入整卷训练界面，点「写作」或「翻译」进入对应训练工作台。
 - 点首页的「大学政治」卡片进入科目页，再点「习概」进入系统学习知识库。
 - 词汇页支持：词库切换、中英文搜索、A-Z 首字母筛选、学习状态筛选、收藏、学习状态标记、分页。
 - 语法页支持：分类 / 难度 / 状态筛选、关键词搜索、规则与例句阅读、易错点提示、学习状态与收藏。
 - 听力页支持：分类 / 难度 / 状态筛选、全文搜索、真人原声整段播放 / 拖动进度 / 变速、逐句合成播放、语速与美音 / 英音切换、译文开关、隐藏原文精听、理解题自动评分，以及学习状态与收藏。
 - 阅读页支持：英语等级 / 难度 / 题型 / 状态四维筛选、全文搜索、限时与建议用时、字号切换、四道阅读理解题逐题作答与解析、得分环、词汇与阅读技巧、学习状态与收藏。
 - 套题页支持：四级 / 六级 / 考研分类、状态与搜索筛选、整卷倒计时 / 暂停 / 重置、写作与翻译参考范文开关、三篇阅读 12 道题逐题作答、交卷自动评分与逐段得分拆解、学习状态与收藏。
+- 写作页支持：英语等级 / 题型 / 难度 / 状态筛选、全文搜索、写作提示与提纲、结构模板、常用句型与表达、参考范文开关、在线草稿自动保存与词数统计、自评分、易错点与自查清单、学习状态与收藏。
+- 翻译页支持：英语等级 / 话题 / 难度 / 状态筛选、全文搜索、中文原文、在线译文草稿自动保存、参考译文开关、逐句拆解、短语与句式积累、易错点与自查清单、自评分、学习状态与收藏。
 - 支持「正序版 / 乱序版」切换：正序按 A-Z 排列；乱序使用固定种子洗牌，翻页不重复、不遗漏，再次点击「乱序版」可重新打乱。
 - 每个单词都带**美音 / 英音发音**：列表行可直接播放，详情页可分别播放美音和英音。
 - 音频首次播放时下载并缓存到本地，之后离线可复听；播放失败会自动回退到浏览器语音合成。
 - 其它模块用于勾选学习任务和阅读该模块的 Markdown 笔记。
-- 科目与模块由 `lib/subjects.js` 注册，界面、接口、目录结构自动展开。
+- 科目与模块由 `lib/core/subjects.js` 注册，界面、接口、目录结构自动展开。
 - 学习数据全部落在 `~/.dsh/study/`，词库和音频索引随插件离线分发。
 
 ## 界面设计
 
+- **主面板页签**：智能学习主面板顶部有三个页签 —— 「学习记录」打开数据可视化仪表盘，「学习模块」只保留科目 → 模块学习导航（数据面板不再占用本页），「全局设置」管理学习目标 / 记录统计 / 界面偏好 / 笔记存储 / 模型路由；页签选择保存在 localStorage，下次打开回到上次页面。
+- **全局设置排版**：与 dsh-video 插件一致 —— 左侧「设置分组」导航（账号登录 / 学习目标 / 记录统计 / 界面偏好 / 笔记存储 / AI 模型 / 数据与关于），点击切换到对应分组的独立设置界面（一次只显示一个分组）并高亮；右侧为该分组的「标题 + 行式卡片」，每行左侧是名称与说明、右侧是控件或按钮，右上角与底部都有「保存设置」；窄屏下导航折为横向。
+- **刷题站点账号登录**：「账号登录」分组支持洛谷与蓝桥云课两个站点（`lib/browser/site-login.js` 统一管理，`LOGIN_SITES` 加一项即可扩展新站点）—— ①「浏览器登录」弹出该站登录窗口（`lib/browser/cdp-browser.js` 驱动本机 Chrome/Edge，登录态存独立的 `~/.dsh/study/<site>/profile` 配置目录），登录检测用「页面登出入口 + Cookie 游客基线差异」双信号（`detectLoginByCookies`：关键 Cookie 出现/变值，或出现基线外的新 Cookie），登录页里出现二维码时会自动中继到面板直接扫码（dsh-video 同款方案），检测到登录后自动抓取该站域下 Cookie、写入竞赛配置并关闭窗口，进度实时显示在设置页；② 手动粘贴 Cookie 输入框保留（支持覆盖与清除）。Cookie 只存服务端 `~/.dsh/question.config.json`（`luoguCookie` / `lanqiaoCookie`），接口不回传明文；洛谷 Cookie 用于题库直连拉题，蓝桥 Cookie 用于拉取需要登录的题面（列表公开可直连）。
+- **学习记录仪表盘**：顶部可切换近 7 / 30 / 90 天统计范围；主指标是「今日待复习 / 待解决错题 / 复习完成率 / 掌握趋势」（近 7 日作答正确率柱状），辅以累计时长、活跃天数、连续打卡、有效学习等指标卡；仪表盘上方有「开始今日学习」入口与「复习队列」面板（待复习数、完成率进度条、错题类型分布、掌握词数）：词卡先遮释义自评再翻面，阅读题先作答再看解析，答错当场归类错因（定位错 / 词义错 / 语法错 / 粗心），错题重做时自动出同知识点变式题；其余为学习时长趋势（SVG 柱状图 + 日均参考线）与今日学习卡（目标进度、连续天数、近 7 日迷你柱状、上次学习与「继续学习」直达入口）、科目时间分布条形图、科目完成度环形图、模块完成度排行（含 done/total）、按周对齐的打卡热力图与最近学习动态列表，全部数据由 `/api/records` 一次聚合返回。
+- **章节微课**：把系统学习的章节百科切成 5–10 分钟一节的微课任务，覆盖 8 门编程语言、高等数学、线性代数与习概共 11 本书。每节微课 = 课前诊断题（答案默认折叠，先自测再学）→ 本节正文（要点 / 知识点 / 公式 / 代码 / 易错点）→ 3 道课后即时测（先作答看答案，再自评「会了 / 没会」）。可套 7 天速通或 21 天稳扎路线图，全书微课按天均匀分桶、按起始日推进；完成状态由即时测结果驱动并逐题计入活动事件与当日作答正确率，不靠勾选。入口在各科目「系统学习」页签的「微课」按钮。
 - **科目首页**：顶部渐变区域的概览指标（科目 / 模块 / 笔记 / 任务完成度），科目卡片带专属强调色、模块标签和任务进度条。
 - **科目页**：统计条展示模块、笔记、任务和总完成度；模块卡片按 词汇 / 语法 / 听力 / 阅读 / 套题 等使用不同强调色，悬停抬升并显示完成百分比。
 - **页面头部**：标题上方增加 `STUDY CENTER` / `SUBJECT` / `MODULE · 词汇` 小标签，右侧叠加大号科目字标水印，形成稳定的视觉锚点。
@@ -44,7 +53,9 @@
 - **听力库**：左侧材料列表 + 右侧精听工作台；带真人录音的材料默认进入「真人原声」模式，支持整段播放、暂停、停止、±5 秒、拖动进度条与 0.6–1.4 倍变速，并显示来源与许可；其余材料使用「逐句合成」，支持全文连播、暂停 / 继续、停止、重播当前句、语速、美音 / 英音和系统发音人选择；原文逐句可点读，当前句高亮，译文可隐藏，也可一键隐藏原文做盲听；理解题提交后即时判分、显示解析并把分数写进进度。
 - **阅读库**：左侧搜索 + 等级 / 难度 / 题型 / 状态四组筛选 + 文章列表，右侧为阅读工作台，两栏等高并各自独立滚动；标题区带等级色标、建议用时与字号切换，正文按段落编号排版并使用衬线字体，题目逐题作答后提交，显示得分环、答对数量与逐题解析，底部附生词卡与阅读技巧；列表与详情都支持收藏和学习状态。
 - **套题库**：左侧为分类 / 状态筛选与套题列表，右侧为整卷工作台；顶部是倒计时与开始 / 暂停 / 重置，随后依次展示写作、三篇阅读（12 道题）与翻译，写作和翻译都可展开参考范文，交卷后显示总分环与逐篇得分拆解；列表与详情都支持收藏和学习状态。
-- **C 语言 / C++ / Python / Java / Go 模块**：模块页顶部用三张子模块卡切换「系统学习 / 题目 / 库函数汇总（C++、Python、Java、Go 为标准库速查）」；系统学习为「章节列表 + 小节详情」双栏，题目和速查为「可搜索列表 + 详情」双栏；双栏高度约束在一屏内，左右两栏各自滚动，鼠标悬停在哪一栏就用滚轮滚哪一栏，不再需要先滚动整页；题目支持难度筛选、标记已做 / 收藏；C 库函数按 `.h` 头文件分组，C++ 按标准头文件、Python 按标准库模块、Java / Go 按标准库分类分组浏览，组头显示名称与条目数，并支持按组筛选。
+- **写作库**：左侧搜索 + 等级 / 题型 / 难度 / 状态筛选 + 题目列表，右侧为写作工作台；题目区展示指令、情境与提纲，中间是带字数统计的草稿编辑器，下方可展开结构模板、常用句型与参考范文；底部自评分、状态与收藏操作与草稿自动保存联动。
+- **翻译库**：与写作库共用双栏骨架；右侧上方是中文原文，中间是译文草稿编辑器，参考译文默认隐藏；下方按句给出拆解、短语、句式结构、易错点与自查清单，便于写完逐项对照复盘。
+- **编程语言模块**：进入后先在语言选择页选择 C / C++ / Python / Java / Go / MySQL / HTML / CSS 之一，模块页顶部用三张子模块卡切换「系统学习 / 题目 / 速查（C 语言为库函数汇总，C++、Python、Java、Go 为标准库速查，MySQL 为 SQL 速查，HTML 为标签速查，CSS 为属性速查）」；系统学习为「章节列表 + 小节详情」双栏，题目和速查为「可搜索列表 + 详情」双栏；双栏高度约束在一屏内，左右两栏各自滚动，鼠标悬停在哪一栏就用滚轮滚哪一栏，不再需要先滚动整页；题目支持难度筛选、知识点筛选、标记已做 / 收藏；C 库函数按 `.h` 头文件分组，C++ 按标准头文件、Python 按标准库模块、Java / Go / MySQL / HTML / CSS 按主题分类分组浏览，组头显示名称与条目数，并支持按组筛选。
 - **高等数学 / 线性代数 / 习概**：学习任务收进章节左侧的窄栏，完成数与进度条固定在顶部，任务列表独立滚动；右侧仍为「章节列表 + 章节详情」，任务不再占用整行，章节内容获得更多横向空间；1024px 以下任务栏折回章节上方并横向铺开。
 - **主题与适配**：颜色全部走 DSH 主题变量，自动适配深浅色；1024px 以下系统学习任务栏折回上方，900px 以下词汇双栏与 C 语言双栏、760px 以下页面布局自动收成单列；遵循 `prefers-reduced-motion`。
 
@@ -56,51 +67,49 @@ dsh plugin --profile desktop add "link:E:\视频创作\Al运营\大肥鱼\自制
 
 安装后：
 
-- 侧边栏出现「智能学习」入口；
+- 侧边栏出现「智能学习」入口，面板顶部为「学习记录 / 学习模块 / 全局设置」三个页签；
 - 设置页出现「学习」分栏；
 - 学习面板的接口前缀为 `/dsh-study/api`。
 
 ## 内置科目：计算机
 
-`id: computer`，在科目注册表中排第一位。包含六个模块：
+`id: computer`，在科目注册表中排第一位。包含两个模块，八门语言统一收进「编程语言」模块：
 
 | 模块 | id | 说明 |
 | --- | --- | --- |
-| C 语言 | `c-lang` | C 语言学习内容，内部细分为系统学习、题目、库函数汇总三个子模块（排在模块列表首位） |
-| C++ | `cpp-lang` | C++ 学习内容，内部细分为系统学习、题目、标准库速查三个子模块（排在 C 语言之后） |
-| Python | `py-lang` | Python 学习内容，内部细分为系统学习、题目、标准库速查三个子模块（排在 C++ 之后） |
-| Java | `java-lang` | Java 学习内容，内部细分为系统学习、题目、标准库速查三个子模块（排在 Python 之后） |
-| Go | `go-lang` | Go 学习内容，内部细分为系统学习、题目、标准库速查三个子模块（排在 Java 之后） |
+| 编程语言 | `programming` | 进入后先选择具体语言（C / C++ / Python / Java / Go / MySQL / HTML / CSS），每门语言内部细分为系统学习、题目、速查三个子模块 |
 | 竞赛 | `competition` | 算法竞赛刷题：识别网站难度、AI 逐题解题、按「网站 → 难度」沉淀学习笔记 |
 
 ### 竞赛模块（由 dsh-question 合并）
 
-在「计算机 → 竞赛」里分三个页签：
+在「计算机 → 竞赛」里分四个页签：
 
-- **刷题**：输入刷题网站 → 识别该站难度划分 → 选难度或写自定义需求 → 指定题数开始。宿主逐题驱动 AI 解题，每解完一题自动写入笔记本；支持取消、失败续跑、单题超时重试。
+- **刷题 / 代码编译器**：选「洛谷 / 蓝桥云课」题库 → 浏览题目列表（难度 / 关键词筛选、翻页）→ 点开一道题进入工作台：左边题面、右边 IDE 风格代码编译器（行号 + C++/Python/Java 语法高亮 + Tab 自动缩进 + Ctrl+Enter 运行 + Ctrl+S 保存，草稿同时存浏览器本地和服务端）。工具栏可切语言、填自定义 stdin 点「运行自测」看程序输出，点「提交测试」用本地编译器逐样例判题并给逐测试点报告（AC/WA/TLE/RE/CE），点「交卷」按通过率计分并把代码与报告写入提交历史；下方可切换「自测输出 / 评测报告 / 提交记录」，提交记录可查看代码快照并一键恢复。列表页还有独立的「代码编译器」入口，不选题也能写代码、设 stdin、本地编译运行。工作台有计时器，列表会标出已 AC 的题目；不会做可「请求 AI 帮忙」拿思路提示或看完整题解。洛谷与蓝桥列表都直连官方接口并落缓存，两站按站点使用各自 Cookie；蓝桥题面需要登录态，AI 抓题作为缓存兜底。数据放在 `~/.dsh/question-bank/`（含 `submissions/` 提交历史）。
+- **AI刷题**（原「刷题」）：输入刷题网站 → 识别该站难度划分 → 选难度或写自定义需求 → 指定题数开始。宿主逐题驱动 AI 解题，每解完一题自动写入笔记本；支持取消、失败续跑、单题超时重试。内置 LeetCode / 洛谷 / Codeforces / AcWing / 牛客 / AtCoder / HackerRank / CodeChef / 蓝桥云课（难度等级 LV0–LV15）的难度划分，其他网站自动从页面识别或用通用三档。
 - **学习笔记**：按网站 / 难度 / 知识点浏览已记录的题目，支持搜索、按知识点分组、查看带行号高亮的代码、导出整本 Markdown。
 - **自刷笔记**：只读浏览本地 C++ 刷题文件夹。目录在「设置 → 刷题 → 高级设置 → 自刷笔记目录」中填写，也可用环境变量 `DSH_CPP_DIR` 覆盖；未填写时页面会给出提示，不再依赖固定路径。
 
 原 `dsh-question` 的数据目录保持兼容，合并后不会迁移已有内容：
 
 ```
-~/.dsh/question.config.json     竞赛配置
+~/.dsh/question.config.json     竞赛配置（含洛谷 Cookie，只存服务端）
 ~/.dsh/question-notebooks/      学习笔记本（按网站 / 难度分目录）
 ~/.dsh/question-jobs/           刷题任务状态
 ~/.dsh/question-work/           解题临时文件
+~/.dsh/question-bank/           刷题工作台题库缓存（index.json + 题目详情 + 代码草稿）
 ```
 
 接口前缀仍是 `/dsh-question/api`，命令行仍是 `tools/question.mjs`，因此原有的刷题会话和笔记可以直接继续使用。
 
 > 合并后请卸载 / 停用旧的 `dsh-question` 插件，避免两个插件同时注册同一组接口和侧边栏入口。
 
-### C 语言模块（计算机科目下）
+### 编程语言 · C 语言（计算机科目下）
 
-`id: c-lang`，是「计算机」科目下的单个模块，不再单独占据首页卡片。内容随插件离线分发，不依赖网络；进入模块后，顶部有三张子模块卡用于切换学习内容：
+`id: c-lang`，收在「计算机 → 编程语言」模块内，在语言选择页选择后进入。内容随插件离线分发，不依赖网络；进入模块后，顶部有三张子模块卡用于切换学习内容：
 
 | 子模块 | 页签 | 内容 |
 | --- | --- | --- |
-| 系统学习 | `basics` | 19 章 / 65 节：编译、类型、运算符、控制流、函数、数组、指针、字符串、结构体、内存、文件、预处理、位运算、作用域与存储类、调试与错误处理、标准库与算法、链表、C 标准与可移植性、C11/C23 现代特性与并发 |
+| 系统学习 | `basics` | 19 章 / 65 节 / 260 条知识点 / 130 道练习：编译、类型、运算符、控制流、函数、数组、指针、字符串、结构体、内存、文件、预处理、位运算、作用域与存储类、调试与错误处理、标准库与算法、链表、C 标准与可移植性、C11/C23 现代特性与并发 |
 | 题目 | `problems` | 200 道练习（入门 50 / 简单 80 / 中等 70），覆盖基础语法、数组与字符串、指针、结构体、文件、链表、二叉树、排序查找、动态规划、贪心、回溯与位运算，含输入输出、样例、提示、参考代码与解析 |
 | 库函数汇总 | `library` | 12 个头文件 / 95 个条目：原型、参数、返回值、示例与易错点 |
 
@@ -114,7 +123,7 @@ dsh plugin --profile desktop add "link:E:\视频创作\Al运营\大肥鱼\自制
 
 ```
 lib/data/
-  c-basics.json     系统学习：章节 → 小节（要点 / 示例代码）
+  c-basics.json     系统学习：章节 → 小节（要点 / 知识点 / 易错点 / 练习 / 示例代码）
   c-problems.json   题目：题意 / 输入输出 / 提示 / 参考代码 / 解析
   c-library.json    库函数：头文件 → 函数（原型 / 说明 / 示例 / 易错点）
 ```
@@ -148,13 +157,13 @@ lib/data/
 
 本次扩充后的 200 道题参考代码已用 w64devkit 自带的 GCC 16.2 以 `-std=c11 -Wall -Wextra` 全部编译通过且无警告；其中 196 道按样例输入运行，并与期望输出逐字符比对通过。剩余 4 道中，`p-table` 的样例用省略号占位，`p-file-count`、`p-word-frequency`、`p-config-parse` 依赖外部文件，未做自动比对。1.5 与 7.5 的示例另用 pycparser 做 C99 语法解析并通过。
 
-### C++ 模块（计算机科目下）
+### 编程语言 · C++（计算机科目下）
 
-`id: cpp-lang`，在「计算机」科目中排在 C 语言之后。数据结构与 C 语言模块完全一致，但使用独立的数据文件和进度文件；进入模块后同样通过顶部三张子模块卡切换：
+`id: cpp-lang`，收在「编程语言」模块内，语言选择页选择 C++ 后进入。数据结构与 C 语言模块完全一致，但使用独立的数据文件和进度文件；进入模块后同样通过顶部三张子模块卡切换：
 
 | 子模块 | 页签 | 内容 |
 | --- | --- | --- |
-| 系统学习 | `basics` | 13 章 / 39 节：从 C 到 C++、类型与引用、函数与重载、类与对象、构造析构与 RAII、继承与多态、模板、STL 容器、迭代器与算法、智能指针与移动语义、异常与 I/O、现代 C++ 实践、并发与 C++20/23 新特性 |
+| 系统学习 | `basics` | 13 章 / 39 节 / 156 条知识点 / 78 道练习：从 C 到 C++、类型与引用、函数与重载、类与对象、构造析构与 RAII、继承与多态、模板、STL 容器、迭代器与算法、智能指针与移动语义、异常与 I/O、现代 C++ 实践、并发与 C++20/23 新特性 |
 | 题目 | `problems` | 24 道练习（入门 6 / 简单 10 / 中等 8），覆盖 STL、类与对象、继承、模板、运算符重载、智能指针与动态规划，含参考代码与解析 |
 | 标准库速查 | `library` | 8 个标准头文件 / 48 个条目：iostream、string、vector、map、set、algorithm、memory、fstream |
 
@@ -162,7 +171,7 @@ lib/data/
 
 ```
 lib/data/
-  cpp-basics.json     系统学习：章节 → 小节（要点 / 示例代码）
+  cpp-basics.json     系统学习：章节 → 小节（要点 / 知识点 / 易错点 / 练习 / 示例代码）
   cpp-problems.json   题目：题意 / 输入输出 / 提示 / 参考代码 / 解析
   cpp-library.json    标准库速查：头文件 → 条目（原型 / 说明 / 示例 / 易错点）
 ```
@@ -173,13 +182,13 @@ lib/data/
 ~/.dsh/study/cpp-progress.json
 ```
 
-### Python 模块（计算机科目下）
+### 编程语言 · Python（计算机科目下）
 
-`id: py-lang`，在「计算机」科目中排在 C++ 之后、竞赛之前。数据结构与 C / C++ 模块一致，使用独立的 `py-*` 数据文件和 `py-progress.json` 进度文件；进入模块后同样通过顶部三张子模块卡切换：
+`id: py-lang`，收在「编程语言」模块内，语言选择页选择 Python 后进入。数据结构与 C / C++ 模块一致，使用独立的 `py-*` 数据文件和 `py-progress.json` 进度文件；进入模块后同样通过顶部三张子模块卡切换：
 
 | 子模块 | 页签 | 内容 |
 | --- | --- | --- |
-| 系统学习 | `basics` | 13 章 / 39 节：第一个 Python 程序、数据类型、控制流、函数、类与对象、异常与上下文管理器、文件与 JSON、模块与包、常用标准库、类型注解、并发、测试与项目结构、迭代器、装饰器与模式匹配 |
+| 系统学习 | `basics` | 13 章 / 39 节 / 156 条知识点 / 78 道练习：第一个 Python 程序、数据类型、控制流、函数、类与对象、异常与上下文管理器、文件与 JSON、模块与包、常用标准库、类型注解、并发、测试与项目结构、迭代器、装饰器与模式匹配 |
 | 题目 | `problems` | 24 道练习（入门 6 / 简单 10 / 中等 8），覆盖字符串 / 列表 / 字典 / 集合、Counter、deque、类与 dataclass、魔术方法、生成器、装饰器、JSON 与动态规划，含参考代码与解析 |
 | 标准库速查 | `library` | 8 个模块 / 48 个条目：builtins、str、list、dict、set、collections、itertools、functools |
 
@@ -187,7 +196,7 @@ lib/data/
 
 ```
 lib/data/
-  py-basics.json      系统学习：章节 → 小节（要点 / 示例代码）
+  py-basics.json      系统学习：章节 → 小节（要点 / 知识点 / 易错点 / 练习 / 示例代码）
   py-problems.json    题目：题意 / 输入输出 / 提示 / 参考代码 / 解析
   py-library.json     标准库速查：模块 → 条目（原型 / 说明 / 示例 / 易错点）
 ```
@@ -200,13 +209,13 @@ lib/data/
 
 所有示例代码均已通过 CPython 语法检查，题目参考代码在生成阶段逐个跑过样例。
 
-### Java 模块（计算机科目下）
+### 编程语言 · Java（计算机科目下）
 
-`id: java-lang`，在「计算机」科目中排在 Python 之后、竞赛之前。数据结构与 C / C++ / Python 模块一致，使用独立的 `java-*` 数据文件和 `java-progress.json` 进度文件；进入模块后同样通过顶部三张子模块卡切换：
+`id: java-lang`，收在「编程语言」模块内，语言选择页选择 Java 后进入。数据结构与 C / C++ / Python 模块一致，使用独立的 `java-*` 数据文件和 `java-progress.json` 进度文件；进入模块后同样通过顶部三张子模块卡切换：
 
 | 子模块 | 页签 | 内容 |
 | --- | --- | --- |
-| 系统学习 | `basics` | 13 章 / 39 节：开始使用 Java、类型 / 字符串 / 数组、控制流、方法、类与对象、泛型、集合框架、异常与资源管理、文件与 I/O、Lambda 与 Stream、并发、现代 Java 与工程实践、注解、反射与现代 Java |
+| 系统学习 | `basics` | 13 章 / 39 节 / 156 条知识点 / 78 道练习：开始使用 Java、类型 / 字符串 / 数组、控制流、方法、类与对象、泛型、集合框架、异常与资源管理、文件与 I/O、Lambda 与 Stream、并发、现代 Java 与工程实践、注解、反射与现代 Java |
 | 题目 | `problems` | 24 道练习（入门 6 / 简单 10 / 中等 8），覆盖 Scanner、字符串、数组、排序、Map / Set、栈与队列、类与继承、record、Comparator、迭代器、Stream、正则与动态规划，含完整 `Main` 类与解析 |
 | 标准库速查 | `library` | 8 个分类 / 48 个条目：java.lang 基础类、集合框架、函数式与 Stream、文本与正则、文件与 I/O、日期与时间、并发工具、常用工具类 |
 
@@ -214,7 +223,7 @@ lib/data/
 
 ```
 lib/data/
-  java-basics.json     系统学习：章节 → 小节（要点 / 示例代码）
+  java-basics.json     系统学习：章节 → 小节（要点 / 知识点 / 易错点 / 练习 / 示例代码）
   java-problems.json   题目：题意 / 输入输出 / 提示 / 参考代码 / 解析
   java-library.json    标准库速查：分类 → 条目（原型 / 说明 / 示例 / 易错点）
 ```
@@ -227,13 +236,13 @@ lib/data/
 
 系统学习示例均在生成阶段用 JDK 编译，题目参考代码逐个编译并跑过样例（24 / 24），标准库示例也全部编译运行通过（48 / 48）。
 
-### Go 模块（计算机科目下）
+### 编程语言 · Go（计算机科目下）
 
-`id: go-lang`，在「计算机」科目中排在 Java 之后、竞赛之前。数据结构与 C / C++ / Python / Java 模块一致，使用独立的 `go-*` 数据文件和 `go-progress.json` 进度文件；进入模块后同样通过顶部三张子模块卡切换：
+`id: go-lang`，收在「编程语言」模块内，语言选择页选择 Go 后进入。数据结构与 C / C++ / Python / Java 模块一致，使用独立的 `go-*` 数据文件和 `go-progress.json` 进度文件；进入模块后同样通过顶部三张子模块卡切换：
 
 | 子模块 | 页签 | 内容 |
 | --- | --- | --- |
-| 系统学习 | `basics` | 13 章 / 39 节：开始使用 Go、类型 / 字符串 / 常量、控制流与函数、数组 / 切片与 map、方法 / 接口与组合、错误处理与资源管理、并发基础、并发进阶、泛型与类型参数、常用标准库、测试 / 基准与工具链、工程实践、现代 Go 与性能 |
+| 系统学习 | `basics` | 13 章 / 39 节 / 156 条知识点 / 78 道练习：开始使用 Go、类型 / 字符串 / 常量、控制流与函数、数组 / 切片与 map、方法 / 接口与组合、错误处理与资源管理、并发基础、并发进阶、泛型与类型参数、常用标准库、测试 / 基准与工具链、工程实践、现代 Go 与性能 |
 | 题目 | `problems` | 24 道练习（入门 6 / 简单 10 / 中等 8），覆盖输入输出、切片、字符串与 rune、map、结构体排序、二分查找、JSON、接口、错误包装、goroutine / channel、worker pool、context 超时、泛型、LRU 与流水线，含完整 `package main` 与解析 |
 | 标准库速查 | `library` | 8 个分类 / 48 个条目：`fmt`、`strings`、`strconv`、`slices`、`maps`、`os` / `io`、`time`、`sync` / `sync/atomic` |
 
@@ -241,7 +250,7 @@ lib/data/
 
 ```
 lib/data/
-  go-basics.json     系统学习：章节 → 小节（要点 / 示例代码）
+  go-basics.json     系统学习：章节 → 小节（要点 / 知识点 / 易错点 / 练习 / 示例代码）
   go-problems.json   题目：题意 / 输入输出 / 提示 / 参考代码 / 解析
   go-library.json    标准库速查：分类 → 条目（原型 / 说明 / 示例 / 易错点）
 ```
@@ -254,20 +263,109 @@ lib/data/
 
 系统学习示例均在生成阶段用 Go 1.27.4 编译（39 / 39），题目参考代码逐个编译并跑过样例（24 / 24），标准库条目也已对照官方文档核对签名与示例。
 
+### 编程语言 · MySQL（计算机科目下）
+
+`id: mysql`，在「计算机」科目中排在 Go 之后、竞赛之前。数据结构与 C / C++ / Python / Java / Go 模块一致，使用独立的 `mysql-*` 数据文件和 `mysql-progress.json` 进度文件；进入模块后通过顶部三张子模块卡切换：
+
+| 子模块 | 页签 | 内容 |
+| --- | --- | --- |
+| 系统学习 | `basics` | 12 章 / 36 节 / 144 条知识点 / 72 道练习：数据库与 MySQL 基础、数据类型与表设计、DDL 与表结构、DML 与数据操作、单表查询、多表查询与连接、聚合 / 分组与子查询、内置函数与 JSON、索引与执行计划、事务 / 锁与并发、视图 / 存储程序与权限、性能优化与运维 |
+| SQL 练习 | `problems` | 24 道 SQL 练习（入门 8 / 简单 8 / 中等 8），每题只对应一个系统学习章节；覆盖版本查询、建表、加列、建索引、批量插入、UPSERT、条件查询、LIKE 转义、内连接、LEFT JOIN 统计、分组聚合、分组 Top N、日期统计、字符串脱敏、EXPLAIN、索引设计、转账事务、扣库存、视图、授权、慢查询与 EXPLAIN ANALYZE |
+| SQL 速查 | `library` | 8 个分类 / 48 个条目：查询与过滤、连接与集合、聚合与窗口、字符串与数值、日期时间、JSON 与条件、DDL 与 DML、事务 / 索引与优化 |
+
+数据文件：
+
+```
+lib/data/
+  mysql-basics.json     系统学习：章节 → 小节（要点 / 知识点 / 易错点 / 练习 / 示例 SQL）
+  mysql-problems.json   SQL 练习：题意 / 表结构 / 参考 SQL / 解析
+  mysql-library.json    语法速查：分类 → 条目（语法签名 / 说明 / 示例 / 注意事项）
+```
+
+题目进度与 C 语言、C++、Python、Java、Go 互不影响：
+
+```
+~/.dsh/study/mysql-progress.json
+```
+
+题目与系统学习目录使用同一套章节 id（如 `mysql-index`），列表和详情只展示一个「知识点」，目录外的内容统一归入「其他」。内容按 MySQL 8.0 编写，覆盖 `utf8mb4`、InnoDB、窗口函数、CTE、`EXPLAIN ANALYZE`、`CHECK` 约束等 8.0 特性。
+
+### 编程语言 · HTML（计算机科目下）
+
+`id: html`，在「计算机」科目中排在 MySQL 之后、竞赛之前。数据结构与 C / C++ / Python / Java / Go / MySQL 模块一致，使用独立的 `html-*` 数据文件和 `html-progress.json` 进度文件；进入模块后通过顶部三张子模块卡切换：
+
+| 子模块 | 页签 | 内容 |
+| --- | --- | --- |
+| 系统学习 | `basics` | 12 章 / 36 节 / 144 条知识点 / 72 道练习：HTML 基础与文档结构、文本 / 标题与段落、链接 / 路径与图片、列表 / 表格与分组、表单与用户输入、语义化布局与结构元素、图片 / 音视频与嵌入、可访问性与 ARIA、元信息 / SEO 与分享、响应式与移动端、数据属性 / 模板与 Web Components、规范 / 调试与工程实践 |
+| HTML 练习 | `problems` | 24 道 HTML 练习（入门 8 / 简单 8 / 中等 8），每题只对应一个系统学习章节；覆盖文档骨架、空元素与嵌套、标题大纲、行内语义、外链安全、图片 alt、表格结构、单元格合并、登录表单、input 类型、语义地标、article / section、响应式图片、视频字幕、图标按钮、live region、基础 SEO、Open Graph、viewport、媒体查询、data-*、template / slot、defer / async 与 CSP |
+| 标签速查 | `library` | 8 个分类 / 48 个条目：文档结构、文本内容、链接与路径、图片与媒体、列表与表格、表单与输入、语义与布局、可访问性与元信息 |
+
+数据文件：
+
+```
+lib/data/
+  html-basics.json      系统学习：章节 → 小节（要点 / 知识点 / 易错点 / 练习 / 示例代码）
+  html-problems.json    HTML 练习：题意 / 参考代码 / 解析
+  html-library.json     标签速查：分类 → 条目（原型 / 说明 / 示例 / 注意事项）
+```
+
+题目进度与 C 语言、C++、Python、Java、Go、MySQL 互不影响：
+
+```
+~/.dsh/study/html-progress.json
+```
+
+题目与系统学习目录使用同一套章节 id（如 `html-forms`），列表和详情只展示一个「知识点」，目录外的内容统一归入「其他」。内容按 HTML Living Standard 编写，覆盖标准模式、空元素、内容模型、语义化地标、表单原生校验、响应式图片、WebVTT、ARIA、Open Graph、媒体查询与 CSP 等主题。
+
+### 编程语言 · CSS（计算机科目下）
+
+`id: css`，在「计算机」科目中排在 HTML 之后、竞赛之前。数据结构与前面的语言模块一致，使用独立的 `css-*` 数据文件和 `css-progress.json` 进度文件；进入模块后通过顶部三张子模块卡切换：
+
+| 子模块 | 页签 | 内容 |
+| --- | --- | --- |
+| 系统学习 | `basics` | 12 章 / 36 节 / 144 条知识点 / 72 道练习：CSS 基础与语法、选择器与优先级、盒模型与尺寸、颜色 / 背景与渐变、文本 / 字体与排版、显示 / 定位与层叠、Flexbox 布局、Grid 布局、响应式 / 媒体查询与容器查询、变换 / 过渡与动画、自定义属性 / 函数与层叠层、架构 / 调试与性能 |
+| CSS 练习 | `problems` | 24 道 CSS 练习（入门 8 / 简单 8 / 中等 8），每题只对应一个系统学习章节；覆盖规则集与层叠顺序、优先级、`:has()`、盒模型与 `box-sizing`、颜色透明度、渐变、字体栈、单行省略、绝对定位、层叠上下文、Flex 居中与伸缩、Grid 列与区域、媒体查询、容器查询、过渡、关键帧、自定义属性、`clamp()`、`@layer` 与 `prefers-reduced-motion` |
+| 属性速查 | `library` | 8 个分类 / 48 个条目：基础语法、选择器、盒模型、颜色与背景、文本与字体、布局、变换与动画、响应式与现代特性 |
+
+数据文件：
+
+```
+lib/data/
+  css-basics.json       系统学习：章节 → 小节（要点 / 知识点 / 易错点 / 练习 / 示例代码）
+  css-problems.json     CSS 练习：题意 / 参考代码 / 解析
+  css-library.json      属性速查：分类 → 条目（原型 / 说明 / 示例 / 注意事项）
+```
+
+题目进度与 C 语言、C++、Python、Java、Go、MySQL、HTML 互不影响：
+
+```
+~/.dsh/study/css-progress.json
+```
+
+题目与系统学习目录使用同一套章节 id（如 `css-flex`），列表和详情只展示一个「知识点」，目录外的内容统一归入「其他」。内容按 CSS 规范与主流浏览器实现编写，覆盖层叠与继承、优先级、盒模型、Flexbox、Grid、容器查询、自定义属性、`clamp()`、`@layer` 与 `prefers-reduced-motion` 等主题。
+
 ### 知识点完善说明
 
-四个计算机语言模块的课程体系对照各语言的官方标准与文档做了一轮补全，重点补齐教材中容易缺失的现代特性、边界语义和工程实践：
+五门语言模块、MySQL、HTML 与 CSS 模块的课程体系对照各自的官方标准与文档做了一轮补全，重点补齐教材中容易缺失的现代特性、边界语义和工程实践。除了新增章节，每章都补了「本章知识框架」与「常见考点」，每节都补了独立于正文的知识点、易错点和配套练习，避免出现「大章配小内容」：
 
-| 模块 | 新增章节 | 主要内容 | 参考口径 |
-| --- | --- | --- | --- |
-| C | 第 19 章 · C11/C23 现代特性与并发 | `_Generic`、`_Static_assert`、`_Alignof`、`<stdatomic.h>`、`<threads.h>`、C23 的 `nullptr` / `typeof` / `constexpr` / `[[nodiscard]]` 等属性 | ISO/IEC 9899:2011、ISO/IEC 9899:2018、ISO/IEC 9899:2024 |
-| C++ | 第 13 章 · 并发与 C++20/23 新特性 | `std::thread` / `std::jthread`、互斥量与条件变量、`std::atomic` 与内存序、ranges、协程、`std::format` / `std::span` / `std::expected` / `std::print` | ISO/IEC 14882:2020（C++20）、ISO/IEC 14882:2024（C++23） |
-| Python | 第 13 章 · 迭代器、装饰器与模式匹配 | 迭代器协议与生成器、装饰器与 `contextlib`、结构化模式匹配、海象运算符、异常组与 `TaskGroup` | Python 3.10–3.11 语言参考、PEP 634/635/636、PEP 654 |
-| Java | 第 13 章 · 注解、反射与现代 Java | 注解与反射、密封类、record 模式与 switch 模式匹配、虚拟线程、模块化、`BigDecimal` | JDK 21（JEP 409 / 440 / 441 / 444）与 JDK 25 文档 |
+| 模块 | 规模 | 章节元信息 | 每节内容 | 参考口径 |
+| --- | --- | --- | --- | --- |
+| C | 19 章 / 65 节 / 260 条知识点 / 130 道练习 | 本章知识框架 97 条、常见考点 115 条 | 正文要点 + 知识点 3–4 条 + 易错点 2 条 + 练习 1–2 道 + 示例代码 | ISO/IEC 9899:2011、ISO/IEC 9899:2018、ISO/IEC 9899:2024 |
+| C++ | 13 章 / 39 节 / 156 条知识点 / 78 道练习 | 本章知识框架 65 条、常见考点 65 条 | 正文要点 + 知识点 4 条 + 易错点 2 条 + 练习 2 道 + 示例代码 | ISO/IEC 14882:2020（C++20）、ISO/IEC 14882:2024（C++23） |
+| Python | 13 章 / 39 节 / 156 条知识点 / 78 道练习 | 本章知识框架 65 条、常见考点 78 条 | 正文要点 + 知识点 4 条 + 易错点 2 条 + 练习 2 道 + 示例代码 | Python 3.10–3.11 语言参考、PEP 634/635/636、PEP 654 |
+| Java | 13 章 / 39 节 / 156 条知识点 / 78 道练习 | 本章知识框架 78 条、常见考点 78 条 | 正文要点 + 知识点 4 条 + 易错点 2 条 + 练习 2 道 + 示例代码 | JDK 21（JEP 409 / 440 / 441 / 444）与 JDK 25 文档 |
+| Go | 13 章 / 39 节 / 156 条知识点 / 78 道练习 | 本章知识框架 78 条、常见考点 75 条 | 正文要点 + 知识点 4 条 + 易错点 2 条 + 练习 2 道 + 示例代码 | Go 1.22–1.24 语言规范与官方文档 |
+| MySQL | 12 章 / 36 节 / 144 条知识点 / 72 道练习 | 每章 5 条知识框架、5 条常见考点 | 正文要点 3 条 + 知识点 4 条 + 易错点 2 条 + 练习 2 道 + 示例 SQL | MySQL 8.0 官方手册（InnoDB、SQL 语句、优化与复制） |
+| HTML | 12 章 / 36 节 / 144 条知识点 / 72 道练习 | 每章 5 条知识框架、5 条常见考点 | 正文要点 3 条 + 知识点 4 条 + 易错点 2 条 + 练习 2 道 + 示例代码 | HTML Living Standard、WAI-ARIA 1.2、WCAG 2.2 |
+| CSS | 12 章 / 36 节 / 144 条知识点 / 72 道练习 | 每章 5 条知识框架、5 条常见考点 | 正文要点 3 条 + 知识点 4 条 + 易错点 2 条 + 练习 2 道 + 示例代码 | CSS Snapshot 2024、Selectors 4 / Cascade 5、Flexbox / Grid / Containment 规范 |
 
-同时给每个原有章节补了一条易错或边界知识点，例如 C 的定宽整数与有符号溢出、C++ 的 `auto` 推导丢失引用、Python 的可变默认参数、Java 的 `try-with-resources` 抑制异常等。
+新增章节分别是：C 第 19 章（C11/C23 现代特性与并发）、C++ 第 13 章（并发与 C++20/23 新特性）、Python 第 13 章（迭代器、装饰器与模式匹配）、Java 第 13 章（注解、反射与现代 Java）、Go 第 13 章（现代 Go 与性能）。新增知识点侧重互补规则而非正文复述，例如 C 的对象生命周期与未定义行为边界、C++ 的 `auto` 推导丢失引用与 ODR、Python 的可变默认参数与描述符、Java 的类型擦除与 JMM 可见性、Go 的切片共享底层数组与逃逸分析。
 
-验证情况：Python 新章节示例已在 CPython 3.14.6 下实际运行通过；Java 新章节示例已用 JDK 25 编译运行通过；当前构建环境没有可用的 C / C++ 编译器，因此这两门语言的新示例只做了人工审读，未在本机编译。
+页面上的呈现：章节列表直接标注「N 节 · N 要点」，进入章节后顶部显示本章速览（小节 / 知识要点 / 知识点 / 练习 / 易错点 / 示例代码），每节标题右侧显示内容密度标签。服务端的 `listChapters` / `getChapter` 也返回相同的统计字段，命令行 `c-stats` / `cpp-stats` / `py-stats` / `java-stats` / `go-stats` / `mysql-stats` / `html-stats` / `css-stats` 同步展示。
+
+高等数学、线性代数、习概三个知识库沿用同一套展示：高等数学 12 章 / 48 节 / 192 条知识点 / 144 道练习；线性代数 6 章 / 30 节 / 208 条知识点 / 154 条公式 / 60 道例题；习概 18 章（导论 + 17 章）/ 62 个专题 / 187 条核心表述 / 124 道课后思考。
+
+验证情况：Python 新章节示例已在 CPython 3.14.6 下实际运行通过；Java 新章节示例已用 JDK 25 编译运行通过；Go 示例已用 Go 1.27.4 编译通过；当前构建环境没有可用的 C / C++ 编译器，因此这两门语言的新示例只做了人工审读，未在本机编译；MySQL 内容按 8.0 语法人工审读与测试校验，构建阶段未连接真实数据库执行；HTML 内容按 HTML Living Standard 人工审读与测试校验，示例为静态标记，未在浏览器中逐页渲染；CSS 内容按 CSS 规范人工审读与测试校验，示例为静态样式片段，未在浏览器中逐条渲染。内容密度由 `test/content-density.test.mjs` 逐章校验。
 
 ## 内置科目：大学数学
 
@@ -275,8 +373,8 @@ lib/data/
 
 | 模块 | id | 说明 |
 | --- | --- | --- |
-| 高等数学 | `higher-math` | 12 章 / 48 节系统学习知识库 + 独立习题库 288 题 + 11 项章节任务 + 学习笔记 |
-| 线性代数 | `linear-algebra` | 6 章 / 30 节系统学习知识库 + 独立习题库 180 题 + 8 项章节任务 + 学习笔记 |
+| 高等数学 | `higher-math` | 12 章 / 48 节 / 192 条知识点系统学习知识库 + 独立习题库 288 题 + 11 项章节任务 + 学习笔记 |
+| 线性代数 | `linear-algebra` | 6 章 / 30 节 / 208 条知识点系统学习知识库 + 独立习题库 180 题 + 8 项章节任务 + 学习笔记 |
 
 高等数学知识库按同济大学《高等数学》第八版的章节体系组织（上册 1–7 章、下册 8–12 章），内容随插件离线分发：
 
@@ -295,13 +393,15 @@ lib/data/
 | 第 11 章 | 曲线积分与曲面积分 | 4 |
 | 第 12 章 | 无穷级数 | 4 |
 
-每节包含五类内容：
+每章顶部提供「本章知识框架」与「常见考点」；每节包含五类内容：
 
 - **核心概念**：定义、定理与判断方法；
 - **核心公式**：求导、积分、级数、微分方程等常用公式；
 - **典型例题**：题干、分步解答与答案；
 - **配套练习**：每节 3 道（基础 / 提高 / 综合各 1 道），含提示与答案，共 144 道；
 - **易错点**：使用条件、常见错误与符号陷阱。
+
+全库共整理 192 条知识点：每章 5 条知识框架、6 条常见考点，每节另有 4 条独立知识点。章节列表直接标注「N 节 · N 要点」，章内顶部显示本章速览，每节标题右侧显示内容密度标签。
 
 数据文件为 `lib/data/math-basics.json`。模块页提供「系统学习 / 习题」两个页签：
 
@@ -312,22 +412,22 @@ lib/data/
 
 ### 线性代数知识库
 
-线性代数按同济大学《线性代数》第六版的章节体系组织，并对照考研线性代数知识框架补充了各章常考内容，共 6 章 / 30 节 / 90 道练习：
+线性代数严格按同济大学《线性代数》第七版的目录组织，共 6 章 / 30 节 / 90 道章节练习：
 
-| 章 | 主题 | 节数 | 补充的常考内容 |
+| 章 | 主题 | 节数 | 小节 |
 | --- | --- | --- | --- |
-| 第 1 章 | 行列式 | 5 | 范德蒙德、三角与分块三角、递推 / 加边法 |
-| 第 2 章 | 矩阵及其运算 | 5 | 伴随矩阵、伴随矩阵的秩、矩阵方程、分块求逆 |
-| 第 3 章 | 矩阵的初等变换与线性方程组 | 5 | 含参数方程组讨论、矩阵等价与等价标准形 |
-| 第 4 章 | 向量组的线性相关性 | 5 | 向量组等价、生成子空间、基与坐标变换 |
-| 第 5 章 | 相似矩阵及二次型 | 5 | 合同关系、惯性定理、规范形、正定性判定 |
-| 第 6 章 | 线性空间与线性变换 | 5 | 核与值域、维数定理、不变子空间 |
+| 第 1 章 | 行列式 | 5 | 1.1 二阶与三阶行列式；1.2 全排列和对换；1.3 n 阶行列式的定义；1.4 行列式的性质；1.5 行列式按行（列）展开 |
+| 第 2 章 | 矩阵及其运算 | 5 | 2.1 线性方程组和矩阵；2.2 矩阵的运算；2.3 逆矩阵；2.4 克拉默法则；2.5 矩阵分块法 |
+| 第 3 章 | 矩阵的初等变换与线性方程组 | 3 | 3.1 矩阵的初等变换；3.2 矩阵的秩；3.3 线性方程组的解 |
+| 第 4 章 | 向量组的线性相关性 | 5 | 4.1 向量组及其线性组合；4.2 向量组的线性相关性；4.3 向量组的秩；4.4 向量空间；4.5 线性方程组的解的结构 |
+| 第 5 章 | 相似矩阵及二次型 | 7 | 5.1 向量的内积、长度及正交性；5.2 方阵的特征值与特征向量；5.3 相似矩阵；5.4 对称矩阵的对角化；5.5 二次型及其标准形；5.6 用配方法化二次型成标准形；5.7 正定二次型 |
+| 第 6 章 | 线性空间与线性变换 | 5 | 6.1 线性空间的定义与性质；6.2 维数、基与坐标；6.3 基变换与坐标变换；6.4 线性变换；6.5 线性变换的矩阵表示式 |
 
-每章顶部提供「本章知识框架」与「常见考点」，每节包含核心概念、核心公式、典型例题、配套练习（基础 / 提高 / 综合各 1 道）与易错点。数据文件为 `lib/data/linear-algebra.json`，接口前缀为 `/dsh-study/api/lineardb`，命令行入口为 `la-stats` / `la-chapters` / `la-chapter` / `la-exercises` / `la-problems` / `la-problem` / `la-progress`。
+每章顶部提供「本章知识框架」与「常见考点」；每节包含 5–8 条「知识点」、4–6 条核心公式、2 道典型例题、配套练习（基础 / 提高 / 综合各 1 道，均含分步解析）与易错点。全库共整理 208 条知识点、154 条公式、60 道例题。数据文件为 `lib/data/linear-algebra.json`，接口前缀为 `/dsh-study/api/lineardb`，命令行入口为 `la-stats` / `la-chapters` / `la-chapter` / `la-exercises` / `la-problems` / `la-problem` / `la-progress`。
 
-模块页同样提供「系统学习 / 习题」两个页签。独立习题库由 90 道章节练习和 90 道同济《线性代数》第七版教材题型参考题组成，共 180 题，每题附分步解析；做题进度单独保存在 `~/.dsh/study/linear-problem-progress.json`。
+模块页同样提供「系统学习 / 习题」两个页签。独立习题库由 90 道章节练习和 90 道同济《线性代数》第七版教材题型参考题组成，共 180 题，每题附分步解析；每页 20 题，分页控件固定在搜索栏右侧并显示总题数，长题干、章节来源和分步解析都完整换行显示。做题进度单独保存在 `~/.dsh/study/linear-problem-progress.json`。
 
-后续新增概率论等模块时，只需在 `lib/subjects.js` 的 `math.modules` 中追加一项，界面、接口、笔记目录和 CLI 会自动展开。
+后续新增概率论等模块时，只需在 `lib/core/subjects.js` 的 `math.modules` 中追加一项，界面、接口、笔记目录和 CLI 会自动展开。
 
 ## 内置科目：大学政治
 
@@ -335,7 +435,7 @@ lib/data/
 
 | 模块 | id | 说明 |
 | --- | --- | --- |
-| 习概 | `xi-gai` | 导论 + 17 章系统学习知识库 / 62 个学习专题 / 124 道课后思考 + 6 项模块任务 + 学习笔记 |
+| 习概 | `xi-gai` | 导论 + 17 章系统学习知识库 / 62 个学习专题 / 187 条核心表述 / 124 道课后思考 + 6 项模块任务 + 学习笔记 |
 
 ### 习概知识库
 
@@ -364,7 +464,7 @@ lib/data/
 
 每章顶部提供「本章知识框架」与「常见考点」，每个专题包含学习要点、核心表述、材料分析、课后思考（基础 / 提高各 1 道）与易错点。数据文件为 `lib/data/politics.json`，接口前缀为 `/dsh-study/api/politicsdb`，命令行入口为 `xg-stats` / `xg-chapters` / `xg-chapter` / `xg-exercises`。
 
-内容用于课程学习与复习，不替代教材原文；课程标准表述以教材和官方发布为准。后续补充其他政治课程时，在 `lib/subjects.js` 的 `politics.modules` 中追加模块并接入对应数据库即可。
+内容用于课程学习与复习，不替代教材原文；课程标准表述以教材和官方发布为准。后续补充其他政治课程时，在 `lib/core/subjects.js` 的 `politics.modules` 中追加模块并接入对应数据库即可。
 
 ## 内置科目：大学英语
 
@@ -376,8 +476,8 @@ lib/data/
 | 口语 | `speaking` | 话题卡、模仿、录音复盘、表达框架 |
 | 阅读 | `reading` | 18 篇离线阅读文章（四级 / 六级 / 考研各 6 篇，72 道题），按难度与题型分类，支持筛选、搜索、逐题作答、解析、词汇、技巧、状态与收藏 |
 | 套题 | `papers` | 14 套原创模拟整卷（四级 10 套 / 六级 2 套 / 考研 2 套，每套写作 + 3 篇阅读 12 题 + 翻译），支持整卷计时、交卷评分、逐篇拆解、状态与收藏，可导入本地真题 JSON |
-| 写作 | `writing` | 结构模板、主体段、整篇成文、自查 |
-| 翻译 | `translation` | 长句拆分、文化表达、回译、对照复盘 |
+| 写作 | `writing` | 13 道四级 / 六级 / 考研写作题：提纲、结构模板、常用句型、参考范文、易错点与自查清单，支持草稿保存、词数统计与自评分 |
+| 翻译 | `translation` | 13 篇四级 / 六级 / 考研段落翻译：中文原文、参考译文、逐句拆解、短语与句式、易错点与自查清单，支持草稿保存与自评分 |
 
 每个模块自带一组可勾选的默认任务。任务只是框架，具体内容由笔记和后续 AI 功能填充。
 
@@ -385,12 +485,14 @@ lib/data/
 
 | 词库 | id | 词数 | 文件 |
 | --- | --- | --- | --- |
-| 四级词汇（核心） | `cet4` | 2607 | `lib/data/cet4.json`（约 0.81 MB） |
+| 四级词汇（大纲版） | `cet4` | 5546 | `lib/data/cet4.json`（约 1.15 MB） |
 | 六级词汇（含四级基础） | `cet6` | 5905 | `lib/data/cet6.json`（约 1.9 MB） |
 
-> **六级词库的收录口径**：按六级大纲收录，共 5905 词，接近官方口径的 5500–6000 词。它包含四级词书中的全部 2607 词，因此与四级词书是包含关系，不是互斥关系；其中六级新增 3298 词。四级词书仍然是 2607 词的核心词表，适合先快速过一遍高频词，再用六级词库补齐大纲。
+> **四级词库的收录口径**：ECDICT `zk`（中考）/ `gk`（高考）/ `cet4`（四级）三种标签合并的全量词表，共 5546 词（ECDICT 的标签不按层级包含，`visit` / `welcome` 等基础词只标 zk / gk，所以必须三者并集才是完整大纲口径）。其中 2607 词来自新东方 CET4_3 词书，带例句与常用短语；其余词条使用 ECDICT 的音标与中文释义，可能没有例句和短语。
 >
-> 重叠词条优先保留新东方词书的音标、例句和常用短语；仅在大纲中出现的词条使用 ECDICT 的音标与中文释义，可能没有例句和短语。两本词书的单词学习进度都按单词记录在 `cet4` / `cet6` 命名空间下，升级词库不会丢失已有标记。
+> **六级词库的收录口径**：按六级大纲收录，共 5905 词，接近官方口径的 5500–6000 词。六级词库以 ECDICT cet6 标签为主，并合并新东方 CET4_3 / CET6_3 词条；与四级词书存在大量重叠，不是互斥关系。
+>
+> 重叠词条优先保留新东方词书的音标、例句和常用短语；两本词书的单词学习进度都按单词记录在 `cet4` / `cet6` 命名空间下，升级词库不会丢失已有标记。
 
 词条字段（紧凑格式）：
 
@@ -415,7 +517,7 @@ lib/data/
 
 | 音频库 | id | 词数 | 文件 |
 | --- | --- | --- | --- |
-| 四级词汇音频 | `cet4` | 2607 | `lib/data/cet4-audio.json`（约 40 KB） |
+| 四级词汇音频 | `cet4` | 5546 | `lib/data/cet4-audio.json`（约 80 KB） |
 | 六级词汇音频 | `cet6` | 5905 | `lib/data/cet6-audio.json`（约 90 KB） |
 
 音频索引保存「全量词表 + URL 模板 + 口音类型」，不把音频文件塞进插件包：
@@ -429,7 +531,7 @@ lib/data/
     "uk": { "label": "英音", "type": 1 }
   },
   "format": { "ext": "mp3", "mime": "audio/mpeg" },
-  "count": 2607,
+  "count": 5546,
   "words": ["cancel", "explosive", "..."]
 }
 ```
@@ -686,6 +788,92 @@ node tools/study.mjs paper-import --dir ./papers
 
 也可以用 `passageIds` 直接引用阅读数据库中的文章。导入前会先合并校验，校验失败会恢复原文件，避免写坏已有数据。自定义套题保存在 `~/.dsh/study/papers-custom.json`，进度保存在 `~/.dsh/study/papers-progress.json`。
 
+## 英语写作库
+
+进入「大学英语 → 写作」是一个完整的写作训练工作台，内置 **13 道原创模拟题**，按英语等级与题型组织：
+
+| 英语等级 | id | 题目数 | 训练定位 |
+| --- | --- | --- | --- |
+| 四级 | `cet4` | 5 | 120–180 词，侧重清楚表达与基本结构 |
+| 六级 | `cet6` | 4 | 150–200 词，侧重论证展开与语言准确度 |
+| 考研 | `kaoyan` | 4 | 160–200 词，侧重图表 / 图画描述与观点论证 |
+
+题型覆盖 `议论文` 4 道、`建议 / 提案` 2 道、`书信 / 邮件` 3 道、`通知 / 告示` 1 道、`图表作文` 2 道、`图画作文` 1 道；难度为 `简单` 3 / `中等` 7 / `困难` 3。
+
+每道题包含：
+
+```json
+{
+  "id": "cet4-time-management",
+  "level": "cet4",
+  "type": "proposal",
+  "title": "How to Improve Time Management",
+  "zhTitle": "如何改善时间管理",
+  "difficulty": "简单",
+  "minutes": 30,
+  "wordLimit": "120–180 词",
+  "prompt": "Directions: ...",
+  "situation": "……",
+  "outline": ["……"],
+  "structure": [{ "name": "开头段", "pattern": "Recently, ...", "note": "……" }],
+  "sample": "参考范文……",
+  "sentences": [{ "en": "……", "zh": "……" }],
+  "expressions": [{ "en": "set priorities", "zh": "确定优先级" }],
+  "pitfalls": ["……"],
+  "checklist": ["……"],
+  "keywords": ["……"]
+}
+```
+
+- 左侧列表支持按英语等级、题型、难度、学习状态筛选，也支持搜索标题、题目、情境、提纲、范文、句型、表达、易错点与自查清单。
+- 右侧工作台展示写作指令、情境与提纲，中间是草稿编辑器；草稿在切换题目、更新状态或提交自评分前自动保存，并实时统计英文词数。
+- 结构模板、常用句型、参考范文和检查清单均可折叠，先写完再展开对照，避免直接抄范文。
+- 自评分只接受 0–100；只改状态或收藏不会产生 0 分，也不会清空已有分数与词数。
+- 学习状态为 `new` / `learning` / `mastered`，另有独立收藏标记；统计只计算数据库中真实存在的题目。
+- 进度保存在 `~/.dsh/study/writing-progress.json`，草稿正文保存在 `~/.dsh/study/writing-drafts.json`，两者互不影响。
+
+## 英语翻译库
+
+进入「大学英语 → 翻译」是一个段落翻译训练工作台，内置 **13 篇原创模拟段落**，中文原文合计约 1900 字：
+
+| 英语等级 | id | 篇数 | 训练定位 |
+| --- | --- | --- | --- |
+| 四级 | `cet4` | 5 | 文化、生活、科技类短段落，重点考查基本句式和常用表达 |
+| 六级 | `cet6` | 4 | 段落更长、信息更密，强调语篇衔接 |
+| 考研 | `kaoyan` | 4 | 学术与社会议题，长句多、逻辑复杂，强调准确与书面化 |
+
+话题覆盖 `文化` 4 篇、`社会` 1 篇、`教育` 1 篇、`科技` 1 篇、`生态` 2 篇、`经济` 2 篇、`历史` 1 篇、`生活` 1 篇；难度为 `简单` 4 / `中等` 5 / `困难` 4。
+
+每篇包含：
+
+```json
+{
+  "id": "cet4-tea-culture",
+  "level": "cet4",
+  "type": "culture",
+  "title": "中国茶文化",
+  "difficulty": "简单",
+  "minutes": 8,
+  "source": "原创模拟",
+  "paragraphs": ["第一段……", "第二段……"],
+  "reference": "参考译文……",
+  "segments": [{ "zh": "……", "en": "……", "note": "……" }],
+  "phrases": [{ "zh": "茶的故乡", "en": "the hometown of tea" }],
+  "structures": [{ "pattern": "……的历史可追溯到……", "note": "……", "example": "……" }],
+  "tips": ["……"],
+  "pitfalls": ["……"],
+  "checklist": ["……"],
+  "keywords": ["……"]
+}
+```
+
+- 左侧列表支持按英语等级、话题、难度、学习状态筛选，也支持搜索标题、原文、译文、拆解、短语、句式、易错点与自查清单。
+- 右侧上方是中文原文，中间是译文草稿编辑器，参考译文默认隐藏；写完后再展开对照，逐句拆解会指出关键译法与句式处理。
+- 短语、句式结构、易错点和检查清单用于复盘；自评分只接受 0–100，改状态或收藏不会产生 0 分。
+- 学习状态为 `new` / `learning` / `mastered`，另有独立收藏标记；统计只计算数据库中真实存在的段落。
+- 进度保存在 `~/.dsh/study/translation-progress.json`，草稿正文保存在 `~/.dsh/study/translation-drafts.json`。
+- 所有原文均为原创模拟，不内置受版权保护的真题段落。
+
 ## 数据目录
 
 ```
@@ -698,11 +886,22 @@ node tools/study.mjs paper-import --dir ./papers
   reading-progress.json   阅读文章状态、收藏、答题次数与最近分数（键：cet4-library）
   papers-progress.json    套题状态、收藏、答题次数、最近 / 最好分数与用时（键：cet4-set-a）
   papers-custom.json      用户导入的自定义套题（可选，不存在时只使用内置套题）
+  writing-progress.json   写作题状态、收藏、自评分、词数与作答次数（键：cet4-time-management）
+  writing-drafts.json     写作草稿正文（键：cet4-time-management，切换题目时自动保存）
+  translation-progress.json 翻译状态、收藏、自评分与作答次数（键：cet4-tea-culture）
+  translation-drafts.json 翻译草稿正文（键：cet4-tea-culture，切换段落时自动保存）
   c-progress.json        C 语言题目状态与收藏（键：p-bubble）
   cpp-progress.json      C++ 题目状态与收藏（键：cpp-hello）
   py-progress.json       Python 题目状态与收藏（键：py-hello）
   java-progress.json     Java 题目状态与收藏（键：java-hello）
   go-progress.json       Go 题目状态与收藏（键：go-hello）
+  mysql-progress.json    MySQL 题目状态与收藏（键：my-version）
+  html-progress.json     HTML 练习状态与收藏（键：html-skeleton）
+  css-progress.json      CSS 练习状态与收藏（键：css-flex-center）
+  activity.jsonl         学习活动事件流（任务 / 笔记 / 练习 / 答题，超过 4MB 轮转为 .1）
+  activity-time.json     每日学习时长聚合与最近学习位置（首页 / 学习记录页的今日目标、连续天数、趋势图、热力图）
+  daily-progress.json    今日学习：按日作答统计、复习间隔（box / dueAt / lapses）与错题库（errorType / count / resolvedAt）
+  lesson-progress.json   章节微课：每节完成状态与即时测自评结果（results / diagnostic）、7 / 21 天路线图（span / startedAt）
   audio/
     cet4/
       us/abandon.mp3     美音缓存
@@ -886,6 +1085,81 @@ node tools/study.mjs go-functions --q 排序
 node tools/study.mjs go-function --name strings.Split --header strings
 ```
 
+MySQL 数据库的命令行入口：
+
+```bash
+# 总览
+node tools/study.mjs mysql-stats
+
+# 系统学习
+node tools/study.mjs mysql-chapters --q 索引
+node tools/study.mjs mysql-chapter --id mysql-index
+
+# SQL 练习
+node tools/study.mjs mysql-problems --difficulty 中等 --page 1
+node tools/study.mjs mysql-problems --knowledge mysql-index
+node tools/study.mjs mysql-problem --id my-explain-query
+
+# 题目进度
+node tools/study.mjs mysql-progress --id my-version --status done --star
+node tools/study.mjs mysql-progress --id my-version --status todo --unstar
+
+# 语法速查
+node tools/study.mjs mysql-functions --header ops
+node tools/study.mjs mysql-functions --q 索引
+node tools/study.mjs mysql-function --name EXPLAIN --header ops
+```
+
+HTML 数据库的命令行入口：
+
+```bash
+# 总览
+node tools/study.mjs html-stats
+
+# 系统学习
+node tools/study.mjs html-chapters --q 表单
+node tools/study.mjs html-chapter --id html-forms
+
+# HTML 练习
+node tools/study.mjs html-problems --difficulty 中等 --page 1
+node tools/study.mjs html-problems --knowledge html-lists
+node tools/study.mjs html-problem --id html-table-span
+
+# 练习进度
+node tools/study.mjs html-progress --id html-skeleton --status done --star
+node tools/study.mjs html-progress --id html-skeleton --status todo --unstar
+
+# 标签速查
+node tools/study.mjs html-functions --header media
+node tools/study.mjs html-functions --q srcset
+node tools/study.mjs html-function --name srcset --header media
+```
+
+CSS 数据库的命令行入口：
+
+```bash
+# 总览
+node tools/study.mjs css-stats
+
+# 系统学习
+node tools/study.mjs css-chapters --q 布局
+node tools/study.mjs css-chapter --id css-flex
+
+# CSS 练习
+node tools/study.mjs css-problems --difficulty 中等 --page 1
+node tools/study.mjs css-problems --knowledge css-flex
+node tools/study.mjs css-problem --id css-flex-center
+
+# 练习进度
+node tools/study.mjs css-progress --id css-flex-center --status done --star
+node tools/study.mjs css-progress --id css-flex-center --status todo --unstar
+
+# 属性速查
+node tools/study.mjs css-functions --header color
+node tools/study.mjs css-functions --q 渐变
+node tools/study.mjs css-function --name linear-gradient --header color
+```
+
 高等数学知识库的命令行入口：
 
 ```bash
@@ -1042,6 +1316,52 @@ node tools/study.mjs paper-template --out ./papers/cet4-2024-06.json
 node tools/study.mjs paper-import --dir ./papers
 ```
 
+写作库的命令行入口：
+
+```bash
+# 总览：等级 / 题型 / 难度分布与学习进度
+node tools/study.mjs writing-stats
+
+# 题目列表：关键词 / 等级 / 题型 / 难度 / 状态 / 分页
+node tools/study.mjs writing-topics --q 时间管理 --page 1
+node tools/study.mjs writing-topics --level cet4 --type proposal
+node tools/study.mjs writing-topics --difficulty 中等 --status learning
+
+# 题目详情：指令 / 提纲 / 结构模板 / 范文 / 句型 / 易错点 / 草稿
+node tools/study.mjs writing-topic --id cet4-time-management
+
+# 状态、收藏、自评分与词数
+node tools/study.mjs writing-progress --id cet4-time-management --status mastered --star
+node tools/study.mjs writing-progress --id cet4-time-management --score 80 --words 136
+
+# 草稿：保存 / 读取时返回词数，传空文本即删除草稿
+node tools/study.mjs writing-draft --id cet4-time-management --text "Recently, ..."
+node tools/study.mjs writing-draft --id cet4-time-management --file ./my-essay.txt
+```
+
+翻译库的命令行入口：
+
+```bash
+# 总览：等级 / 话题 / 难度分布与学习进度
+node tools/study.mjs translation-stats
+
+# 段落列表：关键词 / 等级 / 话题 / 难度 / 状态 / 分页
+node tools/study.mjs translation-passages --q 茶文化 --page 1
+node tools/study.mjs translation-passages --level cet4 --type culture
+node tools/study.mjs translation-passages --difficulty 困难 --status learning
+
+# 段落详情：中文原文 / 参考译文 / 逐句拆解 / 短语 / 句式 / 易错点 / 草稿
+node tools/study.mjs translation-passage --id cet4-tea-culture
+
+# 状态、收藏与自评分
+node tools/study.mjs translation-progress --id cet4-tea-culture --status mastered --star
+node tools/study.mjs translation-progress --id cet4-tea-culture --score 85
+
+# 草稿：保存 / 读取时返回词数与中文字数，传空文本即删除草稿
+node tools/study.mjs translation-draft --id cet4-tea-culture --text "China is the hometown of tea ..."
+node tools/study.mjs translation-draft --id cet4-tea-culture --file ./my-translation.txt
+```
+
 所有命令都支持 `--json`，便于 agent 解析结果。
 
 `tools/question.mjs` 是竞赛模块的数据入口，AI 刷完题后用它把结果写进学习笔记本：
@@ -1068,10 +1388,21 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| GET | `/dsh-study/api/settings` | 配置 + 科目列表 |
-| POST | `/dsh-study/api/settings` | 保存配置；`{ "reset": true }` 恢复默认 |
+| GET | `/dsh-study/api/settings` | 配置 + 科目列表（配置含 `activityPingSec` 心跳间隔） |
+| POST | `/dsh-study/api/settings` | 保存配置；`{ "reset": true }` 恢复默认；`activityPingSec` 自动收敛到 15–120 秒 |
 | GET | `/dsh-study/api/subjects` | 科目注册表 |
-| GET | `/dsh-study/api/home` | 首页科目卡片：模块数、笔记数、任务完成度 |
+| GET | `/dsh-study/api/home` | 首页科目卡片：模块数、笔记数、任务完成度，以及今日学习 / 连续天数 / 7 日趋势的 `activity` 摘要和心跳间隔 `pingSec` |
+| GET | `/dsh-study/api/activity?days=30` | 学习活动摘要（今日时长、目标完成度、连续天数、最近活动） |
+| GET | `/dsh-study/api/records?days=30` | 学习记录仪表盘聚合数据：`activity` 摘要 + `engagement` 行为统计（有效学习次数 / 正确率，心跳不计）+ 按日时长序列（含科目分布与事件数）+ 各科目 / 模块进度与笔记数（`days` 上限 90） |
+| GET | `/dsh-study/api/today/queue?limit=12` | 今日学习队列：到期复习 + 今天刚错的题（出变式）+ 新词 / 阅读小题，附当天 `stats`、`engagement` 与复习统计 `review` |
+| POST | `/dsh-study/api/today/answer` | 提交今日学习作答：`{ "key", "outcome", "errorType?" }`（词汇 known/fuzzy/unknown）或 `{ "key", "answer", "errorType?", "variantId?", "variantPassageId?" }`（题号，变式题带文章 id），返回复习档位、下次到期日、错题状态与最新统计 |
+| POST | `/dsh-study/api/today/mistake` | 答错后补充 / 修改错因归类：`{ "key", "errorType" }`，词汇用 meaning/recall/alien，题目用 locate/vocab/grammar/careless |
+| GET | `/dsh-study/api/lessons` | 微课概览：11 本书的节数、完成数、总时长、路线图状态与下一节推荐 |
+| GET | `/dsh-study/api/lessons/:book?span=7` | 单本书微课列表 + 路线图分桶；带 `span`（7 / 21）时设置或切换路线 |
+| GET | `/dsh-study/api/lessons/:book/lesson?id=` | 单节微课详情：诊断题、正文（要点 / 知识点 / 公式 / 代码 / 易错点）、即时测、前后节 |
+| POST | `/dsh-study/api/lessons/:book/progress` | 完成一节微课：`{ "id", "results": [true,false,…], "diagnostic" }`，逐题写活动事件并计入行为统计 |
+| POST | `/dsh-study/api/lessons/roadmap` | 切换路线图跨度：`{ "book", "span" }`，span 只能是 7 或 21 |
+| POST | `/dsh-study/api/activity/ping` | 上报可见学习时长（`subject` / `module` / `seconds`，单次 1–600 秒） |
 | GET | `/dsh-study/api/overview?subject=english` | 模块、任务、笔记数量 |
 | GET | `/dsh-study/api/notes?subject=&module=` | 笔记列表 |
 | GET | `/dsh-study/api/note?subject=&module=&name=` | 读取笔记 |
@@ -1102,6 +1433,16 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 | GET | `/dsh-study/api/papers/paper?id=` | 套题详情（写作 / 阅读文章与题目 / 翻译 / 进度） |
 | GET | `/dsh-study/api/papers/stats` | 套题总览：套题数 / 题目数 / 未学 / 学习中 / 已掌握 / 收藏 / 答题次数 / 平均分 |
 | POST | `/dsh-study/api/papers/progress` | 更新套题状态（`id` / `status` / `star` / `score`：0–100 / `duration`：秒） |
+| GET | `/dsh-study/api/writing/topics?q=&level=&type=&difficulty=&status=&page=&pageSize=` | 写作题搜索 / 筛选 / 分页，返回等级、题型与难度目录 |
+| GET | `/dsh-study/api/writing/topic?id=` | 写作题详情（指令 / 提纲 / 结构模板 / 范文 / 句型 / 易错点 / 进度 / 草稿） |
+| GET | `/dsh-study/api/writing/stats` | 写作总览：题目数 / 未学 / 学习中 / 已掌握 / 收藏 / 作答次数 / 平均分 |
+| POST | `/dsh-study/api/writing/progress` | 更新写作状态（`id` / `status` / `star` / `score`：0–100 / `words`：0–5000） |
+| POST | `/dsh-study/api/writing/draft` | 保存写作草稿（`id` / `text`，空文本删除草稿，返回词数与更新时间） |
+| GET | `/dsh-study/api/translation/passages?q=&level=&type=&difficulty=&status=&page=&pageSize=` | 翻译段落搜索 / 筛选 / 分页，返回等级、话题与难度目录 |
+| GET | `/dsh-study/api/translation/passage?id=` | 翻译段落详情（中文原文 / 参考译文 / 逐句拆解 / 短语 / 句式 / 易错点 / 进度 / 草稿） |
+| GET | `/dsh-study/api/translation/stats` | 翻译总览：篇数 / 中文字数 / 未学 / 学习中 / 已掌握 / 收藏 / 作答次数 / 平均分 |
+| POST | `/dsh-study/api/translation/progress` | 更新翻译状态（`id` / `status` / `star` / `score`：0–100） |
+| POST | `/dsh-study/api/translation/draft` | 保存翻译草稿（`id` / `text`，空文本删除草稿，返回词数、中文字数与更新时间） |
 | GET | `/dsh-study/api/cdb/stats` | C 语言数据库统计：章节 / 题目 / 库函数 / 已做数量 |
 | GET | `/dsh-study/api/cdb/chapters?q=` | 系统学习章节列表，支持关键词过滤 |
 | GET | `/dsh-study/api/cdb/chapter?id=` | 章节详情与全部小节 |
@@ -1147,13 +1488,40 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 | GET | `/dsh-study/api/godb/headers` | Go 标准库分类列表与条目数 |
 | GET | `/dsh-study/api/godb/functions?q=&header=&page=&pageSize=` | Go 标准库搜索 / 按分类筛选 / 分页 |
 | GET | `/dsh-study/api/godb/function?name=&header=` | Go 标准库条目详情 |
+| GET | `/dsh-study/api/mysqldb/stats` | MySQL 数据库统计：章节 / 题目 / 语法条目 / 已做数量 |
+| GET | `/dsh-study/api/mysqldb/chapters?q=` | MySQL 系统学习章节列表，支持关键词过滤 |
+| GET | `/dsh-study/api/mysqldb/chapter?id=` | MySQL 章节详情与全部小节 |
+| GET | `/dsh-study/api/mysqldb/problems?q=&difficulty=&tag=&knowledge=&page=&pageSize=` | MySQL 题目搜索 / 难度 / 标签 / 知识点筛选 / 分页，附带知识点分类 |
+| GET | `/dsh-study/api/mysqldb/problem?id=` | MySQL 题目详情（含参考 SQL、知识点与解析） |
+| POST | `/dsh-study/api/mysqldb/problem/progress` | 更新 MySQL 题目进度（`id` / `status`：done 或 todo / `star`） |
+| GET | `/dsh-study/api/mysqldb/headers` | MySQL 语法分类列表与条目数 |
+| GET | `/dsh-study/api/mysqldb/functions?q=&header=&page=&pageSize=` | MySQL 语法搜索 / 按分类筛选 / 分页 |
+| GET | `/dsh-study/api/mysqldb/function?name=&header=` | MySQL 语法条目详情 |
+| GET | `/dsh-study/api/htmldb/stats` | HTML 数据库统计：章节 / 练习 / 标签条目 / 已做数量 |
+| GET | `/dsh-study/api/htmldb/chapters?q=` | HTML 系统学习章节列表，支持关键词过滤 |
+| GET | `/dsh-study/api/htmldb/chapter?id=` | HTML 章节详情与全部小节 |
+| GET | `/dsh-study/api/htmldb/problems?q=&difficulty=&tag=&knowledge=&page=&pageSize=` | HTML 练习搜索 / 难度 / 标签 / 知识点筛选 / 分页，附带知识点分类 |
+| GET | `/dsh-study/api/htmldb/problem?id=` | HTML 练习详情（含参考代码、知识点与解析） |
+| POST | `/dsh-study/api/htmldb/problem/progress` | 更新 HTML 练习进度（`id` / `status`：done 或 todo / `star`） |
+| GET | `/dsh-study/api/htmldb/headers` | HTML 标签分类列表与条目数 |
+| GET | `/dsh-study/api/htmldb/functions?q=&header=&page=&pageSize=` | HTML 标签与属性搜索 / 按分类筛选 / 分页 |
+| GET | `/dsh-study/api/htmldb/function?name=&header=` | HTML 标签与属性条目详情 |
+| GET | `/dsh-study/api/cssdb/stats` | CSS 数据库统计：章节 / 练习 / 属性条目 / 已做数量 |
+| GET | `/dsh-study/api/cssdb/chapters?q=` | CSS 系统学习章节列表，支持关键词过滤 |
+| GET | `/dsh-study/api/cssdb/chapter?id=` | CSS 章节详情与全部小节 |
+| GET | `/dsh-study/api/cssdb/problems?q=&difficulty=&tag=&knowledge=&page=&pageSize=` | CSS 练习搜索 / 难度 / 标签 / 知识点筛选 / 分页，附带知识点分类 |
+| GET | `/dsh-study/api/cssdb/problem?id=` | CSS 练习详情（含参考代码、知识点与解析） |
+| POST | `/dsh-study/api/cssdb/problem/progress` | 更新 CSS 练习进度（`id` / `status`：done 或 todo / `star`） |
+| GET | `/dsh-study/api/cssdb/headers` | CSS 属性分类列表与条目数 |
+| GET | `/dsh-study/api/cssdb/functions?q=&header=&page=&pageSize=` | CSS 属性与规则搜索 / 按分类筛选 / 分页 |
+| GET | `/dsh-study/api/cssdb/function?name=&header=` | CSS 属性与规则条目详情 |
 | GET | `/dsh-study/api/mathdb/stats` | 高等数学知识库总览：章数 / 节数 / 练习题数 |
 | GET | `/dsh-study/api/mathdb/chapters?q=` | 高等数学章节列表，支持关键词搜索 |
 | GET | `/dsh-study/api/mathdb/chapter?id=` | 高等数学章节详情：要点 / 公式 / 例题 / 练习 / 易错点 |
 | GET | `/dsh-study/api/mathdb/exercises?chapter=&q=&level=&limit=` | 高等数学配套练习，支持章节 / 关键词 / 难度 / 数量筛选 |
 | GET | `/dsh-study/api/lineardb/stats` | 线性代数知识库总览：章数 / 节数 / 练习题数 |
 | GET | `/dsh-study/api/lineardb/chapters?q=` | 线性代数章节列表，支持关键词搜索 |
-| GET | `/dsh-study/api/lineardb/chapter?id=` | 线性代数章节详情：知识框架 / 常见考点 / 要点 / 公式 / 例题 / 练习 / 易错点 |
+| GET | `/dsh-study/api/lineardb/chapter?id=` | 线性代数章节详情：知识框架 / 常见考点 / 知识点 / 公式 / 例题 / 练习 / 易错点 |
 | GET | `/dsh-study/api/lineardb/exercises?chapter=&q=&level=&limit=` | 线性代数配套练习，支持章节 / 关键词 / 难度 / 数量筛选 |
 | GET | `/dsh-study/api/politicsdb/stats` | 习概知识库总览：章数 / 专题数 / 课后思考数与资料来源 |
 | GET | `/dsh-study/api/politicsdb/chapters?q=` | 习概章节列表，支持关键词搜索 |
@@ -1177,10 +1545,19 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 | POST | `/dsh-question/api/entry` | 写入单条笔记（供工具调用） |
 | GET | `/dsh-question/api/self/list` | 自刷笔记目录列表 |
 | GET | `/dsh-question/api/self/file?path=` | 读取自刷笔记文件 |
+| GET | `/dsh-question/api/bank/meta` | 刷题工作台题库元信息（站点 / 洛谷难度表 / Cookie 状态） |
+| GET/POST | `/dsh-question/api/luogu/login`、`/dsh-question/api/lanqiao/login` | 站点浏览器登录：POST 启动可见登录窗口（CDP 驱动本机 Chrome/Edge），GET 轮询进度；检测到登录后自动抓取 Cookie 落盘并关窗 |
+| POST | `/dsh-question/api/luogu/cookie`、`/dsh-question/api/lanqiao/cookie` | 手动保存 / 清除站点 Cookie（洛谷校验 `__client_id`，蓝桥非空即存；明文不回传） |
+| GET | `/dsh-question/api/bank/list` | 题库列表（洛谷直连远程 SSR 页面解析内嵌 JSON——2026 改版后洛谷不再提供 JSON 接口，且 WAF 要求浏览器头 + Set-Cookie 重试；失败回退缓存。蓝桥读缓存，支持难度 / 关键词 / 翻页） |
+| GET | `/dsh-question/api/bank/problem` | 题目详情（题面 / 样例 / 草稿；洛谷未缓存时在线抓取入库） |
+| POST | `/dsh-question/api/bank/draft` | 保存题目代码草稿 |
+| POST | `/dsh-question/api/bank/judge` | 本地评测：编译 + 逐样例运行 + 逐测试点对比报告 |
+| POST | `/dsh-question/api/bank/assist` | AI 求助（hint = 思路提示 / solution = 完整题解，支持追问） |
+| POST | `/dsh-question/api/bank/ingest` | AI 抓题入库（蓝桥云课等无直连接口的题库） |
 
 ## 扩展新科目
 
-通用任务清单型科目只改 `lib/subjects.js`：在 `SUBJECTS` 数组里追加一项。
+通用任务清单型科目只改 `lib/core/subjects.js`：在 `SUBJECTS` 数组里追加一项。
 
 ```js
 {
@@ -1203,15 +1580,15 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 }
 ```
 
-保存后重启插件，首页科目卡片、模块页、笔记目录、CLI 和接口会自动支持这种通用科目，不需要改 `lib/index.js` 或 `lib/client.js`。
+保存后重启插件，首页科目卡片、模块页、笔记目录、CLI 和接口会自动支持这种通用科目，不需要改根目录的 `index.js` 或 `client.js`。
 
-如果新科目需要独立的数据文件或专属界面（例如题库、阅读器、计时套题），仍需要在 `lib/index.js` 注册数据接口、在 `lib/client.js` 注册对应面板；`subjects.js` 只负责科目与模块的元数据和任务清单。
+如果新科目需要独立的数据文件或专属界面（例如题库、阅读器、计时套题），仍需要在根目录 `index.js` 注册数据接口、在根目录 `client.js` 注册对应面板；`lib/core/subjects.js` 只负责科目与模块的元数据和任务清单。
 
 ## 开发自检
 
 ```bash
-npm run check       # 遍历 lib/ 与 tools/ 下所有 .js / .mjs 做语法检查
-npm test            # 全量测试：科目 / 笔记 / 路径安全 / 进度 / 词库排序 / 单词状态 / 音频索引 + 竞赛模块（语言映射 / 编译校验 / 高亮分词 / 笔记筛选 / 任务编排 / 设置校验 / 来源栅栏）+ C / C++ / Python / Java / Go 数据库（数据完整性 / 搜索筛选 / 题目进度 / 宿主接口 / 客户端注册）+ 高等数学知识库（12 章 / 48 节 / 144 道练习数据完整性 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册）+ 线性代数知识库（6 章 / 30 节 / 90 道练习数据完整性 / 知识框架与考点 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册）+ 数学独立习题库（288 / 180 题数据完整性 / 章节、难度、题型、状态筛选 / 做题进度 / 命令行 / 宿主接口 / 客户端页签 / 行列式与矩阵排版）+ 习概知识库（导论 + 17 章 / 62 个专题 / 124 道课后思考数据完整性 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册 / 科目顺序）+ 语法数据库（数据完整性 / 搜索筛选 / 进度统计 / 宿主接口）+ 听力数据库（数据完整性 / 搜索筛选 / 分数与状态 / 空分数与命令行校验 / 孤儿进度统计 / 真人录音文件与 Range 流式接口 / 宿主接口 / 客户端注册）+ 阅读数据库（18 篇文章 / 72 道题数据完整性 / 等级、难度、题型、状态与全文搜索 / 分数与状态 / 空分数与命令行校验 / 孤儿进度统计 / 宿主接口 / 客户端注册）+ 英语套题库（14 套题 / 168 道题数据完整性 / 分类、状态、搜索与分页 / 分数、用时与收藏 / 本地 JSON 导入与失败恢复 / 命令行 / 宿主接口 / 客户端注册）
+npm run check       # ESLint 代码检查（零警告）+ 全量测试
+npm test            # 全量测试：科目 / 笔记 / 路径安全 / 进度 / 词库排序 / 单词状态 / 音频索引 + 竞赛模块（语言映射 / 编译校验 / 高亮分词 / 笔记筛选 / 任务编排 / 设置校验 / 来源栅栏）+ C / C++ / Python / Java / Go 数据库（数据完整性 / 搜索筛选 / 题目进度 / 宿主接口 / 客户端注册）+ MySQL 数据库（12 章 / 36 节 / 144 条知识点 / 24 道题单知识点分类 / 语法速查 / 命令行 / 宿主接口 / 客户端注册）+ HTML 数据库（12 章 / 36 节 / 144 条知识点 / 24 道练习单知识点分类 / 标签速查 / 命令行 / 宿主接口 / 客户端注册）+ CSS 数据库（12 章 / 36 节 / 144 条知识点 / 24 道练习单知识点分类 / 属性速查 / 命令行 / 宿主接口 / 客户端注册）+ 高等数学知识库（12 章 / 48 节 / 144 道练习数据完整性 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册）+ 线性代数知识库（6 章 / 30 节 / 90 道练习数据完整性 / 知识框架与考点 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册）+ 数学独立习题库（288 / 180 题数据完整性 / 章节、难度、题型、状态筛选 / 做题进度 / 命令行 / 宿主接口 / 客户端页签 / 行列式与矩阵排版）+ 习概知识库（导论 + 17 章 / 62 个专题 / 124 道课后思考数据完整性 / 搜索筛选 / 命令行 / 宿主接口 / 客户端注册 / 科目顺序）+ 语法数据库（数据完整性 / 搜索筛选 / 进度统计 / 宿主接口）+ 听力数据库（数据完整性 / 搜索筛选 / 分数与状态 / 空分数与命令行校验 / 孤儿进度统计 / 真人录音文件与 Range 流式接口 / 宿主接口 / 客户端注册）+ 阅读数据库（18 篇文章 / 72 道题数据完整性 / 等级、难度、题型、状态与全文搜索 / 分数与状态 / 空分数与命令行校验 / 孤儿进度统计 / 宿主接口 / 客户端注册）+ 英语套题库（14 套题 / 168 道题数据完整性 / 分类、状态、搜索与分页 / 分数、用时与收藏 / 本地 JSON 导入与失败恢复 / 命令行 / 宿主接口 / 客户端注册）+ 写作库（13 道题 / 等级、题型、难度数据完整性 / 筛选与全文搜索 / 分数、词数与草稿校验 / 空分数与孤儿进度 / 命令行 / 宿主接口 / 客户端渲染）+ 翻译库（13 篇 / 话题与难度数据完整性 / 筛选与全文搜索 / 分数与草稿校验 / 空分数与孤儿进度 / 命令行 / 宿主接口 / 客户端渲染）+ 内容密度（五门语言与高等数学的章节框架、考点、知识点数量、章节搜索与前端密度展示）
 npm run audio:index # 词库更新后重新生成四六级音频索引
 ```
 
@@ -1220,26 +1597,39 @@ npm run audio:index # 词库更新后重新生成四六级音频索引
 ```
 dsh-study/
   package.json          DSH 插件清单（bundle patch + client slots）
+  index.js              宿主半边：/dsh-study/api + /dsh-question/api 路由挂载 + 信任栅栏
+  client.js             客户端半边：主面板三页签（学习记录仪表盘 / 学习模块导航 / 全局设置页）、设置页 / 侧边栏 / 导航、词汇学习、语法库、听力库、阅读库、套题库、写作库、翻译库、竞赛刷题、高等数学 / 线性代数 / 习概知识库与 C / C++ / Python / Java / Go 数据库界面
+  eslint.config.js      ESLint 检查配置（npm run lint）
   cordis.patch.yml      挂载声明
   icon.svg              侧边栏图标
   lib/
-    index.js            宿主：/dsh-study/api + /dsh-question/api 路由挂载 + 信任栅栏
-    client.js           客户端：设置页 / 侧边栏 / 导航、词汇学习、语法库、听力库、阅读库、套题库、竞赛刷题、高等数学 / 线性代数 / 习概知识库与 C / C++ / Python / Java / Go 数据库界面
-    subjects.js         科目注册表（扩展点）
-    vocab.js            四 / 六级词库服务与单词进度
-    grammar.js          英语语法数据库服务（专题 / 筛选 / 学习进度）
-    listening.js        英语听力数据库服务（材料 / 筛选 / 状态 / 答题分数 / 真人录音元数据与文件定位）
-    reading.js          英语阅读数据库服务（文章 / 等级 / 难度 / 题型 / 筛选 / 状态与答题分数）
-    papers.js           英语套题服务（整卷 / 写作 / 阅读 / 翻译 / 计时得分 / 本地真题导入）
-    cdb.js              C / C++ / Python / Java / Go 数据库服务（章节 / 题目 / 速查 / 题目进度）
-    mathdb.js           高等数学知识库服务（12 章 / 48 节：要点 / 公式 / 例题 / 练习 / 易错点，含练习筛选）
-    lineardb.js         线性代数知识库服务（6 章 / 30 节：知识框架 / 考点 / 要点 / 公式 / 例题 / 练习 / 易错点，含练习筛选）
-    politicsdb.js       习概知识库服务（导论 + 17 章 / 62 个专题：知识框架 / 考点 / 要点 / 核心表述 / 材料分析 / 课后思考 / 易错点，含筛选）
-    audio.js            发音 URL 构建、按需下载与本地缓存
-    store.js            笔记与任务进度存储
-    config.js           配置读写
-    paths.js            数据目录解析
-    fsx.js              原子写与目录检查
+    core/
+      http.js           JSON 响应 / 请求体 / 查询串 / 信任栅栏
+      subjects.js       科目注册表（扩展点）
+      store.js          笔记与任务进度存储
+      config.js         配置读写
+      paths.js          数据目录解析
+      fsx.js            原子写与目录检查
+      activity.js       学习活动时长统计
+      daily.js          今日学习队列、复习间隔（box / dueAt）、错题库（错误类型 / 变式题重做）与按日行为统计
+      lessons.js        章节微课：11 本书统一注册、诊断题 / 即时测生成、完成进度与 7 / 21 天路线图
+      exercisebank.js   独立习题库引擎（章节 / 难度 / 题型 / 状态筛选与做题进度）
+    english/
+      vocab.js          四 / 六级词库服务与单词进度
+      audio.js          发音 URL 构建、按需下载与本地缓存
+      grammar.js        英语语法数据库服务（专题 / 筛选 / 学习进度）
+      listening.js      英语听力数据库服务（材料 / 筛选 / 状态 / 答题分数 / 真人录音元数据与文件定位）
+      reading.js        英语阅读数据库服务（文章 / 等级 / 难度 / 题型 / 筛选 / 状态与答题分数）
+      papers.js         英语套题服务（整卷 / 写作 / 阅读 / 翻译 / 计时得分 / 本地真题导入）
+      writing.js        英语写作服务（题目 / 筛选 / 状态 / 自评分 / 词数 / 草稿）
+      translation.js    英语翻译服务（段落 / 筛选 / 状态 / 自评分 / 草稿与字数）
+    math/
+      mathdb.js         高等数学知识库服务（12 章 / 48 节：要点 / 公式 / 例题 / 练习 / 易错点，含练习筛选）
+      lineardb.js       线性代数知识库服务（6 章 / 30 节：知识框架 / 考点 / 知识点 / 公式 / 例题 / 练习 / 易错点，含练习筛选）
+    computer/
+      cdb.js            C / C++ / Python / Java / Go 数据库服务（章节 / 题目 / 速查 / 题目进度）
+    politics/
+      politicsdb.js     习概知识库服务（导论 + 17 章 / 62 个专题：知识框架 / 考点 / 要点 / 核心表述 / 材料分析 / 课后思考 / 易错点，含筛选）
     competition/        竞赛模块（合并自 dsh-question）
       host.js           宿主路由 + 任务编排 + 信任栅栏
       config.js         竞赛设置读写
@@ -1248,64 +1638,89 @@ dsh-study/
       sites.js          刷题网站识别与默认分级
       languages.js      语言映射
       verify.js         编译 / 样例校验
+      bank.js           刷题工作台题库（洛谷直连 / 缓存读写 / 蓝桥 AI 抓题落库）
+      judge.js          本地评测（编译 + 逐样例运行 + 输出对比报告）
       selfnotes.js      自刷笔记目录浏览
       paths.js          ~/.dsh/question-* 数据目录解析
     data/
-      cet4.json         四级词库（2607 词）
+      cet4.json         四级词库（5546 词，ECDICT zk / gk / cet4 标签合并的大纲口径）
       cet6.json         六级词库（5905 词，含四级基础）
-      cet4-audio.json   四级音频索引（2607 词）
+      cet4-audio.json   四级音频索引（5546 词）
       cet6-audio.json   六级音频索引（5905 词）
       grammar.json      英语语法（9 个分类 / 77 个专题）
       listening.json    英语听力（7 个分类 / 27 段材料，含 3 段 VOA 真人原声）
       reading.json      英语阅读（18 篇文章 / 72 道阅读理解题，四级 / 六级 / 考研各 6 篇）
       papers.json       英语套题（14 套原创模拟整卷，每套写作 + 3 篇阅读 12 题 + 翻译）
-      c-basics.json     C 语言系统学习（19 章 / 65 节）
+      writing.json      英语写作（13 道四级 / 六级 / 考研题，含提纲 / 模板 / 范文 / 句型 / 自查清单）
+      translation.json  英语翻译（13 篇原创模拟段落，含参考译文 / 逐句拆解 / 短语 / 句式 / 易错点）
+      c-basics.json     C 语言系统学习（19 章 / 65 节 / 260 条知识点 / 130 道练习）
       c-problems.json   C 语言题目（200 题，含参考代码与解析）
       c-library.json    C 标准库速查（12 个头文件 / 95 个条目）
-      cpp-basics.json   C++ 系统学习（13 章 / 39 节）
+      cpp-basics.json   C++ 系统学习（13 章 / 39 节 / 156 条知识点 / 78 道练习）
       cpp-problems.json C++ 题目（24 题，含参考代码与解析）
       cpp-library.json  C++ 标准库速查（8 个头文件 / 48 个条目）
-      py-basics.json    Python 系统学习（13 章 / 39 节）
+      py-basics.json    Python 系统学习（13 章 / 39 节 / 156 条知识点 / 78 道练习）
       py-problems.json  Python 题目（24 题，含参考代码与解析）
       py-library.json   Python 标准库速查（8 个模块 / 48 个条目）
-      java-basics.json   Java 系统学习（13 章 / 39 节）
+      java-basics.json   Java 系统学习（13 章 / 39 节 / 156 条知识点 / 78 道练习）
       java-problems.json Java 题目（24 题，含参考代码与解析）
       java-library.json  Java 标准库速查（8 个分类 / 48 个条目）
-      go-basics.json     Go 系统学习（13 章 / 39 节）
+      go-basics.json     Go 系统学习（13 章 / 39 节 / 156 条知识点 / 78 道练习）
       go-problems.json   Go 题目（24 题，含参考代码与解析）
       go-library.json    Go 标准库速查（8 个分类 / 48 个条目）
-      math-basics.json   高等数学系统学习（12 章 / 48 节 / 144 道练习 + 144 道教材参考题，含公式 / 例题 / 易错点）
-      linear-algebra.json 线性代数系统学习（6 章 / 30 节 / 90 道练习 + 90 道教材参考题，含知识框架 / 考点 / 公式 / 例题 / 易错点）
-      politics.json     习概系统学习（导论 + 17 章 / 62 个专题 / 124 道课后思考，含知识框架 / 考点 / 核心表述 / 材料分析 / 易错点）
+      mysql-basics.json  MySQL 系统学习（12 章 / 36 节 / 144 条知识点 / 72 道练习）
+      mysql-problems.json MySQL SQL 练习（24 题，每题一个知识点，含参考 SQL 与解析）
+      mysql-library.json MySQL 语法速查（8 个分类 / 48 个条目）
+      html-basics.json   HTML 系统学习（12 章 / 36 节 / 144 条知识点 / 72 道练习）
+      html-problems.json HTML 练习（24 题，每题一个知识点，含参考代码与解析）
+      html-library.json  HTML 标签与属性速查（8 个分类 / 48 个条目）
+      css-basics.json    CSS 系统学习（12 章 / 36 节 / 144 条知识点 / 72 道练习）
+      css-problems.json  CSS 练习（24 题，每题一个知识点，含参考代码与解析）
+      css-library.json   CSS 属性与规则速查（8 个分类 / 48 个条目）
+      math-basics.json   高等数学系统学习（12 章 / 48 节 / 192 条知识点 / 144 道练习 + 144 道教材参考题，含知识框架 / 考点 / 知识点 / 公式 / 例题 / 易错点）
+      linear-algebra.json 线性代数系统学习（6 章 / 30 节 / 90 道练习 + 90 道教材参考题，含知识框架 / 考点 / 知识点 / 公式 / 例题 / 易错点）
+      politics.json     习概系统学习（导论 + 17 章 / 62 个专题 / 187 条核心表述 / 124 道课后思考，含知识框架 / 考点 / 核心表述 / 材料分析 / 易错点）
     media/
       listening/
         voa-lesson-1.mp3  VOA Learning English 真人原声（Public Domain）
         voa-lesson-2.mp3
         voa-lesson-3.mp3
   tools/
-    study.mjs           AI / 终端命令行（科目 / 笔记 / 词库 / 音频 / 语法 / 听力 / 阅读 / 套题 / 高等数学 / 线性代数 / 习概 / C / C++ / Python / Java / Go 数据库）
+    study.mjs           AI / 终端命令行（科目 / 笔记 / 词库 / 音频 / 语法 / 听力 / 阅读 / 套题 / 写作 / 翻译 / 高等数学 / 线性代数 / 习概 / C / C++ / Python / Java / Go / MySQL / HTML / CSS 数据库）
     question.mjs        AI / 终端命令行（竞赛：detect / record / list / show）
     build-audio-index.mjs  从词库生成音频索引
   test/
+    activity.test.mjs     学习活动时长统计测试
+    content-density.test.mjs 章节框架 / 考点 / 知识点数量与前端密度测试
     p0.test.mjs           科目 / 笔记 / 词库等单元测试
+    security.test.mjs     信任栅栏与请求头安全测试
+    sites.test.mjs        刷题网站识别测试
     competition.test.mjs  竞赛模块测试
+    bank.test.mjs         刷题工作台测试（题库缓存 / 洛谷归一化 / 本地评测）
     cdb.test.mjs          C 语言数据库、接口与客户端注册测试
     cppdb.test.mjs        C++ 数据库、接口与客户端注册测试
     pydb.test.mjs         Python 数据库、接口与客户端注册测试
     javadb.test.mjs       Java 数据库、接口与客户端注册测试
     godb.test.mjs         Go 数据库、接口与客户端注册测试
+    mysqldb.test.mjs      MySQL 数据库、知识点筛选、命令行、接口与客户端注册测试
+    html.test.mjs         HTML 数据库、知识点筛选、命令行、接口与客户端注册测试
+    css.test.mjs          CSS 数据库、知识点筛选、命令行、接口与客户端注册测试
     grammar.test.mjs      语法数据库、筛选、进度与接口测试
     listening.test.mjs    听力数据库、筛选、分数、进度、真人录音与 Range 接口测试
     reading.test.mjs      阅读数据库、等级 / 难度 / 题型筛选、分数、进度、命令行与接口测试
     papers.test.mjs       套题库、分类筛选、整卷分数与用时、本地导入、命令行与接口测试
+    writing.test.mjs      写作库数据、筛选搜索、分数与词数、草稿、命令行、接口与客户端渲染测试
+    translation.test.mjs  翻译库数据、筛选搜索、分数与草稿、命令行、接口与客户端渲染测试
     mathdb.test.mjs       高等数学知识库、搜索、命令行、接口与客户端注册测试
     lineardb.test.mjs     线性代数知识库、搜索、命令行、接口与客户端注册测试
+    exercisebank.test.mjs 数学独立习题库、筛选、做题进度与命令行测试
     politicsdb.test.mjs   习概知识库、搜索、命令行、接口、客户端注册与科目顺序测试
 ```
 
 ## 后续可接的能力
 
-- 在宿主里注入 `sessionController`，让 agent 生成学习计划、批改作文、按词库出测验；
+- 在宿主里注入 `sessionController`，让 agent 生成学习计划、按词库出测验；
+- 写作与翻译接入 AI 逐段批改：按评分维度指出语法、衔接与用词问题，并把修改建议写回草稿旁的复盘区；
 - 词汇页加入拼写测试、听音辨词、错词本和每日打卡；
 - 继续扩充 C / C++ / Python / Java / Go 题库与标准库条目，数据文件结构保持不变；
 - 按科目注册表增加更多大学计算机科目。

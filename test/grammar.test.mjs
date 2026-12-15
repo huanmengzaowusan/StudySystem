@@ -14,7 +14,7 @@ process.env.HOME = TMP
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
 
-const grammar = await import('../lib/grammar.js')
+const grammar = await import('../lib/english/grammar.js')
 
 test('语法数据库结构完整', () => {
   const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'lib/data/grammar.json'), 'utf8'))
@@ -103,7 +103,7 @@ test('语法专题学习状态可更新并统计', () => {
 
 test('宿主接口可读取语法数据库并更新状态', async () => {
   const { EventEmitter } = await import('node:events')
-  const plugin = (await import('../lib/index.js')).default
+  const plugin = (await import('../index.js')).default
   const routes = new Map()
   const connection = { isTrusted: () => true, requestRejection: () => false }
   const ctx = {

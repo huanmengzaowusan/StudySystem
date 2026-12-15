@@ -1,0 +1,827 @@
+{
+  "id": "css-problems",
+  "title": "CSS 练习",
+  "description": "24 道 CSS 练习，覆盖基础语法、选择器、盒模型、颜色背景、排版、定位层叠、Flexbox、Grid、响应式、动效、现代特性与工程实践。每题只对应系统学习中的一个章节。",
+  "difficulties": [
+    "入门",
+    "简单",
+    "中等"
+  ],
+  "problems": [
+    {
+      "id": "css-selector-basic",
+      "title": "为卡片写一条基础样式规则",
+      "difficulty": "入门",
+      "tags": [
+        "规则集",
+        "盒模型",
+        "背景"
+      ],
+      "knowledge": "css-base",
+      "statement": "为类名为 card 的元素写一条 CSS 规则：内边距 16px 20px，边框 1px 实线 #e5e7eb，圆角 8px，背景白色。",
+      "input": "页面中存在 class=\"card\" 的元素。",
+      "output": "卡片具有内边距、细边框、圆角和白色背景。",
+      "sample": [
+        "选择器 .card",
+        "四条声明：padding / border / border-radius / background"
+      ],
+      "hint": "规则集 = 选择器 + 花括号，声明之间用分号分隔。",
+      "code": [
+        ".card {",
+        "  padding: 16px 20px;",
+        "  border: 1px solid #e5e7eb;",
+        "  border-radius: 8px;",
+        "  background: #fff;",
+        "}"
+      ],
+      "explain": [
+        "padding 的第一个值表示上下，第二个值表示左右。",
+        "border 简写顺序是宽度、样式、颜色，三者缺一不可。",
+        "圆角不会影响布局尺寸，但会影响背景与边框的绘制形状。"
+      ]
+    },
+    {
+      "id": "css-cascade-order",
+      "title": "判断同优先级规则的层叠结果",
+      "difficulty": "简单",
+      "tags": [
+        "层叠",
+        "@layer",
+        "优先级"
+      ],
+      "knowledge": "css-base",
+      "statement": "下面两条 .title 规则优先级相同，最终文字是什么颜色？如果把后一条改放进 @layer components，结果会怎样？",
+      "input": ".title { color: #111; }\n.title { color: #2563eb; }",
+      "output": "第一条中后出现的 #2563eb 生效；放进分层后未分层的 #111 反而胜出。",
+      "sample": [
+        "普通层叠：后出现者胜出",
+        "未分层样式优先于分层样式"
+      ],
+      "hint": "同来源、同重要性、同优先级时比较出现顺序；层叠层会改变顺序。",
+      "code": [
+        ".title { color: #111; }",
+        ".title { color: #2563eb; }",
+        "",
+        "@layer components {",
+        "  .title { color: #dc2626; }",
+        "}"
+      ],
+      "explain": [
+        "两条规则都在作者普通来源、优先级相同，后出现的 #2563eb 覆盖前面的 #111。",
+        "未分层的作者样式优先级高于所有分层样式，因此 @layer 里的 #dc2626 不会覆盖未分层的 #111。",
+        "需要让分层样式生效时，应把基础样式也放进层里，或用 @layer 预设顺序调整。"
+      ]
+    },
+    {
+      "id": "css-specificity",
+      "title": "比较三条规则的选择器优先级",
+      "difficulty": "简单",
+      "tags": [
+        "优先级",
+        "ID",
+        "类"
+      ],
+      "knowledge": "css-selectors",
+      "statement": "下面三条规则都作用于同一个元素，最终颜色是什么？请写出每条规则的三元组优先级。",
+      "input": "#app .card { color: red; }\n.card.featured { color: blue; }\n#app .card.featured { color: green; }",
+      "output": "绿色生效；优先级分别为 (1,1,0)、(0,2,0)、(1,2,0)。",
+      "sample": [
+        "ID 计一档，类和属性各计一档，类型计一档",
+        "(1,2,0) 最大"
+      ],
+      "hint": "逐条统计 ID、类/属性/伪类、类型/伪元素的数量。",
+      "code": [
+        "#app .card { color: red; }",
+        ".card.featured { color: blue; }",
+        "#app .card.featured { color: green; }"
+      ],
+      "explain": [
+        "#app .card 是 1 个 ID + 1 个类，三元组 (1,1,0)。",
+        ".card.featured 是 2 个类，三元组 (0,2,0)。",
+        "#app .card.featured 是 1 个 ID + 2 个类，三元组 (1,2,0)，逐档比较后最大，因此绿色生效。"
+      ]
+    },
+    {
+      "id": "css-pseudo-has",
+      "title": "用 :has() 高亮包含错误的表单项",
+      "difficulty": "中等",
+      "tags": [
+        ":has",
+        "表单",
+        "状态"
+      ],
+      "knowledge": "css-selectors",
+      "statement": "一个表单项结构为 .form-field 包裹 label、input 和可选的 .error 提示。当其中出现 .error 时，让 .form-field 的边框变红。要求只使用 CSS。",
+      "input": "错误提示由脚本动态插入或移除。",
+      "output": "包含 .error 的表单项自动获得红色边框。",
+      "sample": [
+        ".form-field:has(.error) { border-color: #dc2626; }"
+      ],
+      "hint": ":has() 让父元素根据后代状态匹配。",
+      "code": [
+        ".form-field {",
+        "  border: 1px solid #d1d5db;",
+        "  padding: 12px;",
+        "}",
+        ".form-field:has(.error) {",
+        "  border-color: #dc2626;",
+        "}"
+      ],
+      "explain": [
+        ":has() 是关系伪类，.form-field:has(.error) 表示「包含 .error 的 .form-field」。",
+        "错误提示增删后样式会自动更新，不需要额外的状态类。",
+        ":has() 的优先级按参数中最具体的选择器计算，这里会增加一个类级别的权重。"
+      ]
+    },
+    {
+      "id": "css-box-model",
+      "title": "计算内容盒的总宽度",
+      "difficulty": "入门",
+      "tags": [
+        "盒模型",
+        "padding",
+        "border"
+      ],
+      "knowledge": "css-box",
+      "statement": "给一个 div 设置 width: 300px、padding: 20px、border: 2px solid。默认 box-sizing 下，它在页面上占据多宽？如果改成 border-box 呢？",
+      "input": "默认 box-sizing 为 content-box。",
+      "output": "content-box 总宽 344px；border-box 总宽 300px。",
+      "sample": [
+        "300 + 20×2 + 2×2 = 344",
+        "border-box 下 300 已包含 padding 与 border"
+      ],
+      "hint": "content-box 的 width 只算内容区。",
+      "code": [
+        ".box {",
+        "  width: 300px;",
+        "  padding: 20px;",
+        "  border: 2px solid #111;",
+        "}"
+      ],
+      "explain": [
+        "content-box 下总宽度 = 内容宽 + 左右 padding + 左右 border = 300 + 40 + 4 = 344px。",
+        "设置 box-sizing: border-box 后，width 包含 padding 与 border，总宽就是 300px，内容区变成 256px。",
+        "实际项目中通常全局设置 border-box，避免尺寸心算错误。"
+      ]
+    },
+    {
+      "id": "css-box-sizing",
+      "title": "用 border-box 固定面板宽度",
+      "difficulty": "简单",
+      "tags": [
+        "box-sizing",
+        "尺寸",
+        "布局"
+      ],
+      "knowledge": "css-box",
+      "statement": "写一段样式：全局使用 border-box；面板 .panel 宽 320px，内边距 24px，边框 1px。计算内容区实际宽度。",
+      "input": "无。",
+      "output": "面板总宽 320px，内容区宽 320 - 48 - 2 = 270px。",
+      "sample": [
+        "* { box-sizing: border-box; }",
+        "内容区 270px"
+      ],
+      "hint": "border-box 下 width 包含 padding 与 border。",
+      "code": [
+        "*, *::before, *::after {",
+        "  box-sizing: border-box;",
+        "}",
+        ".panel {",
+        "  width: 320px;",
+        "  padding: 24px;",
+        "  border: 1px solid #d1d5db;",
+        "}"
+      ],
+      "explain": [
+        "border-box 让 width 成为包含 padding 与 border 的总宽。",
+        "内容区 = 320 - 24×2 - 1×2 = 270px。",
+        "统一使用 border-box 后，给元素加内边距不会意外撑破固定宽度。"
+      ]
+    },
+    {
+      "id": "css-color-alpha",
+      "title": "写一个半透明遮罩",
+      "difficulty": "入门",
+      "tags": [
+        "颜色",
+        "alpha",
+        "遮罩"
+      ],
+      "knowledge": "css-color",
+      "statement": "为全屏遮罩写背景色：深色 rgb(15 23 42)，不透明度 55%。说明为什么不要用 opacity。",
+      "input": "遮罩覆盖整个视口。",
+      "output": "背景半透明，但遮罩内的文字仍保持不透明。",
+      "sample": [
+        "background: rgb(15 23 42 / 0.55);"
+      ],
+      "hint": "现代 rgb() 用斜杠分隔 alpha。",
+      "code": [
+        ".overlay {",
+        "  position: fixed;",
+        "  inset: 0;",
+        "  background: rgb(15 23 42 / 0.55);",
+        "}"
+      ],
+      "explain": [
+        "rgb(15 23 42 / 0.55) 只让背景颜色半透明，子元素文字不受影响。",
+        "opacity 会让整个元素及其子树一起透明，弹窗文字也会变淡，并创建层叠上下文。",
+        "需要兼容旧语法时也可写成 rgba(15, 23, 42, 0.55)。"
+      ]
+    },
+    {
+      "id": "css-gradient",
+      "title": "为行动按钮写渐变背景",
+      "difficulty": "简单",
+      "tags": [
+        "渐变",
+        "background",
+        "按钮"
+      ],
+      "knowledge": "css-color",
+      "statement": "写一个行动按钮：从左上到右下的线性渐变，颜色从 #2563eb 过渡到 #7c3aed，白色文字，内边距 12px 24px，圆角 8px。",
+      "input": "无。",
+      "output": "按钮呈蓝紫渐变，文字清晰可读。",
+      "sample": [
+        "linear-gradient(135deg, #2563eb, #7c3aed)"
+      ],
+      "hint": "135deg 表示从左上到右下。",
+      "code": [
+        ".cta {",
+        "  background: linear-gradient(135deg, #2563eb, #7c3aed);",
+        "  color: #fff;",
+        "  padding: 12px 24px;",
+        "  border: 0;",
+        "  border-radius: 8px;",
+        "}"
+      ],
+      "explain": [
+        "渐变属于 background-image，不是 background-color，因此不会被纯色覆盖。",
+        "135deg 的方向是从左上向右下，符合常见的按钮高光方向。",
+        "渐变背景上的文字要检查对比度，必要时加阴影或改用更深色。"
+      ]
+    },
+    {
+      "id": "css-font-stack",
+      "title": "写中英文混排字体栈",
+      "difficulty": "入门",
+      "tags": [
+        "font-family",
+        "line-height",
+        "中文"
+      ],
+      "knowledge": "css-typography",
+      "statement": "为 body 写字体栈：优先系统 UI 字体，包含 Windows 与 macOS 常见中文字体，最后回退到 sans-serif；字号 16px，行高 1.6。",
+      "input": "无。",
+      "output": "中英文在不同平台都能获得稳定的字体与行距。",
+      "sample": [
+        "system-ui, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif"
+      ],
+      "hint": "字体栈按顺序回退，通用字体族放最后。",
+      "code": [
+        "body {",
+        "  font-family: system-ui, -apple-system, \"Segoe UI\",",
+        "               \"PingFang SC\", \"Microsoft YaHei\", sans-serif;",
+        "  font-size: 16px;",
+        "  line-height: 1.6;",
+        "}"
+      ],
+      "explain": [
+        "system-ui 使用平台默认 UI 字体，减少下载并贴近系统观感。",
+        "中文字体名含空格时需要加引号。",
+        "无单位 line-height 按元素自身字号计算，并让子元素继承比例，比固定 px 更稳健。"
+      ]
+    },
+    {
+      "id": "css-text-overflow",
+      "title": "让长标题单行省略",
+      "difficulty": "简单",
+      "tags": [
+        "text-overflow",
+        "white-space",
+        "溢出"
+      ],
+      "knowledge": "css-typography",
+      "statement": "一个宽度 320px 的标题可能有多行文字，要求只显示一行，超出部分用省略号。写出完整样式。",
+      "input": "标题文本长度不固定。",
+      "output": "标题保持一行，末尾显示省略号。",
+      "sample": [
+        "overflow: hidden",
+        "white-space: nowrap",
+        "text-overflow: ellipsis"
+      ],
+      "hint": "省略号需要三个属性配合。",
+      "code": [
+        ".title {",
+        "  width: 320px;",
+        "  overflow: hidden;",
+        "  white-space: nowrap;",
+        "  text-overflow: ellipsis;",
+        "}"
+      ],
+      "explain": [
+        "white-space: nowrap 禁止换行，让文本保持单行。",
+        "overflow: hidden 裁剪超出容器的内容。",
+        "text-overflow: ellipsis 在裁剪处显示省略号；缺少前两个属性时不会生效。"
+      ]
+    },
+    {
+      "id": "css-position-absolute",
+      "title": "把角标定位到卡片右上角",
+      "difficulty": "入门",
+      "tags": [
+        "position",
+        "absolute",
+        "inset"
+      ],
+      "knowledge": "css-position",
+      "statement": "卡片 .card 内有一个 .badge 角标，要求角标固定在卡片右上角，距离上边与右边各 8px。写出卡片与角标的定位样式。",
+      "input": "角标是卡片的子元素。",
+      "output": "角标相对卡片定位，不随文档流移动。",
+      "sample": [
+        ".card { position: relative; }",
+        ".badge { position: absolute; top: 8px; right: 8px; }"
+      ],
+      "hint": "父元素建立包含块，子元素绝对定位。",
+      "code": [
+        ".card {",
+        "  position: relative;",
+        "}",
+        ".badge {",
+        "  position: absolute;",
+        "  top: 8px;",
+        "  right: 8px;",
+        "}"
+      ],
+      "explain": [
+        "absolute 元素相对最近的非 static 祖先定位，所以父元素需要 position: relative。",
+        "top 与 right 同时设置，角标被固定在右上角。",
+        "绝对定位元素脱离正常流，不会为它保留原空间。"
+      ]
+    },
+    {
+      "id": "css-z-index",
+      "title": "排查弹窗被父级层叠上下文限制",
+      "difficulty": "中等",
+      "tags": [
+        "z-index",
+        "层叠上下文",
+        "transform"
+      ],
+      "knowledge": "css-position",
+      "statement": "弹窗 .modal 设置了 z-index: 1000，但仍被页面其他内容遮住。它的祖先 .page 使用了 transform: translateZ(0)。请解释原因并给出修复方案。",
+      "input": ".page 创建了层叠上下文，.modal 位于其中。",
+      "output": "弹窗不再被遮挡，或明确提升祖先层级。",
+      "sample": [
+        "transform 会创建层叠上下文",
+        "子元素 z-index 只在上下文内比较"
+      ],
+      "hint": "祖先创建层叠上下文后，子元素无法越过祖先整体层级。",
+      "code": [
+        ".page {",
+        "  transform: translateZ(0);",
+        "}",
+        ".modal {",
+        "  position: fixed;",
+        "  inset: 0;",
+        "  z-index: 1000;",
+        "}",
+        "/* 修复：把 modal 移到 body 下，或提升 .page 的层级 */"
+      ],
+      "explain": [
+        "transform 会创建层叠上下文，.modal 的 z-index 只在 .page 内部排序。",
+        "外部元素只要层级高于 .page，就会整体盖住弹窗，无论弹窗内部 z-index 多高。",
+        "常见修复是把弹窗挂到 body，或给 .page 设置合适的 z-index 并确认没有其他上下文干扰。"
+      ]
+    },
+    {
+      "id": "css-flex-center",
+      "title": "用 Flexbox 实现水平垂直居中",
+      "difficulty": "入门",
+      "tags": [
+        "flex",
+        "居中",
+        "align-items"
+      ],
+      "knowledge": "css-flex",
+      "statement": "让 .center 的子元素在视口中水平垂直居中，容器至少占满一屏高度。写出样式。",
+      "input": "无。",
+      "output": "子元素在容器正中央。",
+      "sample": [
+        "justify-content: center",
+        "align-items: center",
+        "min-height: 100vh"
+      ],
+      "hint": "justify-content 控制主轴，align-items 控制交叉轴。",
+      "code": [
+        ".center {",
+        "  display: flex;",
+        "  justify-content: center;",
+        "  align-items: center;",
+        "  min-height: 100vh;",
+        "}"
+      ],
+      "explain": [
+        "默认 flex-direction 为 row，主轴水平，justify-content: center 实现水平居中。",
+        "align-items: center 在交叉轴（垂直方向）居中。",
+        "min-height: 100vh 让容器至少占满视口高度；移动端可改用 100dvh。"
+      ]
+    },
+    {
+      "id": "css-flex-grow",
+      "title": "侧边栏固定、主区自适应",
+      "difficulty": "简单",
+      "tags": [
+        "flex",
+        "flex-basis",
+        "min-width"
+      ],
+      "knowledge": "css-flex",
+      "statement": "写一个两栏布局：侧边栏固定 240px，主区占满剩余宽度，两栏间距 24px。要求主区内的长文本可以收缩并省略。",
+      "input": "无。",
+      "output": "侧边栏不伸缩，主区自适应且可收缩。",
+      "sample": [
+        ".sidebar { flex: 0 0 240px; }",
+        ".main { flex: 1; min-width: 0; }"
+      ],
+      "hint": "flex: 0 0 240px 固定侧栏，flex: 1 分配剩余空间。",
+      "code": [
+        ".layout {",
+        "  display: flex;",
+        "  gap: 24px;",
+        "}",
+        ".sidebar {",
+        "  flex: 0 0 240px;",
+        "}",
+        ".main {",
+        "  flex: 1;",
+        "  min-width: 0;",
+        "}"
+      ],
+      "explain": [
+        "flex: 0 0 240px 表示不放大、不收缩，基础尺寸 240px。",
+        "flex: 1 等价于 flex: 1 1 0%，主区吸收剩余空间。",
+        "min-width: 0 解除 flex 项目的默认最小内容宽度限制，长文本才能收缩并显示省略号。"
+      ]
+    },
+    {
+      "id": "css-grid-columns",
+      "title": "写一个三列响应式网格",
+      "difficulty": "入门",
+      "tags": [
+        "grid",
+        "repeat",
+        "响应式"
+      ],
+      "knowledge": "css-grid",
+      "statement": "写一个卡片网格：桌面端三列等宽，间距 16px；视口不超过 720px 时改为单列。",
+      "input": "无。",
+      "output": "宽屏三列，窄屏单列。",
+      "sample": [
+        "grid-template-columns: repeat(3, 1fr);",
+        "@media (max-width: 720px) { ... }"
+      ],
+      "hint": "fr 分配剩余空间，媒体查询切换列数。",
+      "code": [
+        ".grid {",
+        "  display: grid;",
+        "  grid-template-columns: repeat(3, 1fr);",
+        "  gap: 16px;",
+        "}",
+        "@media (max-width: 720px) {",
+        "  .grid { grid-template-columns: 1fr; }",
+        "}"
+      ],
+      "explain": [
+        "repeat(3, 1fr) 创建三个等宽弹性轨道。",
+        "gap 同时控制行与列的间距，不需要给卡片加 margin。",
+        "窄屏媒体查询把列数改为 1，避免内容被压缩。"
+      ]
+    },
+    {
+      "id": "css-grid-area",
+      "title": "用命名区域搭页面骨架",
+      "difficulty": "中等",
+      "tags": [
+        "grid",
+        "grid-template-areas",
+        "布局"
+      ],
+      "knowledge": "css-grid",
+      "statement": "用 Grid 命名区域搭页面骨架：顶部 header 横跨两列，左侧 sidebar 固定 240px，右侧 main 占剩余宽度，底部 footer 横跨两列。页面至少占满一屏。",
+      "input": "无。",
+      "output": "页面形成 header / sidebar / main / footer 四区布局。",
+      "sample": [
+        "\"header header\"",
+        "\"sidebar main\"",
+        "\"footer footer\""
+      ],
+      "hint": "grid-template-areas 每行字符串表示一行，同名区域必须形成矩形。",
+      "code": [
+        ".page {",
+        "  display: grid;",
+        "  grid-template-columns: 240px 1fr;",
+        "  grid-template-rows: auto 1fr auto;",
+        "  grid-template-areas:",
+        "    \"header header\"",
+        "    \"sidebar main\"",
+        "    \"footer footer\";",
+        "  min-height: 100vh;",
+        "}",
+        ".page > header { grid-area: header; }",
+        ".page > aside { grid-area: sidebar; }",
+        ".page > main { grid-area: main; }",
+        ".page > footer { grid-area: footer; }"
+      ],
+      "explain": [
+        "grid-template-areas 用可视化字符串描述区域，header 与 footer 各占两列。",
+        "grid-template-rows: auto 1fr auto 让 main 行吸收剩余高度。",
+        "每个子元素通过 grid-area 绑定区域名，区域必须为矩形且拼写一致。"
+      ]
+    },
+    {
+      "id": "css-media-query",
+      "title": "写移动优先的两档布局",
+      "difficulty": "入门",
+      "tags": [
+        "media query",
+        "移动优先",
+        "断点"
+      ],
+      "knowledge": "css-responsive",
+      "statement": "卡片列表默认单列；视口达到 640px 时两列，达到 1024px 时三列。使用移动优先的媒体查询。",
+      "input": "无。",
+      "output": "窄屏单列，中屏两列，宽屏三列。",
+      "sample": [
+        "@media (min-width: 640px)",
+        "@media (min-width: 1024px)"
+      ],
+      "hint": "先写默认单列，再用 min-width 增强。",
+      "code": [
+        ".cards {",
+        "  display: grid;",
+        "  grid-template-columns: 1fr;",
+        "  gap: 16px;",
+        "}",
+        "@media (min-width: 640px) {",
+        "  .cards { grid-template-columns: repeat(2, 1fr); }",
+        "}",
+        "@media (min-width: 1024px) {",
+        "  .cards { grid-template-columns: repeat(3, 1fr); }",
+        "}"
+      ],
+      "explain": [
+        "移动优先先写最小屏幕的默认样式，再用 min-width 逐步增强。",
+        "min-width 查询在视口达到阈值时生效，规则数量更少。",
+        "断点应根据内容宽度决定，640 / 1024 只是常见示例。"
+      ]
+    },
+    {
+      "id": "css-container-query",
+      "title": "用容器查询让卡片自适应",
+      "difficulty": "中等",
+      "tags": [
+        "container query",
+        "container-type",
+        "组件"
+      ],
+      "knowledge": "css-responsive",
+      "statement": "卡片可能放进宽侧栏或窄侧栏。要求卡片容器宽度达到 480px 时，卡片内部改为「120px 图片 + 文字」两栏；窄于 480px 时保持上下排列。",
+      "input": "卡片外层 .card-wrap 宽度由父布局决定。",
+      "output": "卡片根据自身容器宽度切换布局，而不是视口宽度。",
+      "sample": [
+        ".card-wrap { container-type: inline-size; }",
+        "@container (min-width: 480px) { ... }"
+      ],
+      "hint": "先声明容器，再用 @container 查询。",
+      "code": [
+        ".card-wrap {",
+        "  container-type: inline-size;",
+        "}",
+        ".card {",
+        "  display: grid;",
+        "  gap: 12px;",
+        "}",
+        "@container (min-width: 480px) {",
+        "  .card {",
+        "    grid-template-columns: 120px 1fr;",
+        "  }",
+        "}"
+      ],
+      "explain": [
+        "container-type: inline-size 让容器在行内方向可查询，且不影响块级布局。",
+        "@container 查询最近的容器祖先，而不是视口。",
+        "组件放进不同宽度的区域时会自动切换布局，复用性比媒体查询更好。"
+      ]
+    },
+    {
+      "id": "css-transition",
+      "title": "为按钮写悬浮过渡",
+      "difficulty": "中等",
+      "tags": [
+        "transition",
+        "transform",
+        "hover"
+      ],
+      "knowledge": "css-animation",
+      "statement": "为按钮写悬浮效果：背景色与位置平滑过渡 160ms，悬浮时背景变深并上移 1px。要求只动画必要属性。",
+      "input": "无。",
+      "output": "鼠标进入与离开时都有平滑过渡，无颜色突变。",
+      "sample": [
+        "transition: background-color 160ms ease, transform 160ms ease;"
+      ],
+      "hint": "分别声明 background-color 与 transform，不要用 all。",
+      "code": [
+        ".button {",
+        "  padding: 10px 18px;",
+        "  background: #2563eb;",
+        "  color: #fff;",
+        "  transition: background-color 160ms ease,",
+        "              transform 160ms ease;",
+        "}",
+        ".button:hover {",
+        "  background-color: #1d4ed8;",
+        "  transform: translateY(-1px);",
+        "}"
+      ],
+      "explain": [
+        "transition 需要属性值发生变化才会触发，悬浮时颜色与 transform 都发生变化。",
+        "只列出 background-color 与 transform，避免 all 带来的意外动画。",
+        "transform 动画通常只触发合成，性能优于直接改 top 或 margin。"
+      ]
+    },
+    {
+      "id": "css-keyframes",
+      "title": "写一个带减动效适配的脉冲动画",
+      "difficulty": "中等",
+      "tags": [
+        "@keyframes",
+        "animation",
+        "prefers-reduced-motion"
+      ],
+      "knowledge": "css-animation",
+      "statement": "写一个「加载中」圆点的脉冲动画：透明度在 1 与 0.4 之间往复，周期 1.2s，无限循环。并让偏好减少动效的用户看到静态圆点。",
+      "input": "无。",
+      "output": "普通用户看到脉冲，减动效用户看到静态圆点。",
+      "sample": [
+        "@keyframes pulse { 50% { opacity: .4; } }",
+        "@media (prefers-reduced-motion: reduce) { ... }"
+      ],
+      "hint": "@keyframes 定义 0%/50%/100%，减动效查询里关闭 animation。",
+      "code": [
+        "@keyframes pulse {",
+        "  0%, 100% { opacity: 1; }",
+        "  50% { opacity: 0.4; }",
+        "}",
+        ".dot {",
+        "  width: 10px;",
+        "  height: 10px;",
+        "  border-radius: 50%;",
+        "  background: #2563eb;",
+        "  animation: pulse 1.2s ease-in-out infinite;",
+        "}",
+        "@media (prefers-reduced-motion: reduce) {",
+        "  .dot { animation: none; }",
+        "}"
+      ],
+      "explain": [
+        "@keyframes 的 0% 与 100% 可以合并书写，50% 是脉冲最低点。",
+        "animation 简写中 1.2s 是时长，ease-in-out 是缓动，infinite 表示无限循环。",
+        "prefers-reduced-motion 下关闭动画，避免对动效敏感的用户造成不适。"
+      ]
+    },
+    {
+      "id": "css-custom-props",
+      "title": "用自定义属性实现主题色切换",
+      "difficulty": "简单",
+      "tags": [
+        "自定义属性",
+        "var()",
+        "主题"
+      ],
+      "knowledge": "css-modern",
+      "statement": "在 :root 定义品牌色 --brand 与间距 --space；按钮使用这两个变量。再写一个 .dark 容器，把 --brand 覆盖为浅蓝色。",
+      "input": "无。",
+      "output": "按钮默认使用品牌蓝，位于 .dark 内时自动切换浅蓝。",
+      "sample": [
+        ":root { --brand: #2563eb; }",
+        ".dark { --brand: #60a5fa; }",
+        "var(--brand)"
+      ],
+      "hint": "自定义属性会继承，局部覆盖只影响该子树。",
+      "code": [
+        ":root {",
+        "  --brand: #2563eb;",
+        "  --space: 16px;",
+        "}",
+        ".button {",
+        "  background: var(--brand);",
+        "  padding: var(--space);",
+        "}",
+        ".dark {",
+        "  --brand: #60a5fa;",
+        "}"
+      ],
+      "explain": [
+        "在 :root 定义变量，整个文档都能继承。",
+        "var(--brand) 在计算时读取最近的变量值，.dark 子树会解析为 #60a5fa。",
+        "可以写成 var(--brand, #2563eb) 提供回退值，避免变量缺失导致属性无效。"
+      ]
+    },
+    {
+      "id": "css-clamp",
+      "title": "用 clamp 写流式标题字号",
+      "difficulty": "中等",
+      "tags": [
+        "clamp",
+        "字体",
+        "响应式"
+      ],
+      "knowledge": "css-modern",
+      "statement": "让 h1 字号在 1.75rem 到 3rem 之间随视口流式变化，理想值是视口宽度的 4%。写出样式并说明边界。",
+      "input": "无。",
+      "output": "小屏不小于 1.75rem，大屏不超过 3rem，中间按 4vw 变化。",
+      "sample": [
+        "font-size: clamp(1.75rem, 4vw, 3rem);"
+      ],
+      "hint": "clamp(最小值, 理想值, 最大值)。",
+      "code": [
+        "h1 {",
+        "  font-size: clamp(1.75rem, 4vw, 3rem);",
+        "  line-height: 1.2;",
+        "}"
+      ],
+      "explain": [
+        "clamp 等价于 max(最小值, min(理想值, 最大值))。",
+        "4vw 随视口增长，但会被 1.75rem 与 3rem 两端限制。",
+        "流式字号仍需配合合适的 line-height，避免大字号行距过紧。"
+      ]
+    },
+    {
+      "id": "css-layer",
+      "title": "用 @layer 控制样式覆盖顺序",
+      "difficulty": "中等",
+      "tags": [
+        "@layer",
+        "层叠层",
+        "架构"
+      ],
+      "knowledge": "css-engineering",
+      "statement": "声明 reset、base、components 三层顺序。基础层给 h1 设置下边距，组件层给 .card 设置左右内边距 20px；另有一条未分层的 .card 规则设置 12px。最终 .card 的左右内边距是多少？",
+      "input": "未分层规则位于分层规则之后书写。",
+      "output": "未分层规则胜出，左右内边距为 12px。",
+      "sample": [
+        "@layer reset, base, components;",
+        "未分层样式优先于分层样式"
+      ],
+      "hint": "未分层的作者普通样式优先级高于所有分层样式。",
+      "code": [
+        "@layer reset, base, components;",
+        "@layer base {",
+        "  h1 { margin-block: 0 0.5em; }",
+        "}",
+        "@layer components {",
+        "  .card { padding-inline: 20px; }",
+        "}",
+        ".card { padding-inline: 12px; }"
+      ],
+      "explain": [
+        "@layer reset, base, components; 只声明顺序，不创建规则。",
+        "层内样式按层顺序比较，components 高于 base。",
+        "未分层样式位于所有层之上，因此 12px 覆盖组件层的 20px。迁移旧样式时应把基础规则也放进层里。"
+      ]
+    },
+    {
+      "id": "css-reduced-motion",
+      "title": "为减动效用户关闭非必要动画",
+      "difficulty": "简单",
+      "tags": [
+        "prefers-reduced-motion",
+        "可访问性",
+        "动画"
+      ],
+      "knowledge": "css-engineering",
+      "statement": "写一段全局样式：当用户系统偏好减少动效时，把动画与过渡缩短到接近 0，并关闭平滑滚动。",
+      "input": "无。",
+      "output": "减动效用户几乎看不到动画与平滑滚动。",
+      "sample": [
+        "@media (prefers-reduced-motion: reduce) { ... }"
+      ],
+      "hint": "使用 animation-duration、animation-iteration-count、transition-duration、scroll-behavior。",
+      "code": [
+        "@media (prefers-reduced-motion: reduce) {",
+        "  *, *::before, *::after {",
+        "    animation-duration: 0.01ms !important;",
+        "    animation-iteration-count: 1 !important;",
+        "    transition-duration: 0.01ms !important;",
+        "    scroll-behavior: auto !important;",
+        "  }",
+        "}"
+      ],
+      "explain": [
+        "prefers-reduced-motion: reduce 匹配系统设置中要求减少动效的用户。",
+        "把时长压到 0.01ms 而不是直接删除动画，可保留 animationend 等事件回调。",
+        "!important 在这里用于覆盖组件级动画声明；这是少数合理使用场景。"
+      ]
+    }
+  ]
+}

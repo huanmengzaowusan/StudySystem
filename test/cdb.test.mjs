@@ -16,8 +16,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
 const TOOL = path.join(ROOT, 'tools', 'study.mjs')
 
-const subjects = await import('../lib/subjects.js')
-const cdb = await import('../lib/cdb.js')
+const subjects = await import('../lib/core/subjects.js')
+const cdb = await import('../lib/computer/cdb.js')
 
 function cli(...args) {
   const out = execFileSync(process.execPath, [TOOL, ...args, '--json'], {
@@ -27,20 +27,23 @@ function cli(...args) {
   return JSON.parse(out)
 }
 
-test('C 语言是计算机科目下的首个模块', () => {
+test('编程语言是计算机科目下的首个模块，语言在模块内选择', () => {
   const list = subjects.listSubjects()
   assert.deepEqual(list.map((item) => item.id), ['computer', 'math', 'english', 'politics'])
 
   const subject = subjects.getSubject('computer')
   assert.ok(subject)
   assert.equal(subject.name, '计算机')
-  assert.deepEqual(subject.modules.map((module) => module.id), ['c-lang', 'cpp-lang', 'py-lang', 'java-lang', 'go-lang', 'competition'])
-  assert.deepEqual(subject.modules.map((module) => module.name), ['C 语言', 'C++', 'Python', 'Java', 'Go', '竞赛'])
+  assert.deepEqual(subject.modules.map((module) => module.id), ['programming', 'competition'])
+  assert.deepEqual(subject.modules.map((module) => module.name), ['编程语言', '竞赛'])
 
-  const cLang = subjects.getModule('computer', 'c-lang')
-  assert.ok(cLang)
-  assert.equal(cLang.name, 'C 语言')
-  assert.equal(subjects.getSubject('c-lang'), null)
+  const programming = subjects.getModule('computer', 'programming')
+  assert.ok(programming)
+  assert.equal(programming.name, '编程语言')
+  assert.match(programming.intro, /C\+\+/)
+  // 语言不再作为独立模块出现在注册表里，改为进入「编程语言」后选择。
+  assert.equal(subjects.getModule('computer', 'c-lang'), null)
+  assert.equal(subjects.getSubject('programming'), null)
   assert.equal(subjects.defaultSubjectId(), 'english')
 })
 
@@ -137,7 +140,7 @@ test('题目数据完整，难度筛选与搜索可用', () => {
 
 test('题目进度可标记、收藏并清理', () => {
   cdb.updateProblemProgress('p-bubble', { status: 'done', star: true })
-  let stats = cdb.cdbStats()
+  const stats = cdb.cdbStats()
   assert.equal(stats.problems.done, 1)
   assert.equal(stats.problems.starred, 1)
 
@@ -215,7 +218,7 @@ test('命令行入口可查询数据库并更新题目进度', () => {
 
 test('宿主接口可读取 C 语言数据库', async () => {
   const { EventEmitter } = await import('node:events')
-  const plugin = (await import('../lib/index.js')).default
+  const plugin = (await import('../index.js')).default
   const routes = new Map()
   const connection = { isTrusted: () => true, requestRejection: () => false }
   const ctx = {
@@ -308,7 +311,7 @@ test('客户端注册 C 语言面板', async () => {
   let captured = null
   globalThis.window = { __ModuleLoader__: { load: (def) => { captured = def } } }
   globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
-  await import('../lib/client.js')
+  await import('../client.js')
   assert.ok(captured, 'client.js 应该通过 ModuleLoader 注册')
 
   const React = {

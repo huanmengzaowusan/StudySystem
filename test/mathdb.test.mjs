@@ -16,7 +16,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
 const TOOL = path.join(ROOT, 'tools', 'study.mjs')
 
-const mathdb = await import('../lib/mathdb.js')
+const mathdb = await import('../lib/math/mathdb.js')
 
 function cli(...args) {
   const out = execFileSync(process.execPath, [TOOL, ...args, '--json'], {
@@ -141,7 +141,7 @@ test('命令行可读取高等数学统计、章节列表与章节详情', () =>
 
 test('宿主接口可读取高等数学知识库', async () => {
   const { EventEmitter } = await import('node:events')
-  const plugin = (await import('../lib/index.js')).default
+  const plugin = (await import('../index.js')).default
   const routes = new Map()
   const connection = { isTrusted: () => true, requestRejection: () => false }
   const ctx = {
@@ -209,7 +209,7 @@ test('宿主接口可读取高等数学知识库', async () => {
 })
 
 test('客户端注册高等数学面板并导出组件', async () => {
-  const code = fs.readFileSync(path.join(ROOT, 'lib/client.js'), 'utf8')
+  const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
   assert.ok(code.includes("moduleId === 'higher-math'"), '模块路由应包含 higher-math')
   assert.ok(code.includes('/mathdb'), '面板应使用 mathdb 接口')
   assert.ok(code.includes('配套练习'), '小节应渲染配套练习')
@@ -225,7 +225,7 @@ test('客户端注册高等数学面板并导出组件', async () => {
       },
     },
   }
-  await import('../lib/client.js')
+  await import('../client.js')
   assert.ok(captured, 'client.js 应该通过 ModuleLoader 注册')
 
   const React = {

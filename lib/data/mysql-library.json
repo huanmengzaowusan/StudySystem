@@ -1,0 +1,715 @@
+{
+  "id": "mysql-library",
+  "title": "MySQL 语法速查",
+  "description": "按主题整理的 MySQL 常用语法、函数与运维命令速查，覆盖查询、连接、聚合、日期、JSON、DDL/DML 与优化。",
+  "headers": [
+    {
+      "id": "query",
+      "name": "查询与过滤",
+      "summary": "SELECT、WHERE、ORDER BY、LIMIT、DISTINCT、LIKE，单表检索的基础语法。",
+      "functions": [
+        {
+          "name": "SELECT",
+          "prototype": "SELECT [DISTINCT] 列列表 FROM 表 [WHERE ...] [ORDER BY ...] [LIMIT ...]",
+          "category": "查询",
+          "desc": "从表中投影需要的列，是 DQL 的核心语句；配合 WHERE、ORDER BY、LIMIT 完成筛选、排序与分页。",
+          "params": "列列表可用 * 或表达式；建议显式列出需要的列，避免 SELECT * 带来的多余 I/O。",
+          "returns": "结果集（若干行若干列）。",
+          "example": [
+            "SELECT id, name, price",
+            "FROM products",
+            "WHERE status = 1",
+            "ORDER BY price DESC",
+            "LIMIT 10;"
+          ],
+          "notes": "SELECT * 会让覆盖索引失效并增加网络传输，生产查询应列出所需列。"
+        },
+        {
+          "name": "WHERE",
+          "prototype": "WHERE 条件表达式",
+          "category": "过滤",
+          "desc": "在分组前逐行过滤，支持 =、<>、>、<、BETWEEN、IN、LIKE、IS NULL 与逻辑运算。",
+          "params": "条件可用 AND / OR / NOT 组合，括号决定优先级。",
+          "returns": "只保留条件为 TRUE 的行；NULL 参与比较时结果为 UNKNOWN，不会被选中。",
+          "example": [
+            "SELECT * FROM orders",
+            "WHERE status = 1",
+            "  AND created_at >= '2026-01-01';"
+          ],
+          "notes": "在索引列上套函数或做隐式类型转换会让索引失效，例如 WHERE DATE(created_at) = ...。"
+        },
+        {
+          "name": "ORDER BY",
+          "prototype": "ORDER BY 列 [ASC|DESC] [, 列 [ASC|DESC]] ...",
+          "category": "排序",
+          "desc": "按一个或多个表达式排序，默认升序；排序键顺序决定优先级。",
+          "params": "列名、别名或表达式；可加 ASC / DESC。",
+          "returns": "排序后的结果集。",
+          "example": [
+            "SELECT id, price FROM products",
+            "ORDER BY price DESC, id ASC;"
+          ],
+          "notes": "排序键与索引顺序一致时可避免 filesort；分页排序应保证顺序稳定，价格相同要补 id。"
+        },
+        {
+          "name": "LIMIT",
+          "prototype": "LIMIT [偏移量,] 行数  或  LIMIT 行数 OFFSET 偏移量",
+          "category": "分页",
+          "desc": "限制返回行数，常用于分页；偏移量从 0 开始。",
+          "params": "行数必须是非负整数；偏移量越大，需要跳过的行越多。",
+          "returns": "截断后的结果集。",
+          "example": [
+            "SELECT id, title FROM articles",
+            "ORDER BY id DESC",
+            "LIMIT 20 OFFSET 40;"
+          ],
+          "notes": "深分页 LIMIT 100000, 20 仍要扫描前 10 万行，可用“记住上一页最大 id”的游标分页替代。"
+        },
+        {
+          "name": "DISTINCT",
+          "prototype": "SELECT DISTINCT 列列表 ...",
+          "category": "去重",
+          "desc": "对结果集整体去重，多列时按组合去重。",
+          "params": "跟在 SELECT 后，作用于所有被选中的列。",
+          "returns": "去重后的结果集。",
+          "example": [
+            "SELECT DISTINCT category_id FROM products;"
+          ],
+          "notes": "DISTINCT 常触发临时表或排序；若只需判断存在性，EXISTS 往往更高效。"
+        },
+        {
+          "name": "LIKE",
+          "prototype": "表达式 LIKE '模式' [ESCAPE '转义符']",
+          "category": "模糊匹配",
+          "desc": "按模式匹配字符串，% 匹配任意长度字符，_ 匹配单个字符。",
+          "params": "%keyword% 前后通配、keyword% 前缀匹配、%keyword 后缀匹配。",
+          "returns": "匹配返回 TRUE，否则 FALSE；NULL 结果为 UNKNOWN。",
+          "example": [
+            "SELECT id, name FROM products",
+            "WHERE name LIKE '无线%';"
+          ],
+          "notes": "前缀通配无法使用 B+ 树索引；用户输入中的 % 和 _ 必须转义，否则会被当成通配符。"
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "name": "连接与集合",
+      "summary": "INNER JOIN、LEFT JOIN、UNION、EXISTS、自连接与子查询，多表数据的组合方式。",
+      "functions": [
+        {
+          "name": "INNER JOIN",
+          "prototype": "A INNER JOIN B ON 连接条件",
+          "category": "连接",
+          "desc": "返回两表连接条件都匹配的行，是默认的连接类型。",
+          "params": "ON 后写连接条件，通常是被驱动表的外键等于驱动表的主键。",
+          "returns": "两表匹配行的笛卡尔组合。",
+          "example": [
+            "SELECT p.name, c.name AS category",
+            "FROM products p",
+            "INNER JOIN categories c ON p.category_id = c.id;"
+          ],
+          "notes": "连接列要建索引；漏写 ON 条件会产生笛卡尔积，行数爆炸。"
+        },
+        {
+          "name": "LEFT JOIN",
+          "prototype": "A LEFT JOIN B ON 连接条件",
+          "category": "连接",
+          "desc": "保留左表全部行，右表无匹配时用 NULL 补齐。",
+          "params": "ON 后写连接条件；右表过滤条件写在 ON 还是 WHERE 会改变结果。",
+          "returns": "左表全部行 + 右表匹配行。",
+          "example": [
+            "SELECT c.name, COUNT(p.id) AS cnt",
+            "FROM categories c",
+            "LEFT JOIN products p ON p.category_id = c.id",
+            "GROUP BY c.id, c.name;"
+          ],
+          "notes": "统计数量用 COUNT(p.id) 而不是 COUNT(*)，才能把无匹配的分类算成 0。"
+        },
+        {
+          "name": "UNION",
+          "prototype": "SELECT ... UNION [ALL] SELECT ...",
+          "category": "集合",
+          "desc": "把两个结果集纵向合并；UNION 去重，UNION ALL 保留重复且更快。",
+          "params": "各 SELECT 的列数、顺序与类型需要兼容。",
+          "returns": "合并后的结果集。",
+          "example": [
+            "SELECT id FROM vip_users",
+            "UNION ALL",
+            "SELECT id FROM normal_users;"
+          ],
+          "notes": "能确定无重复时优先 UNION ALL，省掉排序去重的开销。"
+        },
+        {
+          "name": "EXISTS",
+          "prototype": "EXISTS (子查询)",
+          "category": "子查询",
+          "desc": "判断子查询是否返回至少一行，通常与相关子查询配合做存在性判断。",
+          "params": "子查询的 SELECT 列表内容不影响结果，写 1 即可。",
+          "returns": "TRUE 或 FALSE。",
+          "example": [
+            "SELECT c.id, c.name FROM customers c",
+            "WHERE EXISTS (",
+            "  SELECT 1 FROM orders o WHERE o.customer_id = c.id",
+            ");"
+          ],
+          "notes": "EXISTS 找到一行就短路返回，通常比 IN 更适合大表相关判断。"
+        },
+        {
+          "name": "自连接",
+          "prototype": "SELECT ... FROM 表 a JOIN 表 b ON a.列 = b.列",
+          "category": "连接",
+          "desc": "同一张表起两个别名互相连接，适合上下级、前后记录等层级关系。",
+          "params": "两个别名代表同一张表的两种角色。",
+          "returns": "按连接条件组合出的行。",
+          "example": [
+            "SELECT e.name AS employee, m.name AS manager",
+            "FROM employees e",
+            "LEFT JOIN employees m ON e.manager_id = m.id;"
+          ],
+          "notes": "别名必须不同，否则列名无法区分；层级较深时可用递归 CTE 替代。"
+        },
+        {
+          "name": "子查询",
+          "prototype": "SELECT ... WHERE 列 IN (子查询) / 列 > (子查询)",
+          "category": "子查询",
+          "desc": "在 WHERE、FROM 或 SELECT 中嵌套查询，分为标量、列、行与表子查询。",
+          "params": "标量子查询必须返回单行单列；IN 子查询返回一列多行。",
+          "returns": "按上下文返回标量、列表或结果集。",
+          "example": [
+            "SELECT id, name FROM products",
+            "WHERE price > (",
+            "  SELECT AVG(price) FROM products",
+            ");"
+          ],
+          "notes": "相关子查询会对每一行执行一次，数据量大时考虑改写成 JOIN 或窗口函数。"
+        }
+      ]
+    },
+    {
+      "id": "aggregate",
+      "name": "聚合与窗口",
+      "summary": "COUNT、SUM、AVG、GROUP BY、HAVING 与 ROW_NUMBER 等窗口函数，分组统计与组内排名。",
+      "functions": [
+        {
+          "name": "COUNT",
+          "prototype": "COUNT(*) | COUNT(列) | COUNT(DISTINCT 列)",
+          "category": "聚合",
+          "desc": "统计行数；COUNT(*) 统计所有行，COUNT(列) 忽略 NULL，COUNT(DISTINCT 列) 去重计数。",
+          "params": "* 表示整行；列名表示只统计非 NULL。",
+          "returns": "BIGINT 计数结果。",
+          "example": [
+            "SELECT COUNT(*) AS total,",
+            "       COUNT(email) AS with_email,",
+            "       COUNT(DISTINCT city) AS cities",
+            "FROM users;"
+          ],
+          "notes": "InnoDB 的 COUNT(*) 需要扫描索引，大表统计可考虑计数表或缓存。"
+        },
+        {
+          "name": "SUM",
+          "prototype": "SUM(表达式)",
+          "category": "聚合",
+          "desc": "对数值列求和，自动忽略 NULL；没有行时返回 NULL。",
+          "params": "数值表达式，可参与四则运算。",
+          "returns": "DECIMAL / DOUBLE 等数值类型。",
+          "example": [
+            "SELECT SUM(price * qty) AS amount",
+            "FROM order_items;"
+          ],
+          "notes": "用 IFNULL(SUM(...), 0) 保证空结果返回 0，避免前端拿到 null。"
+        },
+        {
+          "name": "AVG",
+          "prototype": "AVG(表达式)",
+          "category": "聚合",
+          "desc": "计算平均值，忽略 NULL；分母是非 NULL 的行数。",
+          "params": "数值表达式。",
+          "returns": "平均值为 DOUBLE 或 DECIMAL。",
+          "example": [
+            "SELECT ROUND(AVG(price), 2) AS avg_price",
+            "FROM products",
+            "WHERE status = 1;"
+          ],
+          "notes": "AVG 忽略 NULL，若把缺失值当成 0，应先 IFNULL(列, 0) 再求平均。"
+        },
+        {
+          "name": "GROUP BY",
+          "prototype": "GROUP BY 列列表 [WITH ROLLUP]",
+          "category": "分组",
+          "desc": "按一个或多个列分组，每组由聚合函数汇总成一行。",
+          "params": "列名、别名或表达式；WITH ROLLUP 追加总计行。",
+          "returns": "分组后的结果集。",
+          "example": [
+            "SELECT category_id, COUNT(*) AS cnt",
+            "FROM products",
+            "GROUP BY category_id;"
+          ],
+          "notes": "MySQL 8.0 默认开启 ONLY_FULL_GROUP_BY，SELECT 中的非聚合列必须出现在 GROUP BY 中。"
+        },
+        {
+          "name": "HAVING",
+          "prototype": "HAVING 分组后条件",
+          "category": "分组",
+          "desc": "在 GROUP BY 之后过滤分组，可以使用聚合函数。",
+          "params": "条件表达式，可引用聚合结果与分组列。",
+          "returns": "保留满足条件的分组。",
+          "example": [
+            "SELECT category_id, COUNT(*) AS cnt",
+            "FROM products",
+            "GROUP BY category_id",
+            "HAVING cnt >= 2;"
+          ],
+          "notes": "行级过滤放 WHERE 更高效，HAVING 只处理聚合后的结果。"
+        },
+        {
+          "name": "ROW_NUMBER",
+          "prototype": "ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)",
+          "category": "窗口函数",
+          "desc": "在窗口内按顺序给每行编号，从 1 开始且不重复，常用于分组 Top N。",
+          "params": "PARTITION BY 决定分组，ORDER BY 决定编号顺序。",
+          "returns": "BIGINT 序号。",
+          "example": [
+            "SELECT id, category_id, price,",
+            "       ROW_NUMBER() OVER (",
+            "         PARTITION BY category_id ORDER BY price DESC",
+            "       ) AS rn",
+            "FROM products;"
+          ],
+          "notes": "窗口函数不能直接写在 WHERE 中，需用子查询或 CTE 包一层再筛 rn。"
+        }
+      ]
+    },
+    {
+      "id": "string",
+      "name": "字符串与数值",
+      "summary": "CONCAT、SUBSTRING、REPLACE、ROUND、CAST 与 CASE，常用的字符串、数值与条件表达式处理。",
+      "functions": [
+        {
+          "name": "CONCAT",
+          "prototype": "CONCAT(str1, str2, ...)",
+          "category": "字符串",
+          "desc": "把多个字符串按顺序拼接成一个字符串。",
+          "params": "任意数量的字符串或可转字符串的值。",
+          "returns": "拼接后的字符串；任一参数为 NULL 则整体为 NULL。",
+          "example": [
+            "SELECT CONCAT(LEFT(phone, 3), '****', RIGHT(phone, 4)) AS masked",
+            "FROM users;"
+          ],
+          "notes": "需要忽略 NULL 时用 CONCAT_WS 或 IFNULL 包裹，CONCAT_WS 还会自动加分隔符。"
+        },
+        {
+          "name": "SUBSTRING",
+          "prototype": "SUBSTRING(str, 位置 [, 长度])",
+          "category": "字符串",
+          "desc": "从指定位置截取子串，位置从 1 开始，负数表示从末尾数。",
+          "params": "位置为正从左数，为负从右数；长度省略时截到末尾。",
+          "returns": "截取出的字符串。",
+          "example": [
+            "SELECT SUBSTRING('2026-11-22', 1, 7) AS month;"
+          ],
+          "notes": "SUBSTRING 按字符截取，utf8mb4 下不会截断半个汉字。"
+        },
+        {
+          "name": "REPLACE",
+          "prototype": "REPLACE(str, 被替换, 替换为)",
+          "category": "字符串",
+          "desc": "把字符串中所有出现的子串替换成新内容。",
+          "params": "三个参数都按字符串处理，区分大小写取决于排序规则。",
+          "returns": "替换后的字符串。",
+          "example": [
+            "SELECT REPLACE('138-0000-8000', '-', '') AS phone;"
+          ],
+          "notes": "UPDATE 中使用 REPLACE 会重写整行数据，执行前先用 SELECT 预览影响范围。"
+        },
+        {
+          "name": "ROUND",
+          "prototype": "ROUND(数值 [, 小数位])",
+          "category": "数值",
+          "desc": "按指定小数位四舍五入，缺省保留 0 位。",
+          "params": "第二个参数可为负数，表示对整数位四舍五入。",
+          "returns": "与输入同类型的数值。",
+          "example": [
+            "SELECT ROUND(AVG(price), 2) AS avg_price FROM products;"
+          ],
+          "notes": "ROUND 只影响展示结果，金额存储仍应使用 DECIMAL，不要用浮点类型。"
+        },
+        {
+          "name": "CAST",
+          "prototype": "CAST(表达式 AS 类型)",
+          "category": "类型转换",
+          "desc": "显式转换数据类型，如字符串转整数、整数转 DECIMAL、日期转字符串。",
+          "params": "目标类型支持 SIGNED、UNSIGNED、DECIMAL、CHAR、DATE、DATETIME、JSON 等。",
+          "returns": "转换后的值；无法转换时返回 0 或 NULL 并可能告警。",
+          "example": [
+            "SELECT CAST('123' AS SIGNED) + 1 AS n;"
+          ],
+          "notes": "尽量避免在索引列上做隐式转换，如 WHERE user_id = '42' 在字符串列上会失去索引。"
+        },
+        {
+          "name": "CASE",
+          "prototype": "CASE WHEN 条件 THEN 值 ... [ELSE 值] END",
+          "category": "条件",
+          "desc": "按条件返回不同值，相当于 SQL 中的 if/else，可用于分类、打标与行列转换。",
+          "params": "至少一个 WHEN ... THEN；ELSE 可选，缺省为 NULL。",
+          "returns": "第一个满足条件的分支的值。",
+          "example": [
+            "SELECT id, price,",
+            "  CASE",
+            "    WHEN price < 100 THEN '低'",
+            "    WHEN price < 1000 THEN '中'",
+            "    ELSE '高'",
+            "  END AS price_level",
+            "FROM products;"
+          ],
+          "notes": "CASE 从上到下短路判断，范围条件要按从小到大排列。"
+        }
+      ]
+    },
+    {
+      "id": "datetime",
+      "name": "日期时间",
+      "summary": "NOW、DATE_FORMAT、DATE_ADD、DATEDIFF、LAST_DAY 与 UNIX_TIMESTAMP，日期计算与格式化。",
+      "functions": [
+        {
+          "name": "NOW",
+          "prototype": "NOW() / CURRENT_TIMESTAMP",
+          "category": "当前时间",
+          "desc": "返回当前日期与时间，精确到秒（可带小数秒）。",
+          "params": "无参数。",
+          "returns": "DATETIME 值。",
+          "example": [
+            "SELECT NOW() AS now, CURDATE() AS today;"
+          ],
+          "notes": "同一语句内 NOW() 返回固定值，跨语句比较时间应使用数据库时间或明确时区。"
+        },
+        {
+          "name": "DATE_FORMAT",
+          "prototype": "DATE_FORMAT(日期, '%Y-%m-%d %H:%i:%s')",
+          "category": "格式化",
+          "desc": "把日期时间格式化成指定样式的字符串。",
+          "params": "%Y 四位年、%m 月、%d 日、%H 时、%i 分、%s 秒、%W 星期名。",
+          "returns": "格式化后的字符串。",
+          "example": [
+            "SELECT DATE_FORMAT(created_at, '%Y-%m-%d') AS day,",
+            "       COUNT(*)",
+            "FROM orders",
+            "GROUP BY DATE_FORMAT(created_at, '%Y-%m-%d');"
+          ],
+          "notes": "%i 是分钟，%s 是秒，容易与 %m、%S 混淆；按天分组可在列上建函数索引或冗余日期列。"
+        },
+        {
+          "name": "DATE_ADD",
+          "prototype": "DATE_ADD(日期, INTERVAL 数值 单位)",
+          "category": "日期计算",
+          "desc": "在日期上增加指定时间间隔，单位可为 DAY、MONTH、YEAR、HOUR 等。",
+          "params": "INTERVAL 后写数值与单位；减法则用 DATE_SUB 或负数。",
+          "returns": "计算后的日期时间。",
+          "example": [
+            "SELECT DATE_ADD('2026-11-22', INTERVAL 7 DAY) AS next_week;"
+          ],
+          "notes": "月末加月份会自动调整为该月最后一天，做账期计算时要留意。"
+        },
+        {
+          "name": "DATEDIFF",
+          "prototype": "DATEDIFF(日期1, 日期2)",
+          "category": "日期计算",
+          "desc": "返回两个日期相差的天数，结果为日期1减日期2。",
+          "params": "只比较日期部分，时间部分会被忽略。",
+          "returns": "有符号整数天数。",
+          "example": [
+            "SELECT DATEDIFF('2026-12-31', '2026-11-22') AS days_left;"
+          ],
+          "notes": "需要精确到秒的差值用 TIMESTAMPDIFF(SECOND, ...)。"
+        },
+        {
+          "name": "LAST_DAY",
+          "prototype": "LAST_DAY(日期)",
+          "category": "日期计算",
+          "desc": "返回该日期所在月份的最后一天。",
+          "params": "日期或日期时间表达式。",
+          "returns": "DATE 值。",
+          "example": [
+            "SELECT LAST_DAY('2026-02-10') AS month_end;"
+          ],
+          "notes": "按月统计时常配合 DATE_FORMAT(日期, '%Y-%m') 使用。"
+        },
+        {
+          "name": "UNIX_TIMESTAMP",
+          "prototype": "UNIX_TIMESTAMP([日期]) / FROM_UNIXTIME(秒)",
+          "category": "时间戳",
+          "desc": "日期与 Unix 秒级时间戳互转，便于跨语言传递时间。",
+          "params": "UNIX_TIMESTAMP 省略参数返回当前时间戳；FROM_UNIXTIME 接受秒数。",
+          "returns": "UNIX_TIMESTAMP 返回整数；FROM_UNIXTIME 返回 DATETIME。",
+          "example": [
+            "SELECT UNIX_TIMESTAMP() AS ts,",
+            "       FROM_UNIXTIME(UNIX_TIMESTAMP()) AS dt;"
+          ],
+          "notes": "时间戳与时区无关，展示成本地时间时依赖会话时区设置。"
+        }
+      ]
+    },
+    {
+      "id": "json",
+      "name": "JSON 与条件",
+      "summary": "JSON_EXTRACT、JSON_SET、JSON_UNQUOTE 与 IFNULL、COALESCE、NULLIF，JSON 字段与 NULL 处理。",
+      "functions": [
+        {
+          "name": "JSON_EXTRACT",
+          "prototype": "JSON_EXTRACT(json_doc, '$.路径')",
+          "category": "JSON",
+          "desc": "按 JSON Path 提取字段值，返回值仍是 JSON 类型。",
+          "params": "路径以 $ 开头，$.user.name 取嵌套字段，$[0] 取数组元素。",
+          "returns": "JSON 值；路径不存在返回 NULL。",
+          "example": [
+            "SELECT JSON_EXTRACT(profile, '$.city') AS city",
+            "FROM users;"
+          ],
+          "notes": "也可用 -> 运算符简写；提取出的 JSON 字符串常需 JSON_UNQUOTE 去掉引号。"
+        },
+        {
+          "name": "JSON_SET",
+          "prototype": "JSON_SET(json_doc, '$.路径', 新值, ...)",
+          "category": "JSON",
+          "desc": "修改 JSON 中的字段，路径不存在时新增，存在时覆盖。",
+          "params": "可一次传多组路径与值。",
+          "returns": "修改后的 JSON 文档。",
+          "example": [
+            "UPDATE users",
+            "SET profile = JSON_SET(profile, '$.city', '上海')",
+            "WHERE id = 1;"
+          ],
+          "notes": "JSON_SET 返回新文档，必须赋值回列才能持久化。"
+        },
+        {
+          "name": "JSON_UNQUOTE",
+          "prototype": "JSON_UNQUOTE(json_val)",
+          "category": "JSON",
+          "desc": "去掉 JSON 字符串外层的双引号，得到普通字符串。",
+          "params": "接受 JSON 类型或 JSON 字符串表达式。",
+          "returns": "去引号后的字符串。",
+          "example": [
+            "SELECT JSON_UNQUOTE(JSON_EXTRACT(profile, '$.city')) AS city",
+            "FROM users;"
+          ],
+          "notes": "等价写法是 ->> 运算符：profile->>'$.city'。"
+        },
+        {
+          "name": "IFNULL",
+          "prototype": "IFNULL(表达式, 替代值)",
+          "category": "NULL 处理",
+          "desc": "表达式为 NULL 时返回替代值，否则返回原值。",
+          "params": "两个参数，类型尽量兼容。",
+          "returns": "非 NULL 的结果。",
+          "example": [
+            "SELECT IFNULL(SUM(amount), 0) AS total FROM orders;"
+          ],
+          "notes": "IFNULL 只能处理两个分支；多级兜底用 COALESCE 更清晰。"
+        },
+        {
+          "name": "COALESCE",
+          "prototype": "COALESCE(值1, 值2, ...)",
+          "category": "NULL 处理",
+          "desc": "返回参数列表中第一个非 NULL 的值。",
+          "params": "至少两个参数。",
+          "returns": "第一个非 NULL 值；全部为 NULL 时返回 NULL。",
+          "example": [
+            "SELECT COALESCE(nickname, username, phone, '匿名') AS display_name",
+            "FROM users;"
+          ],
+          "notes": "COALESCE 是标准 SQL 函数，可替代多层嵌套的 IFNULL。"
+        },
+        {
+          "name": "NULLIF",
+          "prototype": "NULLIF(值1, 值2)",
+          "category": "NULL 处理",
+          "desc": "两值相等时返回 NULL，否则返回第一个值。",
+          "params": "两个可比较的表达式。",
+          "returns": "值1 或 NULL。",
+          "example": [
+            "SELECT NULLIF(stock, 0) AS safe_stock FROM products;"
+          ],
+          "notes": "常用于避免除零错误：total / NULLIF(count, 0)。"
+        }
+      ]
+    },
+    {
+      "id": "ddl",
+      "name": "DDL 与 DML",
+      "summary": "CREATE TABLE、ALTER TABLE、INSERT、UPDATE、DELETE 与 ON DUPLICATE KEY UPDATE，表结构与数据的维护语法。",
+      "functions": [
+        {
+          "name": "CREATE TABLE",
+          "prototype": "CREATE TABLE [IF NOT EXISTS] 表名 (列定义, 约束, 索引) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+          "category": "DDL",
+          "desc": "创建表结构，定义列类型、默认值、主键、唯一约束、外键与索引。",
+          "params": "列定义包含类型、NULL / NOT NULL、DEFAULT、AUTO_INCREMENT、COMMENT 等。",
+          "returns": "建表成功返回 Query OK。",
+          "example": [
+            "CREATE TABLE tags (",
+            "  id INT UNSIGNED NOT NULL AUTO_INCREMENT,",
+            "  name VARCHAR(40) NOT NULL,",
+            "  PRIMARY KEY (id),",
+            "  UNIQUE KEY uk_name (name)",
+            ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
+          ],
+          "notes": "显式指定字符集与引擎，避免不同服务器默认值不一致；文本列较多时关注行长度限制。"
+        },
+        {
+          "name": "ALTER TABLE",
+          "prototype": "ALTER TABLE 表名 ADD | MODIFY | CHANGE | DROP | RENAME ...",
+          "category": "DDL",
+          "desc": "修改已有表结构：加列、改类型、加索引、改表名等。",
+          "params": "ADD COLUMN 加列、MODIFY COLUMN 改定义、CHANGE COLUMN 改名并改定义、DROP COLUMN 删列。",
+          "returns": "执行成功返回 Query OK。",
+          "example": [
+            "ALTER TABLE products",
+            "  ADD COLUMN brand VARCHAR(60) DEFAULT NULL,",
+            "  ADD INDEX idx_brand (brand);"
+          ],
+          "notes": "DDL 会隐式提交事务；大表改结构可能锁表或重建，MySQL 8.0 支持 Instant 加列但并非所有操作都支持。"
+        },
+        {
+          "name": "INSERT",
+          "prototype": "INSERT INTO 表 (列...) VALUES (...), (...)",
+          "category": "DML",
+          "desc": "向表中插入一行或多行数据，可省略自增主键与有默认值的列。",
+          "params": "列列表与值列表一一对应；多值写入用逗号分隔。",
+          "returns": "受影响行数，以及自增主键 LAST_INSERT_ID()。",
+          "example": [
+            "INSERT INTO tags (name) VALUES ('数据库'), ('MySQL');"
+          ],
+          "notes": "批量插入比逐条插入快；导入大文件时注意 max_allowed_packet 与事务大小。"
+        },
+        {
+          "name": "UPDATE",
+          "prototype": "UPDATE 表 SET 列 = 值 [, ...] [WHERE 条件] [ORDER BY ...] [LIMIT n]",
+          "category": "DML",
+          "desc": "修改满足条件的行，可同时更新多列。",
+          "params": "SET 后写列与值；WHERE 决定影响范围。",
+          "returns": "受影响行数（实际被修改的行）。",
+          "example": [
+            "UPDATE products",
+            "SET price = price * 0.9,",
+            "    updated_at = NOW()",
+            "WHERE category_id = 3;"
+          ],
+          "notes": "漏写 WHERE 会更新全表，执行前先用同条件 SELECT 确认范围并备份。"
+        },
+        {
+          "name": "DELETE",
+          "prototype": "DELETE FROM 表 [WHERE 条件] [ORDER BY ...] [LIMIT n]",
+          "category": "DML",
+          "desc": "删除满足条件的行，属于 DML，可以回滚。",
+          "params": "WHERE 决定删除范围；不带 WHERE 会清空全表。",
+          "returns": "删除的行数。",
+          "example": [
+            "DELETE FROM sessions",
+            "WHERE expires_at < NOW();"
+          ],
+          "notes": "大表删除会生成大量 undo 与 binlog，建议分批删除；清空整表用 TRUNCATE 更快但不可回滚。"
+        },
+        {
+          "name": "ON DUPLICATE KEY UPDATE",
+          "prototype": "INSERT ... ON DUPLICATE KEY UPDATE 列 = 值, ...",
+          "category": "UPSERT",
+          "desc": "插入时若主键或唯一键冲突，则改为执行更新，实现原子 UPSERT。",
+          "params": "冲突后更新哪些列；MySQL 8.0.20 起支持 INSERT ... AS 别名引用新值。",
+          "returns": "新插入返回 1，更新返回 2，值未变化返回 0（受 CLIENT_FOUND_ROWS 影响）。",
+          "example": [
+            "INSERT INTO counters (name, value)",
+            "VALUES ('pv', 1)",
+            "ON DUPLICATE KEY UPDATE value = value + 1;"
+          ],
+          "notes": "依赖唯一索引判断冲突；没有唯一约束时会一直插入新行。"
+        }
+      ]
+    },
+    {
+      "id": "ops",
+      "name": "事务、索引与优化",
+      "summary": "START TRANSACTION、EXPLAIN、CREATE INDEX、ANALYZE TABLE、SHOW PROCESSLIST 与 mysqldump，事务控制、执行计划与运维命令。",
+      "functions": [
+        {
+          "name": "START TRANSACTION",
+          "prototype": "START TRANSACTION; ... COMMIT; / ROLLBACK;",
+          "category": "事务",
+          "desc": "开启显式事务，之后的 DML 要么一起提交，要么一起回滚。",
+          "params": "可配合 SAVEPOINT 与 ROLLBACK TO SAVEPOINT 做部分回滚。",
+          "returns": "执行成功返回 Query OK。",
+          "example": [
+            "START TRANSACTION;",
+            "UPDATE accounts SET balance = balance - 100 WHERE id = 1;",
+            "UPDATE accounts SET balance = balance + 100 WHERE id = 2;",
+            "COMMIT;"
+          ],
+          "notes": "事务要尽量短，避免长时间持锁；DDL 会隐式提交，不要混在事务中。"
+        },
+        {
+          "name": "EXPLAIN",
+          "prototype": "EXPLAIN SELECT ...",
+          "category": "执行计划",
+          "desc": "展示优化器选择的执行计划，不真正执行查询。",
+          "params": "可加 FORMAT=JSON 获取更详细的成本信息。",
+          "returns": "id、select_type、table、type、key、rows、Extra 等列。",
+          "example": [
+            "EXPLAIN SELECT id, amount",
+            "FROM orders",
+            "WHERE user_id = 42;"
+          ],
+          "notes": "重点看 type 是否为 ALL、key 是否命中索引、rows 是否过大、Extra 是否有 filesort / temporary。"
+        },
+        {
+          "name": "CREATE INDEX",
+          "prototype": "CREATE [UNIQUE] INDEX 索引名 ON 表 (列1, 列2, ...)",
+          "category": "索引",
+          "desc": "在已有表上创建普通或唯一索引，加速查询与约束唯一性。",
+          "params": "列顺序决定最左前缀；可加 USING BTREE（InnoDB 默认）。",
+          "returns": "创建成功返回 Query OK。",
+          "example": [
+            "CREATE INDEX idx_user_created",
+            "  ON orders (user_id, created_at);"
+          ],
+          "notes": "写多读少的表不要建太多索引；创建大表索引建议在低峰期或使用在线 DDL。"
+        },
+        {
+          "name": "ANALYZE TABLE",
+          "prototype": "ANALYZE TABLE 表名 [, 表名 ...]",
+          "category": "统计信息",
+          "desc": "重新收集表的索引统计信息，帮助优化器选择更准确的执行计划。",
+          "params": "可一次分析多张表。",
+          "returns": "Table / Op / Msg_type / Msg_text 结果。",
+          "example": [
+            "ANALYZE TABLE orders, customers;"
+          ],
+          "notes": "大批量增删改后统计信息可能失真，出现估算行数偏差时可执行；InnoDB 也会自动采样更新。"
+        },
+        {
+          "name": "SHOW PROCESSLIST",
+          "prototype": "SHOW [FULL] PROCESSLIST",
+          "category": "运维",
+          "desc": "查看当前连接与正在执行的 SQL，用于定位阻塞与慢查询。",
+          "params": "FULL 显示完整 SQL 文本（受 max_allowed_packet 影响）。",
+          "returns": "Id、User、Host、db、Command、Time、State、Info。",
+          "example": [
+            "SHOW FULL PROCESSLIST;"
+          ],
+          "notes": "State 长时间停留在 Waiting for table metadata lock 通常说明有 DDL 或长事务未提交。"
+        },
+        {
+          "name": "mysqldump",
+          "prototype": "mysqldump [选项] 数据库 [表 ...] > backup.sql",
+          "category": "备份",
+          "desc": "逻辑备份工具，导出建表语句与数据为 SQL 文件。",
+          "params": "--single-transaction 保证 InnoDB 一致性快照；--routines 导出存储过程；--databases 导出建库语句。",
+          "returns": "标准输出 SQL 文本，通常重定向到文件。",
+          "example": [
+            "mysqldump --single-transaction --routines --triggers \\",
+            "  -u root -p shop > shop-backup.sql"
+          ],
+          "notes": "逻辑备份适合中小库；大库或要求快速恢复时用物理备份（如 Percona XtraBackup）。"
+        }
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
 const PROGRESS_FILE = path.join(TMP, 'study', 'reading-progress.json')
 
-const reading = await import('../lib/reading.js')
+const reading = await import('../lib/english/reading.js')
 
 function resetProgress() {
   fs.rmSync(PROGRESS_FILE, { force: true })
@@ -287,7 +287,7 @@ test('命令行更新阅读进度会拒绝空分数与非法参数', async () =>
 
 test('宿主接口可读取阅读数据库并写入答题分数', async () => {
   resetProgress()
-  const plugin = (await import('../lib/index.js')).default
+  const plugin = (await import('../index.js')).default
   const routes = new Map()
   const connection = { isTrusted: () => true, requestRejection: () => false }
   const ctx = {
@@ -368,7 +368,7 @@ test('宿主接口可读取阅读数据库并写入答题分数', async () => {
 })
 
 test('客户端注册阅读面板并导出组件', async () => {
-  const code = fs.readFileSync(path.join(ROOT, 'lib/client.js'), 'utf8')
+  const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
   assert.ok(code.includes("moduleId === 'reading'"), '模块路由应包含 reading')
   assert.ok(code.includes('exports.ReadingPanel'), '应导出 ReadingPanel')
   assert.ok(code.includes('ds-read-filters'), '阅读面板应提供筛选区')
@@ -385,7 +385,7 @@ test('客户端注册阅读面板并导出组件', async () => {
       },
     },
   }
-  await import('../lib/client.js')
+  await import('../client.js')
   assert.ok(captured, 'client.js 应该通过 ModuleLoader 注册')
 
   const React = {
