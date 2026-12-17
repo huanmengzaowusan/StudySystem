@@ -1,0 +1,458 @@
+{
+  "id": "types",
+  "title": "第 2 章 · 数据类型与变量",
+  "level": "入门",
+  "summary": "掌握基本类型、取值范围、变量存储与类型转换，避免溢出和精度问题。",
+  "outline": [
+    "整型家族（char/short/int/long/long long）的最小宽度保证与实际位宽",
+    "浮点类型、IEEE 754 精度与 float.h 中的极值宏",
+    "常量与变量的初始化规则、const 与编译期常量的区别",
+    "整型提升、寻常算术转换、有符号溢出与无符号回绕",
+    "sizeof 的结果类型、limits.h/stdint.h 与补码表示"
+  ],
+  "examPoints": [
+    "int 只保证至少 16 位；固定位宽要用 stdint.h 的 int32_t/uint64_t",
+    "有符号整数溢出是未定义行为，无符号按 2 的位宽次方回绕",
+    "Windows LLP64 与 Linux LP64 下 long 的宽度差异",
+    "sizeof 是运算符、结果类型为 size_t，操作数不求值",
+    "负数取模的符号规则与整数除法向零截断",
+    "sizeof(a)/sizeof(a[0]) 在数组参数中失效的原因"
+  ],
+  "sections": [
+    {
+      "title": "2.1 基本类型与取值范围",
+      "body": [
+        "你在 Linux 上把 long 当作 64 位写了一份序列化代码，搬到 Windows 上用 MSVC 编译，读出的字段立刻错位。问题不在语法，而在 C 从设计上就把基本类型的宽度交给实现决定。学这一节要建立的第一条习惯是：把类型、取值范围、表示方式当成三件不同的事，凡是宽度敏感的地方都去验证而不是凭记忆。",
+        "整型家族按整数转换等级（rank）排列为 char、short、int、long、long long，标准只规定最小宽度与宽度单调不减：char 至少 8 位，short 与 int 至少 16 位，long 至少 32 位，long long 至少 64 位（C99 引入）。也就是说 int 在 16 位单片机上就是 16 位，代码不能假设它一定是 32 位。",
+        "真正的位宽要用 sizeof 取字节数再乘 CHAR_BIT（limits.h 中，至少为 8）。宏 SCHAR_MAX、SHRT_MAX、INT_MAX、LLONG_MAX 给出各级有符号上界，对应的 _MIN 常常写成 -MAX-1；CHAR_MIN 与 CHAR_MAX 会随 plain char 的符号性改写。浮点参数在 float.h：FLT_MAX、FLT_MIN（最小正规数）、FLT_EPSILON（使 1+ε 不等于 1 的最小 ε）、FLT_DIG（保证可往返的十进制有效位，float 至少 6、double 至少 10）。",
+        "有符号与无符号描述的是解释方式：n 位无符号数范围是 0 到 2^n-1；n 位补码有符号数范围是 -2^(n-1) 到 2^(n-1)-1，负数比正数多一个。INT_MIN 这个多出来的值没有对应的正数，所以 -INT_MIN 属于溢出，是未定义行为（undefined behavior，UB），不能用来求绝对值。",
+        "浮点是另一套模型：符号位、指数、尾数。float 的有效二进制位通常 24 位，double 53 位。long double 完全由实现决定：x86-64 Linux 上是 80 位扩展精度、占 16 字节；MSVC 上与 double 完全相同。因此靠 long double 换取更高精度不是可移植的结论，跨平台只能依赖 DBL_DIG 这类下限保证。",
+        "IEEE 754（IEC 60559）默认采用就近舍入到偶数（round-to-nearest, ties-to-even）。1/10 在二进制下是无限循环小数，0.1+0.2 不等于 0.3 属于表示误差而不是编译器错误。另两个高频边界是：plain char 是否有符号由实现定义，x86-64 上的 gcc 为有符号，部分 ARM 平台为无符号；_Bool 只能存 0 和 1，赋 2 得到 1。",
+        "需要与平台无关时改用 stdint.h：int32_t/uint64_t 只在该实现确有精确宽度、无填充位的对应类型时才会定义，int_least16_t/int_fast16_t 则总是存在；打印用 inttypes.h 的 PRId32/PRIu64。想知道对象在内存里的字节形态，要把地址转成 unsigned char 指针逐字节读，因为只有 unsigned char 保证没有填充位。下一节讨论这些类型的字面量怎么写、变量又怎么初始化。"
+      ],
+      "knowledge": [
+        "C 标准只规定最小宽度：char 至少 8 位、short 与 int 至少 16 位、long 至少 32 位、long long 至少 64 位，宽度依此顺序单调不减。位宽等于 sizeof(类型) * CHAR_BIT，CHAR_BIT 来自 limits.h，通常为 8。",
+        "limits.h 给出各级极值宏：SCHAR_MAX、SHRT_MAX、INT_MAX、LONG_MAX、LLONG_MAX 及配套的 _MIN。CHAR_MIN 与 CHAR_MAX 随 plain char 的符号性变化，8 位下有符号是 -128/127，无符号是 0/255。",
+        "float.h 描述浮点模型：FLT_MAX/DBL_MAX 是最大有限值，FLT_MIN 是最小正规数，FLT_EPSILON 是使 1+ε 不等于 1 的最小 ε，FLT_DIG/DBL_DIG 是保证可往返的十进制有效位数，C11 起另有 FLT_TRUE_MIN。",
+        "char、signed char、unsigned char 是三种不同类型。plain char 是否有符号由实现定义，x86-64 上的 gcc 与 MSVC 有符号，部分 ARM 平台无符号；只有 unsigned char 保证无填充位，可逐字节检查对象表示。",
+        "C99 的 _Bool 只能取值 0 与 1，把任何非零值赋给 _Bool 都会被规范化为 1，sizeof(bool) 在主流实现上是 1。C99 的 stdbool.h 提供 bool/true/false 宏，C23 起它们成为关键字。",
+        "long double 的精度由实现决定：x86-64 Linux 上是 80 位扩展精度，sizeof 为 16、对齐 16；MSVC（含 Windows x64）与 double 完全相同。跨平台不能用 long double 假装精度更高，只能依赖 LDBL_DIG 等下限保证。",
+        "常见数据模型：LP64（Linux、macOS 的 64 位环境）下 long 与指针都是 8 字节；LLP64（Windows x64）下 long 仍是 4 字节，只有 long long 与指针是 8 字节。同一份代码在两处分别打印 sizeof(long)，会得到 8 和 4。"
+      ],
+      "examples": [
+        {
+          "question": "某平台 sizeof(int) 为 4、CHAR_BIT 为 8，写出 int 位宽的表达式，并给出有符号与无符号取值范围的上界。若该平台 CHAR_BIT 是 16，结论如何变化？",
+          "steps": [
+            "位宽等于 sizeof(int) * CHAR_BIT，即 4 * 8 = 32 位；这是唯一可移植的算法，不要凭经验直接写 32。",
+            "n 位补码有符号上界是 2^(n-1)-1 = 2147483647，即 INT_MAX；下界是 -2^(n-1)，即 INT_MIN。",
+            "无符号上界是 2^n-1 = 4294967295，即 UINT_MAX，两者都能用 limits.h 的宏直接取到。",
+            "若 CHAR_BIT 为 16，则 4 字节共 64 位，int 位宽变成 64，INT_MAX 变成 2^63-1，说明字节数不变位宽也可能变。"
+          ],
+          "answer": "位宽表达式是 sizeof(int) * CHAR_BIT，本例得 32 位，INT_MAX 为 2147483647、UINT_MAX 为 4294967295；CHAR_BIT 变成 16 时，同样 4 字节的 int 有 64 位，范围随之扩大。结论是判断位宽必须同时看 sizeof 与 CHAR_BIT，不能只记住 int 是 32 位。"
+        },
+        {
+          "question": "为什么 printf(\"%zu\", sizeof(long)) 在 Windows x64 上输出 4，在 64 位 Linux 上输出 8？",
+          "steps": [
+            "两个系统都使用 64 位指针，但数据模型不同：Linux 与 macOS 采用 LP64，long 与指针同为 64 位。",
+            "Windows x64 采用 LLP64，为兼容旧代码保留 32 位的 long，只把 long long 与指针加宽到 64 位。",
+            "因此同一份源码里 sizeof(long) 分别是 4 与 8，而 sizeof(long long) 在两处都是 8。",
+            "要跨平台稳定，应使用 stdint.h 的 int64_t 而不是 long，并用 PRId64 打印。"
+          ],
+          "answer": "Windows x64 采用 LLP64 数据模型，long 固定 32 位，只有指针与 long long 是 64 位；Linux 采用 LP64，long 与指针同为 64 位，所以 sizeof(long) 分别是 4 和 8。跨平台代码应改用 int64_t/uint64_t 配合 inttypes.h 的格式宏，而不是依赖 long 的宽度。"
+        },
+        {
+          "question": "float 通常有 24 位有效二进制位，判断 16777217（等于 2^24+1）能否被 float 精确表示，并说明 0.1f 的情况。",
+          "steps": [
+            "16777217 等于 2^24+1，写成二进制需要 25 位有效位，超出 float 的 24 位尾数容量。",
+            "IEEE 754 就近舍入到偶数，2^24+1 恰在 2^24 与 2^24+2 之间，舍入结果是 16777216。",
+            "因此 (float)16777217 == 16777216.0f 为真：用 float 存超过 2^24 的整数会悄悄丢精度。",
+            "0.1f 的二进制展开是无限循环小数，只能近似存放，0.1f + 0.2f 因而与 0.3f 不相等。"
+          ],
+          "answer": "16777217 需要 25 位有效位，float 只有 24 位，于是被舍入到 16777216，无法精确表示；0.1f 同样只能近似，两个近似值相加不等于 0.3f 的近似值。比较浮点必须用容差，例如 fabs(a-b) < FLT_EPSILON * fmax(1.0, fmax(fabs(a), fabs(b)))。"
+        }
+      ],
+      "pitfalls": [
+        "把 int 当成固定 32 位：标准只保证 16 位，据此写序列化、位掩码或大小计算会在窄 int 平台上崩坏。修正：定宽需求一律写成 int32_t/uint32_t，并配 PRId32/PRIu32 打印。",
+        "以为 plain char 一定有符号：char c = 200; 在有符号平台上得到负值，在无符号平台上是 200。修正：需要明确范围时写 signed char 或 unsigned char；判断 EOF 时用 int 接收 getchar 的返回值。",
+        "以为 sizeof(char) 就是 8 位：sizeof 的单位是字节，一个字节有多少位由 CHAR_BIT 决定，可能是 16 甚至 32。修正：位宽一律写成 sizeof(T) * CHAR_BIT，字节与位分开表述。",
+        "用 float 存放金额或大整数：float 只有约 7 位十进制有效数字，1.0e8f 加 1 结果不变。修正：货币用最小单位的整数（分），需要小数时改用 double 或定点整数，比较时用容差。"
+      ],
+      "exercises": [
+        {
+          "level": "基础",
+          "question": "写出打印本机 int 位宽与 INT_MAX 的两行 printf，并说明每个转换说明为什么这样选。",
+          "hint": "位宽由 sizeof 与 CHAR_BIT 相乘得到，INT_MAX 本身是什么类型？",
+          "answer": "printf(\"int 位宽 = %zu\\n\", sizeof(int) * CHAR_BIT); printf(\"INT_MAX = %d\\n\", INT_MAX); 第一行表达式的类型是 size_t，必须用 %zu；第二行 INT_MAX 展开后是 int 类型的常量，用 %d。若要打印 UINT_MAX 应改用 %u，打印 LONG_MAX 用 %ld，打印 LLONG_MAX 用 %lld。"
+        },
+        {
+          "level": "基础",
+          "question": "若某平台的 CHAR_MIN 等于 0，可以得出什么结论？此时 char 与 signed char 是否等价？",
+          "hint": "CHAR_MIN 与 CHAR_MAX 反映的是 plain char 的符号性。",
+          "answer": "说明该实现上 plain char 是无符号的，CHAR_BIT 为 8 时范围是 0..255。此时 char 的范围与 unsigned char 相同，但与 signed char 不同；三者仍是互不相同的类型，把 char 赋给 int 永远不会得到负值，用负哨兵（如 EOF）判断时必须用 int 接收返回值。"
+        },
+        {
+          "level": "提高",
+          "question": "为什么「换用 long double 就能提高精度」在跨平台代码里不成立？给出可移植的替代思路。",
+          "hint": "先查 LDBL_DIG 与具体编译器的实现差异。",
+          "answer": "long double 的精度由实现决定：x86-64 Linux 是 80 位扩展精度，MSVC 上与 double 完全相同，因此同一份代码在 Windows 上得不到任何额外精度。可移植做法是对精度下限作假设并用 DBL_DIG/LDBL_DIG 断言，或改用定点整数、double-double 技巧、任意精度库来获得确定行为。"
+        },
+        {
+          "level": "综合",
+          "question": "需要一个计数器保存 0 到 4000000000 的值，在 LP64 与 LLP64 上分别该选什么类型、用什么格式串打印？说明理由。",
+          "hint": "4000000000 大于 32 位有符号上界 2147483647，但小于 2^32-1。",
+          "answer": "应选 uint32_t（上界 4294967295 足够），打印用 printf(\"%\" PRIu32 \"\\n\", v)，这样在 LP64 与 LLP64 上都不会出现格式失配。不要用 int，因为 4000000000 超出 INT_MAX 属于有符号溢出；unsigned int 在两类平台上通常是 32 位可行，但标准只保证 16 位，故不如定宽类型可靠。"
+        }
+      ],
+      "code": [
+        "#include <stdio.h>",
+        "#include <limits.h>",
+        "#include <float.h>",
+        "#include <stdbool.h>",
+        "",
+        "int main(void) {",
+        "    bool ok = true;",
+        "    int width = (int)(sizeof(int) * CHAR_BIT);",
+        "    printf(\"CHAR_BIT = %d, int 位宽 = %d\\n\", CHAR_BIT, width);",
+        "    printf(\"char   %zu 字节 %d..%d\\n\", sizeof(char), CHAR_MIN, CHAR_MAX);",
+        "    printf(\"short  %zu 字节 %d..%d\\n\", sizeof(short), SHRT_MIN, SHRT_MAX);",
+        "    printf(\"int    %zu 字节 %d..%d\\n\", sizeof(int), INT_MIN, INT_MAX);",
+        "    printf(\"long   %zu 字节 %ld..%ld\\n\", sizeof(long), LONG_MIN, LONG_MAX);",
+        "    printf(\"llong  %zu 字节 %lld..%lld\\n\", sizeof(long long), LLONG_MIN, LLONG_MAX);",
+        "    printf(\"float  %zu 字节 dig=%d eps=%.3e\\n\", sizeof(float), FLT_DIG, (double)FLT_EPSILON);",
+        "    printf(\"double %zu 字节 dig=%d max=%.3e\\n\", sizeof(double), DBL_DIG, DBL_MAX);",
+        "    printf(\"ldouble %zu 字节 dig=%d\\n\", sizeof(long double), LDBL_DIG);",
+        "    printf(\"bool = %d, sizeof(bool) = %zu\\n\", (int)ok, sizeof(bool));",
+        "    return 0;",
+        "}"
+      ]
+    },
+    {
+      "title": "2.2 常量与变量",
+      "body": [
+        "你把一个掩码写成 0x10，又顺手把文件权限写成 052，结果 052 不是五十二而是四十二；或者你写了 const int n = 5; int a[n];，在函数里能过、在文件作用域却编译失败。这两类问题属于同一主题：字面量的类型是怎么定的，变量又在什么时候被初始化。",
+        "字面量（literal）是源码里直接写出的值，它的类型由语法形式加一张候选类型表推导出来，而不是由你期望赋给它的变量类型决定。变量是具名对象，有类型、地址和存储期（storage duration）。在 C 里「常量」只有两种含义：字面量这类词法常量，以及 const 限定下的只读对象，两者并不等价。",
+        "整数字面量由前缀、数字、后缀三段组成。前缀 0 表示八进制、0x 表示十六进制（C23 起 0b 表示二进制，此前只是编译器扩展）。后缀 U/L/LL 可以组合、大小写不敏感、顺序任意。十进制无后缀时依次尝试 int、long、long long，取第一个装得下的；八进制与十六进制会在中间插入 unsigned 候选，所以 32 位 int 平台上 0xFFFFFFFF 的类型是 unsigned int 而不是 int。写掩码时补一个 u 后缀，能避免后面出现有符号与无符号混算的意外。",
+        "浮点字面量默认是 double，1.5f 是 float，1.5L 是 long double；指数 e 的底是 10，而十六进制浮点 0x1.8p1 中 p 指数以 2 为底，可以精确写出二进制小数。字符常量 'A' 的类型是 int 而不是 char（这一点与 C++ 不同），值是执行字符集里的编码；转义序列有 \\n、\\t、\\\\、\\0、\\x41、\\101 等。多字符常量 'ab' 的值由实现定义，不要依赖。",
+        "字符串字面量是 char 数组，长度包含结尾空字符，因此 \"abc\" 的类型是 char[4]。它位于静态存储区，同一份字面量是否被合并由实现决定，修改其内容是未定义行为；需要可写副本时应改用字符数组。相邻的字符串字面量在翻译期拼接，所以 \"ab\" \"cd\" 等价于 \"abcd\"。",
+        "const 修饰的是只读对象，保护来自编译器而不是存储介质，它也不构成整型常量表达式（integer constant expression）：块作用域内 const int n = 5; int a[n]; 得到的是变长数组（variable length array，VLA），文件作用域则直接编译错误，case 标签同样不接受 const 变量。需要真正的编译期常量时请用 enum 常量或 #define，前者的作用域与普通标识符一致，后者在预处理阶段完成纯文本替换。",
+        "初始化（initialization）发生在定义处，赋值（assignment）发生在之后，数组只能初始化不能整体赋值；聚合初始化 = {0} 会把剩余成员补零。存储期分自动、静态、线程、动态四种：自动存储期的局部变量不初始化则值不确定，读取它是未定义行为，编译器只能靠 -Wuninitialized 抓到一部分；文件作用域变量与带 static 的变量属于静态存储期，未显式初始化时按零初始化。这条区分正是下一节讨论转换与溢出规则的前提。"
+      ],
+      "knowledge": [
+        "十进制整型常量无后缀时按 int、long、long long 取第一个能容纳的类型；八进制与十六进制还会插入 unsigned 候选，所以 32 位 int 平台上 0xFFFFFFFF 的类型是 unsigned int 而不是 int。",
+        "后缀 u/U 指定无符号，l/L 指定至少 long，ll/LL 指定至少 long long，可组合且大小写不敏感、顺序任意（1ULL 与 1llu 等价）。C23 新增 0b/0B 二进制前缀与 ' 数位分隔符，例如 0b1010'1010 表示十进制 170。",
+        "浮点常量默认是 double，后缀 f/F 为 float、l/L 为 long double；十进制指数用 e/E，十六进制浮点用 p/P 表示 2 的幂，如 0x1.8p1 等于 3.0。十六进制浮点能精确表达由二进制小数构成的值，适合做精度实验。",
+        "字符常量的类型是 int 而非 char，值是字符在执行字符集中的编码，所以 sizeof('a') 等于 sizeof(int)。八进制转义 \\ooo 最多三位数字，十六进制转义 \\xhh 会一直吞掉后续十六进制字符，因此 \"\\x41B\" 并不等于字符 'A' 后接 'B'。",
+        "字符串字面量的类型是 char[N]，N 包含结尾空字符，\"abc\" 的类型是 char[4]。它位于静态存储区，修改其内容为未定义行为；是否与其他相同字面量共享存储由实现决定，相邻字面量在翻译期拼接。",
+        "const 只表示只读，不构成整型常量表达式：块作用域内 const int n = 5 定义数组得到变长数组，文件作用域与 case 标签都要求常量表达式而编译失败。真正的编译期常量请用 enum 常量或 #define，二者在作用域规则与调试信息上各有取舍。",
+        "存储期有四类：自动（块作用域且无 static）、静态（文件作用域或带 static）、线程（_Thread_local，C11）、动态（malloc/free）。静态存储期对象未显式初始化时按零初始化，自动存储期对象初值不确定，读取它即未定义行为。"
+      ],
+      "examples": [
+        {
+          "question": "在 int 为 32 位、long 为 64 位的平台上，常量 0xFFFFFFFF 与 -1 的类型分别是什么？表达式 0xFFFFFFFF == -1 的结果是什么？",
+          "steps": [
+            "0xFFFFFFFF 是无后缀十六进制常量，候选类型依次为 int、unsigned int、long、unsigned long 等。",
+            "它的值为 4294967295，int 装不下，第二个候选 unsigned int 恰好能表示，因此类型是 unsigned int。",
+            "-1 是十进制常量，类型为 int；比较时按寻常算术转换把 int 一侧转成 unsigned int，得到 4294967295。",
+            "两侧数值相同，所以 0xFFFFFFFF == -1 为真，输出 1，结果常令人意外。"
+          ],
+          "answer": "0xFFFFFFFF 的类型是 unsigned int，-1 的类型是 int；比较时 -1 被转换为 unsigned int 的 4294967295，因此表达式为真。这说明十六进制常量容易被当成负数误用，写掩码时应显式加 u 后缀，并避免与有符号数直接比较。"
+        },
+        {
+          "question": "下面两段代码为什么一段能编译、一段不能？块作用域内 const int n = 5; int a[n]; 与文件作用域下同样的两句。",
+          "steps": [
+            "C 中的 const 只表示只读对象，const int n = 5 并不是整型常量表达式。",
+            "块作用域内数组长度只要不是常量表达式就构成变长数组，长度在运行时取值，C99 起合法。",
+            "文件作用域要求数组长度是整型常量表达式，const 变量不满足，编译器直接报错。",
+            "switch 的 case 标签同样要求常量表达式，const int 也不能用；应改用 enum { N = 5 } 或 #define N 5。"
+          ],
+          "answer": "块作用域中的 a 是变长数组，长度在运行时由 n 决定，合法；文件作用域的数组长度必须是整型常量表达式，const 变量不算，因此编译失败。需要真正的编译期常量时应使用 enum 常量或宏定义，const 变量只保证不被写入。"
+        },
+        {
+          "question": "求 printf(\"%d %zu %zu %zu\\n\", 'A', sizeof('A'), sizeof(\"A\"), sizeof(\"\\x41\")); 在 ASCII 且 int 为 4 字节平台上的输出。",
+          "steps": [
+            "字符常量 'A' 的类型是 int，值是 ASCII 码 65，所以第一个输出 65。",
+            "sizeof('A') 等于 sizeof(int)，因为 C 的字符常量就是 int 类型，输出 4。",
+            "字符串字面量 \"A\" 的类型是 char[2]（含结尾空字符），sizeof 得 2。",
+            "\"\\x41\" 用十六进制转义写出同一个字符，长度同样是 2。"
+          ],
+          "answer": "输出是 65 4 2 2。要点有三：C 的字符常量类型是 int，所以 sizeof('A') 是 4；字符串字面量总带结尾空字符，所以 \"A\" 占 2 字节；\\x41 只是写出同一字符的另一种方式，不改变长度。"
+        }
+      ],
+      "pitfalls": [
+        "把 052 当成五十二：以 0 开头的整数字面量是八进制，052 等于十进制 42，现象是权限位与掩码算错。修正：按位含义一律写 0x，或使用 C23 的 0b 前缀把二进制写清楚。",
+        "以为 const 变量是编译期常量：const int n = 5; 用在文件作用域数组长度或 case 标签处会编译失败。修正：改用 enum { N = 5 } 或 #define N 5；块作用域内则要意识到 int a[n] 是变长数组。",
+        "以为局部变量会自动清零：int x; printf(\"%d\", x); 得到不确定值，读取未初始化的自动变量是未定义行为。修正：在定义处就初始化，编译时开 -Wall -Wextra 并留意 -Wmaybe-uninitialized。",
+        "修改字符串字面量：char *s = \"abc\"; s[0] = 'x'; 是未定义行为，常见表现是进程收到 SIGSEGV（段错误）。修正：声明为 const char *s，需要可写副本时改用 char s[] = \"abc\";。"
+      ],
+      "exercises": [
+        {
+          "level": "基础",
+          "question": "写出十进制 42 的三种字面量形式，并说明 10ULL 与 1.5f 的类型分别是什么。",
+          "hint": "前缀决定进制，后缀决定类型。",
+          "answer": "十进制写 42，八进制写 052，十六进制写 0x2A，三者值相同，但 052 容易被误读成五十二。10ULL 的类型是 unsigned long long；1.5f 的类型是 float，直接写 1.5 是 double，写 1.5L 是 long double。后缀推荐用大写，避免小写 l 与数字 1 混淆。"
+        },
+        {
+          "level": "基础",
+          "question": "char c = 'A' + 1; 合法吗？'A' + 1 的类型是什么？在不同字符集下结果是否一致？",
+          "hint": "先想字符常量在 C 中的类型。",
+          "answer": "合法。'A' 的类型是 int，'A' + 1 也是 int（值为 66），赋给 char 时发生隐式转换，在 ASCII 平台上得到 'B'。注意 c 参与算术时仍会先提升为 int；若执行字符集不是 ASCII（例如 EBCDIC），字母编码不连续，'A'+1 不保证是 'B'。"
+        },
+        {
+          "level": "提高",
+          "question": "const double PI = 3.14159; 为什么不能用作 switch 的 case 标签或文件作用域的数组长度？给出两种替代写法。",
+          "hint": "C 的整型常量表达式由哪些成分构成？",
+          "answer": "case 标签与文件作用域数组长度都要求整型常量表达式，而 const 变量在 C 中只是只读对象，值在运行时才确定，因此编译失败。替代一是 enum { N = 5 }; 替代二是 #define N 5。另外 case 只接受整型常量，即使 PI 是编译期已知的常量也不能用于 case。"
+        },
+        {
+          "level": "综合",
+          "question": "比较 char *p = \"hello\"; 与 char q[] = \"hello\"; 在存储位置、可写性与 sizeof 上的差别。",
+          "hint": "一个指向字面量，一个是用字面量初始化出的数组副本。",
+          "answer": "p 是指针，指向静态存储区的字面量，写 p[0] 属于未定义行为；q 是 char[6] 数组，由字面量初始化出一份可修改的副本，存放在自动存储区。sizeof(p) 是指针宽度（64 位下为 8），sizeof(q) 是 6（五个字符加结尾空字符）。实践上应写 const char *p。"
+        }
+      ],
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "enum { BUF = 4 };",
+        "static int hits;",
+        "",
+        "int main(void) {",
+        "    const int mask = 0xFF;",
+        "    int oct = 052;",
+        "    int hex = 0x2A;",
+        "    double ratio = 1.5e-3;",
+        "    char letter = 'A';",
+        "    char digit = (char)('0' + 7);",
+        "    char text[BUF] = \"abc\";",
+        "    hits = hits + 1;",
+        "    printf(\"oct=%d hex=%d mask=%d\\n\", oct, hex, mask);",
+        "    printf(\"ratio=%g letter=%c digit=%c\\n\", ratio, letter, digit);",
+        "    printf(\"text=%s sizeof(text)=%zu hits=%d\\n\", text, sizeof text, hits);",
+        "    return 0;",
+        "}"
+      ]
+    },
+    {
+      "title": "2.3 类型转换与溢出",
+      "body": [
+        "一个求和循环写成 for (unsigned i = n; i >= 0; --i)，程序永远停不下来；另一段代码用 a + b < a 判断加法是否溢出，开启优化后判断被整个删掉。这两个现象分别来自类型转换规则和「溢出到底算不算错误」这一点。",
+        "转换分两类：隐式转换由编译器在赋值、函数传参、算术运算、返回时自动插入；显式转换（cast）由 (类型)expr 写出。隐式转换的目标不是「更精确」，而是一套由标准规定、与符号性和 rank 绑定的规则；理解规则比记住个别结论更重要。",
+        "第一条规则是整型提升（integer promotion）：rank 低于 int 的类型，即 char、short、位域、枚举，参与算术运算前先转换成 int；只有当 int 装不下它的全部取值时才转成 unsigned int（例如 16 位平台上 16 位的 unsigned short）。所以两个 unsigned char 相加时中间结果是 int，不会在 8 位处回绕。",
+        "第二条是寻常算术转换（usual arithmetic conversions）：先做整型提升，任一侧是 long double、double 或 float 就统一到最宽的那个浮点；全为整数时按 rank 与符号性统一。规则可概括为三句：无符号类型 rank 不低于有符号类型时转成无符号；否则若有符号类型能表示无符号类型的全部值就转有符号；再否则双方都转成有符号类型的无符号对应类型。int 与 unsigned int 相遇永远落在第一种，于是 -1 < 1u 为假。",
+        "溢出要分两种。无符号整数按 2^N 取模回绕（C17 6.2.5），结果确定，可以放心用来做哈希或校验和；有符号整数溢出是未定义行为（C17 6.5），编译器有权假设它不发生，于是能据 a+1 > a 恒真删掉检查、把循环次数改成闭式公式。想观察真实行为可在编译时加 -fsanitize=undefined（UBSan），它会在运行时报 signed integer overflow，代价是拖慢执行速度，因此通常只在测试构建里开启。",
+        "把宽类型赋给窄类型时发生截断（truncation），符号信息可能靠符号扩展（sign extension）补到高位。无符号目标类型上的结果按 2^N 取模，例如 (unsigned char)300 得 44；有符号目标类型装不下时的结果由实现定义（implementation-defined，C17 6.3.1.3），gcc 采用取模，但标准不保证。浮点转整数向零截断，(int)-3.9 得 -3；若被转换的值超出目标类型范围则是未定义行为，(int)1e20 不可依赖。",
+        "显式强转只是把规则写明，并不能让越界变得合法。检查有符号溢出要用已定义的运算，例如先判断 b > 0 && a > INT_MAX - b；gcc 与 clang 也提供 __builtin_add_overflow。这条规则还与 2.4 的整数表示紧密相关：补码下最高位是符号位，回绕与截断都发生在二进制层。写位运算前先把类型统一到无符号，能省掉许多这类问题。"
+      ],
+      "knowledge": [
+        "整型提升（integer promotion）：rank 低于 int 的整型（char、short、位域、枚举）参与算术运算前先转换；int 装得下就转 int，否则转 unsigned int。因此两个 unsigned char 相加的结果类型是 int，不会在 8 位处回绕。",
+        "寻常算术转换在整型提升之后进行：任一侧为 long double、double、float 就统一到最宽的浮点类型；否则按 rank 与符号性统一，符号相同时取 rank 高者。这是所有隐式转换的主干规则，赋值与传参都建立在它之上。",
+        "有符号与无符号混算的三条规则：无符号侧 rank 不低于有符号侧时转成无符号侧类型；否则若有符号类型能表示无符号类型的全部值则转有符号；再否则双方都转成有符号类型的无符号对应类型。int 与 unsigned int 相遇总落在第一条。",
+        "有符号整数溢出是未定义行为（C17 6.5）：编译器可假设它不发生，据此删除溢出检查、合并循环。可用 -fsanitize=undefined 在运行时捕获 signed integer overflow，或用 __builtin_add_overflow 做无分支检查。",
+        "无符号整数运算按 2^N 取模回绕，结果完全确定：0u - 1u 得 UINT_MAX。这使倒序循环 for (unsigned i = n; i >= 0; --i) 条件恒真，应改写为 for (unsigned i = n; i-- > 0;) 或改用有符号下标。",
+        "浮点转整数向零截断：(int)3.99 得 3、(int)-3.99 得 -3；若值或结果超出目标类型范围则为未定义行为，(int)1e20 不受标准保护。需要可控舍入时用 math.h 的 trunc、floor、ceil、lround，并在转换前检查范围。",
+        "赋值、传参、return 中的窄化转换：目标为无符号时按 2^N 取模，例如 (unsigned char)300 得 44；目标为有符号且值不可表示时结果由实现定义（C17 6.3.1.3），gcc 采用取模，但这与算术溢出的未定义行为是两套规则。"
+      ],
+      "examples": [
+        {
+          "question": "unsigned int u = 3; int i = -1; 表达式 i < u 的结果是什么？请写出推导过程。",
+          "steps": [
+            "比较运算的操作数先做寻常算术转换，两侧类型分别是 int 与 unsigned int。",
+            "按规则，无符号侧 rank 不低于有符号侧，于是 int 一侧被转换成 unsigned int。",
+            "i 的值 -1 转成 unsigned int 时按 2^32 取模，得到 4294967295。",
+            "4294967295 < 3 为假，整个表达式值为 0。"
+          ],
+          "answer": "结果是 0（假）。-1 被转换成 unsigned int 的 4294967295 后与 3 比较，自然不成立。这类代码用 gcc -Wextra 会触发 -Wsign-compare 警告，修法是把两侧统一到同一类型，或确认非负后改用无符号类型。"
+        },
+        {
+          "question": "在 8 位 unsigned char 与 signed char 上，unsigned char c = 300; 与 signed char s = 200; 的结果分别是什么？",
+          "steps": [
+            "unsigned char 的范围是 0..255，转换按 2^8 取模：300 mod 256 = 44。",
+            "所以 c 最终是 44，这一步在标准中是良定义的，结果确定。",
+            "signed char 装不下 200，标准把这种转换规定为实现定义或发出实现定义的信号。",
+            "gcc 采用按位截断再按补码解释，200 的位模式 11001000 解释为 -56，因此 s 是 -56。"
+          ],
+          "answer": "c 等于 44，因为无符号转换按 256 取模；s 在 gcc 上等于 -56，但标准只要求实现定义，换个编译器未必相同。要可移植，应先判断 200 是否大于 SCHAR_MAX 再决定行为，不要把越界赋值当成可靠的取模运算。"
+        },
+        {
+          "question": "为什么用 if (a + b < a) 判断 int 加法溢出不可靠？给出符合标准的写法。",
+          "steps": [
+            "若 a、b 为 int，a + b 一旦溢出就已是未定义行为，程序在该表达式上失去可依赖的语义。",
+            "编译器可以假设有符号溢出不发生，于是在 -O2 下把 a + b < a 视为恒假并删除整个检查。",
+            "正确做法是只用不会溢出的运算做前判断：b > 0 时比较 a 与 INT_MAX - b。",
+            "b < 0 时比较 a 与 INT_MIN - b；两个条件都不成立才执行 a + b。"
+          ],
+          "answer": "因为 a + b 溢出本身已是未定义行为，编译器可据「永不溢出」的假设优化掉后续判断。安全写法是：if (b > 0 && a > INT_MAX - b) 判定溢出；if (b < 0 && a < INT_MIN - b) 判定下溢；否则 a + b 安全。也可使用 gcc/clang 的 __builtin_add_overflow。"
+        }
+      ],
+      "pitfalls": [
+        "倒序循环写成 for (unsigned i = n; i >= 0; --i)：无符号数永远不小于 0，条件恒真，回调到下标回绕时越界。修正：改成 for (unsigned i = n; i-- > 0;) 或改用有符号下标。",
+        "用 a + b < a 检测有符号溢出：溢出本身已是未定义行为，-O2 下检查可能被整块删除。修正：改为 b > 0 && a > INT_MAX - b 的前判断，或使用 __builtin_add_overflow。",
+        "以为把越界浮点强转成 int 会饱和到 INT_MAX/INT_MIN：标准规定越界是未定义行为，x86 上常见结果是 INT_MIN。修正：转换前用 isnan 与范围比较检查，或使用 lround 并检查 errno 与浮点异常标志。",
+        "在 if (n < sizeof(int)) 里混用有符号与无符号：n 为 -1 时被转换成很大的无符号值，条件为真。修正：把 sizeof 结果转成有符号类型并确认范围，或让比较双方同为 size_t 或同为 int。"
+      ],
+      "exercises": [
+        {
+          "level": "基础",
+          "question": "printf(\"%d\\n\", -1 < 1u); 输出什么？说明其中的转换过程。",
+          "hint": "比较前会做寻常算术转换。",
+          "answer": "输出 0。-1 是 int，1u 是 unsigned int，按寻常算术转换 int 一侧转为 unsigned int，-1 变成 4294967295，比较不成立。同理 -1 < 0u 也为假；写循环条件与边界判断时要留意这种符号混用，gcc -Wextra 会给出 -Wsign-compare 警告。"
+        },
+        {
+          "level": "基础",
+          "question": "unsigned char c = 260; 与 signed char s = 130; 在 gcc 上的结果分别是什么？哪一步是标准保证的，哪一步是实现定义的？",
+          "hint": "无符号按取模，有符号装不下由实现决定。",
+          "answer": "c 的转换按 2^8 取模：260 - 256 = 4，结果是标准保证的；s 的 130 超出 signed char 上限 127，标准规定这种转换是实现定义的，gcc 上按位截断得到 -126。可移植代码应在赋值前判断范围，或改写为无符号类型再做解释。"
+        },
+        {
+          "level": "提高",
+          "question": "写一个不依赖编译器内建函数的 int 加法溢出检查，并说明每步为什么不会溢出。",
+          "hint": "INT_MAX - b 与 INT_MIN - b 只在 b 的符号确定时安全。",
+          "answer": "int add_ok(int a, int b, int *out) { if (b > 0 && a > INT_MAX - b) return 1; if (b < 0 && a < INT_MIN - b) return 1; *out = a + b; return 0; } b > 0 时 INT_MAX - b 不会下溢，b < 0 时 INT_MIN - b 不会上溢，两个减法都是已定义运算，只有通过检查才执行 a + b。"
+        },
+        {
+          "level": "综合",
+          "question": "同一段 int 溢出代码在 -O2 与 -O2 -fsanitize=undefined 下表现不同，请解释原因并给出安全改写。",
+          "hint": "未定义行为给了优化器自由，UBSan 则在运行时插桩检查。",
+          "answer": "有符号溢出是未定义行为，-O2 下编译器可假设 a + 1 > a 恒真，把 if 分支整个删掉，程序看似正常却逻辑错误；UBSan 会插入运行时检查，命中时打印 signed integer overflow 并终止。安全改写是 b > 0 时先判断 a > INT_MAX - b，或直接用 __builtin_add_overflow 做无 UB 检查。"
+        }
+      ],
+      "code": [
+        "#include <stdio.h>",
+        "#include <limits.h>",
+        "",
+        "static int add_overflow(int a, int b, int *out) {",
+        "    if (b > 0 && a > INT_MAX - b) return 1;",
+        "    if (b < 0 && a < INT_MIN - b) return 1;",
+        "    *out = a + b;",
+        "    return 0;",
+        "}",
+        "",
+        "int main(void) {",
+        "    unsigned int u = 3u;",
+        "    int i = -1;",
+        "    int sum = 0;",
+        "    unsigned char small = (unsigned char)300;",
+        "",
+        "    printf(\"(unsigned)i = %u, (unsigned)i < u = %d\\n\", (unsigned)i, (unsigned)i < u);",
+        "    printf(\"small = %u\\n\", (unsigned)small);",
+        "    if (add_overflow(41, 1, &sum) == 0) printf(\"41 + 1 = %d\\n\", sum);",
+        "    if (add_overflow(INT_MAX, 1, &sum) != 0) printf(\"INT_MAX + 1 溢出，已拒绝\\n\");",
+        "    u = u - 4u;",
+        "    printf(\"u 回绕到 %u\\n\", u);",
+        "    return 0;",
+        "}"
+      ]
+    },
+    {
+      "title": "2.4 sizeof、取值范围与整数表示",
+      "body": [
+        "把统计数组长度的代码封装成函数后，长度突然从 10 变成 2；用 %d 打印 sizeof 的结果，在 64 位机器上打出莫名其妙的数。要弄清这两件事，需要把 sizeof 当成运算符而不是函数，并理解数组名在什么位置会退化成指针。再加上补码与字节序，就构成了理解整数与对象布局的地基。",
+        "sizeof 是一元运算符，优先级与 &、* 同级，结果是 size_t（定义在 stddef.h 的无符号整型），单位是「字节」，而一个字节包含多少位由 CHAR_BIT 决定，sizeof(char) 恒等于 1。它表达的是对象或类型的字节数，不是元素个数，也不是 malloc 实际可用的空间，更不是数组的容量上限。",
+        "sizeof 的操作数在编译期推导（变长数组除外），且不求值：sizeof(i++) 不会让 i 自增，sizeof(arr[5]) 也不会真的读取越界元素。作用于数组名得到整个数组的字节数；作用于指针得到指针本身的宽度（64 位平台通常 8）；作用于结构体时包含对齐填充；作用于函数形参，因形参已是指针类型，得到的是指针大小。同一行代码在不同 ABI 下打印出不同数值属于正常现象，判断标准是标准怎么规定，而不是某台机器给出多少。",
+        "数组到指针的退化（decay）几乎出现在所有表达式中，只有 sizeof、& 以及用字符串字面量初始化字符数组这几个位置例外。于是 void f(int a[10]) 里的 10 被完全忽略，等价于 int *a，函数内 sizeof a 恒为指针宽度。sizeof(a)/sizeof(a[0]) 只在数组类型于作用域内可见时成立，跨函数必须显式传长度，或在宏里用 _Generic 拒绝指针实参。",
+        "整数在内存里按位（bit）排列。C17 允许原码、反码、补码三种表示，主流实现都是补码：-x 等于 ~x+1，n 位有符号范围是 -2^(n-1) 到 2^(n-1)-1，无符号是 0 到 2^n-1；C23 起补码被强制。C17 中负数右移是实现定义的，C23 规定为算术右移，因此可移植代码不要对负数做右移，改写成除以 2 的幂更安全。",
+        "C17 的 printf 没有 %b，输出二进制要自己按位循环，C23 才正式引入 %b；十六进制用 %x/%X，八进制用 %o，加 # 会补前缀。查看一个整数在内存里的字节排列要看字节序（endianness）：x86-64 与 ARM64 常见小端（little-endian），网络字节序是大端（big-endian）。用 unsigned char * 指向对象逐字节读取，是最简单也最稳妥的检测方式，其他写法都可能踩到对齐或严格别名规则。",
+        "固定宽度类型与格式串的配对是本节落点：uint64_t 在 LP64 上等价于 unsigned long、在 LLP64 上等价于 unsigned long long，所以必须用 inttypes.h 的 PRIu64 拼格式串，写成 printf(\"%\" PRIu64 \"\\n\", v)。sizeof 得到的是 size_t，与 int 混算时会被提升或截断，循环变量与比较一律用 size_t 更安全，若确要与 int 互转必须先确认范围。这些结论会在指针、结构体对齐与序列化章节反复出现。"
+      ],
+      "knowledge": [
+        "sizeof 是运算符而非函数，优先级与一元运算符相同，结果类型为 size_t（定义在 stddef.h 的无符号整型）。单位是字节，字节的位数由 CHAR_BIT 给出，sizeof(char) 恒等于 1，即使 CHAR_BIT 是 16。",
+        "除变长数组外，sizeof 的操作数不求值：sizeof(i++) 不会改变 i，sizeof(arr[10]) 也不会真正访问越界元素。变长数组的 sizeof 在运行时计算，其操作数同样不被求值。",
+        "sizeof 作用于数组名得到整个数组的字节数；作用于指针得到指针宽度（64 位平台通常 8 字节）；作用于结构体包含对齐填充，因此不等于成员尺寸之和。数组名在 sizeof 与 & 之下不退化。",
+        "形参写成 int a[10] 时方括号里的 10 被忽略，实际类型是 int *，函数内 sizeof a 恒为指针大小。sizeof(a)/sizeof(a[0]) 只在数组真实类型可见处有效，跨函数必须显式传长度。",
+        "定宽类型的格式串用 inttypes.h 的宏，如 PRIu64，写法为 printf(\"%\" PRIu64 \"\\n\", v)。uint64_t 在 LP64 上是 unsigned long、在 LLP64 上是 unsigned long long，写死 %lu 或 %llu 必有一种平台失配。",
+        "C17 允许原码、反码、补码三种整数表示，C23 起强制二进制补码。n 位补码有符号范围是 -2^(n-1) 到 2^(n-1)-1，-x 等于 ~x+1；C17 中负数右移是实现定义的，C23 规定为算术右移。",
+        "字节序描述多字节整数在内存中的排列：小端把最低有效字节放在最低地址（x86-64、ARM64 常见），大端相反。检测方法是用 unsigned char * 指向已知值逐字节读取；跨网络传输时要显式做主机序与网络序转换。"
+      ],
+      "examples": [
+        {
+          "question": "int a[10]; 在 main 内用 sizeof(a)/sizeof(a[0]) 得多少？把它传进 void f(int a[10]) 后，函数内同样的表达式又得多少？",
+          "steps": [
+            "在 main 内 a 的类型是 int[10]，假设 int 为 4 字节，sizeof(a) 等于 40。",
+            "sizeof(a[0]) 即 sizeof(int) 等于 4，相除得 10，长度正确。",
+            "传入 f 后，形参 int a[10] 中的 10 被忽略，实际类型退化为 int *。",
+            "函数内 sizeof(a) 是 8（64 位指针），再除以 4 得 2，与真实长度无关。"
+          ],
+          "answer": "main 内得 10，函数内得 2。原因是数组作实参时退化为指针，形参的数组写法不携带长度信息；正确做法是把长度作为另一个参数传入，或只在数组仍具数组类型的同一作用域内用 sizeof 相除求个数。"
+        },
+        {
+          "question": "uint32_t w = 0x01020304; 如何判断本机字节序？在小端机器上 ((unsigned char *)&w)[0] 的值是多少？",
+          "steps": [
+            "声明 const unsigned char *p = (const unsigned char *)&w; 用字符指针检查对象表示，这是标准允许的方式。",
+            "小端的定义是最低有效字节放在最低地址；0x01020304 的最低有效字节是 0x04。",
+            "因此小端机器上 p[0] 等于 0x04、p[3] 等于 0x01；大端机器上正好相反。",
+            "判断方法就是看 p[0] 是 0x04 还是 0x01，不需要外部库；网络传输时用 htonl/ntohl 做转换。"
+          ],
+          "answer": "把对象地址转成 unsigned char * 逐字节查看即可：小端机器上 p[0] 为 0x04，大端机器上为 0x01。x86-64 与常见 ARM64 都是小端。需要跨平台序列化时应显式约定字节序，而不是直接写出整块内存。"
+        },
+        {
+          "question": "uint8_t 的值 0xF6 按有符号 8 位解释是多少？为什么 int8_t 的范围是 -128..127 而不是 -127..127？",
+          "steps": [
+            "0xF6 的 8 位二进制是 1111 0110，最高位为 1，按补码解释是负数。",
+            "补码求值：~0xF6 + 1 = 0x09 + 1 = 0x0A = 10，所以该值是 -10。",
+            "n 位补码中负数编码有 2^(n-1) 个，比正数多一个，8 位时覆盖 -128 到 -1。",
+            "正数与零占另外 128 个编码，于是范围为 -128..127，-128 没有对应的正数。"
+          ],
+          "answer": "0xF6 按补码解释为 -10。8 位补码共 256 个编码，负数占 128 个（-128 到 -1），正数与零占 128 个（0 到 127），因此范围是 -128..127。这也解释了为什么 -INT_MIN 属于未定义行为：它没有可表示的正数对应值。"
+        }
+      ],
+      "pitfalls": [
+        "用 %d 打印 sizeof 的结果：size_t 在 64 位平台是 8 字节无符号类型，与 %d 不匹配属于未定义行为，常见现象是只显示低 32 位。修正：统一使用 %zu。",
+        "在函数内用 sizeof(a)/sizeof(a[0]) 求长度：数组参数已经退化为指针，结果恒为 8/4 等于 2。修正：把长度作为独立参数传入，或用结构体包住数组以减少误用。",
+        "以为 sizeof 会执行操作数：sizeof(i++) 中的自增永远不会发生，sizeof(func()) 也不会调用函数。修正：需要副作用时把表达式单独写成语句，并注意变长数组的 sizeof 是运行时求值。",
+        "以为结构体大小等于成员大小之和：sizeof(struct) 包含对齐填充，int 加 char 的结构体常常是 8 字节而不是 5。修正：用 sizeof 而不是手算，序列化时逐字段写出，避免直接写出整块内存。"
+      ],
+      "exercises": [
+        {
+          "level": "基础",
+          "question": "64 位平台上 int a[10]; int *p = a; 求 sizeof(a) 与 sizeof(p)，并说明数组名为何不退化为指针。",
+          "hint": "sizeof 是少数不退化的语境之一。",
+          "answer": "sizeof(a) 为 40（10 乘 4 字节），sizeof(p) 为 8（64 位指针）。数组名在 sizeof、& 以及用于初始化字符数组的字面量这几个语境中保持数组类型，其余表达式中都退化为指向首元素的指针，所以 sizeof(a)/sizeof(a[0]) 只有在数组类型可见时才正确。"
+        },
+        {
+          "level": "基础",
+          "question": "写出求数组元素个数的宏，并说明它对指针实参为何失效。",
+          "hint": "宏内部用 sizeof 相除。",
+          "answer": "#define ARRAY_LEN(a) (sizeof(a) / sizeof((a)[0]))。它依赖操作数仍是数组类型：若传入函数参数这类已退化为指针的实参，sizeof(a) 得到指针宽度，除以元素宽度后得到 2 左右的无意义值且不会报错。可用 C11 的 _Generic 或编译器警告让指针实参直接编译失败。"
+        },
+        {
+          "level": "提高",
+          "question": "uint64_t 的值用 printf 打印，为什么不能固定写 %lu 或 %llu？给出正确写法。",
+          "hint": "LP64 与 LLP64 上 uint64_t 的底层类型不同。",
+          "answer": "uint64_t 只是「某个恰好 64 位的无符号整型」的别名：LP64 上通常是 unsigned long，LLP64 上通常是 unsigned long long。固定写 %lu 会在一种平台失配，写 %llu 会在另一种平台失配，都属未定义行为。正确写法是 printf(\"%\" PRIu64 \"\\n\", v)，让 inttypes.h 的宏自行拼出格式串。"
+        },
+        {
+          "level": "综合",
+          "question": "写一段判断本机字节序的代码，并说明为什么必须用字符指针而不能用整型指针读取。",
+          "hint": "哪种类型保证可以检查任意对象的表示？",
+          "answer": "把 uint32_t w = 0x01020304u 的地址转成 const unsigned char *p，看 p[0] 是 0x04（小端）还是 0x01（大端）。必须用字符指针有两条理由：把整型指针强转到另一种更严格对齐的类型再解引用可能违反对齐要求，属未定义行为；且只有 unsigned char 保证没有填充位，能可靠地逐字节查看对象表示。"
+        }
+      ],
+      "code": [
+        "#include <stdio.h>",
+        "#include <stdint.h>",
+        "#include <inttypes.h>",
+        "",
+        "#define ARRAY_LEN(a) (sizeof(a) / sizeof((a)[0]))",
+        "",
+        "static void print_binary(uint8_t v) {",
+        "    for (int bit = 7; bit >= 0; --bit) putchar(((v >> bit) & 1u) ? '1' : '0');",
+        "    putchar('\\n');",
+        "}",
+        "",
+        "int main(void) {",
+        "    int a[10] = {0};",
+        "    uint64_t big = UINT64_C(1234567890123);",
+        "    uint32_t word = 0x01020304u;",
+        "    const unsigned char *p = (const unsigned char *)&word;",
+        "",
+        "    printf(\"sizeof a=%zu ARRAY_LEN(a)=%zu sizeof(int*)=%zu\\n\",",
+        "           sizeof a, ARRAY_LEN(a), sizeof(int *));",
+        "    printf(\"big = %\" PRIu64 \"\\n\", big);",
+        "    printf(\"低地址首字节 = 0x%02X（小端应为 04）\\n\", p[0]);",
+        "    print_binary((uint8_t)(word >> 24));",
+        "    return 0;",
+        "}"
+      ]
+    }
+  ]
+}

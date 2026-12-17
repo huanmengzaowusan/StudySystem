@@ -9854,6 +9854,1151 @@
         "在边界内扫描时不断更新下一跳的最远位置，走到边界就必须再跳一次。"
       ],
       "knowledge": "other"
+    },
+    {
+      "id": "p-macro-square",
+      "title": "宏定义求平方",
+      "difficulty": "入门",
+      "tags": [
+        "宏",
+        "预处理"
+      ],
+      "knowledge": "preprocessor",
+      "statement": "读入一个整数 n，用函数式宏 SQUARE(x) 计算并输出 n 的平方。要求宏的参数和整体都加括号，避免运算符优先级问题。",
+      "input": "一行一个整数 n（-1000 ≤ n ≤ 1000）。",
+      "output": "一行一个整数，表示 n 的平方。",
+      "sample": [
+        "输入：",
+        "-7",
+        "输出：49"
+      ],
+      "hint": "写成 #define SQUARE(x) ((x) * (x))；如果只写 x * x，SQUARE(n + 1) 会展开成 n + 1 * n + 1。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "#define SQUARE(x) ((x) * (x))",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1) return 1;",
+        "    printf(\"%d\\n\", SQUARE(n));",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "宏在预处理阶段做纯文本替换，不进行类型检查，也不分配栈帧。",
+        "参数和整个表达式都加括号，才能保证 SQUARE(a + b) 展开为 ((a + b) * (a + b)) 而不是 a + b * a + b。",
+        "宏参数如果带副作用（如 SQUARE(i++)），会被求值多次，这是宏相比函数的主要风险。"
+      ]
+    },
+    {
+      "id": "p-macro-max",
+      "title": "带参宏求最大值",
+      "difficulty": "简单",
+      "tags": [
+        "宏",
+        "预处理"
+      ],
+      "knowledge": "preprocessor",
+      "statement": "读入两个整数 a、b，用宏 MAX(a, b) 输出较大值。请说明为什么 MAX(i++, j++) 这样的调用是危险的。",
+      "input": "一行两个整数 a、b（-10000 ≤ a, b ≤ 10000）。",
+      "output": "一行一个整数，表示较大值。",
+      "sample": [
+        "输入：",
+        "3 8",
+        "输出：8"
+      ],
+      "hint": "宏体写成 ((a) > (b) ? (a) : (b))，注意条件运算符的优先级低于比较运算符。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "#define MAX(a, b) ((a) > (b) ? (a) : (b))",
+        "",
+        "int main(void) {",
+        "    int a, b;",
+        "    if (scanf(\"%d %d\", &a, &b) != 2) return 1;",
+        "    printf(\"%d\\n\", MAX(a, b));",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "宏展开后 a 和 b 各出现两次，MAX(i++, j++) 会让 i 和 j 自增两次。",
+        "条件运算符 ?: 的优先级低于 >，所以宏体整体必须加括号。",
+        "需要类型安全和单次求值时，应改用 inline 函数或 C11 的 _Generic 泛型宏。"
+      ]
+    },
+    {
+      "id": "p-conditional-compile",
+      "title": "条件编译分级输出",
+      "difficulty": "简单",
+      "tags": [
+        "条件编译",
+        "预处理"
+      ],
+      "knowledge": "preprocessor",
+      "statement": "程序里定义 LEVEL 为 2，用条件编译指令让它在 LEVEL >= 2 时输出 advanced，否则输出 basic。把 LEVEL 改成 1 重新编译，输出应变为 basic。",
+      "input": "无输入。",
+      "output": "一行字符串：advanced 或 basic。",
+      "sample": [
+        "输入：",
+        "（无输入）",
+        "输出：advanced"
+      ],
+      "hint": "#if LEVEL >= 2 ... #else ... #endif；被排除的分支不会参与编译。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "#define LEVEL 2",
+        "",
+        "int main(void) {",
+        "#if LEVEL >= 2",
+        "    printf(\"advanced\\n\");",
+        "#else",
+        "    printf(\"basic\\n\");",
+        "#endif",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "#if 在预处理阶段求值，条件为假的分支不会生成目标代码。",
+        "#ifdef 只判断宏是否定义，#if 还能比较数值，适合版本分级和功能开关。",
+        "条件编译常用于跨平台适配、调试开关和按配置裁剪功能，比运行期 if 更彻底。"
+      ]
+    },
+    {
+      "id": "p-macro-stringify",
+      "title": "字符串化与记号连接",
+      "difficulty": "中等",
+      "tags": [
+        "宏",
+        "字符串化",
+        "预处理"
+      ],
+      "knowledge": "preprocessor",
+      "statement": "用 # 把宏参数转成字符串，用 ## 连接两个记号。输出 STR(hello) 和 CAT(12, 34) 的结果，两者用空格分隔。",
+      "input": "无输入。",
+      "output": "一行：hello 1234。",
+      "sample": [
+        "输入：",
+        "（无输入）",
+        "输出：hello 1234"
+      ],
+      "hint": "STR(x) 展开为 #x，CAT(a, b) 展开为 a##b；## 两侧的记号会被拼成一个新记号。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "#define STR(x) #x",
+        "#define CAT(a, b) a##b",
+        "",
+        "int main(void) {",
+        "    printf(\"%s %d\\n\", STR(hello), CAT(12, 34));",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "# 只能出现在函数式宏的参数位置，把实参的原始拼写转成字符串字面量。",
+        "## 把左右两个记号粘贴成一个记号，CAT(12, 34) 会得到整数 1234。",
+        "如果参数本身是宏，想先展开再字符串化，需要再加一层间接宏，例如 #define XSTR(x) STR(x)。"
+      ]
+    },
+    {
+      "id": "p-macro-variadic",
+      "title": "可变参数日志宏",
+      "difficulty": "中等",
+      "tags": [
+        "宏",
+        "可变参数",
+        "预处理"
+      ],
+      "knowledge": "preprocessor",
+      "statement": "定义可变参数宏 LOG(fmt, ...)，在格式化输出前加上 \"[LOG] \" 前缀并换行。读入一个整数 n，输出 n 的值。",
+      "input": "一行一个整数 n。",
+      "output": "一行：[LOG] n=整数。",
+      "sample": [
+        "输入：",
+        "42",
+        "输出：[LOG] n=42"
+      ],
+      "hint": "宏体写成 printf(\"[LOG] \" fmt \"\\n\", __VA_ARGS__)；C99 起支持可变参数宏。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "#define LOG(fmt, ...) printf(\"[LOG] \" fmt \"\\n\", __VA_ARGS__)",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1) return 1;",
+        "    LOG(\"n=%d\", n);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "__VA_ARGS__ 代表 ... 捕获到的全部实参，只在可变参数宏里可用。",
+        "fmt 是字符串字面量，编译器会把 \"[LOG] \" 和 fmt 拼接成一个格式串。",
+        "可变参数为空时，标准 C 写法需要 __VA_OPT__（C23）或编译器扩展 ##__VA_ARGS__，否则会多出一个逗号。"
+      ]
+    },
+    {
+      "id": "p-assert-positive",
+      "title": "用 assert 检查输入",
+      "difficulty": "入门",
+      "tags": [
+        "assert",
+        "调试",
+        "错误处理"
+      ],
+      "knowledge": "debug",
+      "statement": "读入 n 和 n 个整数，用 assert(n > 0) 检查输入规模，然后输出所有整数的和。评测输入保证 n > 0。",
+      "input": "第一行一个整数 n（1 ≤ n ≤ 100），第二行 n 个整数。",
+      "output": "一行一个整数，表示所有整数的和。",
+      "sample": [
+        "输入：",
+        "3",
+        "1 2 3",
+        "输出：6"
+      ],
+      "hint": "包含 <assert.h>；assert 在定义 NDEBUG 时会被编译掉。",
+      "code": [
+        "#include <stdio.h>",
+        "#include <assert.h>",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1) return 1;",
+        "    assert(n > 0);",
+        "    int sum = 0;",
+        "    for (int i = 0; i < n; i += 1) {",
+        "        int value;",
+        "        if (scanf(\"%d\", &value) != 1) return 1;",
+        "        sum += value;",
+        "    }",
+        "    printf(\"%d\\n\", sum);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "assert 用于捕捉\"程序内部不该发生\"的状态，不是给用户输入做友好提示。",
+        "定义 NDEBUG 后 assert 会消失，所以断言表达式里不要放有副作用的代码。",
+        "需要面向用户的错误处理时，应显式检查并输出错误信息，而不是依赖 assert。"
+      ]
+    },
+    {
+      "id": "p-strtol-parse",
+      "title": "用 strtol 安全解析整数",
+      "difficulty": "简单",
+      "tags": [
+        "strtol",
+        "errno",
+        "错误处理"
+      ],
+      "knowledge": "debug",
+      "statement": "读入一个不含空白的字符串，用 strtol 解析为长整数。如果字符串含非法字符或超出 long 范围，输出 invalid；否则输出解析结果。评测输入保证是合法整数。",
+      "input": "一行一个字符串（长度不超过 63，不含空白）。",
+      "output": "一行：解析出的整数，或 invalid。",
+      "sample": [
+        "输入：",
+        "12345",
+        "输出：12345"
+      ],
+      "hint": "解析前把 errno 置 0；用 endptr 检查是否整串都被消费，用 ERANGE 判断溢出。",
+      "code": [
+        "#include <stdio.h>",
+        "#include <stdlib.h>",
+        "#include <errno.h>",
+        "#include <limits.h>",
+        "",
+        "int main(void) {",
+        "    char buf[64];",
+        "    if (scanf(\"%63s\", buf) != 1) return 1;",
+        "    errno = 0;",
+        "    char *end = NULL;",
+        "    long value = strtol(buf, &end, 10);",
+        "    if (errno == ERANGE || end == buf || *end != '\\0') {",
+        "        printf(\"invalid\\n\");",
+        "        return 0;",
+        "    }",
+        "    printf(\"%ld\\n\", value);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "atoi 无法报告错误；strtol 通过 endptr 和 errno 提供完整的失败信息。",
+        "errno 是全局状态，调用前必须手动清零，否则会残留上一次调用的错误。",
+        "end == buf 表示一个字符都没解析；*end != '\\0' 表示只解析了前缀，后面还有非法字符。"
+      ]
+    },
+    {
+      "id": "p-input-validate",
+      "title": "防御性输入校验",
+      "difficulty": "简单",
+      "tags": [
+        "错误处理",
+        "边界检查"
+      ],
+      "knowledge": "debug",
+      "statement": "读入 n，如果 n 不在 1..100 范围内，输出 invalid；否则再读入 n 个整数并输出最大值。",
+      "input": "第一行一个整数 n，随后 n 个整数（n 在范围内时）。",
+      "output": "一行：最大值，或 invalid。",
+      "sample": [
+        "输入：",
+        "5",
+        "3 9 2 7 1",
+        "输出：9"
+      ],
+      "hint": "先检查 scanf 的返回值，再检查 n 的范围；读入数组时同样要检查每次 scanf。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) {",
+        "        printf(\"invalid\\n\");",
+        "        return 0;",
+        "    }",
+        "    int best = 0;",
+        "    for (int i = 0; i < n; i += 1) {",
+        "        int value;",
+        "        if (scanf(\"%d\", &value) != 1) {",
+        "            printf(\"invalid\\n\");",
+        "            return 0;",
+        "        }",
+        "        if (i == 0 || value > best) best = value;",
+        "    }",
+        "    printf(\"%d\\n\", best);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "scanf 的返回值是成功转换的项数，不检查它就无法发现输入格式错误。",
+        "边界值（n = 1、n = 100、全负数）是输入校验最容易漏测的地方。",
+        "防御性编程的原则是：所有外部输入都不可信，先校验再使用。"
+      ]
+    },
+    {
+      "id": "p-debug-log",
+      "title": "条件编译调试日志",
+      "difficulty": "中等",
+      "tags": [
+        "调试",
+        "条件编译",
+        "日志"
+      ],
+      "knowledge": "debug",
+      "statement": "定义 DEBUG 为 1，用条件编译让程序先输出一行调试信息 debug: n=整数，再输出结果 result=两倍值。把 DEBUG 改成 0 重新编译，调试信息应消失。",
+      "input": "一行一个整数 n。",
+      "output": "两行：debug: n=整数 和 result=整数。",
+      "sample": [
+        "输入：",
+        "5",
+        "输出：debug: n=5",
+        "result=10"
+      ],
+      "hint": "用 #if DEBUG 包住调试 printf，#endif 结束；发布版本用 -DDEBUG=0 覆盖。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "#define DEBUG 1",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1) return 1;",
+        "#if DEBUG",
+        "    printf(\"debug: n=%d\\n\", n);",
+        "#endif",
+        "    printf(\"result=%d\\n\", n * 2);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "条件编译在预处理阶段生效，关闭的调试代码不会进入最终二进制，没有运行期开销。",
+        "#if DEBUG 依赖宏的数值；#ifdef DEBUG 只判断是否定义，两者语义不同。",
+        "实际工程中通常把日志封装成宏，配合 __FILE__、__LINE__ 定位问题，并用编译选项统一开关。"
+      ]
+    },
+    {
+      "id": "p-safe-copy",
+      "title": "带容量检查的字符串拷贝",
+      "difficulty": "中等",
+      "tags": [
+        "边界检查",
+        "字符串",
+        "工程实践"
+      ],
+      "knowledge": "debug",
+      "statement": "实现 safe_copy(dst, cap, src)：当 src 的长度（含结尾 \\0）超过 cap 时返回 -1 且不写入，否则复制并返回 0。读入一个字符串和目标容量 cap，输出复制结果或 too long。评测输入保证可以放下。",
+      "input": "第一行一个不含空白的字符串（长度不超过 50），第二行一个整数 cap。",
+      "output": "一行：复制后的字符串，或 too long。",
+      "sample": [
+        "输入：",
+        "hello",
+        "10",
+        "输出：hello"
+      ],
+      "hint": "先用 strlen(src) + 1 计算所需空间，再决定是否复制；strncpy 不保证补 \\0。",
+      "code": [
+        "#include <stdio.h>",
+        "#include <string.h>",
+        "",
+        "static int safe_copy(char *dst, size_t cap, const char *src) {",
+        "    size_t need = strlen(src) + 1;",
+        "    if (need > cap) return -1;",
+        "    memcpy(dst, src, need);",
+        "    return 0;",
+        "}",
+        "",
+        "int main(void) {",
+        "    char src[64];",
+        "    int cap;",
+        "    if (scanf(\"%63s\", src) != 1) return 1;",
+        "    if (scanf(\"%d\", &cap) != 1 || cap <= 0) return 1;",
+        "    char dst[64];",
+        "    if (safe_copy(dst, (size_t)cap, src) != 0) {",
+        "        printf(\"too long\\n\");",
+        "        return 0;",
+        "    }",
+        "    printf(\"%s\\n\", dst);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "strncpy 在源串长度达到 n 时不会自动补结尾 \\0，是 C 字符串处理的经典坑。",
+        "容量参数 cap 表示目标缓冲区的总字节数，计算所需空间时要包含结尾 \\0。",
+        "函数返回错误码而不是直接终止程序，便于调用方决定回滚、提示或重试。"
+      ]
+    },
+    {
+      "id": "p-std-inttypes",
+      "title": "固定宽度整数与格式宏",
+      "difficulty": "入门",
+      "tags": [
+        "stdint",
+        "可移植性"
+      ],
+      "knowledge": "standards",
+      "statement": "包含 <stdint.h> 和 <inttypes.h>，用 int32_t 读入两个整数并输出它们的和，读入和输出都使用 SCNd32 / PRId32 格式宏。",
+      "input": "一行两个整数（均在 int32_t 范围内）。",
+      "output": "一行一个整数，表示两数之和。",
+      "sample": [
+        "输入：",
+        "1 2",
+        "输出：3"
+      ],
+      "hint": "scanf 用 \"%\" SCNd32，printf 用 \"%\" PRId32，两个宏都在 <inttypes.h> 中。",
+      "code": [
+        "#include <stdio.h>",
+        "#include <stdint.h>",
+        "#include <inttypes.h>",
+        "",
+        "int main(void) {",
+        "    int32_t a, b;",
+        "    if (scanf(\"%\" SCNd32 \" %\" SCNd32, &a, &b) != 2) return 1;",
+        "    int32_t sum = a + b;",
+        "    printf(\"%\" PRId32 \"\\n\", sum);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "int 的宽度随平台变化，int32_t 明确要求恰好 32 位，适合需要固定宽度的场景。",
+        "PRId32 / SCNd32 会展开成与 int32_t 匹配的格式串，避免手写 %d 在 long 为 64 位的平台上出错。",
+        "如果平台没有正好 32 位的类型，int32_t 就不会定义；需要\"至少 N 位\"时改用 int_least32_t。"
+      ]
+    },
+    {
+      "id": "p-std-sizeof",
+      "title": "sizeof 与标准保证",
+      "difficulty": "简单",
+      "tags": [
+        "sizeof",
+        "可移植性"
+      ],
+      "knowledge": "standards",
+      "statement": "输出两个判断结果：sizeof(char) 是否等于 1，sizeof(int) 是否不小于 sizeof(short)。两者都是 C 标准保证的性质。",
+      "input": "无输入。",
+      "output": "一行两个 true / false，用空格分隔。",
+      "sample": [
+        "输入：",
+        "（无输入）",
+        "输出：true true"
+      ],
+      "hint": "sizeof 的结果类型是 size_t，用 %zu 输出；比较表达式直接放进条件运算符即可。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "int main(void) {",
+        "    printf(\"%s %s\\n\",",
+        "           sizeof(char) == 1 ? \"true\" : \"false\",",
+        "           sizeof(int) >= sizeof(short) ? \"true\" : \"false\");",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "C 标准规定 sizeof(char) 恒为 1，且 sizeof(short) <= sizeof(int) <= sizeof(long) <= sizeof(long long)。",
+        "标准只规定最小范围，不规定具体字节数；同一份代码在 32 位和 64 位平台上 sizeof(long) 可能不同。",
+        "sizeof 是编译期运算符，不是函数；对数组使用时要区分数组和退化为指针的形参。"
+      ]
+    },
+    {
+      "id": "p-std-limits",
+      "title": "limits.h 的最小保证",
+      "difficulty": "简单",
+      "tags": [
+        "limits",
+        "可移植性"
+      ],
+      "knowledge": "standards",
+      "statement": "包含 <limits.h>，输出两个判断：INT_MAX 是否大于 32767，CHAR_BIT 是否等于 8。",
+      "input": "无输入。",
+      "output": "一行两个 true / false，用空格分隔。",
+      "sample": [
+        "输入：",
+        "（无输入）",
+        "输出：true true"
+      ],
+      "hint": "标准保证 int 至少 16 位，所以 INT_MAX 至少 32767；CHAR_BIT 在常见平台上为 8。",
+      "code": [
+        "#include <stdio.h>",
+        "#include <limits.h>",
+        "",
+        "int main(void) {",
+        "    printf(\"%s %s\\n\",",
+        "           INT_MAX > 32767 ? \"true\" : \"false\",",
+        "           CHAR_BIT == 8 ? \"true\" : \"false\");",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "INT_MAX 的最小保证值是 32767，实际平台通常是 2147483647。",
+        "CHAR_BIT 表示一个字节的位数，标准要求至少 8；绝大多数平台是 8。",
+        "需要精确宽度时用 stdint.h，需要\"至少多少位\"时用 limits.h 的保证值做条件编译。"
+      ]
+    },
+    {
+      "id": "p-std-bool",
+      "title": "stdbool 布尔类型",
+      "difficulty": "入门",
+      "tags": [
+        "stdbool",
+        "可移植性"
+      ],
+      "knowledge": "standards",
+      "statement": "包含 <stdbool.h>，读入两个整数 a、b，用 bool 保存 a > b 的结果并输出 true 或 false。",
+      "input": "一行两个整数 a、b。",
+      "output": "一行：true 或 false。",
+      "sample": [
+        "输入：",
+        "3 5",
+        "输出：false"
+      ],
+      "hint": "bool greater = a > b; 输出时用 greater ? \"true\" : \"false\"。",
+      "code": [
+        "#include <stdio.h>",
+        "#include <stdbool.h>",
+        "",
+        "int main(void) {",
+        "    int a, b;",
+        "    if (scanf(\"%d %d\", &a, &b) != 2) return 1;",
+        "    bool greater = a > b;",
+        "    printf(\"%s\\n\", greater ? \"true\" : \"false\");",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "C99 起 <stdbool.h> 提供 bool、true、false，本质上是 _Bool 和整数常量 1、0。",
+        "C23 把 bool、true、false 变成关键字，不再需要包含头文件。",
+        "关系运算符的结果是 int 类型的 0 或 1，赋给 bool 时才会转换。"
+      ]
+    },
+    {
+      "id": "p-std-alignof",
+      "title": "_Alignof 对齐查询",
+      "difficulty": "中等",
+      "tags": [
+        "对齐",
+        "C11",
+        "可移植性"
+      ],
+      "knowledge": "standards",
+      "statement": "用 C11 的 _Alignof 输出两个判断：char 的对齐是否等于 1，int 的对齐是否不小于 1。",
+      "input": "无输入。",
+      "output": "一行两个 true / false，用空格分隔。",
+      "sample": [
+        "输入：",
+        "（无输入）",
+        "输出：true true"
+      ],
+      "hint": "_Alignof(char) 返回 char 的对齐字节数；结果类型是 size_t。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "int main(void) {",
+        "    printf(\"%s %s\\n\",",
+        "           _Alignof(char) == 1 ? \"true\" : \"false\",",
+        "           _Alignof(int) >= 1 ? \"true\" : \"false\");",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "_Alignof 是 C11 引入的对齐查询运算符，返回类型所需的字节对齐数。",
+        "结构体成员之间可能插入填充字节，结构体大小往往大于成员大小之和。",
+        "需要手动控制布局时可用 _Alignas 指定对齐，跨平台序列化还要注意字节序。"
+      ]
+    },
+    {
+      "id": "p-c11-generic",
+      "title": "泛型选择宏",
+      "difficulty": "简单",
+      "tags": [
+        "_Generic",
+        "C11",
+        "泛型宏"
+      ],
+      "knowledge": "modern-c",
+      "statement": "用 _Generic 定义 TYPE_NAME(x)，对 int、double、char * 分别返回 \"int\"、\"double\"、\"string\"，其他类型返回 \"other\"。读入一个整数并输出它的类型名。",
+      "input": "一行一个整数。",
+      "output": "一行：int。",
+      "sample": [
+        "输入：",
+        "5",
+        "输出：int"
+      ],
+      "hint": "#define TYPE_NAME(x) _Generic((x), int: \"int\", double: \"double\", char *: \"string\", default: \"other\")。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "#define TYPE_NAME(x) _Generic((x), \\",
+        "    int: \"int\",                    \\",
+        "    double: \"double\",              \\",
+        "    char *: \"string\",              \\",
+        "    default: \"other\")",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1) return 1;",
+        "    printf(\"%s\\n\", TYPE_NAME(n));",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "_Generic 在编译期根据表达式的类型选择分支，不进行运行期判断。",
+        "匹配依据是表达式的类型，不是值；整型提升和数组退化会影响匹配结果。",
+        "泛型宏常与 sizeof、类型名打印、安全的 min/max 宏配合使用，是 C11 实现\"轻量泛型\"的主要手段。"
+      ]
+    },
+    {
+      "id": "p-c11-atomic",
+      "title": "原子整数累加",
+      "difficulty": "中等",
+      "tags": [
+        "stdatomic",
+        "C11",
+        "并发"
+      ],
+      "knowledge": "modern-c",
+      "statement": "用 <stdatomic.h> 的 atomic_int 保存累加和，把 1 到 n 依次加入，最后用 atomic_load 读出并输出。",
+      "input": "一行一个整数 n（1 ≤ n ≤ 10000）。",
+      "output": "一行一个整数，表示 1 + 2 + ... + n。",
+      "sample": [
+        "输入：",
+        "5",
+        "输出：15"
+      ],
+      "hint": "atomic_int sum = 0; 用 atomic_fetch_add(&sum, i) 累加，用 atomic_load(&sum) 读取。",
+      "code": [
+        "#include <stdio.h>",
+        "#include <stdatomic.h>",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1) return 1;",
+        "    atomic_int sum = 0;",
+        "    for (int i = 1; i <= n; i += 1) {",
+        "        atomic_fetch_add(&sum, i);",
+        "    }",
+        "    printf(\"%d\\n\", atomic_load(&sum));",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "原子操作保证多线程并发访问时不会出现数据竞争，单线程下结果与普通 int 相同。",
+        "atomic_fetch_add 是\"读取-修改-写回\"的原子版本，默认使用最严格的内存序。",
+        "原子类型不是锁，复杂的多变量不变量仍需互斥量保护。"
+      ]
+    },
+    {
+      "id": "p-c11-thread-local",
+      "title": "线程局部存储",
+      "difficulty": "简单",
+      "tags": [
+        "_Thread_local",
+        "C11",
+        "存储类"
+      ],
+      "knowledge": "modern-c",
+      "statement": "用 _Thread_local 定义线程局部计数器，主线程把它从 0 开始累加 n 次，输出最终值。",
+      "input": "一行一个整数 n（1 ≤ n ≤ 1000）。",
+      "output": "一行一个整数 n。",
+      "sample": [
+        "输入：",
+        "3",
+        "输出：3"
+      ],
+      "hint": "_Thread_local int counter = 0; 每个线程都有独立副本，主线程累加后输出即可。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "_Thread_local int counter = 0;",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1) return 1;",
+        "    for (int i = 0; i < n; i += 1) counter += 1;",
+        "    printf(\"%d\\n\", counter);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "_Thread_local 是 C11 的线程局部存储说明符，每个线程看到独立的变量副本。",
+        "线程局部变量适合保存 errno、随机数状态、每线程缓存等不该共享的数据。",
+        "它与 static 可以组合使用，但生命周期仍与线程绑定，线程结束时销毁。"
+      ]
+    },
+    {
+      "id": "p-c11-static-assert",
+      "title": "编译期断言",
+      "difficulty": "入门",
+      "tags": [
+        "_Static_assert",
+        "C11",
+        "编译期检查"
+      ],
+      "knowledge": "modern-c",
+      "statement": "用 _Static_assert 在编译期检查 sizeof(int) >= 2 和 sizeof(char) == 1，两个断言都通过时输出 OK。",
+      "input": "无输入。",
+      "output": "一行：OK。",
+      "sample": [
+        "输入：",
+        "（无输入）",
+        "输出：OK"
+      ],
+      "hint": "_Static_assert(条件, \"提示信息\"); 放在函数外或函数内都可以。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "_Static_assert(sizeof(int) >= 2, \"int must be at least 16 bits\");",
+        "_Static_assert(sizeof(char) == 1, \"char must be one byte\");",
+        "",
+        "int main(void) {",
+        "    printf(\"OK\\n\");",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "_Static_assert 在编译期求值，条件不成立时直接编译失败，不产生运行时代码。",
+        "assert 是运行期断言，可以被 NDEBUG 关闭；_Static_assert 永远参与编译。",
+        "它常用于检查类型宽度、结构体大小、枚举范围等平台相关假设。"
+      ]
+    },
+    {
+      "id": "p-c11-anonymous-union",
+      "title": "匿名联合体",
+      "difficulty": "中等",
+      "tags": [
+        "匿名联合体",
+        "C11",
+        "结构体"
+      ],
+      "knowledge": "modern-c",
+      "statement": "定义一个结构体 Value，内含匿名 union，成员为 int i 和 float f。读入一个整数写入 i，输出 i 的值，并判断结构体大小是否不小于 4。",
+      "input": "一行一个整数。",
+      "output": "一行：整数值和一个 true / false，用空格分隔。",
+      "sample": [
+        "输入：",
+        "7",
+        "输出：7 true"
+      ],
+      "hint": "struct Value { union { int i; float f; }; }; 匿名 union 的成员可以直接用 v.i 访问。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "struct Value {",
+        "    union {",
+        "        int i;",
+        "        float f;",
+        "    };",
+        "};",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1) return 1;",
+        "    struct Value v;",
+        "    v.i = n;",
+        "    printf(\"%d %s\\n\", v.i, sizeof(struct Value) >= 4 ? \"true\" : \"false\");",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "匿名 union 没有成员名，其成员被提升到外层结构体的作用域，可以直接用 v.i 访问。",
+        "union 的所有成员共享同一块存储，同一时间只有一个成员的值有意义。",
+        "C11 之前匿名 union 是编译器扩展，C11 将其标准化；结构体大小至少等于最大成员的大小。"
+      ]
+    },
+    {
+      "id": "p-stdc-version",
+      "title": "查看 C 标准版本宏",
+      "difficulty": "入门",
+      "tags": [
+        "编译",
+        "标准版本"
+      ],
+      "knowledge": "build",
+      "statement": "用预定义宏 __STDC_VERSION__ 判断当前编译器是否支持 C11 或更高标准，输出 true 或 false。",
+      "input": "无输入。",
+      "output": "一行：true 或 false。",
+      "sample": [
+        "输入：",
+        "（无输入）",
+        "输出：true"
+      ],
+      "hint": "__STDC_VERSION__ 在 C94 及以后由编译器预定义，C11 的值是 201112L。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "int main(void) {",
+        "    printf(\"%s\\n\", __STDC_VERSION__ >= 201112L ? \"true\" : \"false\");",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "__STDC_VERSION__ 是编译器预定义的版本宏，C99 为 199901L，C11 为 201112L，C17 为 201710L。",
+        "C89/C90 不定义这个宏，所以严谨的写法要先 #ifdef __STDC_VERSION__ 再比较。",
+        "版本宏适合做条件编译，让同一份源码在不同标准下选择不同实现。"
+      ]
+    },
+    {
+      "id": "p-read-until-eof",
+      "title": "读到文件末尾为止",
+      "difficulty": "简单",
+      "tags": [
+        "输入输出",
+        "EOF",
+        "编译运行"
+      ],
+      "knowledge": "build",
+      "statement": "连续读入整数直到输入结束（EOF），输出所有整数的和。输入可能分成多行。",
+      "input": "若干行，每行若干个整数，直到 EOF。",
+      "output": "一行一个整数，表示所有整数的和。",
+      "sample": [
+        "输入：",
+        "1 2 3",
+        "4",
+        "输出：10"
+      ],
+      "hint": "while (scanf(\"%d\", &x) == 1) 循环累加；scanf 读不到整数时返回 0 或 EOF。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "int main(void) {",
+        "    int value;",
+        "    long long sum = 0;",
+        "    while (scanf(\"%d\", &value) == 1) {",
+        "        sum += value;",
+        "    }",
+        "    printf(\"%lld\\n\", sum);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "scanf 的返回值表示成功转换的项数，读到 EOF 时返回 EOF 宏（通常是 -1）。",
+        "用 scanf(...) == 1 作为循环条件，可以同时处理正常输入、格式错误和文件结束。",
+        "多行输入对 scanf 没有影响，空白字符（空格、换行、制表符）都会被自动跳过。"
+      ]
+    },
+    {
+      "id": "p-calloc-average",
+      "title": "calloc 分配数组求平均",
+      "difficulty": "简单",
+      "tags": [
+        "calloc",
+        "动态内存"
+      ],
+      "knowledge": "memory",
+      "statement": "读入 n 和 n 个整数，用 calloc 分配数组保存它们，输出平均值（保留一位小数），最后释放内存。",
+      "input": "第一行一个整数 n（1 ≤ n ≤ 100），第二行 n 个整数。",
+      "output": "一行一个实数，保留一位小数。",
+      "sample": [
+        "输入：",
+        "4",
+        "1 2 3 4",
+        "输出：2.5"
+      ],
+      "hint": "calloc(n, sizeof(int)) 会把内存清零；malloc 不会初始化。用完记得 free。",
+      "code": [
+        "#include <stdio.h>",
+        "#include <stdlib.h>",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1 || n <= 0) return 1;",
+        "    int *values = calloc((size_t)n, sizeof(int));",
+        "    if (!values) return 1;",
+        "    long long sum = 0;",
+        "    for (int i = 0; i < n; i += 1) {",
+        "        if (scanf(\"%d\", &values[i]) != 1) {",
+        "            free(values);",
+        "            return 1;",
+        "        }",
+        "        sum += values[i];",
+        "    }",
+        "    printf(\"%.1f\\n\", (double)sum / n);",
+        "    free(values);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "calloc 分配 n 个元素并把每个字节置 0；malloc 只分配不初始化，内容是不确定的。",
+        "分配后必须检查返回值是否为 NULL，否则后续写入会解引用空指针。",
+        "free 之后指针不再有效，重复释放或继续访问都是未定义行为。"
+      ]
+    },
+    {
+      "id": "p-realloc-grow",
+      "title": "realloc 动态扩容",
+      "difficulty": "中等",
+      "tags": [
+        "realloc",
+        "动态内存"
+      ],
+      "knowledge": "memory",
+      "statement": "从标准输入连续读入整数直到 EOF，用 realloc 把数组容量按 2 倍增长，初始容量为 2。输出读入的元素个数和总和。",
+      "input": "若干行整数，直到 EOF。",
+      "output": "一行两个整数：元素个数和总和。",
+      "sample": [
+        "输入：",
+        "1 2 3 4 5",
+        "输出：5 15"
+      ],
+      "hint": "扩容时先用临时指针接收 realloc 的返回值，成功后再赋回原指针，避免丢失原地址。",
+      "code": [
+        "#include <stdio.h>",
+        "#include <stdlib.h>",
+        "",
+        "int main(void) {",
+        "    int capacity = 2;",
+        "    int count = 0;",
+        "    long long sum = 0;",
+        "    int *values = malloc((size_t)capacity * sizeof(int));",
+        "    if (!values) return 1;",
+        "    int value;",
+        "    while (scanf(\"%d\", &value) == 1) {",
+        "        if (count == capacity) {",
+        "            int nextCapacity = capacity * 2;",
+        "            int *grown = realloc(values, (size_t)nextCapacity * sizeof(int));",
+        "            if (!grown) {",
+        "                free(values);",
+        "                return 1;",
+        "            }",
+        "            values = grown;",
+        "            capacity = nextCapacity;",
+        "        }",
+        "        values[count] = value;",
+        "        sum += value;",
+        "        count += 1;",
+        "    }",
+        "    printf(\"%d %lld\\n\", count, sum);",
+        "    free(values);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "realloc 可能原地扩展，也可能搬到新地址；直接写 p = realloc(p, n) 在失败时会丢失原指针。",
+        "按 2 倍扩容可以让 n 次插入的总拷贝次数保持在 O(n)，避免每次只加一个元素。",
+        "扩容失败时原数组仍然有效，应先处理错误再决定是否继续。"
+      ]
+    },
+    {
+      "id": "p-swap-by-value",
+      "title": "值传递与形参作用域",
+      "difficulty": "简单",
+      "tags": [
+        "值传递",
+        "作用域",
+        "函数"
+      ],
+      "knowledge": "scope",
+      "statement": "定义 swap(int a, int b) 交换两个形参的值。在 main 中读入 a、b 并调用 swap，输出调用后的 a 和 b，观察实参是否改变。",
+      "input": "一行两个整数 a、b。",
+      "output": "一行两个整数：调用 swap 后的 a 和 b。",
+      "sample": [
+        "输入：",
+        "3 5",
+        "输出：3 5"
+      ],
+      "hint": "C 采用值传递，形参是实参的副本；函数内交换只影响副本，不影响调用方的变量。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "static void swap(int a, int b) {",
+        "    int t = a;",
+        "    a = b;",
+        "    b = t;",
+        "}",
+        "",
+        "int main(void) {",
+        "    int a, b;",
+        "    if (scanf(\"%d %d\", &a, &b) != 2) return 1;",
+        "    swap(a, b);",
+        "    printf(\"%d %d\\n\", a, b);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "值传递会把实参的值复制给形参，形参和实参是两块独立的存储。",
+        "形参的生命周期只到函数返回，函数内的修改不会传播回调用方。",
+        "要真正交换实参，需要传指针：void swap(int *a, int *b)，调用时写 swap(&a, &b)。"
+      ]
+    },
+    {
+      "id": "p-block-shadow",
+      "title": "块作用域与变量遮蔽",
+      "difficulty": "入门",
+      "tags": [
+        "作用域",
+        "块",
+        "变量遮蔽"
+      ],
+      "knowledge": "scope",
+      "statement": "在 main 中定义 x = 1，在内层块定义同名 x = 2，先输出内层 x，再输出退出块后的 x。",
+      "input": "无输入。",
+      "output": "一行两个整数，用空格分隔：2 1。",
+      "sample": [
+        "输入：",
+        "（无输入）",
+        "输出：2 1"
+      ],
+      "hint": "内层块的 int x = 2 会遮蔽外层 x，块结束后外层 x 恢复可见。",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "int main(void) {",
+        "    int x = 1;",
+        "    {",
+        "        int x = 2;",
+        "        printf(\"%d \", x);",
+        "    }",
+        "    printf(\"%d\\n\", x);",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "C 的作用域由块（一对花括号）界定，内层声明会遮蔽外层同名变量。",
+        "遮蔽不是赋值：内层 x 是另一个对象，有自己的存储和生命周期。",
+        "过度使用同名遮蔽会降低可读性，编译器 -Wshadow 可以帮助发现这类问题。"
+      ]
+    },
+    {
+      "id": "p-qsort-int",
+      "title": "qsort 排序整数",
+      "difficulty": "简单",
+      "tags": [
+        "qsort",
+        "标准库",
+        "排序"
+      ],
+      "knowledge": "stdlib",
+      "statement": "读入 n 个整数，用 qsort 按升序排序后输出。",
+      "input": "第一行一个整数 n（1 ≤ n ≤ 100），第二行 n 个整数。",
+      "output": "一行 n 个升序排列的整数，用空格分隔。",
+      "sample": [
+        "输入：",
+        "5",
+        "5 1 4 2 8",
+        "输出：1 2 4 5 8"
+      ],
+      "hint": "比较函数接收两个 const void *，先转成 const int *，再按解引用后的值返回负数 / 0 / 正数。",
+      "code": [
+        "#include <stdio.h>",
+        "#include <stdlib.h>",
+        "",
+        "static int cmp_int(const void *left, const void *right) {",
+        "    int a = *(const int *)left;",
+        "    int b = *(const int *)right;",
+        "    return (a > b) - (a < b);",
+        "}",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1 || n <= 0) return 1;",
+        "    int values[1000];",
+        "    for (int i = 0; i < n; i += 1) {",
+        "        if (scanf(\"%d\", &values[i]) != 1) return 1;",
+        "    }",
+        "    qsort(values, (size_t)n, sizeof(int), cmp_int);",
+        "    for (int i = 0; i < n; i += 1) {",
+        "        printf(\"%d%s\", values[i], i + 1 == n ? \"\\n\" : \" \");",
+        "    }",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "qsort 是泛型排序，元素大小和比较规则都由调用方提供，因此能排序任意类型。",
+        "比较函数必须返回负数、0、正数三种结果；用 (a > b) - (a < b) 可以避免直接相减溢出。",
+        "qsort 不保证稳定排序，需要稳定结果时要自己加次级比较键或改用稳定算法。"
+      ]
+    },
+    {
+      "id": "p-bsearch-int",
+      "title": "bsearch 二分查找",
+      "difficulty": "中等",
+      "tags": [
+        "bsearch",
+        "标准库",
+        "查找"
+      ],
+      "knowledge": "stdlib",
+      "statement": "读入 n 个升序整数和目标值 key，用 bsearch 查找 key，找到输出它的下标（从 0 开始），找不到输出 -1。",
+      "input": "第一行一个整数 n（1 ≤ n ≤ 100），第二行 n 个升序整数，第三行一个整数 key。",
+      "output": "一行一个整数：下标或 -1。",
+      "sample": [
+        "输入：",
+        "5",
+        "1 3 5 7 9",
+        "7",
+        "输出：3"
+      ],
+      "hint": "bsearch 返回指向命中元素的 void *，用它减去数组首地址再除以元素大小，就得到下标。",
+      "code": [
+        "#include <stdio.h>",
+        "#include <stdlib.h>",
+        "",
+        "static int cmp_int(const void *key, const void *element) {",
+        "    int a = *(const int *)key;",
+        "    int b = *(const int *)element;",
+        "    return (a > b) - (a < b);",
+        "}",
+        "",
+        "int main(void) {",
+        "    int n;",
+        "    if (scanf(\"%d\", &n) != 1 || n <= 0) return 1;",
+        "    int values[1000];",
+        "    for (int i = 0; i < n; i += 1) {",
+        "        if (scanf(\"%d\", &values[i]) != 1) return 1;",
+        "    }",
+        "    int key;",
+        "    if (scanf(\"%d\", &key) != 1) return 1;",
+        "    int *hit = bsearch(&key, values, (size_t)n, sizeof(int), cmp_int);",
+        "    if (!hit) {",
+        "        printf(\"-1\\n\");",
+        "        return 0;",
+        "    }",
+        "    printf(\"%ld\\n\", (long)(hit - values));",
+        "    return 0;",
+        "}"
+      ],
+      "explain": [
+        "bsearch 要求数组已经有序，否则结果未定义；它返回命中元素的指针，失败时返回 NULL。",
+        "指针相减得到的是元素个数而不是字节数，所以不需要再除以 sizeof(int)。",
+        "bsearch 的复杂度是 O(log n)，适合静态有序数据的反复查找；动态插入应改用平衡树或哈希表。"
+      ]
     }
   ]
 }

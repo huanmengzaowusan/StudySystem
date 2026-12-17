@@ -32,7 +32,7 @@ test('MySQL 已并入计算机科目的编程语言模块', () => {
   assert.ok(subject)
   assert.deepEqual(
     subject.modules.map((module) => module.id),
-    ['programming', 'competition'],
+    ['programming', 'exam408', 'competition'],
   )
 
   const programming = subjects.getModule('computer', 'programming')

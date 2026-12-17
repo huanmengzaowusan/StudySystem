@@ -189,10 +189,30 @@ test('connection.requestRejection 的拒绝结果会透传', () => {
   assert.equal(result.status, 403)
 })
 
-test('缺少 requestRejection 时默认拒绝', () => {
+test('缺少 requestRejection 时放行（新版宿主无此钩子）', () => {
+  // 前四步的可信判定已完成，requestRejection 只是宿主的「可选」追加拒绝钩子。
+  // 新版 DSH 宿主不再暴露该方法，不能因此把本地可信请求打成 503。
   const result = run(makeReq({ method: 'GET' }), {
     ctx: { get: () => undefined, connection: undefined },
   })
+  assert.equal(result.rejected, false)
+
+  // connection 服务存在但没有 requestRejection 方法——同样放行
+  const partial = run(makeReq({ method: 'GET' }), {
+    ctx: { get: (n) => n === 'connection' ? { isTrusted: () => true } : undefined },
+  })
+  assert.equal(partial.rejected, false)
+})
+
+test('requestRejection 执行异常时严格拒绝', () => {
+  const result = run(makeReq({ method: 'GET' }), {
+    ctx: {
+      get: (n) => n === 'connection'
+        ? { isTrusted: () => true, requestRejection: () => { throw new Error('boom') } }
+        : undefined,
+    },
+  })
   assert.equal(result.rejected, true)
   assert.equal(result.status, 503)
+  assert.match(JSON.parse(result.body).error, /栅栏异常/)
 })

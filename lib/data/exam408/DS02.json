@@ -1,0 +1,1351 @@
+{
+  "schema_version": "1.1",
+  "course": {
+    "id": "DS",
+    "title": "数据结构"
+  },
+  "chapter": {
+    "id": "DS02",
+    "title": "线性表",
+    "level": "基础至综合",
+    "summary": "系统掌握线性表的逻辑定义、基本操作、顺序存储、链式存储及典型综合算法。",
+    "learning_objectives": [
+      "准确描述线性表定义、长度、位序、前驱和后继",
+      "说明线性表基本操作的语义、合法范围与边界条件",
+      "掌握顺序表地址计算、插入删除移动次数和复杂度",
+      "掌握动态顺序表扩容及摊还分析基本方法",
+      "掌握单链表、双链表、循环链表和静态链表结构特点",
+      "独立分析链表插入、删除、查找、逆置算法",
+      "比较顺序表与链表的适用场景",
+      "完成有序表合并、去重等综合算法并分析复杂度"
+    ],
+    "exam_points": [
+      "线性表定义与基本操作",
+      "顺序表地址计算及插入删除移动次数",
+      "顺序表与链表时间复杂度比较",
+      "链表指针操作与边界处理",
+      "链表逆置、有序表合并等算法设计"
+    ],
+    "review_status": "draft",
+    "source_refs": [
+      {
+        "kind": "public_reference",
+        "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+        "verification_status": "pending"
+      },
+      {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "DS02-01",
+      "title": "线性表抽象定义与基本操作",
+      "summary": "从逻辑结构出发定义线性表，明确长度、位序、前驱后继及基本操作的语义与边界。",
+      "body": [
+        "线性表是具有相同数据类型的 n（n≥0）个数据元素构成的有限序列。",
+        "元素之间存在次序关系；除首元素外，每个元素有且仅有一个直接前驱；除尾元素外，每个元素有且仅有一个直接后继。",
+        "基本操作的语义必须先于具体存储实现确定。"
+      ],
+      "knowledge_ids": [
+        "DS02-01-K01",
+        "DS02-01-K02",
+        "DS02-01-K03",
+        "DS02-01-K04"
+      ],
+      "example_ids": [
+        "DS02-EX001"
+      ],
+      "exercise_ids": [
+        "DS02-Q001",
+        "DS02-Q002"
+      ]
+    },
+    {
+      "id": "DS02-02",
+      "title": "顺序表",
+      "summary": "掌握顺序表的地址计算、随机访问、插入删除移动次数、查找复杂度及动态扩容。",
+      "body": [
+        "顺序表用一组地址连续的存储单元依次存储线性表元素。",
+        "设首地址为 LOC(A[0])、每个元素占 d 字节，则 A[i] 地址为 LOC(A[0])+i×d（0≤i<length）。",
+        "在表长为 n 的顺序表中，位置 i（从 1 开始）插入需移动 n−i+1 个元素；删除位置 i 需移动 n−i 个元素。"
+      ],
+      "knowledge_ids": [
+        "DS02-02-K01",
+        "DS02-02-K02",
+        "DS02-02-K03",
+        "DS02-02-K04",
+        "DS02-02-K05",
+        "DS02-02-K06"
+      ],
+      "example_ids": [
+        "DS02-EX002",
+        "DS02-EX003"
+      ],
+      "exercise_ids": [
+        "DS02-Q003",
+        "DS02-Q004",
+        "DS02-Q005"
+      ]
+    },
+    {
+      "id": "DS02-03",
+      "title": "链式存储",
+      "summary": "掌握单链表、双链表、循环链表、头结点、静态链表及常见插入删除和逆置操作。",
+      "body": [
+        "链式存储通过结点中的链接字段表示逻辑相邻关系，结点物理地址不要求连续。",
+        "已知待操作结点或其前驱时，链表插入删除可通过修改有限个指针完成；若需按位序查找，通常仍需线性遍历。",
+        "头结点是首元结点之前的附加结点，可统一空表和首元结点操作的边界处理。"
+      ],
+      "knowledge_ids": [
+        "DS02-03-K01",
+        "DS02-03-K02",
+        "DS02-03-K03",
+        "DS02-03-K04",
+        "DS02-03-K05",
+        "DS02-03-K06",
+        "DS02-03-K07"
+      ],
+      "example_ids": [
+        "DS02-EX004",
+        "DS02-EX005"
+      ],
+      "exercise_ids": [
+        "DS02-Q006",
+        "DS02-Q007",
+        "DS02-Q008"
+      ]
+    },
+    {
+      "id": "DS02-04",
+      "title": "线性表应用与综合算法",
+      "summary": "综合比较顺序表和链表，训练有序表合并、去重、拆分和链表综合操作的算法设计。",
+      "body": [
+        "选择存储结构时，需要结合访问模式、插入删除频率、空间约束和实现复杂度。",
+        "有序表合并可使用双指针，每次至少消耗一个当前较小元素，因此总时间与两表长度之和线性相关。",
+        "链表综合题应明确指针不变量、边界条件、是否允许修改原表以及是否要求额外空间。"
+      ],
+      "knowledge_ids": [
+        "DS02-04-K01",
+        "DS02-04-K02",
+        "DS02-04-K03",
+        "DS02-04-K04",
+        "DS02-04-K05"
+      ],
+      "example_ids": [
+        "DS02-EX006"
+      ],
+      "exercise_ids": [
+        "DS02-Q009",
+        "DS02-Q010"
+      ]
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "DS02-01-K01",
+      "title": "线性表的定义、长度与位序",
+      "content_tag": "syllabus_core",
+      "difficulty": "L2",
+      "definition": "线性表是具有相同数据类型的 n（n≥0）个数据元素构成的有限序列。",
+      "explanation": "元素具有逻辑上的先后次序。n=0 时为空表；n>0 时存在唯一首元素和尾元素。长度是元素个数；位序通常从 1 开始，而数组下标通常从 0 开始，二者不可混淆。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "把位序 i 与数组下标 i 混为一谈。",
+        "空表没有首元结点，也没有尾元素。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-01-K02",
+      "title": "直接前驱、直接后继与线性关系",
+      "content_tag": "syllabus_core",
+      "difficulty": "L2",
+      "definition": "在线性表中，除第一个元素外，每个元素有且仅有一个直接前驱；除最后一个元素外，每个元素有且仅有一个直接后继。",
+      "explanation": "线性表强调逻辑次序，不要求物理地址连续。栈、队列和字符串可在不同操作约束下体现线性关系。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "线性结构不等于顺序存储；链表同样是线性结构。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-01-K03",
+      "title": "线性表基本操作的抽象语义",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "线性表基本操作包括初始化、销毁、求表长、判空、按位序取值、按值查找、插入、删除和遍历等。",
+      "explanation": "操作定义应明确参数、返回值、合法位序范围及失败条件。例如插入位置通常允许 1≤i≤n+1，取值和删除通常要求 1≤i≤n。不同教材接口命名和参数约定可能不同，答题时先声明约定。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "未区分插入位置 n+1 与已有元素位序 n。",
+        "忽略空表、首尾位置和非法参数。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-01-K04",
+      "title": "线性表操作的前置条件与边界",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "操作前置条件规定操作可执行所需的状态约束，边界条件是算法必须正确处理的特殊输入情形。",
+      "explanation": "插入需检查容量（顺序表）及位置；删除需检查表非空和位序合法；链表操作还需处理头指针、头结点和尾指针更新。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "只验证一般情况而遗漏空表、单结点表和首尾位置。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-02-K01",
+      "title": "顺序表的存储定义",
+      "content_tag": "syllabus_core",
+      "difficulty": "L2",
+      "definition": "顺序表是线性表的顺序存储表示，用地址连续的存储单元依次存放元素。",
+      "explanation": "通常用数组和当前长度表示。静态分配容量固定；动态分配可在容量不足时申请更大空间并搬移元素。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "顺序表的逻辑次序与物理次序一致，但容量可能大于当前长度。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-02-K02",
+      "title": "顺序表随机访问与地址计算",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "顺序表可依据首元素地址和元素大小，通过下标在常数时间内定位元素。",
+      "explanation": "若数组下标从 0 开始，元素 A[i] 地址为 base+i×sizeof(Elem)。若题目首地址指第一个元素且位序从 1 开始，则第 i 个元素地址为 base+(i−1)×d。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "地址公式中的 i 与 i−1 取决于下标/位序定义。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-02-K03",
+      "title": "顺序表按位序插入",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "在顺序表第 i 个位置插入元素时，需要将原第 i 至第 n 个元素整体后移一位，再写入新元素。",
+      "explanation": "合法插入位置为 1≤i≤n+1。移动次数为 n−i+1；在所有插入位置等概率且忽略扩容时，平均移动次数为 n/2。时间复杂度最坏 O(n)，最好（表尾插入且有容量）O(1)。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "插入到表尾不需要移动元素。",
+        "必须先确认容量足够，再移动元素并更新长度。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-02-K04",
+      "title": "顺序表按位序删除",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "删除顺序表第 i 个元素时，将其后所有元素依次前移一位，并将表长减一。",
+      "explanation": "合法位置为 1≤i≤n。移动次数为 n−i；删除尾元素移动 0 次。若删除位置等概率，平均移动次数为 (n−1)/2。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "删除第 i 个元素后，原第 i+1 个元素成为新第 i 个元素。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-02-K05",
+      "title": "顺序表按值查找与复杂度",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "按值查找通常从表头顺序比较，返回满足条件元素的位置或未找到标志。",
+      "explanation": "若目标首次出现在第 k 位，比较 k 次；若不存在，比较 n 次。成功查找且各位置等概率时平均比较次数为 (n+1)/2；失败查找为 n 次。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "不要把随机访问 O(1) 等同于无序表按值查找 O(1)。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-02-K06",
+      "title": "动态顺序表与扩容策略",
+      "content_tag": "syllabus_core",
+      "difficulty": "L4",
+      "definition": "动态顺序表在容量不足时重新申请更大连续空间并复制已有元素，以支持长度增长。",
+      "explanation": "若每次只增加固定常数容量，连续尾插可能导致总搬移量为 Θ(n²)；若容量按固定倍数增长（如翻倍），连续尾插的总搬移量为 Θ(n)，摊还每次插入 O(1)。扩容瞬间单次插入仍可能 O(n)。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "摊还 O(1) 不表示每一次扩容操作都是 O(1)。",
+        "扩容因子和策略需以题目给定为准。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-03-K01",
+      "title": "单链表结点与头指针",
+      "content_tag": "syllabus_core",
+      "difficulty": "L2",
+      "definition": "单链表由若干结点构成，每个结点包含数据域和指向后继结点的指针域，头指针指向首结点。",
+      "explanation": "末结点 next 通常为 NULL。空表可用 head=NULL 表示；也可采用带头结点的表示，此时 head 指向头结点而非首元结点。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "区分头指针变量与头结点。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-03-K02",
+      "title": "头结点及其作用",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "头结点是位于首元结点之前的附加结点，本身通常不存放线性表的有效数据。",
+      "explanation": "采用头结点后，首元结点插入和删除可统一为对某个前驱结点执行链接修改；空表时头结点仍存在，头结点的 next 为 NULL。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "带头结点空表与不带头结点空表的判空条件不同。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-03-K03",
+      "title": "单链表按位序查找",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "单链表按位序查找从首元结点开始沿 next 指针逐结点访问，直到目标位序或链尾。",
+      "explanation": "访问第 i 个元素需沿链移动 i−1 次，时间复杂度 O(n)；单链表不支持像数组那样按下标直接随机访问。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "若使用头结点，遍历起点应为 head.next。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-03-K04",
+      "title": "单链表插入与删除",
+      "content_tag": "syllabus_core",
+      "difficulty": "L4",
+      "definition": "已知待插入位置的前驱结点 p 时，可通过新结点链接和 p.next 修改完成插入；删除 p 的后继时可绕过该结点。",
+      "explanation": "插入：s.next=p.next；p.next=s。删除：q=p.next；p.next=q.next；释放 q。已知前驱时指针修改为 O(1)，但寻找前驱通常 O(n)。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "插入语句顺序不能先覆盖 p.next 而丢失原后继。",
+        "删除尾结点时若维护 tail，必须更新尾指针。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-03-K05",
+      "title": "双链表及其插入删除",
+      "content_tag": "syllabus_core",
+      "difficulty": "L4",
+      "definition": "双链表结点同时保存前驱指针 prior 和后继指针 next。",
+      "explanation": "双向链接便于从已知结点向前或向后遍历；在已定位结点附近插入删除时需要同步维护两侧链接。边界处可能涉及头结点或尾结点。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "修改一个方向的指针而遗漏另一个方向，会破坏双链结构。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-03-K06",
+      "title": "循环链表",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "循环链表将链表尾结点的链接指向表中某个结点，常见形式是尾结点指向首元结点或头结点。",
+      "explanation": "循环单链表常令尾结点 next 指向头结点；遍历终止条件不再是 next==NULL，而是回到起点。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "若终止条件仍使用 NULL，可能造成无限循环。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-03-K07",
+      "title": "静态链表",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "静态链表借助数组存储结点，并用游标（数组下标）代替指针表示链接关系。",
+      "explanation": "它在逻辑上模拟链表链接，适用于不便使用指针的环境；插入删除仍需维护游标，但结点空间来自数组。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "静态链表不是顺序表；数组物理位置不必与逻辑次序一致。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-04-K01",
+      "title": "顺序表与链表的性能比较",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "顺序表与链表是线性表的两种常见存储实现，其操作代价取决于访问和更新模式。",
+      "explanation": "顺序表按位序访问 O(1)，中间插入删除需移动元素 O(n)；链表按位序访问 O(n)，已知操作位置/前驱时链接修改 O(1)。顺序表通常局部性较好，链表需额外指针空间。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "不能笼统说链表插删总是 O(1)，需区分定位与修改。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-04-K02",
+      "title": "两个有序顺序表的合并",
+      "content_tag": "syllabus_core",
+      "difficulty": "L4",
+      "definition": "将两个非递减有序表合并为一个非递减有序表，可使用两个扫描指针逐次选择较小元素。",
+      "explanation": "每轮至少消耗一个表中的元素，直到一表耗尽，再复制另一表剩余元素。若长度分别为 m、n，时间 Θ(m+n)，输出数组空间 Θ(m+n)。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "相等元素的先后顺序需根据题目是否要求稳定性确定。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-04-K03",
+      "title": "线性表去重与集合化",
+      "content_tag": "syllabus_core",
+      "difficulty": "L4",
+      "definition": "线性表去重是在保持或不要求保持原有次序的约束下，删除重复值，使每个值只保留规定数量。",
+      "explanation": "朴素双重扫描可 O(n²)；若允许额外散列表，期望可 O(n) 时间但需要额外 O(n) 空间；若序列有序，可比较相邻元素线性去重。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "必须先明确是否保留首次出现顺序、是否允许辅助空间。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-04-K04",
+      "title": "链表逆置的迭代方法",
+      "content_tag": "syllabus_core",
+      "difficulty": "L4",
+      "definition": "单链表逆置是将原链表的 next 链接方向反转，使原尾结点成为新首元结点。",
+      "explanation": "维护 pre、cur、next 三个指针：先保存 cur.next，再令 cur.next=pre，随后整体前移。遍历一次，时间 O(n)，额外空间 O(1)。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "必须先保存后继再反转链接，否则剩余链表丢失。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-04-K05",
+      "title": "线性表算法的正确性不变量",
+      "content_tag": "syllabus_core",
+      "difficulty": "L5",
+      "definition": "循环不变量是在循环每次迭代前后都保持成立、用于证明算法正确性的性质。",
+      "explanation": "链表逆置中可维护：pre 指向已逆置前缀的首结点，cur 指向尚未处理部分的首结点；每轮将 cur 纳入已逆置前缀，未处理部分仍由 next 保持可达。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "只描述指针变化而不说明不变量，容易漏掉终止与覆盖情形。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "计算机考研数据结构通用教材知识体系；具体版本与页码待逐项核验",
+          "verification_status": "pending"
+        },
+        {
+          "kind": "original_content",
+          "label": "平台原创考研教学整理；非历年真题",
+          "verification_status": "not_applicable"
+        }
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "examples": [
+    {
+      "id": "DS02-EX001",
+      "section_id": "DS02-01",
+      "knowledge_ids": [
+        "DS02-01-K01",
+        "DS02-01-K03"
+      ],
+      "type": "analysis",
+      "difficulty": "L2",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "线性表 L=(a,b,c,d)，请指出长度、首元素、尾元素、第 3 个元素的直接前驱，并说明位序与数组下标的关系。",
+      "answer": "长度为 4；首元素 a；尾元素 d；第 3 个元素 c 的直接前驱为 b。若按 0 起始数组存储，第 3 位元素对应下标 2。",
+      "solution_steps": [
+        {
+          "step": "确定序列长度和边界元素。",
+          "reason": "序列共有 4 个元素，首尾分别为 a、d。"
+        },
+        {
+          "step": "根据线性次序确定前驱。",
+          "reason": "c 的直接前驱是 b。"
+        },
+        {
+          "step": "区分位序与下标。",
+          "reason": "位序从 1 计数，数组下标通常从 0 计数。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-EX002",
+      "section_id": "DS02-02",
+      "knowledge_ids": [
+        "DS02-02-K02",
+        "DS02-02-K03"
+      ],
+      "type": "calculation",
+      "difficulty": "L3",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "顺序表当前长度 n=8，在第 3 个位置插入新元素，需要移动多少个原有元素？若在第 9 个位置插入呢？",
+      "answer": "第 3 位插入移动 8−3+1=6 个元素；第 9 位（表尾之后）插入移动 0 个元素。",
+      "solution_steps": [
+        {
+          "step": "写出插入移动公式。",
+          "reason": "位置 i 插入需后移原第 i 至 n 个元素，共 n−i+1 个。"
+        },
+        {
+          "step": "代入 i=3、n=8。",
+          "reason": "移动次数为 6。"
+        },
+        {
+          "step": "考察表尾之后 i=n+1。",
+          "reason": "移动次数为 0。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-EX003",
+      "section_id": "DS02-02",
+      "knowledge_ids": [
+        "DS02-02-K04",
+        "DS02-02-K05"
+      ],
+      "type": "analysis",
+      "difficulty": "L3",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "长度为 n 的顺序表，删除第 i 个元素与查找值 x 的时间复杂度分别是多少？请给出最好和最坏情况。",
+      "answer": "删除：移动 n−i 个元素，复杂度 O(n)，删除尾元素为 Θ(1)；顺序查找：最好 Θ(1)，最坏 Θ(n)。",
+      "solution_steps": [
+        {
+          "step": "分析删除。",
+          "reason": "删除第 i 位后，需要将其后 n−i 个元素前移。"
+        },
+        {
+          "step": "分析查找。",
+          "reason": "首元素即命中时一次比较；目标在末尾或不存在时需线性扫描。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-EX004",
+      "section_id": "DS02-03",
+      "knowledge_ids": [
+        "DS02-03-K02",
+        "DS02-03-K04"
+      ],
+      "type": "design",
+      "difficulty": "L4",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "带头结点单链表中，已知结点 p 是待插入位置的前驱，将新结点 s 插入 p 之后。写出正确的指针操作并解释顺序。",
+      "answer": "s->next=p->next; p->next=s。先保存原后继到 s->next，再让 p 指向 s。",
+      "solution_steps": [
+        {
+          "step": "让新结点指向原后继。",
+          "reason": "s->next=p->next，先保留原链表后半部分。"
+        },
+        {
+          "step": "让前驱指向新结点。",
+          "reason": "p->next=s，完成插入。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-EX005",
+      "section_id": "DS02-03",
+      "knowledge_ids": [
+        "DS02-03-K04",
+        "DS02-04-K04"
+      ],
+      "type": "analysis",
+      "difficulty": "L4",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "单链表逆置时，为什么必须在执行 cur->next=pre 之前保存 cur->next？",
+      "answer": "因为反转当前链接会覆盖 cur 原本指向未处理后继的指针；若不提前保存，未处理部分将失去访问入口。",
+      "solution_steps": [
+        {
+          "step": "识别当前链接作用。",
+          "reason": "cur->next 是尚未处理链表的入口。"
+        },
+        {
+          "step": "说明覆盖风险。",
+          "reason": "cur->next=pre 会覆盖该入口。"
+        },
+        {
+          "step": "给出安全顺序。",
+          "reason": "先 next=cur->next，再反转链接并移动指针。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-EX006",
+      "section_id": "DS02-04",
+      "knowledge_ids": [
+        "DS02-04-K02",
+        "DS02-04-K05"
+      ],
+      "type": "comprehensive",
+      "difficulty": "L4",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "两个非递减顺序表 A、B，长度分别为 m、n，合并为新的非递减顺序表 C。描述双指针算法并分析复杂度。",
+      "answer": "分别用 i、j 扫描 A、B，每次将较小者写入 C 并移动对应指针；一表耗尽后复制另一表剩余元素。时间 Θ(m+n)，额外空间 Θ(m+n)。",
+      "solution_steps": [
+        {
+          "step": "初始化两个扫描指针。",
+          "reason": "i、j 分别指向两表首元素。"
+        },
+        {
+          "step": "循环比较并输出较小元素。",
+          "reason": "每轮至少有一个指针前进，不会重复处理元素。"
+        },
+        {
+          "step": "复制剩余后缀。",
+          "reason": "一表耗尽后，另一表剩余元素已保持有序。"
+        },
+        {
+          "step": "分析复杂度。",
+          "reason": "总共处理 m+n 个元素，输出数组容纳 m+n 个元素。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "DS02-Q001",
+      "section_id": "DS02-01",
+      "knowledge_ids": [
+        "DS02-01-K01",
+        "DS02-01-K02"
+      ],
+      "type": "single_choice",
+      "difficulty": "L2",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "下列关于线性表的说法，正确的是？",
+      "answer": "B",
+      "solution_steps": [
+        {
+          "step": "判断定义。",
+          "reason": "线性表是具有相同数据类型元素构成的有限序列。"
+        },
+        {
+          "step": "区分逻辑与存储。",
+          "reason": "线性关系不要求物理地址连续。"
+        }
+      ],
+      "scoring_points": [
+        "选 B；排除将逻辑结构等同存储结构的 A。"
+      ],
+      "review_status": "draft",
+      "options": [
+        "A. 线性表必须采用数组存储",
+        "B. 线性表元素具有逻辑上的先后次序",
+        "C. 空线性表含有一个首元素",
+        "D. 任意两个元素都必须有直接前驱和直接后继"
+      ]
+    },
+    {
+      "id": "DS02-Q002",
+      "section_id": "DS02-01",
+      "knowledge_ids": [
+        "DS02-01-K03",
+        "DS02-01-K04"
+      ],
+      "type": "analysis",
+      "difficulty": "L3",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "线性表当前长度为 n，在第 n+1 个位置插入元素是否合法？说明理由。",
+      "answer": "合法。n+1 表示插入到当前尾元素之后；插入后长度变为 n+1。空表 n=0 时，唯一合法插入位置为 1。",
+      "solution_steps": [
+        {
+          "step": "写出插入位置范围。",
+          "reason": "通常为 1≤i≤n+1。"
+        },
+        {
+          "step": "代入 i=n+1。",
+          "reason": "满足上界，因此合法。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-Q003",
+      "section_id": "DS02-02",
+      "knowledge_ids": [
+        "DS02-02-K03"
+      ],
+      "type": "calculation",
+      "difficulty": "L3",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "长度为 12 的顺序表，在第 5 位插入元素，需要移动多少个元素？",
+      "answer": "12−5+1=8 个。",
+      "solution_steps": [
+        {
+          "step": "确定原需后移区间。",
+          "reason": "第 5 位至第 12 位共 8 个元素。"
+        },
+        {
+          "step": "计算移动次数。",
+          "reason": "12−5+1=8。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-Q004",
+      "section_id": "DS02-02",
+      "knowledge_ids": [
+        "DS02-02-K04"
+      ],
+      "type": "calculation",
+      "difficulty": "L3",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "长度为 15 的顺序表删除第 6 个元素，需要移动多少个元素？",
+      "answer": "15−6=9 个。",
+      "solution_steps": [
+        {
+          "step": "确定删除后需前移的区间。",
+          "reason": "原第 7 至第 15 个元素共 9 个。"
+        },
+        {
+          "step": "计算移动次数。",
+          "reason": "n−i=15−6=9。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-Q005",
+      "section_id": "DS02-02",
+      "knowledge_ids": [
+        "DS02-02-K06"
+      ],
+      "type": "analysis",
+      "difficulty": "L4",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "动态顺序表容量每次翻倍。连续尾插 n 个元素，为什么总扩容搬移量为 O(n)，而不是 O(n²)？",
+      "answer": "扩容发生时搬移规模构成几何级数：1+2+4+…+不超过 n 的最大 2 的幂，其和小于 2n，因此总搬移量 O(n)，摊还每次尾插 O(1)。",
+      "solution_steps": [
+        {
+          "step": "列出扩容时搬移规模。",
+          "reason": "容量翻倍时，扩容搬移规模按几何级数增长。"
+        },
+        {
+          "step": "使用几何级数求和。",
+          "reason": "1+2+4+…+2^k=2^(k+1)−1<2n。"
+        },
+        {
+          "step": "得出摊还结论。",
+          "reason": "n 次插入总成本 O(n)，平均每次 O(1)。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-Q006",
+      "section_id": "DS02-03",
+      "knowledge_ids": [
+        "DS02-03-K02",
+        "DS02-03-K04"
+      ],
+      "type": "single_choice",
+      "difficulty": "L3",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "带头结点单链表为空时，通常满足哪项条件？",
+      "answer": "C",
+      "solution_steps": [
+        {
+          "step": "明确头结点表示。",
+          "reason": "头指针指向头结点，头结点不存有效数据。"
+        },
+        {
+          "step": "判断空表链接。",
+          "reason": "没有首元结点时头结点 next 为空。"
+        }
+      ],
+      "scoring_points": [
+        "选 C；带头结点空表仍保留头结点。"
+      ],
+      "review_status": "draft",
+      "options": [
+        "A. head==NULL",
+        "B. head->next==head",
+        "C. head!=NULL 且 head->next==NULL",
+        "D. 尾结点 next 指向自身"
+      ]
+    },
+    {
+      "id": "DS02-Q007",
+      "section_id": "DS02-03",
+      "knowledge_ids": [
+        "DS02-03-K03",
+        "DS02-03-K04"
+      ],
+      "type": "analysis",
+      "difficulty": "L4",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "已知单链表头指针 head，要求删除第 i 个结点。为什么不能仅凭“链表删除 O(1)”就断言算法整体为 O(1)？",
+      "answer": "因为通常需要先从头结点或首元结点遍历找到第 i 个结点的前驱，定位耗时 O(n)；只有前驱已知时，修改链接才是 O(1)。",
+      "solution_steps": [
+        {
+          "step": "拆分算法成本。",
+          "reason": "整体包括定位前驱和修改链接两部分。"
+        },
+        {
+          "step": "分析定位。",
+          "reason": "按位序寻找前驱最坏需遍历线性数量结点。"
+        },
+        {
+          "step": "分析链接修改。",
+          "reason": "找到前驱后只需常数次指针操作。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-Q008",
+      "section_id": "DS02-03",
+      "knowledge_ids": [
+        "DS02-03-K04",
+        "DS02-04-K04"
+      ],
+      "type": "design",
+      "difficulty": "L4",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "用三个指针描述单链表原地逆置算法，并给出时间与辅助空间复杂度。",
+      "answer": "pre=NULL，cur=head；循环中 next=cur->next，cur->next=pre，pre=cur，cur=next；结束后 head=pre。时间 O(n)，辅助空间 O(1)。",
+      "solution_steps": [
+        {
+          "step": "初始化。",
+          "reason": "pre 指向已逆置部分（初始为空），cur 指向未处理部分首结点。"
+        },
+        {
+          "step": "保存后继并反转。",
+          "reason": "next=cur->next 后令 cur->next=pre。"
+        },
+        {
+          "step": "推进三个指针。",
+          "reason": "pre=cur，cur=next。"
+        },
+        {
+          "step": "更新头指针。",
+          "reason": "遍历结束时 pre 为新首结点。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-Q009",
+      "section_id": "DS02-04",
+      "knowledge_ids": [
+        "DS02-04-K01",
+        "DS02-04-K02"
+      ],
+      "type": "comprehensive",
+      "difficulty": "L4",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "顺序表 A、B 均为非递减序列，长度分别为 m、n。用双指针合并并说明每个元素最多被处理几次。",
+      "answer": "每轮比较 A[i] 与 B[j]，输出较小者并推进对应指针；一方耗尽后复制另一方剩余元素。每个输入元素恰好输出一次，最多参与一次主比较/输出过程，时间 Θ(m+n)。",
+      "solution_steps": [
+        {
+          "step": "比较当前元素。",
+          "reason": "两指针分别指向未处理前缀的首元素。"
+        },
+        {
+          "step": "输出并移动一个指针。",
+          "reason": "每轮至少消耗一个元素。"
+        },
+        {
+          "step": "处理剩余元素。",
+          "reason": "复制未耗尽表的后缀。"
+        },
+        {
+          "step": "证明复杂度。",
+          "reason": "总计 m+n 次输出，故为 Θ(m+n)。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS02-Q010",
+      "section_id": "DS02-04",
+      "knowledge_ids": [
+        "DS02-04-K03",
+        "DS02-04-K05"
+      ],
+      "type": "analysis",
+      "difficulty": "L5",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创考研教学整理；非历年真题",
+        "verification_status": "not_applicable"
+      },
+      "stem": "对无序单链表去重，要求保留每个值第一次出现的结点并保持其余结点相对次序。分别给出不使用额外存储和允许散列表时的复杂度。",
+      "answer": "不使用额外存储可对每个结点扫描其后继并删除重复项，时间 O(n²)、额外空间 O(1)；允许散列表可期望 O(n) 时间、O(n) 额外空间，并按遍历顺序保留首次出现结点。",
+      "solution_steps": [
+        {
+          "step": "明确稳定保留要求。",
+          "reason": "按原链表从前到后扫描，首次遇到的值保留。"
+        },
+        {
+          "step": "无额外结构方案。",
+          "reason": "对每个结点检查后续结点并删除重复值，嵌套扫描为 O(n²)。"
+        },
+        {
+          "step": "散列表方案。",
+          "reason": "记录已出现值，首次出现保留，后续出现删除，期望 O(n)。"
+        },
+        {
+          "step": "比较空间代价。",
+          "reason": "前者 O(1) 额外空间，后者 O(n) 额外空间。"
+        }
+      ],
+      "scoring_points": [],
+      "review_status": "draft"
+    }
+  ],
+  "relations": [
+    {
+      "from": "DS02-01-K01",
+      "to": "DS02-02-K01",
+      "type": "extends"
+    },
+    {
+      "from": "DS02-01-K01",
+      "to": "DS02-03-K01",
+      "type": "extends"
+    },
+    {
+      "from": "DS02-02-K03",
+      "to": "DS02-04-K01",
+      "type": "related"
+    },
+    {
+      "from": "DS02-03-K04",
+      "to": "DS02-04-K04",
+      "type": "extends"
+    },
+    {
+      "from": "DS02-02-K05",
+      "to": "DS02-04-K03",
+      "type": "related"
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-12-16",
+    "version": "1.0.0",
+    "status": "draft"
+  }
+}

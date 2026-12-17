@@ -483,9 +483,10 @@ test('宿主接口可读取套题、写入分数并返回统计', async () => {
 
 test('客户端注册套题面板并导出组件', async () => {
   const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
-  assert.ok(code.includes("moduleId === 'papers'"), '模块路由应包含 papers')
-  assert.ok(code.includes("moduleId === 'reading'\n                  ? h(ReadingPanel)\n                  : moduleId === 'papers'"), '套题分支应紧跟阅读分支')
-  assert.ok(code.includes('exports.PapersPanel'), '应导出 PapersPanel')
+  assert.ok(/moduleId\s*===\s*.papers./.test(code), '模块路由应包含 papers')
+  assert.ok(/h\(.div.,\s*\{\s*className:\s*.ds-col.\s*\},\s*h\(ReadingPanel\),\s*h\(MistakeReviewCard,\s*\{\s*moduleId:\s*.reading.\s*\}\)\)/.test(code), '阅读分支应内嵌错题回顾卡片')
+  assert.ok(/h\(.div.,\s*\{\s*className:\s*.ds-col.\s*\},\s*h\(PapersPanel\),\s*h\(MistakeReviewCard,\s*\{\s*moduleId:\s*.papers.\s*\}\)\)/.test(code), '套题分支应内嵌错题回顾卡片')
+  assert.ok(/PapersPanel/.test(code), '应导出 PapersPanel')
   assert.ok(code.includes('ds-paper-timerbar'), '套题面板应提供整卷计时')
   assert.ok(code.includes('ds-paper-section'), '套题面板应分区展示写作 / 阅读 / 翻译')
   assert.ok(code.includes('paper-import'), '套题面板应在提示中说明导入方式')

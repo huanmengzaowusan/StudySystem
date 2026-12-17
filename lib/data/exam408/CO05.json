@@ -1,0 +1,391 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "CO",
+  "title": "计算机组成原理"
+ },
+ "chapter": {
+  "id": "CO05",
+  "title": "中央处理器",
+  "summary": "掌握 CPU 的组成与寄存器分工，理解指令执行各阶段的数据通路与控制信号；比较硬布线与微程序控制器；掌握流水线原理、三类相关及其处理方法并能计算流水线性能。",
+  "learning_objectives": [],
+  "exam_points": [
+   "CPU 组成与寄存器",
+   "指令周期与数据通路",
+   "硬布线与微程序控制器",
+   "流水线、相关与性能计算"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "CO05-01",
+   "title": "CPU 功能与结构",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO05-01-K01",
+    "CO05-01-K02",
+    "CO05-01-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO05-02",
+   "title": "指令执行过程",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO05-02-K01",
+    "CO05-02-K02",
+    "CO05-02-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO05-03",
+   "title": "控制器",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO05-03-K01",
+    "CO05-03-K02",
+    "CO05-03-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO05-04",
+   "title": "流水线",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO05-04-K01",
+    "CO05-04-K02",
+    "CO05-04-K03",
+    "CO05-04-K04"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "CO05-01-K01",
+   "title": "CPU 组成：运算器、控制器与寄存器",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "CPU = 运算器 + 控制器。运算器含 ALU、通用寄存器组、暂存器、移位器；控制器含 PC、IR、指令译码器、时序系统与控制信号生成逻辑。",
+   "explanation": "运算器负责数据加工，控制器负责取指令、分析指令并按节拍发出微操作控制信号。寄存器分用户可见（通用寄存器）与用户不可见（MAR、MDR、PC、IR 等内部寄存器），划分影响汇编编程模型与中断现场保存。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "MAR、MDR 通常算作 CPU 内部但对程序员完全透明"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-01-K02",
+   "title": "通用寄存器、程序计数器、指令寄存器、状态寄存器",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "通用寄存器存放操作数与地址；PC 存放「下一条」指令地址，取指后自动增值，转移指令改写它；IR 存放当前正在执行的指令；PSW 存标志位与系统状态（如用户/内核态）。",
+   "explanation": "PC 与 IR 对程序员透明，不能被指令直接读写——PC 只能通过转移、调用类指令间接改变。PSW 中的条件码（ZF、CF、OF、SF）供条件转移判断；PSW 与 PC 一起构成中断现场的最小保存集。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "程序计数器保存的是下一条指令地址，不是当前指令地址"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-01-K03",
+   "title": "数据通路与控制信号基本概念",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "数据通路是数据在功能部件间流动的路径与部件组合；控制器按节拍产生控制信号，决定每个时钟周期内寄存器写入、ALU 操作类型与总线选通等微操作。",
+   "explanation": "单总线结构各部件分时共享总线，需要暂存器缓冲，控制简单但并行度低；多总线结构可同时传输多路数据，速度更快、控制更复杂。数据通路设计是微架构（处理器实现）的核心工作。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "同一总线周期内不能有两个部件同时向同一总线输出"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-02-K01",
+   "title": "取指、译码、执行、访存、写回过程",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "指令周期包含取指、间址（间接寻址取有效地址）、执行、中断四个子周期；RISC 经典流水线细分为取指 IF、译码 ID、执行 EX、访存 MEM、写回 WB 五段。",
+   "explanation": "取指完成后 PC 自动指向下一条；译码识别操作码与操作数位置；执行段由 ALU 完成运算；访存指令在 MEM 段读写存储器；结果在 WB 段写回寄存器堆。各段使用不同硬件资源，这是流水线并行的基础。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "间址周期不是每条指令都有——只有间接寻址指令才需要"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-02-K02",
+   "title": "单周期、多周期数据通路基本分析",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "单周期方案：所有指令在一个时钟周期内完成，CPI = 1，周期长度取决于最慢指令的路径，硬件不可复用；多周期方案：按步骤划分多个短周期，部件复用，需增加中间寄存器保存各步结果。",
+   "explanation": "多周期对不同指令取不同周期数（如 4~5 拍），时钟周期短、总性能常优于单周期。单周期因无法流水且浪费慢指令之外的余量，只有教学意义。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "单周期时钟周期按最慢指令设定，快指令也要耗同样的时间"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-02-K03",
+   "title": "微操作、时序与控制信号",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "微操作是指令周期内不可再分的基本操作；节拍电位与时钟脉冲构成时序系统，规定微操作的先后次序与持续时间。",
+   "explanation": "同一个节拍内可以并行（相容）的微操作编为一组，互斥的安排在不同节拍。控制方式分同步控制（统一节拍、简单高速）、异步控制（应答握手、灵活但慢）与联合控制（整体同步 + 局部异步）。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "相容微操作可以同拍并行，互斥微操作绝不能出现在同一节拍"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-03-K01",
+   "title": "硬布线控制器基本思想",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "硬布线控制器用组合逻辑电路直接生成控制信号，输入是指令操作码、节拍电位与状态标志；速度快，但设计复杂、修改困难，RISC 处理器普遍采用。",
+   "explanation": "每个控制信号都是若干（操作码 × 节拍 × 状态）最小项的逻辑或，可用卡诺图或 PLA 实现。一旦电路定型，新增指令需重新设计逻辑，验证成本高，适合指令集稳定的场合。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "硬布线快的原因：控制信号直接由组合逻辑产生，无需访问控制存储器"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-03-K02",
+   "title": "微程序控制器、微指令与微命令",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "微程序控制器把每条机器指令的解释编成一段微程序存入控制存储器（CM）；微命令是最基本的控制信号，微指令是同一节拍发出的相容微命令的集合。",
+   "explanation": "执行过程：按操作码定位该指令对应的微程序入口 → 逐条取出微指令、发出微命令 → 完成机器指令。取指微程序是公用的，执行段按操作码微地址转移。优点是规整、易扩展（改微码即可加指令）；缺点是比硬布线慢一层 CM 访存，CISC 传统上采用。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "微命令是最小控制信号，微指令是一组相容微命令，别混用两个概念"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-03-K03",
+   "title": "微指令格式、控制存储器与微地址",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "微指令格式分水平型（一条微指令同时定义多个可并行微命令，字长长、速度快、效率高）与垂直型（类似机器指令、需译码解释，字长短但慢）；下一条微地址的形成有直接指定、增量计数、按测试字段转移等方式。",
+   "explanation": "控制字段编码方式：不译法（直接控制，一位对应一个微命令）、字段直接编码（把互斥微命令归入同一字段）、字段间接编码（字段含义依赖另一字段，进一步省位）。CM 用 ROM 实现，微地址寄存器与微指令寄存器配合完成循环取微指令。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "水平型微指令字长、并行能力强；垂直型像机器指令，每个周期做的动作少"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-04-K01",
+   "title": "流水线基本概念、吞吐率与加速比",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "流水线把指令执行划分为 k 个段，不同指令的各段并行重叠执行；n 条指令总时间 = (k + n − 1)Δt；理想加速比趋近 k，稳态吞吐率 = 1/Δt。",
+   "explanation": "实际加速比受各段时间不平衡、相关冲突与中断的影响；建立时间与排空时间使短任务收益下降。吞吐率分最大吞吐率（稳态）与实际吞吐率。超标量通过多条流水线并行进一步提高每周期完成指令数（IPC > 1）。",
+   "derivation": [],
+   "formulas": [
+    "总时间 T = (k + n − 1)Δt",
+    "实际吞吐率 = n ÷ ((k+n−1)Δt)",
+    "加速比 = nk ÷ (k + n − 1)"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-04-K02",
+   "title": "结构、数据、控制相关",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "流水线三类相关：结构相关——多条指令争用同一硬件资源；数据相关——后继指令依赖前指令结果（RAW 最常见）；控制相关——转移指令改变取指流向。",
+   "explanation": "解决手段：结构相关——资源重复（指令 Cache 与数据 Cache 分开）或分时使用；数据相关——暂停（气泡）、转发/旁路、编译器调度；控制相关——分支预测、延迟转移。相关若不处理会造成流水线停顿甚至结果错误。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "RAW（写后读）是真数据相关，必须保证先写后读的顺序"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-04-K03",
+   "title": "数据冒险处理：暂停、转发等",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "数据冒险处理：转发（旁路）把 EX/MEM 段的结果直接送往后续指令的 ALU 输入端，可消除大部分 RAW 停顿；load-use 冒险（后一条指令立即使用刚 load 的数据）无法纯靠转发解决，必须暂停一拍。",
+   "explanation": "五段流水线中，紧随 load 的指令使用该数据需要 1 个气泡 + 转发。编译器可通过指令重排避免 load-use。寄存器堆若采用「前半周期写、后半周期读」，同一周期读写同一寄存器也无须停顿。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "load 后紧跟使用该寄存器的指令是唯一必须插气泡的 RAW 场景（五段流水线）"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO05-04-K04",
+   "title": "分支预测与流水线性能计算",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "分支预测分静态（固定预测不跳/向后跳）与动态（BTB、2 位饱和计数器等基于历史），预测错误需冲刷流水线、损失 k−1 拍；流水线性能计算要计入分支带来的停顿。",
+   "explanation": "设分支频率 f、预测准确率 a、流水线 k 段，平均每条指令额外停顿 ≈ f × (1−a) × (k−1)，有效 CPI = 基准 CPI + 停顿。2 位饱和计数器把偶发一次跳错容忍掉，动态预测准确率可达 90% 以上。",
+   "derivation": [],
+   "formulas": [
+    "CPI_eff = CPI_base + f × (1−a) × (k−1)"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/CO.json"
+ }
+}

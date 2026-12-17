@@ -340,8 +340,8 @@ test('客户端注册写作面板并渲染两栏、草稿与范文', async () =>
   writing.saveWritingDraft('cet4-online-learning', draftText)
 
   const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
-  assert.ok(code.includes("moduleId === 'writing'"), '模块路由应包含 writing')
-  assert.ok(code.includes('exports.WritingPanel'), '应导出 WritingPanel')
+  assert.ok(/moduleId\s*===\s*.writing./.test(code), '模块路由应包含 writing')
+  assert.ok(/WritingPanel/.test(code), '应导出 WritingPanel')
   assert.ok(code.includes('ds-write-textarea'), '写作面板应提供草稿编辑器')
   assert.ok(code.includes('ds-write-outline'), '写作面板应展示提纲')
   assert.ok(code.includes('ds-write-grid'), '写作面板应展示模板与句型')

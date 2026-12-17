@@ -1,0 +1,29 @@
+{
+  "id": "DS03-PAPER-REINFORCE-01",
+  "title": "DS03 强化训练卷",
+  "level": "强化",
+  "duration_minutes": 50,
+  "total_score": 100,
+  "question_ids": [
+    "DS03-Q06",
+    "DS03-Q07",
+    "DS03-Q16",
+    "DS03-Q18",
+    "DS03-Q19",
+    "DS03-Q26",
+    "DS03-Q28",
+    "DS03-Q29"
+  ],
+  "scores": [
+    10,
+    15,
+    10,
+    10,
+    15,
+    10,
+    15,
+    15
+  ],
+  "grading": "按题目分值给分；算法题按思路、边界处理、正确性、复杂度分配；计算题必须写出公式和关键步骤。",
+  "status": "draft"
+}

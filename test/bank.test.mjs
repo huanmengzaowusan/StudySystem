@@ -19,6 +19,10 @@ const {
   luoguProblemFrom,
   bankList,
   bankProblem,
+  fetchLanqiaoMeta,
+  lanqiaoSamplesFromStatement,
+  bankImage,
+  validateImageUrl,
 } = await import('../lib/competition/bank.js')
 const { judgeCode, runCustomCode, normalizeOutput } = await import('../lib/competition/judge.js')
 
@@ -38,6 +42,45 @@ test('normalizeSamples 兼容洛谷 / 通用两种格式并过滤空样例', () 
   assert.deepEqual(normalizeSamples([null, { input: '', output: '' }, { input: 'x', output: 'y' }]),
     [{ input: 'x', output: 'y' }])
   assert.deepEqual(normalizeSamples('not-array'), [])
+})
+
+test('lanqiaoSamplesFromStatement 兼容蓝桥题面的四种样例排版', () => {
+  // ① 标题式：### 样例输入 + ```text（蓝桥 2026 真题常见，旧解析器漏抓）
+  assert.deepEqual(
+    lanqiaoSamplesFromStatement('### 样例输入\n\n```text\n3\n75 3\n```\n\n### 样例输出\n\n```text\n20 25\n```\n'),
+    [{ input: '3\n75 3', output: '20 25' }])
+  // ② 引用式：>输入 + ```txt（旧解析器唯一支持的写法）
+  assert.deepEqual(
+    lanqiaoSamplesFromStatement('>输入\n```txt\n1 2\n```\n>输出\n```txt\n3\n```\n'),
+    [{ input: '1 2', output: '3' }])
+  // ③ 无前缀带序号：输入样例 1：
+  assert.deepEqual(
+    lanqiaoSamplesFromStatement('输入样例 1：\n```\nabc\n```\n输出样例 1：\n```\n1\n```\n'),
+    [{ input: 'abc', output: '1' }])
+  // ④ 加粗式：**输入样例**
+  assert.deepEqual(
+    lanqiaoSamplesFromStatement('**输入样例**\n```\n1 2\n```\n**输出样例**\n```\n3\n```\n'),
+    [{ input: '1 2', output: '3' }])
+})
+
+test('lanqiaoSamplesFromStatement 不把输入描述 / 输入格式误抓成样例', () => {
+  assert.deepEqual(lanqiaoSamplesFromStatement('### 输入描述\n\n一行两个整数\n\n### 输出描述\n\n一行一个整数\n'), [])
+  assert.deepEqual(lanqiaoSamplesFromStatement('### 输入格式\n\n第一行一个整数 N\n\n### 输出格式\n\n输出答案\n'), [])
+  assert.deepEqual(lanqiaoSamplesFromStatement(''), [])
+})
+
+test('bankProblem 读旧缓存时从题面补抽漏掉的样例并回写', async () => {
+  // 模拟旧版解析器留下的坏缓存：题面完整、样例 0 组
+  saveProblem('lanqiao', {
+    pid: '3501', title: '冶炼金属', difficulty: 'LV5',
+    statement: '### 输入描述\n\nN\n\n### 样例输入\n\n```text\n75 3\n```\n\n### 样例输出\n\n```text\n25\n```\n',
+    samples: [],
+  })
+  assert.deepEqual(readProblem('lanqiao', '3501').samples, [])
+  const res = await bankProblem({ site: 'lanqiao', pid: '3501' })
+  assert.equal(res.cached, true)
+  assert.deepEqual(res.problem.samples, [{ input: '75 3', output: '25' }])
+  assert.deepEqual(readProblem('lanqiao', '3501').samples, [{ input: '75 3', output: '25' }], '补抽结果要回写缓存')
 })
 
 // ── 2. 缓存读写：详情 / 草稿 / 索引 ─────────────────────────────────────
@@ -154,6 +197,73 @@ test('bankList 蓝桥直连成功：难度/搜索映射、落缓存、mode=remot
     assert.match(requested, /difficulty_level=8/)
     assert.match(requested, /name=/)
     assert.ok(readIndex('lanqiao').problems.some((p) => p.pid === '504'))
+  } finally {
+    globalThis.fetch = realFetch
+  }
+})
+
+test('bankList 蓝桥分类与知识点筛选映射到官方参数，缓存回退支持 tag', async () => {
+  let requested = ''
+  globalThis.fetch = async (url) => {
+    requested = String(url)
+    return {
+      ok: true, status: 200,
+      text: async () => JSON.stringify({ count: 1, results: [{ id: 5888, name: '摆玩具', difficulty_level: 8, tags: ['动态规划'] }] }),
+    }
+  }
+  try {
+    const res = await bankList({ site: 'lanqiao', page: 1, tag: '动态规划', category: '1.15', cookie: 'session=abc' })
+    assert.equal(res.mode, 'remote')
+    assert.equal(res.problems[0].pid, '5888')
+    assert.match(requested, /tags=/)
+    assert.match(requested, /first_category_id=1/)
+    assert.match(requested, /second_category_id=15/)
+
+    // 一级分类不带二级
+    await bankList({ site: 'lanqiao', page: 1, category: '2' })
+    assert.doesNotMatch(requested, /second_category_id/)
+    assert.match(requested, /first_category_id=2/)
+  } finally {
+    globalThis.fetch = realFetch
+  }
+
+  // 远程失败回退缓存：按知识点过滤缓存题目
+  globalThis.fetch = async () => ({ ok: false, status: 503, text: async () => 'oops' })
+  try {
+    upsertProblems('lanqiao', [
+      { pid: 'T1', title: '爬山', difficulty: 'LV2', tags: ['二分'] },
+      { pid: 'T2', title: '背包', difficulty: 'LV3', tags: ['动态规划'] },
+    ])
+    const cached = await bankList({ site: 'lanqiao', tag: '二分' })
+    assert.equal(cached.mode, 'cache')
+    assert.equal(cached.total, 1)
+    assert.equal(cached.problems[0].pid, 'T1')
+  } finally {
+    globalThis.fetch = realFetch
+  }
+})
+
+test('fetchLanqiaoMeta 解析官方分类树与知识点标签', async () => {
+  globalThis.fetch = async (url) => {
+    const u = String(url)
+    return {
+      ok: true, status: 200,
+      text: async () => u.includes('/categories/')
+        ? JSON.stringify([{ id: 1, name: '算法', sub_cates: [{ id: 3, name: '蓝桥杯真题', first_category_id: 1 }, { id: '', name: '坏数据' }] }, { id: 2, name: '场景实战', sub_cates: [] }])
+        : JSON.stringify(['动态规划', '二分', '']),
+    }
+  }
+  try {
+    const meta = await fetchLanqiaoMeta({ cookie: 'session=abc' })
+    assert.equal(meta.categories.length, 2)
+    assert.equal(meta.categories[0].name, '算法')
+    assert.deepEqual(meta.categories[0].subs.map((s) => s.id), [3])
+    assert.deepEqual(meta.tags, ['动态规划', '二分'])
+
+    // 二次调用走缓存，不再发请求
+    globalThis.fetch = async () => { throw new Error('should use cache') }
+    const again = await fetchLanqiaoMeta({ cookie: '' })
+    assert.equal(again.tags.length, 2)
   } finally {
     globalThis.fetch = realFetch
   }
@@ -512,6 +622,128 @@ test('题库页残留 pid 时仍加载列表，并恢复题目详情', async () 
     const tokens = mod.__test.ideTokenize('int main() { // hi\n  return 0;\n}', 'C++17')
     assert.ok(tokens.some((line) => line.some((t) => t.k === 'kw' && t.t === 'int')))
     assert.ok(tokens.some((line) => line.some((t) => t.k === 'com' && t.t.includes('// hi'))))
+
+    // 题面 LaTeX → 可读纯文本：缓存题面里残留的 $...$ / \leq / ^{} 不能再显示成代码字
+    assert.equal(mod.latexToPlain('第一行包含一个整数 $n\\ (1 \\leq n \\leq 10^4)$。'),
+      '第一行包含一个整数 n (1 ≤ n ≤ 10⁴)。')
+    assert.equal(mod.latexToPlain('门牌号从 $1$ 到 $2020$，需要 $2$ 个字符 $1$。'),
+      '门牌号从 1 到 2020，需要 2 个字符 1。')
+    assert.equal(mod.latexToPlain('公式 $\\frac{a}{b} \\times \\alpha$ 与 $$x_{1}$$。'),
+      '公式 a/b × α 与 x_1。')
+    assert.match(mod.bankStatementClean('### 输入描述\n\n输入 $n$ 个数。\n\n### 输入输出样例\n\n略'),
+      /输入 n 个数/)
+    assert.ok(!mod.bankStatementClean('### 输入描述\n\n输入 $n$ 个数。').includes('$'),
+      '清洗后的题面不能再残留 LaTeX 定界符')
+
+    // 框架生成：每种语言都能给出干净的竞赛起手框架（不含 a+b 演示逻辑）
+    for (const lang of ['C++17', 'C++20', 'Python 3', 'Java']) {
+      const fw = mod.codeFramework(lang)
+      assert.ok(fw && fw.length > 10, `${lang} 应有代码框架`)
+      assert.ok(!/a \+ b/.test(fw), `${lang} 框架不应含演示代码`)
+    }
+    assert.match(mod.codeFramework('C++17'), /#include<bits\/stdc\+\+\.h>/)
+    assert.match(mod.codeFramework('C++17'), /using namespace std/)
+    assert.match(mod.codeFramework('C++17'), /int main\(\)/)
+    assert.match(mod.codeFramework('C++17'), /return 0/)
+    // Allman 风格：大括号独占一行，{ 后空一行（带 4 格缩进空格，光标可对齐），return 缩进 4 格
+    assert.match(mod.codeFramework('C++17'), /int main\(\)\n\{\n {4}\n {4}return 0;\n\}/)
+
+    // 空白行点击对齐：点击带缩进空格的空行 → 光标到缩进末尾；真空行不动
+    const blc = mod.blankLineCaretCol
+    const fw = mod.codeFramework('C++17')
+    const brace = fw.indexOf('{\n')
+    const blankPos = brace + 2 // 空行内
+    assert.equal(blc(fw, blankPos), fw.indexOf('\n', blankPos), '点击缩进空行 → 光标对齐到行尾缩进位')
+    assert.equal(blc('a\n\nb', 2), null, '真空行不强制移动光标')
+    assert.equal(blc('a\n  \nb', 2), 4, '带空格空行点击 → 缩进末尾')
+    assert.equal(blc('abc', 1), null, '非空白行不干预')
+    assert.match(mod.codeFramework('Python 3'), /if __name__ == "__main__"/)
+    assert.match(mod.codeFramework('Java'), /public class Main/)
+    assert.equal(mod.codeFramework('C++20'), mod.codeFramework('C++17'), 'C++20 复用 C++ 框架')
+    assert.equal(mod.codeFramework('未知语言'), mod.codeFramework('C++17'), '未知语言回退到 C++ 框架')
+
+    // AI 提示消息解析：围栏代码块单独成段、正文与代码分离
+    const segs = mod.helpSegments('看这里\n```cpp\nfor(int i=0;i<n;i++)\n```\n完事 `x <= y` 内联')
+    assert.equal(segs.length, 3, '正文/代码/正文 三段')
+    assert.equal(segs[0].type, 'text')
+    assert.equal(segs[1].type, 'code')
+    assert.equal(segs[1].lang, 'cpp')
+    assert.equal(segs[1].content, 'for(int i=0;i<n;i++)')
+    assert.equal(segs[2].type, 'text')
+    assert.equal(mod.helpSegments('没有代码块的纯文本')[0].type, 'text', '无围栏时整体为正文')
+    assert.equal(mod.helpSegments(null)[0].content, '', '空值容错')
+
+    // 撤销/重做栈：程序化编辑也要可回退；新编辑截断 redo 分支；外部值变化吸收为新节点
+    const h = mod.createCodeHistory('a')
+    assert.equal(h.value, 'a')
+    assert.equal(h.canUndo, false)
+    h.commit('ab'); h.commit('abc')
+    assert.equal(h.value, 'abc')
+    assert.equal(h.canUndo, true)
+    assert.equal(h.undo(), 'ab')
+    assert.equal(h.undo(), 'a')
+    assert.equal(h.canUndo, false)
+    assert.equal(h.redo(), 'ab')
+    assert.equal(h.redo(), 'abc')
+    assert.equal(h.canRedo, false)
+    h.undo()             // 回到 'ab'，此时有 redo 分支
+    h.commit('abd')      // 新编辑应截断 redo 分支
+    assert.equal(h.value, 'abd')
+    assert.equal(h.canRedo, false, '新编辑后不能再 redo 到被丢弃的 abc')
+    h.sync('external')   // 外部值变化（框架生成 / 切题）吸收为新节点
+    assert.equal(h.value, 'external')
+    assert.equal(h.canUndo, true)
+
+    // 编辑器便捷输入：括号补齐 / 跨过闭合符 / 成对退格 / 空括号回车展开缩进块
+    const src = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8')
+    for (const marker of [
+      'PAIRS = { "(": ")"',
+      '"<": ">"',
+      '">": "<"',
+      'applyEdit(cur, start + 1)',
+      'PAIRS[cur.slice(start - 1, start)] === cur.slice(start, start + 1)',
+      'cur.slice(0, end) + "\\n" + inner + "\\n" + indent',
+      '/^\\s*#\\s*(?:include|import)\\s*$/', // < 仅在 include 场景补齐
+      'if (!isInclude) return;', // 比较/移位/模板场景的 < 一律不补齐
+      '/^[ \\t]*$/.test(cur.slice(lineStart, start))', // } 自动对齐缩进
+      'rows.map((row) => "  " + row)', // 多行 Tab 整块缩进
+      // 题库列表：无限滚动 + 列标题排序 + 紧凑筛选
+      'IntersectionObserver', // 滚动到底自动加载下一页
+      'prev.problems, ...fresh]', // 翻页时按 pid 去重追加
+      'arr.sort((a, b) => {', // 表头排序比较器
+      'className: "dq-sort",', // 可点击排序列头
+      '"dq-load-more"', // 加载更多按钮 / 全部加载完提示
+      // 工作台：题面清洗 + 样例平铺
+      'bankStatementClean', // 输入/输出描述与示例从题面裁掉
+      '/^#{1,6}\\s*(?:输入输出示例|样例|示例)/', // 仅裁示例标题，输入/输出描述保留
+      '样例 ${i + 1}', // 样例不再折叠，直接平铺展示（标签支持 name 回退序号）
+      '"passRate", "solved"', // 题库表格最后一列：已通过标识
+      '"通过率", "已通过"', // 表头文案
+      'solved: (p) =>', // 已通过列接入排序
+      '曾经交卷满分通过', // 满分标识提示
+      '.dq-ide-err{', // 编译错误独立成块样式（多行报错不再堆成一行）
+      "cm.includes(\"\\n\") ? h(\"pre\", { className: \"dq-ide-err\" }, cm) : null", // 多行报错按原始换行展示
+      '.dq-help-codebox{', // AI 提示里的代码块独立成框样式
+      'h(HelpMessageBody, { text: m.text })', // AI 回复按正文/代码块分段渲染
+      // 框架生成：工作台与独立编译器均可一键填入竞赛代码框架
+      '"框架生成"', // 按钮文案
+      'codeFramework(language)', // 按当前语言生成框架
+      'IDE_FRAMEWORKS', // 各语言框架常量
+      '#include<bits/stdc++.h>', // C++ 竞赛起手框架
+      // 撤销/重做 + Ctrl+滚轮字号
+      'createCodeHistory(value)', // 自建撤销栈接入编辑器
+      'toLowerCase() === "z"', // Ctrl+Z 撤销 / Ctrl+Shift+Z 重做
+      'toLowerCase() === "y"', // Ctrl+Y 重做
+      'addEventListener("wheel", onWheel, { passive: false })', // Ctrl+滚轮拦截浏览器缩放
+      '--dq-ide-fs', // 字号 CSS 变量（三层同步）
+      '--dq-ide-lh', // 行高 CSS 变量
+      // 全模块题库表格化：学习笔记 / 自刷笔记 / AI刷题 均用 dq-table，点行进题
+      '"dq-vars"', // 非 .dq 页面的主题变量包
+      'dq-table tbody tr.is-active', // 表格选中行高亮
+      '样例 ${i + 1}', // 样例标签：无 name 时回退序号（AI 补样例带 name 时显示来源名）
+    ]) {
+      assert.ok(src.includes(marker), `CodeEditor 应包含便捷输入逻辑：${marker}`)
+    }
     mod.BankPage()
     effects.forEach((fn) => fn())
     await new Promise((resolve) => setTimeout(resolve, 20))
@@ -530,4 +762,68 @@ test('题库页残留 pid 时仍加载列表，并恢复题目详情', async () 
 
 test.after(() => {
   try { fs.rmSync(TMP, { recursive: true, force: true }) } catch {}
+})
+
+// ── 题面配图：URL 校验 / 代理缓存 / 分段渲染 ──────────────────────────────
+test('validateImageUrl 只放行题库站点白名单的 https 图片', () => {
+  assert.equal(validateImageUrl('https://doc.shiyanlou.com/courses/uid1580206-20210312-1615527941739'), 'https://doc.shiyanlou.com/courses/uid1580206-20210312-1615527941739')
+  assert.equal(validateImageUrl('https://pic.lanqiao.cn/courses/aid1-2.png'), 'https://pic.lanqiao.cn/courses/aid1-2.png')
+  assert.equal(validateImageUrl('https://www.lanqiao.cn/api/v2/problems/'), 'https://www.lanqiao.cn/api/v2/problems/')
+  assert.equal(validateImageUrl('https://cdn.luogu.com.cn/upload/image_hosting/abc.png'), 'https://cdn.luogu.com.cn/upload/image_hosting/abc.png')
+  assert.equal(validateImageUrl('http://doc.shiyanlou.com/a.png'), null)
+  assert.equal(validateImageUrl('https://evil.example.com/a.png'), null)
+  assert.equal(validateImageUrl('file:///etc/passwd'), null)
+  assert.equal(validateImageUrl('not-a-url'), null)
+  assert.equal(validateImageUrl(''), null)
+})
+
+test('bankImage 拒绝非白名单地址且不发起网络请求', async () => {
+  await assert.rejects(() => bankImage('https://evil.example.com/a.png'), /白名单/)
+})
+
+// 加载构建产物 client.js（宿主注入 React），返回模块工厂实例 —— 用于测纯函数。
+// 每次 new Function 重新执行 bundle，绕开 ESM import 缓存（load 只在模块顶层触发一次）。
+async function loadClientMod() {
+  const code = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8')
+  let captured = null
+  const fakeWindow = { __ModuleLoader__: { load: (def) => { captured = def } } }
+  const fakeLocalStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
+  const React = {
+    createElement: (...args) => args,
+    useCallback: (fn) => fn,
+    useEffect: () => {},
+    useMemo: (fn) => fn(),
+    useRef: (value) => ({ current: value }),
+    useState: (init) => [typeof init === 'function' ? init() : init, () => {}],
+  }
+  new Function('window', 'document', 'localStorage', 'navigator', code)(
+    fakeWindow, undefined, fakeLocalStorage, undefined)
+  if (!captured) throw new Error('client.js 应通过 ModuleLoader 注册')
+  return captured.factory((name) => {
+    if (name === 'react') return React
+    throw new Error('unexpected require: ' + name)
+  })
+}
+
+test('bankStatementSegments 抽出 Markdown 图片与「图片链接」写法并清洗文本', async () => {
+  const mod = await loadClientMod()
+  const md = '题干开头。\n\n![七段码数码管](https://doc.shiyanlou.com/x1)\n\n上图给出了图示。\n\n图片链接(https://pic.lanqiao.cn/x2)\n\n结尾文字。'
+  const segs = mod.bankStatementSegments(md)
+  assert.deepEqual(segs.map((x) => x.type), ['text', 'image', 'text', 'image', 'text'])
+  assert.equal(segs[1].url, 'https://doc.shiyanlou.com/x1')
+  assert.equal(segs[1].alt, '七段码数码管')
+  assert.equal(segs[3].url, 'https://pic.lanqiao.cn/x2')
+  assert.ok(segs[0].value.includes('题干开头'))
+  assert.ok(segs[2].value.includes('上图给出了图示'))
+  assert.ok(segs[4].value.includes('结尾文字'))
+  assert.ok(!segs.some((x) => x.type === 'text' && x.value.includes('doc.shiyanlou')), '图片 URL 不应残留在文本段里')
+})
+
+test('bankStatementSegments 无图题面退化为单文本段（走原清洗管线）', async () => {
+  const mod = await loadClientMod()
+  const segs = mod.bankStatementSegments('### 题目描述\n\n求 $10^{4}$ 以内的质数个数。')
+  assert.equal(segs.length, 1)
+  assert.equal(segs[0].type, 'text')
+  assert.ok(segs[0].value.includes('10⁴'))
+  assert.ok(!segs[0].value.includes('$'))
 })

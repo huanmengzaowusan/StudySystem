@@ -369,8 +369,8 @@ test('宿主接口可读取阅读数据库并写入答题分数', async () => {
 
 test('客户端注册阅读面板并导出组件', async () => {
   const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
-  assert.ok(code.includes("moduleId === 'reading'"), '模块路由应包含 reading')
-  assert.ok(code.includes('exports.ReadingPanel'), '应导出 ReadingPanel')
+  assert.ok(/moduleId\s*===\s*.reading./.test(code), '模块路由应包含 reading')
+  assert.ok(/ReadingPanel/.test(code), '应导出 ReadingPanel')
   assert.ok(code.includes('ds-read-filters'), '阅读面板应提供筛选区')
   assert.ok(code.includes('ds-read-lv is-'), '阅读面板应按英语等级着色')
   assert.ok(code.includes('ds-read-ring'), '阅读面板应展示答题得分')

@@ -344,8 +344,8 @@ test('宿主接口可读取听力数据库并写入答题分数', async () => {
 
 test('客户端注册听力面板并导出组件', async () => {
   const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
-  assert.ok(code.includes("moduleId === 'listening'"), '模块路由应包含 listening')
-  assert.ok(code.includes('exports.ListeningPanel'), '应导出 ListeningPanel')
+  assert.ok(/moduleId\s*===\s*.listening./.test(code), '模块路由应包含 listening')
+  assert.ok(/ListeningPanel/.test(code), '应导出 ListeningPanel')
   assert.ok(code.includes('真人原声'), '听力面板应支持真人录音模式')
   assert.ok(code.includes('ds-listen-srcrow'), '听力面板应展示录音来源')
 

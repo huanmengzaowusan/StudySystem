@@ -188,6 +188,23 @@ test('宿主提供活动查询、时长上报，并在首页返回活动摘要',
   assert.equal(setPingBad.body.config.activityPingSec, 120, '心跳间隔应被限制在 15–120 秒')
   await call('POST', '/dsh-study/api/settings', { config: { activityPingSec: 30 } })
 
+  // 设置页：版本号 + 数据目录占用统计（全部只在本机）
+  const settingsGet = await call('GET', '/dsh-study/api/settings')
+  assert.equal(settingsGet.status, 200)
+  assert.ok(settingsGet.body.version, '设置接口应返回插件版本号')
+  const usage = await call('GET', '/dsh-study/api/settings/usage')
+  assert.equal(usage.status, 200)
+  assert.ok(Array.isArray(usage.body.items) && usage.body.items.length >= 6, '占用统计应覆盖学习数据/笔记/题库缓存等目录')
+  const studyItem = usage.body.items.find((x) => x.key === 'study')
+  assert.ok(studyItem, '占用统计应包含学习数据目录')
+  assert.ok(studyItem.path.startsWith('~/'), '展示路径应使用 ~ 缩写')
+  assert.ok(typeof studyItem.bytes === 'number' && studyItem.bytes >= 0)
+  assert.equal(usage.body.totalBytes, usage.body.items.reduce((n, x) => n + x.bytes, 0), '合计应等于各项之和')
+  fs.writeFileSync(path.join(TMP, 'study', 'usage-probe.txt'), 'x'.repeat(1024), 'utf8')
+  const usage2 = await call('GET', '/dsh-study/api/settings/usage')
+  const study2 = usage2.body.items.find((x) => x.key === 'study')
+  assert.ok(study2.bytes >= 1024, '新写入文件应计入目录占用')
+
   const read = await call('GET', '/dsh-study/api/activity?days=7')
   assert.equal(read.status, 200)
   assert.equal(read.body.activity.week.length, 7)
@@ -252,7 +269,7 @@ test('客户端首页包含今日学习卡、连续天数、7 日趋势与继续
   // 数据面板在学习记录页，学习模块页签只保留科目导航
   assert.ok(code.includes('h(RecordsPage, { onContinue: continueTo })'))
   assert.ok(code.includes('const continueTo = (sid, mid) =>'))
-  assert.ok(code.includes("setPanelTab('modules')"))
+  assert.ok(/setPanelTab\(.modules.\)/.test(code))
   assert.ok(!code.includes('continueLearning'))
   assert.ok(!code.includes('homeSummary'))
   // 心跳间隔来自全局设置
@@ -263,7 +280,7 @@ test('客户端主面板提供学习记录 / 学习模块 / 全局设置三页�
   const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
   // 顶部页签
   assert.ok(code.includes('PANEL_TAB_KEY'))
-  assert.ok(code.includes("PANEL_TAB_KEY = 'dsh-study:panel:tab'"))
+  assert.ok(/PANEL_TAB_KEY\s*=\s*.dsh-study:panel:tab./.test(code))
   assert.ok(code.includes('学习记录'))
   assert.ok(code.includes('学习模块'))
   assert.ok(code.includes('全局设置'))
@@ -297,5 +314,5 @@ test('客户端主面板提供学习记录 / 学习模块 / 全局设置三页�
   assert.ok(code.includes('默认打开页签'))
   assert.ok(code.includes('学习记录默认范围'))
   // 心跳只在学习模块页签计时
-  assert.ok(code.includes("panelTabRef.current !== 'modules'"))
+  assert.ok(/panelTabRef\.current\s*!==\s*.modules./.test(code))
 })

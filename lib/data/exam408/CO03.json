@@ -1,0 +1,442 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "CO",
+  "title": "计算机组成原理"
+ },
+ "chapter": {
+  "id": "CO03",
+  "title": "存储系统",
+  "summary": "掌握存储层次结构与局部性原理，能完成主存芯片扩展与地址计算；深入理解 Cache 映射、替换与写策略并会算 AMAT；理解页式虚拟存储、磁盘与 RAID 的基本原理。",
+  "learning_objectives": [],
+  "exam_points": [
+   "存储层次与局部性",
+   "SRAM/DRAM/ROM 特性与芯片扩展",
+   "Cache 映射、替换、写策略与 AMAT",
+   "虚拟存储、磁盘与 RAID"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "CO03-01",
+   "title": "存储器层次结构",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO03-01-K01",
+    "CO03-01-K02",
+    "CO03-01-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO03-02",
+   "title": "主存储器",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO03-02-K01",
+    "CO03-02-K02",
+    "CO03-02-K03",
+    "CO03-02-K04"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO03-03",
+   "title": "Cache",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO03-03-K01",
+    "CO03-03-K02",
+    "CO03-03-K03",
+    "CO03-03-K04",
+    "CO03-03-K05"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO03-04",
+   "title": "虚拟存储与辅助存储",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO03-04-K01",
+    "CO03-04-K02",
+    "CO03-04-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "CO03-01-K01",
+   "title": "存储器分类、层次结构与局部性原理",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "存储层次自上而下：寄存器 — Cache — 主存 — 辅存（磁盘/SSD），速度递减、容量递增、单位价格递减；整个体系成立的依据是程序访问的局部性原理。",
+   "explanation": "时间局部性：刚被访问的信息很可能很快再次被访问；空间局部性：某地址被访问后其相邻地址大概率被访问。层次间数据调动：Cache—主存由硬件全自动完成，主存—辅存由 OS 与硬件（MMU）配合完成，对应用程序透明。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "数组按行访问、循环体内重复使用同一变量分别体现空间与时间局部性"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-01-K02",
+   "title": "存储容量、速度、成本与性能指标",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "主要性能指标：存储容量 = 存储单元数 × 存储位宽；速度用存取时间、存取周期与带宽衡量；成本用每位价格衡量。",
+   "explanation": "存取周期 ≥ 存取时间，因为周期含恢复/预充电等附加操作。带宽 = 每秒可传输的字节数，可通过多体交叉存储器（低位交叉编址、流水线式访问）成倍提升。层次结构设计的本质就是在这三个指标间取折中。",
+   "derivation": [],
+   "formulas": [
+    "带宽 = 每次传输字节数 ÷ 存取周期",
+    "交叉存储器带宽 ≈ 单体带宽 × 交叉体数（流水满时）"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-01-K03",
+   "title": "主存芯片容量扩展：位扩展与字扩展",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "位扩展：多片并联增加每个存储单元的位数（地址线共用、数据线分组）；字扩展：多片串联增加单元数（高位地址译码产生片选）；两者组合即字位扩展。",
+   "explanation": "例：用 8K×8 位芯片构成 16K×16 位存储器共需 4 片——先 2 片位扩展成 8K×16 位组，再 2 组字扩展。计算要领：所需片数 = 总容量 ÷ 单片容量，再分别按位、字方向分配。片选信号由高位地址经译码器（如 74LS138）产生。",
+   "derivation": [],
+   "formulas": [
+    "总片数 = (总单元数 ÷ 单片单元数) × (总位宽 ÷ 单片位宽)"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-02-K01",
+   "title": "SRAM、DRAM、ROM 的基本特性",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "SRAM 用双稳态触发器存 1 位，无需刷新、速度快、集成度低、价格高，用作 Cache；DRAM 用电容存电荷表示信息，需定时刷新，集成度高、价格低，用作主存；ROM 及其家族（PROM/EPROM/EEPROM/Flash）非易失。",
+   "explanation": "DRAM 刷新以「行」为单位，方式有集中刷新（死时间）、分散刷新（拉长周期）与异步刷新（折中，最常用）。Flash 可电擦除、按块擦写，是 SSD、U 盘与 BIOS 的存储介质。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "DRAM 刷新按行而不是按芯片；一次刷新操作刷新一整行所有单元"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-02-K02",
+   "title": "存储单元、地址线、数据线与芯片组织",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "芯片容量 = 2^地址线位数 × 数据线位数；n 根地址线寻址 2^n 个存储单元，每单元 m 位需要 m 根数据线。",
+   "explanation": "例如 2K×8 位芯片：地址线 11 根（2^11=2048）、数据线 8 根。DRAM 为减少引脚把行列地址分时复用同一组地址线，配合 RAS/CAS 两个控制信号先后锁存，代价是需要刷新与更复杂时序。",
+   "derivation": [],
+   "formulas": [
+    "容量 = 2^地址线数 × 数据线位数"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-02-K03",
+   "title": "内存地址译码、片选与地址空间计算",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "内存地址的高位经译码器产生各芯片的片选信号，低位地址在片内寻址单元；整个系统的地址空间由各芯片占据的地址段拼接而成。",
+   "explanation": "地址计算题的通用解法：把地址写成二进制 → 按各芯片容量从低位到高位切分 → 判断该地址落在哪个芯片。若译码只用了部分高位地址（部分译码），会存在地址重叠（镜像地址）。典型布局：ROM（BIOS）放高端，RAM 放低端，中间留 I/O 空间。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "部分译码会出现同一芯片对应多个地址区间（地址重叠），计算题要写清有效范围"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-02-K04",
+   "title": "存储器校验与 ECC 基本概念",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "主存常用校验：奇偶校验（1 位冗余，只能发现奇数个位错）与 ECC（基于海明码，可纠正 1 位错、检测 2 位错），服务器与工作站的内存普遍带 ECC。",
+   "explanation": "海明校验位安放在 2^i 的位置（1、2、4、8…），读出时重算各组校验方程，校验子（syndrome）的值直接指出出错位号，取反即纠错。ECC 以增加位宽与校验逻辑为代价，换取长时间运行的可靠性。",
+   "derivation": [],
+   "formulas": [
+    "校验位数 k 满足 2^k ≥ n + k + 1"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-03-K01",
+   "title": "Cache 工作原理与命中率/缺失率",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "Cache 依据局部性原理把主存中活跃的块复制到高速小容量存储器中；命中率 H = 命中次数 ÷ 总访存次数，缺失率 = 1 − H。",
+   "explanation": "CPU 给出主存地址后由硬件自动查 Cache：命中直接访问；缺失时从主存调入相应块（块满则按替换算法淘汰一行）。块大小是权衡点：太大增加未用数据传输与冲突，太小削弱空间局部性收益。典型块大小 32~128 字节。",
+   "derivation": [],
+   "formulas": [
+    "命中率 H = Nc ÷ (Nc + Nm)",
+    "缺失率 = 1 − H"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-03-K02",
+   "title": "直接映射、全相联、组相联映射",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "三种映射方式：直接映射——主存块号 mod Cache 行数，位置唯一，硬件最简但冲突缺失多；全相联——任意放置，需对所有行并行比较，灵活但成本高；组相联——组间直接映射、组内全相联，是两者的折中。",
+   "explanation": "现代 CPU 常用 8~16 路组相联，全相联多用于 TLB 等小容量结构。映射题的步骤：先算主存块号 = 地址 ÷ 块大小，再按公式定位（组号 = 块号 mod 组数）。路数增大可降低冲突缺失，但比较器与功耗开销增大。",
+   "derivation": [],
+   "formulas": [
+    "直接映射行号 = 块号 mod 行数",
+    "组相联组号 = 块号 mod 组数"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-03-K03",
+   "title": "主存地址划分：标记、组号、块内地址",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "Cache 行中保存主存地址的高位标记 Tag；主存地址划分为块内地址（低位）+ 组索引/行号（中间）+ Tag（高位）；全相联没有索引字段，只有 Tag 与块内地址。",
+   "explanation": "直接映射：地址 = Tag + 行号 + 块内偏移；组相联：地址 = Tag + 组号 + 块内偏移。每行另配有效位（该行是否有效）与脏位（写策略用）。字段划分题：块内偏移位数 = log₂块大小，索引位数 = log₂行数（或组数），其余全是 Tag。",
+   "derivation": [],
+   "formulas": [
+    "Tag 位数 = 地址总位数 − 索引位数 − 块内偏移位数"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-03-K04",
+   "title": "替换策略、写策略与一致性基础",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "替换算法：FIFO（先进先出）、LRU（最久未使用）、LFU（最少使用）、随机；写策略：全写法（write-through，同时写 Cache 与主存，常配写缓冲）与回写法（write-back，只在替换脏行时写回主存）。",
+   "explanation": "直接映射因候选唯一而不需要替换算法；全相联与组相联需要。LRU 性能好但要维护次序信息，常以计数器或近似实现；回写法减少主存流量但引入一致性风险，多核系统靠缓存一致性协议（如 MESI）保证各核可见性。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "组相联替换只在本组内进行，不同组之间互不干扰"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-03-K05",
+   "title": "平均访存时间 AMAT 计算",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "平均访存时间 AMAT = 命中时间 + 缺失率 × 缺失代价；多级 Cache 逐层展开：AMAT = T(L1) + miss(L1) × ( T(L2) + miss(L2) × T(主存) )。",
+   "explanation": "注意区分局部缺失率（该层缺失数 ÷ 该层访问数）与全局缺失率（该层缺失数 ÷ CPU 总访存数），题目常用局部缺失率。写策略影响缺失代价：回写法的缺失代价里要考虑脏行写回。L1 命中时间直接影响主频，设计上优先压短。",
+   "derivation": [],
+   "formulas": [
+    "AMAT = T_hit + miss_rate × T_miss"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-04-K01",
+   "title": "主存—辅存层次与页式虚拟存储基本概念",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "主存—辅存层次由 OS 与硬件（MMU）共同管理，构成页式虚拟存储：进程使用虚拟地址，经页表转换为物理地址，以固定大小的页为单位调入调出。",
+   "explanation": "虚拟地址 = 虚页号 + 页内偏移；查页表得到页框号，页不在内存时产生缺页异常，由 OS 从磁盘调入并可能替换旧页。TLB 缓存页表项加速转换。虚拟存储让程序的可用空间超过物理主存，且提供进程间隔离。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "虚拟存储与 Cache 的管理主体不同：Cache 全硬件，虚拟存储由 OS + MMU 共同完成"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-04-K02",
+   "title": "磁盘容量、平均访问时间与磁盘阵列基础",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "磁盘访问时间 = 寻道时间 + 旋转延迟（平均半圈）+ 传输时间；容量 = 盘面数 × 每面磁道数 × 每磁道扇区数 × 扇区大小；RAID 用冗余与并行提升性能与可靠性：RAID0 条带无冗余、RAID1 镜像、RAID5 分布式奇偶校验。",
+   "explanation": "旋转延迟平均 = 60 ÷ (2 × 每秒转数)；传输时间 = 数据量 ÷ 数据传输率。RAID5 容错 1 块盘，空间利用率 (n−1)/n；RAID6 用双重校验容错 2 块盘。RAID 提升的是磁盘阵列层面的吞吐与可靠性。",
+   "derivation": [],
+   "formulas": [
+    "平均访问时间 = 寻道时间 + 60 ÷ (2 × 转速rps) + 数据量 ÷ 传输率"
+   ],
+   "pitfalls": [
+    "旋转延迟取平均是半圈，别按整圈算"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO03-04-K03",
+   "title": "SSD 与磁盘的基本性能差异",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "SSD 基于 NAND Flash，无机械寻道，随机读延迟低至微秒级、抗震、静音；但写入前必须整块擦除，存在擦写寿命与写放大问题；机械磁盘随机访问受寻道限制，延迟毫秒级。",
+   "explanation": "SSD 按页（几 KB）读写、按块（几百 KB）擦除，这一不对称由 FTL（闪存转换层）屏蔽，FTL 还负责磨损均衡与垃圾回收。顺序大块读写时 SSD 与 HDD 差距缩小；随机小块读差距可达百倍。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "SSD 擦除块远大于页，小块随机写会引发读-改-写与写放大"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/CO.json"
+ }
+}

@@ -30,7 +30,7 @@ function cli(...args) {
 test('C++ 已并入计算机科目的编程语言模块', () => {
   const subject = subjects.getSubject('computer')
   assert.ok(subject)
-  assert.deepEqual(subject.modules.map((module) => module.id), ['programming', 'competition'])
+  assert.deepEqual(subject.modules.map((module) => module.id), ['programming', 'exam408', 'competition'])
 
   const programming = subjects.getModule('computer', 'programming')
   assert.ok(programming)

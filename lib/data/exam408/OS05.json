@@ -1,0 +1,288 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "OS",
+  "title": "操作系统"
+ },
+ "chapter": {
+  "id": "OS05",
+  "title": "输入输出管理",
+  "summary": "掌握四种 I/O 控制方式的演进与设备分类，理解控制器/驱动程序/中断处理的分层；能计算单双缓冲的块处理时间；熟练掌握磁盘调度算法计算与 SPOOLing 思想。",
+  "learning_objectives": [],
+  "exam_points": [
+   "I/O 控制方式演进",
+   "缓冲技术计算",
+   "磁盘调度算法",
+   "SPOOLing 与设备独立性"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "OS05-01",
+   "title": "I/O 管理基础",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS05-01-K01",
+    "OS05-01-K02",
+    "OS05-01-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "OS05-02",
+   "title": "磁盘管理",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS05-02-K01",
+    "OS05-02-K02",
+    "OS05-02-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "OS05-03",
+   "title": "设备分配与虚拟设备",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS05-03-K01",
+    "OS05-03-K02",
+    "OS05-03-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "OS05-01-K01",
+   "title": "I/O 控制方式与设备分类",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "四种 I/O 控制方式按演进顺序：程序直接查询 → 中断驱动 → DMA → 通道（I/O 处理机），CPU 介入程度依次减少；设备按传输单位分块设备（磁盘，可寻址）与字符设备（键盘/打印机，不可寻址），按共享性分独占、共享、虚拟设备。",
+   "explanation": "演进方向是解放 CPU：查询全程等待、中断按次介入、DMA 按块介入、通道按组任务介入。块设备适合 DMA/通道方式，字符设备用中断方式。SPOOLing 可把独占设备虚拟成共享设备。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "磁盘既是块设备也是可共享设备；打印机是独占设备（或经 SPOOLing 虚拟化）"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS05-01-K02",
+   "title": "设备控制器、设备驱动程序与中断处理",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "设备控制器是设备与主机间的接口电路（含数据、状态、控制寄存器），负责串并转换与缓冲；设备驱动程序封装控制器细节、向内核提供统一接口；中断处理程序响应设备事件完成数据搬运。",
+   "explanation": "I/O 软件分层：用户级 I/O 软件 → 设备独立性软件 → 设备驱动 → 中断处理 → 硬件。驱动是内核中设备相关的唯一部分，新增设备只需加装驱动，即插即用由此实现。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "同一控制器可能驱动多台设备；驱动与控制器一一对应更常见"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS05-01-K03",
+   "title": "缓冲区、单缓冲、双缓冲与循环缓冲",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "缓冲区缓解设备与 CPU 的速度差异、减少中断次数、提高并行度。单缓冲：每块处理时间 = M + max(C, T)（M 为缓冲到用户区的传送时间，C 为计算时间，T 为设备输入一块的时间）；双缓冲：max(C + M, T)；循环缓冲与公共缓冲池进一步解除绑定。",
+   "explanation": "双缓冲使设备输入与 CPU 处理可以重叠。缓冲池由多个缓冲区组成公共资源，配互斥与同步信号量管理，供多进程共享。",
+   "derivation": [],
+   "formulas": [
+    "单缓冲：T块 = M + max(C, T)",
+    "双缓冲：T块 = max(C + M, T)"
+   ],
+   "pitfalls": [
+    "单缓冲中「缓冲→用户区」的传送 M 与设备输入串行；双缓冲中两者重叠"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS05-02-K01",
+   "title": "磁盘结构与访问时间组成",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "磁盘由盘片、磁道、扇区组成，柱面是各盘面同半径磁道的集合；访问时间 = 寻道时间（磁头径向移动）+ 旋转延迟（平均半圈）+ 传输时间（读写数据）。",
+   "explanation": "寻道时间通常占主导，所以调度算法主要优化寻道次序。LBA（逻辑块地址）把三维物理地址线性化编址。磁盘以块为单位读写，一次 I/O 至少读一个块。",
+   "derivation": [],
+   "formulas": [
+    "平均访问时间 = 寻道时间 + 60÷(2×转速) + 数据量÷传输率"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS05-02-K02",
+   "title": "FCFS、SSTF、SCAN、C-SCAN 磁盘调度",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "磁盘调度算法：FCFS 公平但寻道长；SSTF 每次选最近请求——总寻道短但边缘请求饥饿；SCAN（电梯）沿一个方向扫到端点再折返——兼顾效率与公平；C-SCAN 单向提供服务、返程快速空驶，等待时间更均匀。",
+   "explanation": "计算题画磁道号轴，逐次累计移动道数之和；注意区分 SCAN 是否到磁盘端点（触端点）还是只到最远请求（LOOK 变体），按题干要求。C-LOOK 是 C-SCAN 的 LOOK 版本。",
+   "derivation": [],
+   "formulas": [
+    "总寻道长度 = Σ |当前磁道 − 目标磁道|"
+   ],
+   "pitfalls": [
+    "SSTF 的饥饿问题出在持续靠近当前位置的新请求不断插队"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS05-02-K03",
+   "title": "磁盘初始化、分区、格式化与可靠性概念",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "磁盘初始化三步：低级格式化（划分扇区，含前导与 ECC）→ 分区 → 高级格式化（建立文件系统、根目录与空闲结构）。可靠性手段：RAID、定期备份、坏块管理（备用扇区替换或文件系统标记绕过）。",
+   "explanation": "扇区物理结构含头部（前导同步、扇区号）与尾部 ECC。坏块处理由控制器（简单扇区替换）或 OS（文件系统维护坏块表）完成。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "低级格式化决定扇区布局，高级格式化决定文件系统——两者不可混"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS05-03-K01",
+   "title": "设备分配数据结构与分配策略",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "设备分配数据结构四级：系统设备表 SDT（全系统总表）→ 设备控制表 DCT → 控制器控制表 COCT → 通道控制表 CHCT；分配策略考虑安全性（避免死锁可一次分配全部所需）、设备属性与设备独立性。",
+   "explanation": "分配流程：按逻辑设备名查 SDT → 在 DCT 中找可用设备 → 分配对应 COCT → 分配 CHCT。独占设备用静态分配（安全性好但利用率低）；共享设备（磁盘）可并发分配。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "逐次分配独占设备可能死锁——这正是「一次性申请」预防策略的用武之地"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS05-03-K02",
+   "title": "SPOOLing 系统基本思想",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "SPOOLing（假脱机）用磁盘上的输入井/输出井模拟脱机 I/O，把独占设备改造为共享虚拟设备；系统由输入进程、输出进程与井管理程序组成。",
+   "explanation": "打印机 SPOOLing：各进程的打印请求先写入输出井排队，打印进程依次取出输出——多个进程「同时」使用一台物理打印机而互不干扰。前提是有磁盘空间与多道程序支持；不需要额外硬件。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "SPOOLing 是纯软件技术，不需要专用硬件；其虚拟效果依赖磁盘作中转"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS05-03-K03",
+   "title": "设备独立性与假脱机输入输出",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "设备独立性（设备无关性）：应用程序用逻辑设备名请求 I/O，不指定具体物理设备，由系统经逻辑设备表 LUT 映射到实际设备与驱动入口。优点：设备更换不影响程序、提高资源利用率、便于统一管理。",
+   "explanation": "设备独立性软件层完成命名映射、保护、缓冲与错误处理等通用功能。结合 SPOOLing，独占设备在用户视角呈现为可共享的虚拟设备。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "逻辑设备表 LUT 是设备独立性的核心数据结构"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/OS.json"
+ }
+}

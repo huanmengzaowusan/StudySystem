@@ -1,0 +1,65 @@
+{
+  "contract_version": "1.0.0",
+  "chapter_id": "DS03",
+  "status": "draft",
+  "attempt_record": {
+    "required_fields": {
+      "attempt_id": "string",
+      "paper_id": "string",
+      "user_id": "string",
+      "started_at": "ISO-8601",
+      "submitted_at": "ISO-8601|null",
+      "answers": "object keyed by question_id",
+      "status": "in_progress|submitted|scored"
+    },
+    "answer_value": "客观题可存选项键；主观题存文本或结构化作答；不得只存最终分数。"
+  },
+  "scoring": {
+    "objective_questions": {
+      "method": "exact_option_key",
+      "auto_score": true,
+      "rule": "选择题答案键完全匹配时得满分，否则 0 分；多选题需另行定义，本章当前模拟卷没有多选题。"
+    },
+    "subjective_questions": {
+      "method": "rubric_based",
+      "auto_score": false,
+      "rule": "按评分点人工或经审核的评分服务给分；不得仅用字符串相似度判定正确。"
+    },
+    "computed_questions": {
+      "method": "human_verified_steps",
+      "auto_score": false,
+      "rule": "保留公式、代入、单位、边界判断等过程；未来可增加经过验证的确定性计算判分器。"
+    },
+    "score_integrity": "每题得分必须在 0 至 max_score；试卷总分等于各题得分之和；未阅题不得伪装为 0 分。"
+  },
+  "mistake_feedback": {
+    "trigger": "question_score < max_score",
+    "required_links": [
+      "question_id",
+      "knowledge_ids",
+      "paper_id",
+      "attempt_id"
+    ],
+    "fields": [
+      "error_type",
+      "student_answer",
+      "reference_answer",
+      "explanation",
+      "recommended_review_knowledge_ids",
+      "recommended_exercise_ids"
+    ],
+    "error_types": [
+      "concept_error",
+      "operation_error",
+      "formula_error",
+      "boundary_error",
+      "complexity_error",
+      "expression_incomplete",
+      "unknown_pending_review"
+    ]
+  },
+  "mastery_update": {
+    "rule": "本阶段只定义数据契约，不直接改变知识点掌握状态；掌握度应基于多次练习、题目难度、近期表现及人工确认综合计算。"
+  },
+  "privacy": "user_id 应使用平台内部标识；学习记录仅用于学习功能，不在题目内容中写入真实个人信息。"
+}

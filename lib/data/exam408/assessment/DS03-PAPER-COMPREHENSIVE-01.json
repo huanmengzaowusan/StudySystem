@@ -1,0 +1,29 @@
+{
+  "id": "DS03-PAPER-COMPREHENSIVE-01",
+  "title": "DS03 综合应用卷",
+  "level": "综合",
+  "duration_minutes": 70,
+  "total_score": 100,
+  "question_ids": [
+    "DS03-Q09",
+    "DS03-Q10",
+    "DS03-Q11",
+    "DS03-Q12",
+    "DS03-Q13",
+    "DS03-Q14",
+    "DS03-Q15",
+    "DS03-Q24"
+  ],
+  "scores": [
+    10,
+    10,
+    15,
+    10,
+    15,
+    15,
+    15,
+    10
+  ],
+  "grading": "按题目分值给分；算法题按思路、边界处理、正确性、复杂度分配；计算题必须写出公式和关键步骤。",
+  "status": "draft"
+}

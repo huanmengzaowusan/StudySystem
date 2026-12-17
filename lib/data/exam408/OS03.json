@@ -1,0 +1,444 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "OS",
+  "title": "操作系统"
+ },
+ "chapter": {
+  "id": "OS03",
+  "title": "内存管理",
+  "summary": "掌握连续分配与离散分配（分页、分段、段页式）的原理与地址转换，能计算页表/TLB 相关的有效访问时间；理解虚拟存储、页面置换算法、抖动与工作集。",
+  "learning_objectives": [],
+  "exam_points": [
+   "地址绑定与连续分配",
+   "分页、分段与地址转换",
+   "TLB 与有效访问时间",
+   "页面置换算法与抖动"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "OS03-01",
+   "title": "内存管理基础",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS03-01-K01",
+    "OS03-01-K02",
+    "OS03-01-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "OS03-02",
+   "title": "连续分配与分页",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS03-02-K01",
+    "OS03-02-K02",
+    "OS03-02-K03",
+    "OS03-02-K04"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "OS03-03",
+   "title": "分段与段页式",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS03-03-K01",
+    "OS03-03-K02",
+    "OS03-03-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "OS03-04",
+   "title": "虚拟内存",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS03-04-K01",
+    "OS03-04-K02",
+    "OS03-04-K03",
+    "OS03-04-K04",
+    "OS03-04-K05"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "OS03-01-K01",
+   "title": "内存管理目标、地址绑定与重定位",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "内存管理目标：分配与回收、地址转换、内存扩充（虚拟存储）、保护与共享。地址绑定三个时机：编译期（绝对地址）、装入期（可重定位，静态重定位）、运行期（动态重定位，需 MMU，是虚拟存储的前提）。",
+   "explanation": "静态重定位装入后不能再移动，无法实现交换与紧凑；动态重定位由重定位寄存器（基址）在每次访存时转换，支持进程换出换入。现代系统一律采用运行期绑定。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "只有运行期绑定才支持虚拟存储与进程在内存中移动"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-01-K02",
+   "title": "逻辑地址、物理地址与地址空间",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "逻辑（虚拟）地址是程序视角从 0 开始的编址；物理地址是内存单元的真实编号；逻辑地址空间经地址转换机构映射到物理地址空间。",
+   "explanation": "转换方式由管理机制决定：分页用页表、分段用段表、段页式两者结合。保护通过基址+限长寄存器或页表项的权限位（读/写/执行）实现；越界或越权触发异常。地址空间大小受位数限制：32 位系统逻辑空间 4GB。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "同一进程的逻辑地址在两次运行中对应的物理地址通常不同——动态重定位"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-01-K03",
+   "title": "覆盖、交换与连续分配",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "覆盖：程序内部互斥执行的段分时共用同一块内存（需程序员声明覆盖结构，早期技术）；交换：把内存中暂不运行的进程整段换出到磁盘（与中级调度配合）。连续分配方式：单一连续区、固定分区（内部碎片）、动态分区（外部碎片，靠紧凑解决，开销大）。",
+   "explanation": "覆盖解决「程序大于内存」，交换解决「多进程挤占内存」。动态分区的碎片在分区之间，固定分区的碎片在分区之内。紧凑（移动进程拼接空闲空间）需要动态重定位支持，代价大且需暂停系统。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "内部碎片分给了进程但用不上；外部碎片在进程之外无法直接利用"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-02-K01",
+   "title": "单一/固定/动态分区分配",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "单一连续区仅一道程序独占内存；固定分区预先划分若干等大/不等大的区，产生内部碎片；动态分区按需切割空闲区，产生外部碎片，需要空闲区表/链管理。",
+   "explanation": "固定分区实现简单适合批处理早期系统；动态分区灵活性高但必须配合分配算法与合并回收。碎片分析是考试重点：固定分区浪费在分区内，动态分区浪费在分区之间。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "动态分区回收时必须检查四个方向的邻接合并情形"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-02-K02",
+   "title": "首次适应、最佳适应、最坏适应等算法",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "动态分区分配算法：首次适应 FF（从头找第一个够大者，简单快速，高地址留大块，综合性能最好）、循环首次适应 NF（从上次位置继续找，分布更均匀）、最佳适应 BF（找最小够用者，产生大量小碎片）、最坏适应 WF（找最大块，中等请求友好但大请求易失败）。",
+   "explanation": "实践中 FF/NF 最常用；BF 看似节省却把空闲区切成碎屑，碎片最多。回收时与前后空闲区相邻则合并成更大块。做题画内存布局图逐个分配最稳妥。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "「最佳」适应并非综合最优——其外部小碎片最多；首次适应综合性能通常最好"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-02-K03",
+   "title": "分页机制、页表与地址转换",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "分页把进程与内存都划分为固定大小的页/页框（常见 4KB）；逻辑地址 = 页号 + 页内偏移；页表记录页号 → 页框号，页表寄存器（PTBR）给出页表基址。",
+   "explanation": "硬件转换一次完成：页号 = 逻辑地址 ÷ 页大小（取高位），偏移 = 低位，物理地址 = 页框号 × 页大小 + 偏移。页表项含存取控制位、修改位（脏位）、有效位、访问位等。分页彻底消除了外部碎片，每进程平均只有半页内部碎片。",
+   "derivation": [],
+   "formulas": [
+    "物理地址 = 页框号 × 页大小 + 页内偏移",
+    "页号 = 逻辑地址 ÷ 页大小（取整）"
+   ],
+   "pitfalls": [
+    "页内偏移位数 = log₂页大小，直接作为物理地址低位，不参与转换"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-02-K04",
+   "title": "多级页表、快表 TLB 与有效访问时间",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "多级页表把页表本身再分页，只把当前使用的页表部分调入内存，解决 32/64 位下页表过大的问题（代价：转换需多级访存）；TLB 是页表项的高速相联缓存，命中则一次访存完成转换。",
+   "explanation": "二级页表在 TLB 未命中时需 3 次访存（页目录、页表、数据）。有效访问时间 EAT = h × (t + m) + (1−h) × (t + k·m + m)，h 为 TLB 命中率、t 为 TLB 查询时间、k 为页表级数、m 为一次访存时间。",
+   "derivation": [],
+   "formulas": [
+    "EAT = h(t + m) + (1−h)(t + k·m + m)"
+   ],
+   "pitfalls": [
+    "多级页表省内存的前提是局部性——大多数进程只用地址空间很小的一部分"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-03-K01",
+   "title": "分段管理与段表",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "分段按逻辑意义划分地址空间（代码段、数据段、栈段），段表记录每段的基址与段长；逻辑地址 = 段号 + 段内偏移，转换时必须检查偏移 < 段长（越界异常）。",
+   "explanation": "分段的优点：便于共享（以完整模块为单位共享一个副本）与保护（按段设权限），符合程序模块化组织。缺点：段长可变，与动态分区一样产生外部碎片，需要紧凑或换出。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "分段地址是二维的（段号, 偏移），编译器必须显式生成段号——用户可见"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-03-K02",
+   "title": "段页式管理与地址转换",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "段页式管理先分段、段内再分页：逻辑地址 = 段号 + 段内页号 + 页内偏移；每段一张页表，段表项存放该段页表的基址与长度。",
+   "explanation": "地址转换需三次访存：查段表得页表基址 → 查段内页表得页框号 → 访问数据，配合 TLB 优化。它兼得分段的共享保护优点与分页无外部碎片的优点，代价是管理最复杂、转换开销最大。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "段页式中段表项存的是「页表基址」而不是主存基址——方向不能搞反"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-03-K03",
+   "title": "分页与分段的区别和适用场景",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "分页与分段的核心区别：分页是一维地址、页大小固定、物理划分、对用户透明、无外部碎片；分段是二维地址、段长可变、逻辑划分、用户可见、便于共享与保护但产生外部碎片。",
+   "explanation": "共享方面：分页共享需要被共享页对齐且离散分布，分段天然以完整模块共享。选择上：需要模块化共享与保护选分段思想（现代系统实际用「页 + 段式权限」混合），追求无碎片管理选分页。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "判断题高频点：分页对用户透明、分段用户可见——两者地址结构维度不同"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-04-K01",
+   "title": "局部性与虚拟存储器基本概念",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "虚拟存储器基于局部性原理：运行时只装入部分页面，访问缺页时再调入，使逻辑空间超过物理内存。前提是运行期地址绑定 + 请求调页/请求分段机制。",
+   "explanation": "虚拟容量 = min(内存 + 对换区容量, 机器地址位数决定的容量)。缺页由 OS 透明处理，程序员感知不到「部分驻留」。抖动（颠簸）指页面频繁换入换出、系统忙于调页而近乎瘫痪，需要工作集机制预防。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "虚拟存储要求指令执行中可中断并重执行——一条指令可能多次缺页"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-04-K02",
+   "title": "请求分页与缺页中断处理",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "请求分页 = 基本分页 + 请求调页 + 页面置换。缺页处理流程：硬件发现有效位为 0 → 产生缺页异常 → OS 保留现场 → 从外存调入所需页（内存满则先按置换算法淘汰，脏页写回）→ 更新页表 → 重新执行被中断的指令。",
+   "explanation": "缺页中断发生在指令执行期间且返回后要重执行该指令，属于内中断（异常）。一条指令可能引发多次缺页（如块拷贝跨多个页）。置换时优先淘汰未被修改的页（干净页），可省去写回开销。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "缺页异常处理后要重新执行产生缺页的那条指令"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-04-K03",
+   "title": "FIFO、LRU、OPT、Clock 页面置换算法",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "四种置换算法：OPT——替换未来最久不被使用的页，缺页率最低但不可实现（作评价基准）；FIFO——先入先出，简单但可能 Belady 异常；LRU——替换最久未被访问的页，性能接近 OPT 但硬件开销大；Clock（NRU）——循环扫描引用位近似 LRU，开销小。",
+   "explanation": "LRU 可用栈或时间戳实现；Clock 算法指针循环扫描：引用位为 1 则清 0 跳过，为 0 则淘汰。缺页率题要画访问序列逐步模拟，并注意写回脏页的额外磁盘操作。",
+   "derivation": [],
+   "formulas": [
+    "FIFO 页故障率可能随帧数增加而上升（Belady 异常）"
+   ],
+   "pitfalls": [
+    "LRU/OPT 属栈算法，绝无 Belady 异常；会出 Belady 异常的只有 FIFO 及其变种"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-04-K04",
+   "title": "Belady 异常、抖动与工作集",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "工作集 W(t, Δ) 是进程在最近 Δ 次访问中用到的页面集合；抖动（thrashing）发生于分配的帧数 < 工作集大小，CPU 利用率骤降；解决途径：按工作集模型分配帧，或用缺页频率（PFF）控制多道程序度。",
+   "explanation": "CPU 利用率与多道程序度呈峰形曲线：进程过多 → 各进程页互相挤占 → 缺页率飙升 → CPU 空等换页。OS 监控缺页率动态增减并发度，这正是中级调度（换入换出）的意义。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "抖动的直接症状：磁盘繁忙而 CPU 利用率极低"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS03-04-K05",
+   "title": "页面分配策略与缺页率分析",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "页面分配策略：固定分配 + 局部置换（进程帧数固定，抖动可控但不灵活）、可变分配 + 全局置换（动态平衡但进程间互相影响）、可变分配 + 局部置换（按缺页率调整各进程帧数，折中最优）。调入时机：预调页（批量预装）与请求调页（按需）。",
+   "explanation": "调页来源：系统有足够对换区时全部从对换区调入（最快）；否则可能直接读文件（共享文件页）。PFF 策略设缺页率上下阈值：过高增加帧数，过低回收帧数。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "固定分配只能配局部置换，可变分配才能配全局置换——「固定+全局」不存在"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/OS.json"
+ }
+}

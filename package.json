@@ -13,6 +13,7 @@
   "files": [
     "index.js",
     "client.js",
+    "client",
     "lib",
     "tools",
     "cordis.patch.yml",
@@ -21,6 +22,7 @@
   ],
   "icon": "./icon.svg",
   "scripts": {
+    "build": "node tools/build-client.mjs",
     "test": "node --test",
     "test:coverage": "node --test --experimental-test-coverage",
     "lint": "eslint . --max-warnings=0",
@@ -44,6 +46,8 @@
     }
   },
   "devDependencies": {
+    "acorn": "^8.19.2",
+    "esbuild": "^0.28.2",
     "eslint": "^10.15.0",
     "globals": "^17.14.0"
   }

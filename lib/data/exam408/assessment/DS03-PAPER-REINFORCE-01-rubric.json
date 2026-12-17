@@ -1,0 +1,248 @@
+{
+  "paper_id": "DS03-PAPER-REINFORCE-01",
+  "title": "DS03 强化训练卷",
+  "total_score": 100,
+  "grading_items": [
+    {
+      "question_id": "DS03-Q06",
+      "question_type": "简答题",
+      "max_score": 10,
+      "scoring_mode": "human_rubric",
+      "criteria": [
+        {
+          "criterion": "先解释 front==rear 的状态歧义。",
+          "points": 3,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "明确本章指针语义：front 指向队头元素，rear 指向下一可插入位置。",
+          "points": 3,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "写出判空、判满条件及最大容量。",
+          "points": 2,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "说明入队和出队时先访问数组位置、再移动指针。",
+          "points": 2,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        }
+      ],
+      "reference_answer": "采用 front==rear 表示队空时，如果允许数组全部 MaxSize 个位置都存放元素，队列绕回后也可能出现 front==rear，单凭指针相等无法区分空与满。牺牲一个存储单元后，约定 front 指向队头元素、rear 指向下一个可插入位置：队空 front==rear；队满 (rear+1)%MaxSize==front；最大有效容量为 MaxSize-1。入队先判满，写入 Q[rear] 后 rear=(rear+1)%MaxSize；出队先判空，读取 Q[front] 后 front=(front+1)%MaxSize。",
+      "common_error_feedback": [
+        "先解释 front==rear 的状态歧义。",
+        "明确本章指针语义：front 指向队头元素，rear 指向下一可插入位置。",
+        "写出判空、判满条件及最大容量。",
+        "说明入队和出队时先访问数组位置、再移动指针。"
+      ]
+    },
+    {
+      "question_id": "DS03-Q07",
+      "question_type": "算法题",
+      "max_score": 15,
+      "scoring_mode": "human_rubric",
+      "criteria": [
+        {
+          "criterion": "每个字符最多入栈或出栈一次。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "栈最多保存 O(n) 个左括号。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "必须检查括号类型和最终栈空。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        }
+      ],
+      "reference_answer": "时间 O(n)，辅助空间 O(n)。",
+      "common_error_feedback": [
+        "每个字符最多入栈或出栈一次。",
+        "栈最多保存 O(n) 个左括号。",
+        "必须检查括号类型和最终栈空。"
+      ]
+    },
+    {
+      "question_id": "DS03-Q16",
+      "question_type": "计算与分析题",
+      "max_score": 10,
+      "scoring_mode": "human_rubric",
+      "criteria": [
+        {
+          "criterion": "stack1 已占用下标 0 至 3，stack2 当前栈顶位于下标 7，且向左增长。",
+          "points": 3,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "两个栈之间尚有下标 4、5、6 三个空位。",
+          "points": 3,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "每次向任一栈压入一个元素，都会使两个栈顶之间的空位减少一个。",
+          "points": 2,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "当 top1+1==top2 时，两栈顶相邻，没有可用位置。",
+          "points": 2,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        }
+      ],
+      "reference_answer": "当前空闲位置为 4、5、6，共 3 个，因此最多还能容纳 3 个新元素（两个栈合计）。共享栈满条件为 top1+1==top2。",
+      "common_error_feedback": [
+        "stack1 已占用下标 0 至 3，stack2 当前栈顶位于下标 7，且向左增长。",
+        "两个栈之间尚有下标 4、5、6 三个空位。",
+        "每次向任一栈压入一个元素，都会使两个栈顶之间的空位减少一个。",
+        "当 top1+1==top2 时，两栈顶相邻，没有可用位置。"
+      ]
+    },
+    {
+      "question_id": "DS03-Q18",
+      "question_type": "计算与辨析题",
+      "max_score": 10,
+      "scoring_mode": "human_rubric",
+      "criteria": [
+        {
+          "criterion": "计数器方案通过 size 直接记录当前元素个数。",
+          "points": 3,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "size=5 且数组长度为 6，因此还剩 1 个位置。",
+          "points": 3,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "入队后 size 增加，达到 6 时队满。",
+          "points": 2,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "不要把牺牲一个存储单元方案的 MaxSize-1 容量公式套用到计数器方案。",
+          "points": 2,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        }
+      ],
+      "reference_answer": "还能存入 1 个元素；队满条件为 size==6，队空条件为 size==0。该方案最大容量为 6，而不是 5。",
+      "common_error_feedback": [
+        "计数器方案通过 size 直接记录当前元素个数。",
+        "size=5 且数组长度为 6，因此还剩 1 个位置。",
+        "入队后 size 增加，达到 6 时队满。",
+        "不要把牺牲一个存储单元方案的 MaxSize-1 容量公式套用到计数器方案。"
+      ]
+    },
+    {
+      "question_id": "DS03-Q19",
+      "question_type": "计算题",
+      "max_score": 15,
+      "scoring_mode": "human_rubric",
+      "criteria": [
+        {
+          "criterion": "扫描 8、2、3，依次入栈。",
+          "points": 4,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "遇到 *，先弹出 3（右操作数），再弹出 2（左操作数），计算 2*3=6 并压栈。",
+          "points": 4,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "遇到 -，先弹出 6（右操作数），再弹出 8（左操作数），计算 8-6=2。",
+          "points": 4,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "减法和除法不能颠倒两个操作数的顺序。",
+          "points": 3,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        }
+      ],
+      "reference_answer": "结果为 2。遇到减号先弹出右操作数 6，再弹出左操作数 8，计算 8-6=2。",
+      "common_error_feedback": [
+        "扫描 8、2、3，依次入栈。",
+        "遇到 *，先弹出 3（右操作数），再弹出 2（左操作数），计算 2*3=6 并压栈。",
+        "遇到 -，先弹出 6（右操作数），再弹出 8（左操作数），计算 8-6=2。",
+        "减法和除法不能颠倒两个操作数的顺序。"
+      ]
+    },
+    {
+      "question_id": "DS03-Q26",
+      "question_type": "分析题",
+      "max_score": 10,
+      "scoring_mode": "human_rubric",
+      "criteria": [
+        {
+          "criterion": "递归调用链为 F(4)→F(3)→F(2)→F(1)，到达边界条件后逐层返回。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "每层调用在返回前都占用一个活动记录，因此最大深度为4。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        }
+      ],
+      "reference_answer": "F(4)=4；最多同时存在4层 F 调用，即 F(4)、F(3)、F(2)、F(1)。",
+      "common_error_feedback": "递归调用链为 F(4)→F(3)→F(2)→F(1)，到达边界条件后逐层返回。每层调用在返回前都占用一个活动记录，因此最大深度为4。"
+    },
+    {
+      "question_id": "DS03-Q28",
+      "question_type": "算法题",
+      "max_score": 15,
+      "scoring_mode": "human_rubric",
+      "criteria": [
+        {
+          "criterion": "带头结点的空队列中 front 与 rear 均指向头结点。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "删除最后一个数据结点时若不重置 rear，rear 会悬空或指向已释放结点，后续入队将出错。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "维护 rear 指针可使入队常数时间完成。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        }
+      ],
+      "reference_answer": "删除唯一数据结点后，应令 front->next=NULL，并令 rear=front，使队列恢复为空队列。入队 O(1)，出队 O(1)。",
+      "common_error_feedback": "带头结点的空队列中 front 与 rear 均指向头结点。删除最后一个数据结点时若不重置 rear，rear 会悬空或指向已释放结点，后续入队将出错。维护 rear 指针可使入队常数时间完成。"
+    },
+    {
+      "question_id": "DS03-Q29",
+      "question_type": "计算题",
+      "max_score": 15,
+      "scoring_mode": "human_rubric",
+      "criteria": [
+        {
+          "criterion": "长度公式为(rear-front+MaxSize)%MaxSize。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "出队只移动 front，不改变 rear。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "代入可得初始长度4，出队后长度3。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        }
+      ],
+      "reference_answer": "当前长度为(2-6+8)%8=4。出队一次后 front=(6+1)%8=7，队列长度变为3。",
+      "common_error_feedback": "长度公式为(rear-front+MaxSize)%MaxSize。出队只移动 front，不改变 rear。代入可得初始长度4，出队后长度3。"
+    }
+  ],
+  "partial_credit_policy": "非客观题按 criteria 分项给分；答案等价且推理正确时允许给分；仅结论正确但缺少题目要求的过程时，按对应评分点给分。",
+  "review_status": "draft_human_review_required"
+}

@@ -1,0 +1,254 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "CO",
+  "title": "计算机组成原理"
+ },
+ "chapter": {
+  "id": "CO04",
+  "title": "指令系统",
+  "summary": "掌握指令格式与扩展操作码设计，熟练计算各类寻址方式的有效地址；理解 CISC 与 RISC 的本质差异，能完成指令字长与寻址范围的计算。",
+  "learning_objectives": [],
+  "exam_points": [
+   "指令格式与扩展操作码",
+   "六种基本寻址方式与 EA 计算",
+   "CISC/RISC 特征对比",
+   "指令字长与寻址范围"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "CO04-01",
+   "title": "指令格式与寻址方式",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO04-01-K01",
+    "CO04-01-K02",
+    "CO04-01-K03",
+    "CO04-01-K04"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO04-02",
+   "title": "指令系统与程序执行",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO04-02-K01",
+    "CO04-02-K02",
+    "CO04-02-K03",
+    "CO04-02-K04"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "CO04-01-K01",
+   "title": "指令格式、操作码与地址码",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "指令由操作码（做什么运算）与地址码（操作数在哪、结果放哪）组成；按地址码个数分为四、三、二、一、零地址指令。",
+   "explanation": "零地址指令用于堆栈型机器（操作数隐含在栈顶）或无操作数指令（如 NOP）；一地址指令隐含使用累加器 ACC。地址码位数决定直接寻址范围，操作码位数决定指令条数，两者共享指令字长、互相制约。",
+   "derivation": [],
+   "formulas": [
+    "n 位定长操作码可表示 2^n 条指令"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO04-01-K02",
+   "title": "定长/变长指令及扩展操作码",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "定长操作码规整、便于硬件译码与流水；变长（扩展）操作码在地址码多的指令用短操作码、地址码少的指令用长操作码，提高编码效率。",
+   "explanation": "扩展操作码的计算题从短码到长码逐级分配：先用掉短码组合，剩余前缀留给长码，各级不得越界。约束是短操作码不能是长操作码的前缀（否则译码歧义）。x86 是典型变长指令集（1~15 字节）。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "扩展操作码设计题必须验证每一级「已用组合数 ≤ 2^该级位数」且前缀不冲突"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO04-01-K03",
+   "title": "立即、直接、间接、寄存器、寄存器间接寻址",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "五种基本寻址：立即寻址——操作数就在指令中，取指即得，最快；直接寻址——EA = A，访存 1 次；间接寻址——EA = (A)，访存 2 次起；寄存器寻址——操作数在寄存器 Ri 中，不访存；寄存器间接寻址——EA = (Ri)，访存 1 次。",
+   "explanation": "速度排序：立即 > 寄存器 > 寄存器间接 ≈ 直接 > 间接。间接寻址扩大寻址范围（短地址码经存储单元间接得到长地址）并天然支持指针；代价是增加访存次数。",
+   "derivation": [],
+   "formulas": [
+    "立即：操作数 = A；直接：EA = A；间接：EA = (A)；寄存器间接：EA = (Ri)"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO04-01-K04",
+   "title": "基址、变址、相对寻址与有效地址计算",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "基址寻址 EA = (BR) + A，面向程序在内存中重定位，基址寄存器由 OS 管理、用户不可改；变址寻址 EA = (IX) + A，面向数组与循环，变址寄存器由用户修改；相对寻址 EA = (PC) + A，支持程序整体浮动与位置无关转移。",
+   "explanation": "基址与变址方向相反：基址是大基址 + 小偏移（系统视角），变址是小基准 A + 变化量（用户视角）。相对寻址常用于条件转移指令，代码整体搬到另一处仍能正确跳转。",
+   "derivation": [],
+   "formulas": [
+    "基址 EA = (BR) + A",
+    "变址 EA = (IX) + A",
+    "相对寻址 EA = (PC) + A"
+   ],
+   "pitfalls": [
+    "基址寻址中 A 是偏移、寄存器是基准；变址寻址中 A 是基准、寄存器是偏移——两者角色相反"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO04-02-K01",
+   "title": "指令类型与指令系统基本概念",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "指令系统是硬件与软件之间的接口（机器语言级界面）；按功能分数据传送、算术逻辑运算、移位、串操作、程序控制（转移/调用/返回）与输入输出等类。",
+   "explanation": "转移指令分无条件（JMP）与条件（依据标志位如 ZF、CF 决定是否跳转）；调用指令（CALL）需要保存返回地址（压栈或存寄存器），RET 取回返回地址。特权指令（I/O、修改页表基址等）只能在内核态执行。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "CALL 与 JMP 的区别在于 CALL 会保存返回地址"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO04-02-K02",
+   "title": "CISC/RISC 基本特征",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "CISC：指令数量多且复杂、变长、微程序控制为主、代码密度高；RISC：指令少而规整、定长、以寄存器—寄存器操作为主、通用寄存器数量多、硬布线控制、便于流水与编译优化。",
+   "explanation": "RISC 强调大多数指令单周期完成，复杂操作由简单指令序列组合；访存只留 Load/Store 指令。现代 x86 外部呈现 CISC 接口，内部把复杂指令翻译成类 RISC 微操作再流水执行。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "RISC 不等于「指令少就快」——优势来自规整性对流水与编译的友好"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO04-02-K03",
+   "title": "机器指令与高级语言语句的对应关系",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "高级语言的一条语句通常对应多条机器指令；过程调用涉及栈帧布局——参数、返回地址、保存的寄存器与局部变量依次入栈。",
+   "explanation": "指针操作对应间接寻址，数组下标访问对应变址寻址；循环结构由条件比较 + 条件转移指令实现。理解语句到指令的映射有助于性能分析、逆向与调试。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "递归调用的栈帧逐层压栈，深度过大导致栈溢出"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO04-02-K04",
+   "title": "指令字长、操作数位数与地址范围计算",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "指令字长与机器字长可以不同（半字长、单字长、双字长指令）；地址码 n 位决定直接寻址范围 2^n，配合基址/变址/间接寻址可扩大到整个寄存器位宽的地址空间。",
+   "explanation": "例：指令字长 16 位、地址码 8 位，直接寻址只有 256 个单元；若用基址寄存器 16 位，则可寻址 2^16 = 64K 单元。定长指令字下，操作码扩展的代价就是缩短地址码、缩小寻址范围。",
+   "derivation": [],
+   "formulas": [
+    "直接寻址范围 = 2^地址码位数",
+    "实际寻址范围通常 = 2^地址寄存器位数"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/CO.json"
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "OS",
+  "title": "操作系统"
+ },
+ "chapter": {
+  "id": "OS04",
+  "title": "文件管理",
+  "summary": "掌握文件逻辑结构与三种物理结构（连续、链接、索引）的特点与 UNIX 混合索引计算；理解目录、FCB 与索引结点；掌握空闲空间四种管理方法与文件共享保护。",
+  "learning_objectives": [],
+  "exam_points": [
+   "文件逻辑/物理结构",
+   "UNIX 混合索引计算",
+   "目录与索引结点",
+   "空闲空间管理与共享保护"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "OS04-01",
+   "title": "文件系统基础",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS04-01-K01",
+    "OS04-01-K02",
+    "OS04-01-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "OS04-02",
+   "title": "文件存储空间管理",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS04-02-K01",
+    "OS04-02-K02"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "OS04-03",
+   "title": "文件系统实现与保护",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS04-03-K01",
+    "OS04-03-K02",
+    "OS04-03-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "OS04-01-K01",
+   "title": "文件概念、属性、逻辑结构与物理结构",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "文件是带标识名的相关信息集合；逻辑结构面向用户（顺序文件、索引文件、索引顺序文件；流式/记录式），物理结构面向存储（连续、链接、索引）。",
+   "explanation": "存取方法与结构搭配：顺序存取适合流式与连续存储，随机存取需要索引或 FAT 支持。物理结构的选择决定文件的扩展性、随机访问能力与磁盘利用率——这是本章计算题的核心。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "逻辑结构是用户看到的组织，物理结构是磁盘上的组织，两者可以独立选择"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS04-01-K02",
+   "title": "顺序、链接、索引分配",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "连续分配：占连续盘块，支持随机访问、速度快，但难扩展、产生外部碎片；链接分配：隐式链接（指针散在块内，只能顺序访问）与显式链接 FAT（指针集中成表，支持随机访问且不占文件块）；索引分配：文件索引结点集中存放全部块号，支持随机访问与动态扩展。",
+   "explanation": "UNIX 混合索引：索引结点含若干直接块指针 + 一级/二级/三级间接块指针，兼顾小文件效率与大文件容量。最大容量计算：直接块数×B + 每间接级 块数(地址项数)×B，间接块本身也占一个盘块。",
+   "derivation": [],
+   "formulas": [
+    "最大文件 = 直接块数×B + 地址项数×B + 地址项数²×B + 地址项数³×B"
+   ],
+   "pitfalls": [
+    "FAT 表本身常驻内存，查找指针不需额外读盘——这是显式链接的关键优势"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS04-01-K03",
+   "title": "目录结构与目录项",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "目录实现「文件名 → FCB/索引结点」的映射；结构有单级、两级、树形（绝对/相对路径）、无环图目录（支持共享）。",
+   "explanation": "树形目录便于重名管理与分类检索，路径解析逐级打开目录文件；当前目录机制缩短路径书写。无环图目录实现文件共享，需引用计数防止悬空。UNIX 目录项只存文件名 + inode 号，元数据在索引结点中。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "目录检索只需比较文件名，因此把大块元数据移出目录项能显著加快检索"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS04-02-K01",
+   "title": "空闲表、空闲链表、位示图与成组链接法",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "空闲空间四种管理：空闲表（登记连续空闲区，适连续分配）、空闲链表（盘块链/盘区链）、位示图（每 bit 对应一盘块）、成组链接法（UNIX：空闲盘块号分组，第一组信息存于超级块/专用块）。",
+   "explanation": "位示图定位快、适合中小磁盘；盘块号 = 字长 × 字号 + 位号（按题目 0/1 起始约定换算）。成组链接兼具表与链的优点：分配从栈顶取号，栈空时读入下一组；回收时栈满则把整组写入新块。",
+   "derivation": [],
+   "formulas": [
+    "盘块号 = 字长 × 字号 + 位号（0 起始约定时）"
+   ],
+   "pitfalls": [
+    "位示图中 0/1 谁表示空闲按题目约定，别默认"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS04-02-K02",
+   "title": "文件系统空间分配与回收",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "空间分配：按算法在空闲结构中查找合适空闲区并修改结构；回收：更新空闲表/链/位示图，相邻空闲区必须合并。",
+   "explanation": "空闲表回收要判四种邻接情形：与上邻合并、与下邻合并、上下都邻（两者合三为一）、都不邻（新表项）。位示图回收只需清对应位。成组链接回收时栈满则把当前栈内容写入新回收的块再重置栈。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "空闲表合并漏判「上下都邻」的情形是最常见错误"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS04-03-K01",
+   "title": "文件控制块、索引结点与打开文件表",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "FCB 存放文件全部元数据；UNIX 索引结点（inode）把文件名与元数据分离——目录项只存文件名 + inode 号；系统打开文件表与进程打开文件表两级维护，文件描述符指向进程表项。",
+   "explanation": "目录体积缩小且检索只需比对文件名，检索速度大幅提高。打开文件表项含 inode 指针、读写指针、共享计数；同一文件多次 open 只是计数增加，不重复复制 FCB。close 使计数减 1，归零才释放。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "文件描述符是进程级概念；同一文件在不同进程中描述符号可以不同"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS04-03-K02",
+   "title": "文件共享、链接与保护",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "文件共享两种方式：硬链接——不同目录项指向同一 inode（引用计数），不能跨文件系统、不能对目录使用；符号链接（软链接）——独立文件存放目标路径，可跨文件系统，访问多一次间接。",
+   "explanation": "硬链接删除时计数递减，计数归零才真正释放数据块；符号链接原文件被删后成为悬空链接。保护机制：访问控制矩阵/ACL、用户分组权限（UNIX 9 位 rwx）、口令与加密。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "硬链接计数 > 0 时 rm 只删目录项不释放数据"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS04-03-K03",
+   "title": "文件系统层次结构与基本操作",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "文件系统分层：用户接口 → 逻辑文件系统（目录与保护检查）→ 目录检索 → 物理文件系统（计算物理块地址）→ 存储分配与设备驱动。基本操作 create、open、read、write、close、delete。",
+   "explanation": "open 把 FCB/inode 调入内存打开文件表并返回描述符，此后 read/write 不再查目录，效率高。read 需指定描述符、缓冲区与长度；OS 经块设备驱动完成实际 I/O。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "open 的本质是把目录中的元数据缓存到内存，避免每次读写都查目录"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/OS.json"
+ }
+}

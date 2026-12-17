@@ -1,0 +1,309 @@
+[
+  {
+    "paper_id": "DS03-PAPER-BASIC-01",
+    "question_id": "DS03-Q01",
+    "type": "选择题",
+    "difficulty": "L1",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K01"
+    ],
+    "scoring_mode": "automatic_exact",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-BASIC-01",
+    "question_id": "DS03-Q02",
+    "type": "选择题",
+    "difficulty": "L2",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K03",
+      "DS03-K04"
+    ],
+    "scoring_mode": "automatic_exact",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-BASIC-01",
+    "question_id": "DS03-Q05",
+    "type": "选择题",
+    "difficulty": "L2",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K06"
+    ],
+    "scoring_mode": "automatic_exact",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-BASIC-01",
+    "question_id": "DS03-Q25",
+    "type": "操作题",
+    "difficulty": "L2",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K02",
+      "DS03-K04"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-BASIC-01",
+    "question_id": "DS03-Q27",
+    "type": "辨析题",
+    "difficulty": "L1",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K10",
+      "DS03-K11"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-BASIC-01",
+    "question_id": "DS03-Q03",
+    "type": "选择题",
+    "difficulty": "L3",
+    "score": 15,
+    "knowledge_ids": [
+      "DS03-K12"
+    ],
+    "scoring_mode": "automatic_exact",
+    "rubric_points_sum": 15
+  },
+  {
+    "paper_id": "DS03-PAPER-BASIC-01",
+    "question_id": "DS03-Q04",
+    "type": "选择题",
+    "difficulty": "L3",
+    "score": 15,
+    "knowledge_ids": [
+      "DS03-K13"
+    ],
+    "scoring_mode": "automatic_exact",
+    "rubric_points_sum": 15
+  },
+  {
+    "paper_id": "DS03-PAPER-BASIC-01",
+    "question_id": "DS03-Q08",
+    "type": "计算题",
+    "difficulty": "L3",
+    "score": 20,
+    "knowledge_ids": [
+      "DS03-K19"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 20
+  },
+  {
+    "paper_id": "DS03-PAPER-COMPREHENSIVE-01",
+    "question_id": "DS03-Q09",
+    "type": "综合题",
+    "difficulty": "L4",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K03",
+      "DS03-K06"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-COMPREHENSIVE-01",
+    "question_id": "DS03-Q10",
+    "type": "综合题",
+    "difficulty": "L4",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K21",
+      "DS03-K22"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-COMPREHENSIVE-01",
+    "question_id": "DS03-Q11",
+    "type": "综合算法题",
+    "difficulty": "L4",
+    "score": 15,
+    "knowledge_ids": [
+      "DS03-K07",
+      "DS03-K17"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 15
+  },
+  {
+    "paper_id": "DS03-PAPER-COMPREHENSIVE-01",
+    "question_id": "DS03-Q12",
+    "type": "综合计算题",
+    "difficulty": "L4",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K20"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-COMPREHENSIVE-01",
+    "question_id": "DS03-Q13",
+    "type": "算法设计题",
+    "difficulty": "L4",
+    "score": 15,
+    "knowledge_ids": [
+      "DS03-K01",
+      "DS03-K02",
+      "DS03-K10",
+      "DS03-K11",
+      "DS03-K17"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 15
+  },
+  {
+    "paper_id": "DS03-PAPER-COMPREHENSIVE-01",
+    "question_id": "DS03-Q14",
+    "type": "综合分析题",
+    "difficulty": "L4",
+    "score": 15,
+    "knowledge_ids": [
+      "DS03-K21",
+      "DS03-K22"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 15
+  },
+  {
+    "paper_id": "DS03-PAPER-COMPREHENSIVE-01",
+    "question_id": "DS03-Q15",
+    "type": "综合应用题",
+    "difficulty": "L4",
+    "score": 15,
+    "knowledge_ids": [
+      "DS03-K12",
+      "DS03-K13",
+      "DS03-K14"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 15
+  },
+  {
+    "paper_id": "DS03-PAPER-COMPREHENSIVE-01",
+    "question_id": "DS03-Q24",
+    "type": "简答题",
+    "difficulty": "L4",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K21"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-REINFORCE-01",
+    "question_id": "DS03-Q06",
+    "type": "简答题",
+    "difficulty": "L3",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K12",
+      "DS03-K14"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-REINFORCE-01",
+    "question_id": "DS03-Q07",
+    "type": "算法题",
+    "difficulty": "L3",
+    "score": 15,
+    "knowledge_ids": [
+      "DS03-K07"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 15
+  },
+  {
+    "paper_id": "DS03-PAPER-REINFORCE-01",
+    "question_id": "DS03-Q16",
+    "type": "计算与分析题",
+    "difficulty": "L3",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K03",
+      "DS03-K05"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-REINFORCE-01",
+    "question_id": "DS03-Q18",
+    "type": "计算与辨析题",
+    "difficulty": "L3",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K12",
+      "DS03-K14"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-REINFORCE-01",
+    "question_id": "DS03-Q19",
+    "type": "计算题",
+    "difficulty": "L3",
+    "score": 15,
+    "knowledge_ids": [
+      "DS03-K02",
+      "DS03-K08"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 15
+  },
+  {
+    "paper_id": "DS03-PAPER-REINFORCE-01",
+    "question_id": "DS03-Q26",
+    "type": "分析题",
+    "difficulty": "L3",
+    "score": 10,
+    "knowledge_ids": [
+      "DS03-K09"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 10
+  },
+  {
+    "paper_id": "DS03-PAPER-REINFORCE-01",
+    "question_id": "DS03-Q28",
+    "type": "算法题",
+    "difficulty": "L3",
+    "score": 15,
+    "knowledge_ids": [
+      "DS03-K11",
+      "DS03-K15"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 15
+  },
+  {
+    "paper_id": "DS03-PAPER-REINFORCE-01",
+    "question_id": "DS03-Q29",
+    "type": "计算题",
+    "difficulty": "L2",
+    "score": 15,
+    "knowledge_ids": [
+      "DS03-K12",
+      "DS03-K13"
+    ],
+    "scoring_mode": "human_rubric",
+    "rubric_points_sum": 15
+  }
+]

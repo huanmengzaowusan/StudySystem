@@ -1,0 +1,423 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "CO",
+  "title": "计算机组成原理"
+ },
+ "chapter": {
+  "id": "CO02",
+  "title": "数据的表示和运算",
+  "summary": "掌握进位计数制与机器数表示，熟练完成补码加减与溢出判断、移位与乘除运算，理解 IEEE 754 浮点格式与加减流程，认识 ALU 与加法器的组成原理。",
+  "learning_objectives": [],
+  "exam_points": [
+   "进制转换与机器数",
+   "补码运算与溢出判断",
+   "IEEE 754 与浮点四步运算",
+   "ALU、加法器与标志位"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "CO02-01",
+   "title": "数制与编码",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO02-01-K01",
+    "CO02-01-K02",
+    "CO02-01-K03",
+    "CO02-01-K04"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO02-02",
+   "title": "定点数运算",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO02-02-K01",
+    "CO02-02-K02",
+    "CO02-02-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO02-03",
+   "title": "浮点数运算",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO02-03-K01",
+    "CO02-03-K02",
+    "CO02-03-K03",
+    "CO02-03-K04"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO02-04",
+   "title": "算术逻辑单元",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO02-04-K01",
+    "CO02-04-K02",
+    "CO02-04-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "CO02-01-K01",
+   "title": "进位计数制及不同进制转换",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "r 进制数每位取值 0 ~ r−1，位权为 r^i；十进制转 r 进制：整数部分除基取余、小数部分乘基取整；r 进制转十进制按权展开相加。",
+   "explanation": "二进制与八进制、十六进制之间按 3 位、4 位直接分组对应，无需经过十进制。十进制小数转二进制可能无限循环，因此计算机中小数常存在表示误差——0.1 就是无法精确表示的典型例子，这是浮点误差的根源之一。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "十进制小数乘 2 取整可能永远不为 0，此时按精度要求截断"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-01-K02",
+   "title": "定点数、浮点数与机器数概念",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "机器数是数在机器内的二进制表示（符号也数码化），真值是带正负号的实际数值；定点数小数点位置固定，浮点数小数点位置由阶码决定可浮动。",
+   "explanation": "定点数又分定点整数与定点小数，表示范围小但运算简单；浮点数用阶码扩大表示范围、用尾数保证有效精度。无符号数的全部数位都表示数值，同样位宽下表示范围比有符号数大一倍。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "机器数的符号位参与运算（补码），而真值的符号只是人为标记"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-01-K03",
+   "title": "原码、反码、补码、移码表示范围",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "n 位定点整数（含 1 位符号位）：原码、反码范围为 −(2^(n−1)−1) ~ 2^(n−1)−1 且 0 有两种表示；补码范围为 −2^(n−1) ~ 2^(n−1)−1，多表示一个最小负数；移码 = 补码符号位取反，常用于表示浮点阶码。",
+   "explanation": "补码把减法统一为加法且 0 表示唯一，是整数运算的事实标准。负数补码 = 反码 + 1，也可按「模 − |真值|」直接计算。移码保持大小次序与真值一致，便于浮点数对阶时直接比较。记住 8 位补码范围 −128 ~ +127。",
+   "derivation": [],
+   "formulas": [
+    "n 位补码整数范围：−2^(n−1) ~ 2^(n−1)−1",
+    "移码（IEEE 754 阶码）= 阶真值 + 偏置（127 / 1023）"
+   ],
+   "pitfalls": [
+    "补码没有 −0；8 位补码的 −128 无法用「取反加 1」从原码得到"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-01-K04",
+   "title": "字符编码与常见校验编码概念",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "ASCII 用 7 位二进制编码 128 个字符（存放于 1 字节，最高位为 0）；校验编码通过增加冗余位来发现或纠正传输错误，常见有奇偶校验、海明码与 CRC。",
+   "explanation": "奇偶校验只能发现奇数个位错误；海明码按 2^k ≥ n+k+1 安排校验位位置（2 的幂次位），可纠正 1 位错；CRC 基于模 2 除法生成校验序列，检错能力强但只能检错不能自动纠错。中文字符需多字节编码（GBK、UTF-8）。",
+   "derivation": [],
+   "formulas": [
+    "海明码校验位位数 k：2^k ≥ n + k + 1"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-02-K01",
+   "title": "补码加减法与溢出判断",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "补码加减统一按加法处理且符号位参与运算；溢出判断常用方法：双符号位（变形补码，结果符号位 01 为正溢、10 为负溢）或「最高数值位进位 ⊕ 符号位进位」。",
+   "explanation": "只有同号相加（或异号相减）才可能溢出。硬件上 OF 标志 = 最高位进位 ⊕ 次高位进位，有符号数看 OF、无符号数看 CF。减法通过加「负数补码」实现：[A−B]补 = [A]补 + [−B]补。",
+   "derivation": [],
+   "formulas": [
+    "OF = C(最高位进位) ⊕ C(次高位进位)",
+    "[A−B]补 = [A]补 + [−B]补"
+   ],
+   "pitfalls": [
+    "[−B]补 是对 B 的全部位（含符号位）取反加 1"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-02-K02",
+   "title": "移位运算、算术移位与逻辑移位",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "算术移位保持符号位不变（补码负数右移补 1），逻辑移位一律补 0；在不溢出与不失精度前提下，左移一位相当于乘 2、右移一位相当于除以 2。",
+   "explanation": "原码负数左右移均补 0；补码负数右移要补 1（符号扩展），左移低位补 0。移位指令远快于乘除指令，编译器常用「移位 + 加减」替代乘除以 2 的幂。循环移位不丢位，用于字节交换等场景。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "补码负数右移补 1 不是补 0；逻辑右移（如 C 语言的 >> 对无符号数）才补 0"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-02-K03",
+   "title": "定点乘除法基本过程与运算器结构",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "定点乘法通过「判断乘数位—加被乘数—右移部分积」逐位累加；除法通过「减法—上商—左移」逐位求商；运算器以 ALU 为核心，配暂存器、移位器与寄存器堆。",
+   "explanation": "原码一位乘对符号单独处理、数值部分绝对值相乘；补码乘法（如 Booth 算法）直接对补码操作。除法常用加减交替法。阵列乘法器用全加器阵列并行计算，以硬件面积换速度。运算器内部通过内部总线互连各部件。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "部分积右移时要把进位（符号扩展位）一起移，丢位会算错"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-03-K01",
+   "title": "IEEE 754 浮点数格式与表示范围",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "IEEE 754 单精度 32 位 = 1 符号位 + 8 位阶码（偏置 127）+ 23 位尾数；双精度 64 位 = 1 + 11（偏置 1023）+ 52。数值 = (−1)^s × 1.M × 2^(E−偏置)。",
+   "explanation": "规格化形式的整数位 1 被隐藏，使单精度有效位达 24 位。阶码全 0 表示非规格化数或 ±0，全 1 表示 ±∞ 或 NaN。单精度表示范围约 ±3.4×10^38，双精度约 ±1.8×10^308，有效十进制数字分别约 7 位与 16 位。",
+   "derivation": [],
+   "formulas": [
+    "单精度值 = (−1)^s × 1.M × 2^(E−127)",
+    "双精度值 = (−1)^s × 1.M × 2^(E−1023)"
+   ],
+   "pitfalls": [
+    "阶码 E 存的是「真值 + 偏置」的无符号形式，真值可为负"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-03-K02",
+   "title": "规格化、阶码、尾数与隐藏位",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "规格化要求尾数写成 1.M 形式（最高有效位非零），使表示唯一且精度最大；隐藏位就是省略不存的整数位 1。",
+   "explanation": "与补码规格化「双符号位、尾数符号与最高数值位相异」的判法不同，IEEE 754 靠固定格式 1.M 隐含规格化。对阶时小阶向大阶看齐、尾数右移，会损失低位精度，因此浮点加减必须配合舍入策略。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "非规格化数没有隐藏位（此时按 0.M 解释），用于填充最小指数附近的下溢区间"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-03-K03",
+   "title": "浮点数加减：对阶、尾数运算、规格化、舍入",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "浮点数加减五步：对阶（小阶向大阶）、尾数加减、规格化（尾数右移阶码加 1，或左移阶码减 1）、舍入（常用就近舍入到偶）、溢出判断（阶码溢出才是浮点溢出）。",
+   "explanation": "对阶时尾数右移的丢失位先存入保护位、舍入位、粘位，减少累积误差。尾数加减后若出现进位需右规（右移 1 位阶码 +1），若出现前导零需左规。舍入用 round-to-nearest-even 避免 0.5 偏差累积。浮点加法不满足结合律，求和顺序影响结果。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "尾数溢出可通过右规恢复，不算浮点溢出；只有阶码上溢/下溢才算"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-03-K04",
+   "title": "浮点数精度、溢出与特殊值",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "非规格化数填充最小指数附近的下溢区间（渐进下溢）；±0、±∞、NaN 是特殊值；精度由尾数位数决定——单精度约 7 位十进制有效数字。",
+   "explanation": "浮点加法存在「大数吃小数」：两数指数差过大时小数全部被舍去，大量累加求和应从小到大或分块。NaN 由 0÷0 等无效操作产生，且与任何数比较都返回「不相等」。int→float 转换可能丢精度（32 位 int 超出 float 的 24 位尾数），转 double 则无损。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "NaN != NaN 恒成立，不能用来判断「值是否相等」"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-04-K01",
+   "title": "ALU 功能与基本组成",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "ALU 是运算器的核心，完成算术运算（加减乘除）与逻辑运算（与、或、非、异或、移位），由输入暂存器、全加器阵列与输出移位器组成，运算特征经标志位送入状态寄存器。",
+   "explanation": "ALU 是纯组合逻辑电路，无记忆功能，其门级延迟决定运算速度。典型器件 74181 是 4 位 ALU 片，可级联扩展位数；74182 提供组间先行进位。控制信号选择本次执行的运算类型。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "ALU 本身不能保存结果，结果要写入寄存器或存储器"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-04-K02",
+   "title": "加法器、串行进位与并行进位思想",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "一位全加器：S = A ⊕ B ⊕ C_in，C_out = AB + (A ⊕ B)·C_in；串行（行波）进位加法器延迟随位数线性增长，先行进位（CLA）用 G=A·B、P=A⊕B 并行推出所有进位。",
+   "explanation": "n 位行波进位加法器的延迟约 2n 级门；先行进位把进位表达为 G/P 的逻辑函数，一级逻辑同时产生全部进位，典型按 4 位一组实现，组内并行、组间可再级联或二级先行。思想核心：用更多逻辑门换更短延迟。",
+   "derivation": [],
+   "formulas": [
+    "S_i = A_i ⊕ B_i ⊕ C_i",
+    "C_(i+1) = A_i·B_i + (A_i ⊕ B_i)·C_i"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO02-04-K03",
+   "title": "算术逻辑运算电路与标志位",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "标志位反映运算结果特征：ZF 结果为零、CF 无符号溢出（进位/借位）、OF 有符号溢出、SF 结果符号位；有符号数溢出看 OF，无符号数溢出看 CF。",
+   "explanation": "同一次运算四个标志同时产生、各自用途不同。比较指令本质做减法但只留标志不存差值；条件转移按标志位组合跳转。乘法的溢出检测看高位积是否为符号扩展。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "同一减法结果：无符号视角 2147483647+1 溢出看 CF，补码视角 −2^31+1 看的是 OF"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/CO.json"
+ }
+}

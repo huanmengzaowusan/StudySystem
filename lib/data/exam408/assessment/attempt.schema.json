@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsh-study.local/schemas/exam408-attempt.schema.json",
+  "title": "Exam408 Attempt",
+  "type": "object",
+  "required": ["attempt_id", "paper_id", "user_id", "started_at", "submitted_at", "status", "answers", "grading"],
+  "properties": {
+    "attempt_id": { "type": "string", "minLength": 1 },
+    "paper_id": { "type": "string", "minLength": 1 },
+    "user_id": { "type": "string", "minLength": 1 },
+    "started_at": { "type": "string", "format": "date-time" },
+    "submitted_at": { "type": ["string", "null"], "format": "date-time" },
+    "status": { "enum": ["in_progress", "submitted", "scored"] },
+    "answers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "saved_at"],
+        "properties": {
+          "value": {},
+          "saved_at": { "type": "string", "format": "date-time" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "grading": { "type": ["object", "null"] }
+  },
+  "additionalProperties": false
+}
