@@ -127,7 +127,7 @@ export function Exam408Panel() {
     try { const [p, m] = await Promise.all([getJson(`${BASE}/progress`), getJson(`${BASE}/mistakes`)]); setProgress(p); setMistakes(m.mistakes || []) }
     catch (e) { setError(`读取学习记录失败：${e.message}`) }
   }, [])
-  const savePosition = async (id, knowledgeId = null, nextView = 'course') => {
+  const savePosition = async (id, knowledgeId = null, nextView = 'catalog') => {
     try { await postJson(`${BASE}/progress/position`, { course_id: courseId, chapter_id: id, knowledge_id: knowledgeId, view: nextView }) }
     catch (e) { setError(`保存学习位置失败：${e.message}`) }
   }
