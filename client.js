@@ -10447,7 +10447,7 @@ function Exam408Panel() {
       setError(`读取学习记录失败：${e.message}`);
     }
   }, []);
-  const savePosition = async (id, knowledgeId = null, nextView = "course") => {
+  const savePosition = async (id, knowledgeId = null, nextView = "catalog") => {
     try {
       await postJson2(`${BASE}/progress/position`, { course_id: courseId, chapter_id: id, knowledge_id: knowledgeId, view: nextView });
     } catch (e) {
