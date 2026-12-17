@@ -5623,6 +5623,404 @@ function MathText({ text = "", className = "" } = {}) {
   );
 }
 
+// client/course-reader.js
+var css = `
+.ds408{display:flex;flex-direction:column;gap:14px;color:var(--dsw-alias-label-primary,#20242b);min-width:0}
+.ds408-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ds408-btn{border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.25));border-radius:9px;background:transparent;color:inherit;padding:8px 15px;font-size:13px;font-weight:550;cursor:pointer;transition:background .15s,border-color .15s,filter .15s}
+.ds408-btn:hover{background:rgba(91,140,255,.08);border-color:rgba(91,140,255,.35)}
+.ds408-btn.primary{background:var(--dsw-alias-brand-primary,#5b8cff);border-color:transparent;color:#fff;font-weight:650}
+.ds408-btn:disabled{opacity:.45;cursor:default}
+.ds408-select{height:38px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.25));background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.05));color:inherit;font:inherit;font-size:13.5px;padding:0 11px;max-width:420px;min-width:170px;outline:none;cursor:pointer}
+.ds408-select:focus{border-color:var(--dsw-alias-brand-primary,#5b8cff)}
+.ds408-tag{font-size:11px;padding:3.5px 10px;border-radius:99px;background:rgba(127,127,127,.12);color:var(--dsw-alias-label-secondary,#667085);white-space:nowrap}
+.ds408-tag.is-learning{background:rgba(245,158,11,.16);color:#b45309}
+.ds408-tag.is-mastered{background:rgba(22,163,74,.14);color:#15803d}
+.ds408-topbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.2));background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.04));border-radius:14px}
+.ds408-reader{border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.2));background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.04));border-radius:15px;padding:24px 28px;min-height:440px;min-width:0}
+.ds408-reader .ds408-prose{font-size:16.5px;line-height:2}
+.ds408-reader .ds408-block{padding:16px 18px;margin-top:14px}
+.ds408-reader .ds408-label{font-size:12px;margin-bottom:8px}
+.ds408-heading{font-size:24px;font-weight:800;line-height:1.4;margin:0}
+.ds408-label{font-size:11.5px;font-weight:750;color:var(--dsw-alias-label-tertiary,#86909c);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.ds408-prose{font-size:14px;line-height:1.9;white-space:pre-wrap;color:var(--dsw-alias-label-secondary,#596273);min-width:0;word-break:break-word}
+.ds408-block{padding:14px 16px;border-radius:12px;background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.07));border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.16));margin-top:12px}
+.ds408-tags{display:flex;gap:7px;flex-wrap:wrap}
+.ds408-section{padding:18px 0;border-bottom:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.16))}
+.ds408-section:last-child{border-bottom:0}
+.ds408-section h4{font-size:17px;margin:0 0 10px;font-weight:750}
+.ds408-kp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px;margin-top:10px}
+.ds408-kp{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.18));border-radius:11px;background:transparent;color:inherit;padding:12px 14px;cursor:pointer;font:inherit;transition:border-color .15s,background .15s;flex-direction:column;align-items:stretch}
+.ds408-kp:hover{border-color:rgba(91,140,255,.4);background:rgba(91,140,255,.07)}
+.ds408-kp-top{display:flex;align-items:center;gap:8px}
+.ds408-kp-title{font-size:13.5px;font-weight:650;flex:1;min-width:0;line-height:1.5}
+.ds408-id{font-size:11px;color:var(--dsw-alias-label-tertiary,#86909c);font-family:ui-monospace,monospace;flex:none}
+.ds408-pre{margin:10px 0 0;padding:13px 15px;border-radius:11px;background:var(--dsw-alias-bg-layer-3,rgba(127,127,127,.1));border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.16));font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.7;overflow:auto;max-height:420px;white-space:pre}
+.ds408-empty{padding:40px 14px;text-align:center;color:var(--dsw-alias-label-tertiary,#86909c);font-size:13.5px;line-height:1.8}
+.ds408-error{padding:11px 14px;border-radius:10px;background:rgba(220,80,80,.1);color:#dc5050;font-size:13px;line-height:1.6}
+@media(max-width:680px){.ds408-reader{padding:16px}.ds408-heading{font-size:20px}}
+`;
+async function getJson(path) {
+  const response = await fetch(path, { headers: { accept: "application/json" } });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.ok === false) throw new Error(data.error || `请求失败（${response.status}）`);
+  return data;
+}
+async function postJson(path, body) {
+  const response = await fetch(path, { method: "POST", headers: { accept: "application/json", "content-type": "application/json" }, body: JSON.stringify(body) });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.ok === false) throw new Error(data.error || `请求失败（${response.status}）`);
+  return data;
+}
+var STATUS_TEXT = { learning: "学习中", mastered: "已掌握" };
+function CourseReader({ apiBase = `${API}/cdb`, moduleKey = "", labels = {} } = {}) {
+  useStyleOnce();
+  const L = {
+    outline: labels.outline || "本章知识框架",
+    examPoints: labels.examPoints || "常见考点",
+    knowledge: labels.knowledge || "知识点",
+    keypoints: labels.keypoints || "核心公式",
+    examples: labels.examples || "典型例题",
+    exercises: labels.exercises || "配套练习",
+    pitfalls: labels.pitfalls || "易错点"
+  };
+  const key = moduleKey || String(apiBase || "").split("/").pop() || "course";
+  const [chapters, setChapters] = useState([]);
+  const [chapterId, setChapterId] = useState("");
+  const [chapter, setChapter] = useState(null);
+  const [sectionIndex, setSectionIndex] = useState(null);
+  const [sectionStatus, setSectionStatus] = useState({});
+  const [revealed, setRevealed] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    let style = document.getElementById("dsh-study/course-reader.css");
+    if (!style) {
+      style = document.createElement("style");
+      style.id = "dsh-study/course-reader.css";
+      document.head.appendChild(style);
+    }
+    if (style.textContent !== css) style.textContent = css;
+  }, []);
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    getJson(`${apiBase}/chapters`).then((data) => {
+      if (!alive) return;
+      const list = data.chapters || [];
+      setChapters(list);
+      setChapterId((prev) => list.some((item2) => item2.id === prev) ? prev : list[0]?.id || "");
+      setError("");
+    }).catch((e) => {
+      if (alive) setError(`读取章节失败：${e.message}`);
+    }).finally(() => {
+      if (alive) setLoading(false);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [apiBase]);
+  useEffect(() => {
+    if (!chapterId) {
+      setChapter(null);
+      return void 0;
+    }
+    let alive = true;
+    getJson(`${apiBase}/chapter?id=${encodeURIComponent(chapterId)}`).then((data) => {
+      if (alive) {
+        setChapter(data.chapter);
+        setSectionIndex(null);
+        setRevealed({});
+        setError("");
+      }
+    }).catch((e) => {
+      if (alive) {
+        setChapter(null);
+        setError(`读取章节失败：${e.message}`);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, [chapterId, apiBase]);
+  useEffect(() => {
+    let alive = true;
+    getJson(`${API}/course-progress?module=${encodeURIComponent(key)}`).then((data) => {
+      if (alive) setSectionStatus(data.progress?.sections || {});
+    }).catch(() => {
+    });
+    return () => {
+      alive = false;
+    };
+  }, [key]);
+  const sections = useMemo(() => chapter?.sections || [], [chapter]);
+  const currentStatus = sectionIndex == null ? "" : sectionStatus[`${chapterId}#${sectionIndex}`]?.status || "";
+  const setStatus = async (status) => {
+    if (sectionIndex == null || !chapter) return;
+    const sectionKey = `${chapterId}#${sectionIndex}`;
+    try {
+      await postJson(`${API}/course-progress`, { module: key, key: sectionKey, status });
+      setSectionStatus((prev) => {
+        const next = { ...prev };
+        if (status === "not_started") delete next[sectionKey];
+        else next[sectionKey] = { key: sectionKey, status };
+        return next;
+      });
+      setError("");
+    } catch (e) {
+      setError(`保存学习状态失败：${e.message}`);
+    }
+  };
+  useEffect(() => {
+    if (!chapter || sectionIndex == null) return void 0;
+    const onKey = (e) => {
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (e.key === "ArrowRight" && sectionIndex < sections.length - 1) {
+        e.preventDefault();
+        setSectionIndex(sectionIndex + 1);
+      } else if (e.key === "ArrowLeft" && sectionIndex > 0) {
+        e.preventDefault();
+        setSectionIndex(sectionIndex - 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setStatus("learning");
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setStatus("mastered");
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        setSectionIndex(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [chapter, sectionIndex, sections.length]);
+  const lengthOf = (value) => Array.isArray(value) ? value.length : 0;
+  const chipsOf = (section2) => [
+    lengthOf(section2.body) ? ["要点", lengthOf(section2.body)] : null,
+    lengthOf(section2.knowledge) ? [L.knowledge, lengthOf(section2.knowledge)] : null,
+    lengthOf(section2.keypoints) || lengthOf(section2.formulas) ? [L.keypoints, lengthOf(section2.keypoints) + lengthOf(section2.formulas)] : null,
+    lengthOf(section2.examples) ? [L.examples, lengthOf(section2.examples)] : null,
+    lengthOf(section2.exercises) ? [L.exercises, lengthOf(section2.exercises)] : null,
+    lengthOf(section2.pitfalls) ? [L.pitfalls, lengthOf(section2.pitfalls)] : null,
+    section2.code ? ["代码", 0] : null
+  ].filter(Boolean);
+  const stats = chapter ? sections.reduce((acc, section2) => {
+    acc.sections += 1;
+    acc.points += lengthOf(section2.body) + lengthOf(section2.knowledge) + lengthOf(section2.keypoints);
+    acc.knowledge += lengthOf(section2.knowledge);
+    acc.formulas += lengthOf(section2.formulas) + lengthOf(section2.keypoints);
+    acc.examples += lengthOf(section2.examples);
+    acc.exercises += lengthOf(section2.exercises);
+    acc.pitfalls += lengthOf(section2.pitfalls);
+    acc.codes += section2.code ? 1 : 0;
+    return acc;
+  }, { sections: 0, points: 0, knowledge: 0, formulas: 0, examples: 0, exercises: 0, pitfalls: 0, codes: 0 }) : null;
+  const tiles = stats ? [
+    { key: "sections", value: stats.sections, label: "小节" },
+    { key: "points", value: stats.points, label: "知识要点", brand: true },
+    stats.knowledge ? { key: "knowledge", value: stats.knowledge, label: L.knowledge } : null,
+    stats.formulas ? { key: "formulas", value: stats.formulas, label: L.keypoints } : null,
+    stats.examples ? { key: "examples", value: stats.examples, label: L.examples } : null,
+    stats.exercises ? { key: "exercises", value: stats.exercises, label: L.exercises } : null,
+    stats.pitfalls ? { key: "pitfalls", value: stats.pitfalls, label: L.pitfalls } : null,
+    stats.codes ? { key: "codes", value: stats.codes, label: "示例代码" } : null
+  ].filter(Boolean) : [];
+  const statusTag = (status) => STATUS_TEXT[status] ? h("span", { className: `ds408-tag ${status === "mastered" ? "is-mastered" : "is-learning"}` }, STATUS_TEXT[status]) : null;
+  const toggleAnswer = (answerKey) => setRevealed((prev) => ({ ...prev, [answerKey]: !prev[answerKey] }));
+  const item = chapters.find((chapterItem) => chapterItem.id === chapterId);
+  const overview = chapter ? h(
+    "div",
+    null,
+    h("div", { className: "ds408-label" }, `${chapter.level || ""}${chapter.level ? " · " : ""}${item ? `${item.sectionCount} 节 · ${item.pointCount} 要点` : `${sections.length} 节`}`),
+    h("h2", { className: "ds408-heading" }, chapter.title),
+    chapter.summary ? h("p", { className: "ds408-prose", style: { marginTop: 10 } }, chapter.summary) : null,
+    tiles.length ? h(
+      "div",
+      { className: "ds-cdb-overview", style: { marginTop: 14 } },
+      ...tiles.map((tile) => h(
+        "div",
+        { key: tile.key, className: "ds-cdb-stat" + (tile.brand ? " is-brand" : "") },
+        h("b", null, String(tile.value)),
+        h("span", null, tile.label)
+      ))
+    ) : null,
+    chapter.outline?.length ? h(
+      "div",
+      { className: "ds408-block" },
+      h("div", { className: "ds408-label" }, L.outline),
+      chapter.outline.map((item2, index) => h("div", { className: "ds408-prose", key: index }, `${index + 1}. `, h(MathText, { text: item2 })))
+    ) : null,
+    chapter.examPoints?.length ? h(
+      "div",
+      { className: "ds408-block" },
+      h("div", { className: "ds408-label" }, L.examPoints),
+      h("div", { className: "ds408-tags" }, chapter.examPoints.map((item2, index) => h("span", { className: "ds408-tag", key: index }, item2)))
+    ) : null,
+    h(
+      "div",
+      { className: "ds408-section", style: { marginTop: 18 } },
+      h("div", { className: "ds408-label" }, "本节小节"),
+      h(
+        "div",
+        { className: "ds408-kp-grid" },
+        sections.map((section2, index) => {
+          const chips = chipsOf(section2);
+          const st = sectionStatus[`${chapterId}#${index}`]?.status || "";
+          return h(
+            "button",
+            { className: "ds408-kp", type: "button", key: index, onClick: () => setSectionIndex(index) },
+            h(
+              "div",
+              { className: "ds408-kp-top" },
+              h("span", { className: "ds408-id" }, `${index + 1}`),
+              h("span", { className: "ds408-kp-title" }, section2.title),
+              statusTag(st)
+            ),
+            chips.length ? h(
+              "div",
+              { className: "ds-cdb-chips" },
+              ...chips.map(([label, value], chipIndex) => h("span", { key: chipIndex, className: "ds-cdb-chip" }, label, value ? h("b", null, String(value)) : null))
+            ) : null
+          );
+        })
+      )
+    )
+  ) : h("div", { className: "ds408-empty" }, loading ? "正在读取章节…" : "从上方筛选器选择章节开始学习。");
+  const section = sectionIndex == null ? null : sections[sectionIndex];
+  const sectionView = section ? h(
+    "div",
+    null,
+    h(
+      "div",
+      { className: "ds408-toolbar", style: { marginBottom: 10 } },
+      h("button", { className: "ds408-btn", type: "button", onClick: () => setSectionIndex(null) }, "← 返回章节"),
+      h("button", { className: "ds408-btn", type: "button", disabled: sectionIndex <= 0, onClick: () => setSectionIndex(sectionIndex - 1) }, "← 上一个"),
+      h("span", { className: "ds408-id", style: { fontSize: 12.5 } }, `${sectionIndex + 1} / ${sections.length}`),
+      h("button", { className: "ds408-btn", type: "button", disabled: sectionIndex >= sections.length - 1, onClick: () => setSectionIndex(sectionIndex + 1) }, "下一个 →"),
+      h("span", { style: { flex: 1 } }),
+      statusTag(currentStatus)
+    ),
+    h(
+      "div",
+      { className: "ds408-tags", style: { marginBottom: 10 } },
+      h("span", { className: "ds408-tag" }, chapter.title),
+      h("span", { className: "ds408-tag" }, "快捷键 ←/→ 切换 · ↑ 学习中 · ↓ 已掌握 · Esc 返回")
+    ),
+    h("h2", { className: "ds408-heading" }, section.title),
+    section.body?.length ? h(
+      "div",
+      { className: "ds408-block", style: { borderLeft: "3px solid var(--dsw-alias-brand-primary,#5b8cff)" } },
+      h("div", { className: "ds408-label" }, "要点正文"),
+      section.body.map((line, index) => h("div", { className: "ds408-prose", key: index }, h(MathText, { text: line })))
+    ) : null,
+    section.knowledge?.length ? h(
+      "div",
+      { className: "ds408-block" },
+      h("div", { className: "ds408-label" }, `${L.knowledge}（${section.knowledge.length} 条）`),
+      section.knowledge.map((item2, index) => h("div", { className: "ds408-prose", key: index }, h(MathText, { text: item2 })))
+    ) : null,
+    (section.keypoints || section.formulas)?.length ? h(
+      "div",
+      { className: "ds408-block" },
+      h("div", { className: "ds408-label" }, L.keypoints),
+      (section.keypoints || section.formulas).map((line, index) => h("div", { className: "ds408-prose", key: index }, h(MathText, { text: line })))
+    ) : null,
+    section.code ? h("div", { className: "ds408-block" }, h("div", { className: "ds408-label" }, "示例代码"), h("pre", { className: "ds408-pre" }, section.code)) : null,
+    section.examples?.length ? h(
+      "div",
+      { className: "ds408-block" },
+      h("div", { className: "ds408-label" }, L.examples),
+      section.examples.map((example, exampleIndex) => h(
+        "div",
+        { key: exampleIndex, style: { marginTop: exampleIndex ? 10 : 0 } },
+        h("div", { className: "ds408-prose" }, `例 ${exampleIndex + 1}：`, h(MathText, { text: example.question })),
+        (example.steps || []).map((step, stepIndex) => h("div", { className: "ds408-prose", key: stepIndex }, `第 ${stepIndex + 1} 步：`, h(MathText, { text: step }))),
+        example.answer ? h("div", { className: "ds408-prose" }, "答案：", h(MathText, { text: example.answer })) : null
+      ))
+    ) : null,
+    section.exercises?.length ? h(
+      "div",
+      { className: "ds408-block" },
+      h("div", { className: "ds408-label" }, `${L.exercises}（${section.exercises.length} 题）`),
+      section.exercises.map((exercise, exerciseIndex) => {
+        const answerKey = `${chapterId}-${sectionIndex}-${exerciseIndex}`;
+        return h(
+          "div",
+          { key: exerciseIndex, style: { marginTop: exerciseIndex ? 12 : 0 } },
+          h(
+            "div",
+            { className: "ds408-toolbar" },
+            h("div", { className: "ds408-prose", style: { flex: 1, minWidth: 0 } }, `${exerciseIndex + 1}. [${exercise.level}] `, h(MathText, { text: exercise.question })),
+            h("button", { type: "button", className: "ds408-btn", onClick: () => toggleAnswer(answerKey) }, revealed[answerKey] ? "收起答案" : "查看答案")
+          ),
+          exercise.hint ? h("div", { className: "ds408-prose", style: { fontSize: 13.5 } }, "提示：", h(MathText, { text: exercise.hint })) : null,
+          revealed[answerKey] ? [
+            h("div", { className: "ds408-prose", key: "a" }, "答案：", h(MathText, { text: exercise.answer })),
+            exercise.analysis?.length ? h(
+              "div",
+              { key: "analysis", style: { marginTop: 6 } },
+              exercise.analysis.map((step, stepIndex) => h("div", { className: "ds408-prose", key: stepIndex }, `解析 ${stepIndex + 1}：`, h(MathText, { text: step })))
+            ) : null
+          ] : null
+        );
+      })
+    ) : null,
+    section.pitfalls?.length ? h(
+      "div",
+      { className: "ds408-block" },
+      h("div", { className: "ds408-label" }, L.pitfalls),
+      section.pitfalls.map((item2, index) => h("div", { className: "ds408-prose", key: index }, h(MathText, { text: item2 })))
+    ) : null,
+    h(
+      "div",
+      { className: "ds408-block" },
+      h("div", { className: "ds408-label" }, "我的学习状态（快捷键 ↑ 学习中 · ↓ 已掌握）"),
+      h(
+        "div",
+        { className: "ds408-toolbar" },
+        h("button", { className: "ds408-btn" + (currentStatus === "learning" ? " primary" : ""), type: "button", onClick: () => setStatus("learning") }, "学习中"),
+        h("button", { className: "ds408-btn" + (currentStatus === "mastered" ? " primary" : ""), type: "button", onClick: () => setStatus("mastered") }, "已掌握"),
+        h("button", { className: "ds408-btn", type: "button", onClick: () => setStatus("not_started") }, "重置状态")
+      )
+    )
+  ) : null;
+  return h(
+    "div",
+    { className: "ds408" },
+    error ? h("div", { className: "ds408-error", role: "alert" }, error) : null,
+    h(
+      "div",
+      { className: "ds408-topbar" },
+      h(
+        "select",
+        { className: "ds408-select", value: chapterId, onChange: (e) => {
+          if (e.target.value) setChapterId(e.target.value);
+        }, "aria-label": "选择章节" },
+        h("option", { value: "" }, loading ? "正在读取章节…" : "选择章节"),
+        chapters.map((item2) => h("option", { key: item2.id, value: item2.id }, `${item2.id} ${item2.title}`))
+      ),
+      h(
+        "select",
+        { className: "ds408-select", value: sectionIndex == null ? "" : String(sectionIndex), onChange: (e) => {
+          setSectionIndex(e.target.value === "" ? null : Number(e.target.value));
+        }, "aria-label": "选择小节", disabled: !chapter },
+        h("option", { value: "" }, "章节汇总"),
+        sections.map((item2, index) => h("option", { key: index, value: index }, `${index + 1}. ${item2.title}`))
+      ),
+      h("span", { style: { flex: 1 } }),
+      h("span", { className: "ds408-tag" }, "快捷键 ←/→ 切换 · ↑ 学习中 · ↓ 已掌握 · Esc 返回")
+    ),
+    h(
+      "main",
+      { className: "ds408-reader" },
+      !chapter ? overview : sectionIndex == null ? overview : sectionView
+    )
+  );
+}
+
 // client/computer.js
 var C_TABS = [
   { id: "basics", label: "系统学习", hint: "章节 · 知识点 · 练习 · 示例代码" },
@@ -6027,99 +6425,11 @@ function LessonPlayer({ book, onExit }) {
   );
 }
 function CBasicsView({ apiBase = `${API}/cdb`, labels = {} } = {}) {
-  const L = {
-    outline: labels.outline || "本章知识框架",
-    examPoints: labels.examPoints || "常见考点",
-    knowledge: labels.knowledge || "知识点",
-    keypoints: labels.keypoints || "核心公式",
-    examples: labels.examples || "典型例题",
-    exercises: labels.exercises || "配套练习",
-    pitfalls: labels.pitfalls || "易错点"
-  };
-  const [chapters, setChapters] = useState([]);
-  const [query, setQuery] = useState("");
-  const [activeId, setActiveId] = useLastId(`cdb:${apiBase}`);
-  const [chapter, setChapter] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [err, setErr] = useState("");
-  const [revealed, setRevealed] = useState({});
-  const toggleAnswer = (key) => setRevealed((prev) => ({ ...prev, [key]: !prev[key] }));
   const lessonBook = BOOK_BY_API_BASE[String(apiBase || "").split("/").pop()] || "";
   const [lessonOpen, setLessonOpen] = useState(false);
-  const lengthOf = (value) => Array.isArray(value) ? value.length : 0;
-  const stats = chapter ? (chapter.sections || []).reduce((acc, section) => {
-    acc.sections += 1;
-    acc.points += lengthOf(section.body) + lengthOf(section.knowledge) + lengthOf(section.keypoints);
-    acc.knowledge += lengthOf(section.knowledge);
-    acc.formulas += lengthOf(section.formulas) + lengthOf(section.keypoints);
-    acc.examples += lengthOf(section.examples);
-    acc.exercises += lengthOf(section.exercises);
-    acc.pitfalls += lengthOf(section.pitfalls);
-    acc.codes += section.code ? 1 : 0;
-    return acc;
-  }, { sections: 0, points: 0, knowledge: 0, formulas: 0, examples: 0, exercises: 0, pitfalls: 0, codes: 0 }) : null;
-  const tiles = stats ? [
-    { key: "sections", value: stats.sections, label: "小节" },
-    { key: "points", value: stats.points, label: "知识要点", brand: true },
-    stats.knowledge ? { key: "knowledge", value: stats.knowledge, label: L.knowledge } : null,
-    stats.formulas ? { key: "formulas", value: stats.formulas, label: L.keypoints } : null,
-    stats.examples ? { key: "examples", value: stats.examples, label: L.examples } : null,
-    stats.exercises ? { key: "exercises", value: stats.exercises, label: L.exercises } : null,
-    stats.pitfalls ? { key: "pitfalls", value: stats.pitfalls, label: L.pitfalls } : null,
-    stats.codes ? { key: "codes", value: stats.codes, label: "示例代码" } : null
-  ].filter(Boolean) : [];
-  const chipsOf = (section) => [
-    lengthOf(section.body) ? ["要点", lengthOf(section.body)] : null,
-    lengthOf(section.knowledge) ? [L.knowledge, lengthOf(section.knowledge)] : null,
-    lengthOf(section.keypoints) || lengthOf(section.formulas) ? [L.keypoints, lengthOf(section.keypoints) + lengthOf(section.formulas)] : null,
-    lengthOf(section.examples) ? [L.examples, lengthOf(section.examples)] : null,
-    lengthOf(section.exercises) ? [L.exercises, lengthOf(section.exercises)] : null,
-    lengthOf(section.pitfalls) ? [L.pitfalls, lengthOf(section.pitfalls)] : null,
-    section.code ? ["代码", 0] : null
-  ].filter(Boolean);
-  useEffect(() => {
-    let alive = true;
-    const timer = setTimeout(() => {
-      setLoading(true);
-      jsonFetch(`${apiBase}/chapters?q=${encodeURIComponent(query)}`).then((data) => {
-        if (!alive) return;
-        const list = data.chapters || [];
-        setChapters(list);
-        setActiveId((prev) => list.some((item) => item.id === prev) ? prev : list[0]?.id || "");
-        setErr("");
-      }).catch((e) => {
-        if (alive) setErr(`读取章节失败：${e.message}`);
-      }).finally(() => {
-        if (alive) setLoading(false);
-      });
-    }, 180);
-    return () => {
-      alive = false;
-      clearTimeout(timer);
-    };
-  }, [query]);
-  useEffect(() => {
-    if (!activeId) {
-      setChapter(null);
-      return void 0;
-    }
-    let alive = true;
-    jsonFetch(`${apiBase}/chapter?id=${encodeURIComponent(activeId)}`).then((data) => {
-      if (alive) {
-        setChapter(data.chapter);
-        setErr("");
-      }
-    }).catch((e) => {
-      if (alive) setErr(`读取章节失败：${e.message}`);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [activeId]);
   return h(
     "div",
     { className: "ds-col" },
-    err ? h("div", { className: "ds-err", role: "alert" }, err) : null,
     lessonBook ? h(
       "div",
       { className: "ds-lesson-strip" },
@@ -6130,243 +6440,7 @@ function CBasicsView({ apiBase = `${API}/cdb`, labels = {} } = {}) {
       }, lessonOpen ? "退出微课" : "微课 · 每节 5-8 分钟"),
       h("span", { className: "ds-hint" }, "课前诊断 → 正文 → 即时测，7 / 21 天路线图，完成状态由测验结果驱动")
     ) : null,
-    lessonOpen && lessonBook ? h(LessonPlayer, { book: lessonBook, onExit: () => setLessonOpen(false) }) : h(
-      "div",
-      { className: "ds-cdb" },
-      h(
-        "div",
-        { className: "ds-card ds-cdb-list" },
-        h(
-          "div",
-          { className: "ds-search" },
-          h("input", {
-            className: "ds-input",
-            value: query,
-            placeholder: "搜索章节、知识点",
-            onChange: (event) => setQuery(event.target.value)
-          })
-        ),
-        h(
-          "div",
-          { className: "ds-cdb-side" },
-          loading && !chapters.length ? h("div", { className: "ds-empty" }, "正在读取章节…") : chapters.length ? chapters.map((item) => h(
-            "button",
-            {
-              key: item.id,
-              type: "button",
-              className: "ds-cdb-item" + (item.id === activeId ? " is-active" : ""),
-              title: item.summary || item.title,
-              onClick: () => setActiveId(item.id)
-            },
-            h("span", { className: "ds-cdb-item-title" }, item.title),
-            h(
-              "span",
-              { className: "ds-cdb-item-meta" },
-              `${item.level} · ${item.sectionCount} 节`,
-              item.pointCount ? ` · ${item.pointCount} 要点` : ""
-            )
-          )) : h("div", { className: "ds-empty" }, "没有匹配的章节")
-        )
-      ),
-      h(
-        "div",
-        { key: `chapter-${activeId || "empty"}`, className: "ds-card ds-cdb-body" },
-        chapter ? [
-          h(
-            "div",
-            { key: "head", className: "ds-row" },
-            h("h3", { className: "ds-detail-title" }, chapter.title),
-            h("span", { className: "ds-badge" }, chapter.level)
-          ),
-          h("p", { key: "summary", className: "ds-cdb-p" }, chapter.summary),
-          tiles.length ? h(
-            "div",
-            { key: "overview", className: "ds-cdb-overview" },
-            ...tiles.map((tile) => h(
-              "div",
-              {
-                key: tile.key,
-                className: "ds-cdb-stat" + (tile.brand ? " is-brand" : "")
-              },
-              h("b", null, String(tile.value)),
-              h("span", null, tile.label)
-            ))
-          ) : null,
-          chapter.outline?.length ? h(
-            "div",
-            { key: "outline", className: "ds-grammar-section" },
-            h("div", { className: "ds-grammar-label" }, L.outline),
-            ...chapter.outline.map((item, outlineIndex) => h("p", {
-              key: `outline-${outlineIndex}`,
-              className: "ds-cdb-p"
-            }, `${outlineIndex + 1}. ${item}`))
-          ) : null,
-          chapter.examPoints?.length ? h(
-            "div",
-            { key: "exam-points", className: "ds-grammar-section" },
-            h("div", { className: "ds-grammar-label" }, L.examPoints),
-            h(
-              "div",
-              { className: "ds-grammar-pitfalls" },
-              ...chapter.examPoints.map((item, pointIndex) => h("div", {
-                key: `exam-point-${pointIndex}`,
-                className: "ds-grammar-pitfall"
-              }, item))
-            )
-          ) : null,
-          ...chapter.sections.map((section, index) => {
-            const chips = chipsOf(section);
-            return h(
-              "div",
-              {
-                key: `section-${index}`,
-                className: "ds-cdb-section"
-              },
-              h(
-                "div",
-                { className: "ds-cdb-h4row" },
-                h("h4", { className: "ds-cdb-h4" }, section.title),
-                chips.length ? h(
-                  "div",
-                  { className: "ds-cdb-chips" },
-                  ...chips.map(([label, value], chipIndex) => h("span", {
-                    key: `chip-${chipIndex}`,
-                    className: "ds-cdb-chip"
-                  }, label, value ? h("b", null, String(value)) : null))
-                ) : null
-              ),
-              ...section.body.map((line, lineIndex) => h("p", {
-                key: `line-${lineIndex}`,
-                className: "ds-cdb-p"
-              }, h(MathText, { text: line }))),
-              section.knowledge?.length ? h(
-                "div",
-                { key: "knowledge", className: "ds-grammar-section" },
-                h("div", { className: "ds-grammar-label" }, `${L.knowledge}（${section.knowledge.length} 条）`),
-                h(
-                  "div",
-                  { className: "ds-knowledge-list" },
-                  ...section.knowledge.map((item, itemIndex) => h("div", {
-                    key: `knowledge-${itemIndex}`,
-                    className: "ds-knowledge-item"
-                  }, h(MathText, { text: item })))
-                )
-              ) : null,
-              (section.keypoints || section.formulas)?.length ? h(
-                "div",
-                { key: "keypoints", className: "ds-grammar-section" },
-                h("div", { className: "ds-grammar-label" }, L.keypoints),
-                h(
-                  "div",
-                  { className: "ds-math-lines" },
-                  (section.keypoints || section.formulas).map((line, lineIndex) => h("div", {
-                    key: `formula-${lineIndex}`,
-                    className: "ds-math-line"
-                  }, h(MathText, { text: line })))
-                )
-              ) : null,
-              section.code ? h("pre", { key: "code", className: "ds-pre" }, section.code) : null,
-              section.examples?.length ? h(
-                "div",
-                { key: "examples", className: "ds-grammar-section" },
-                h("div", { className: "ds-grammar-label" }, L.examples),
-                ...section.examples.map((example, exampleIndex) => h(
-                  "div",
-                  {
-                    key: `example-${exampleIndex}`,
-                    style: {
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "5px",
-                      padding: "9px 11px",
-                      borderRadius: "9px",
-                      background: "var(--ds-surface-2)"
-                    }
-                  },
-                  h(
-                    "p",
-                    { className: "ds-cdb-p" },
-                    `例 ${exampleIndex + 1}：`,
-                    h(MathText, { text: example.question })
-                  ),
-                  ...(example.steps || []).map((step, stepIndex) => h("p", {
-                    key: `step-${stepIndex}`,
-                    className: "ds-cdb-p"
-                  }, `第 ${stepIndex + 1} 步：`, h(MathText, { text: step }))),
-                  example.answer ? h("p", { className: "ds-cdb-p" }, "答案：", h(MathText, { text: example.answer })) : null
-                ))
-              ) : null,
-              section.exercises?.length ? h(
-                "div",
-                { key: "exercises", className: "ds-grammar-section" },
-                h("div", { className: "ds-grammar-label" }, `${L.exercises}（${section.exercises.length} 题）`),
-                ...section.exercises.map((exercise, exerciseIndex) => {
-                  const answerKey = `${activeId}-${index}-${exerciseIndex}`;
-                  return h(
-                    "div",
-                    {
-                      key: `exercise-${exerciseIndex}`,
-                      style: {
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "5px",
-                        padding: "9px 11px",
-                        borderRadius: "9px",
-                        background: "var(--ds-surface-2)"
-                      }
-                    },
-                    h(
-                      "div",
-                      { style: { display: "flex", alignItems: "flex-start", gap: "10px" } },
-                      h(
-                        "p",
-                        { className: "ds-cdb-p", style: { flex: "1 1 auto", minWidth: 0 } },
-                        `${exerciseIndex + 1}. [${exercise.level}] `,
-                        h(MathText, { text: exercise.question })
-                      ),
-                      h("button", {
-                        type: "button",
-                        className: "ds-btn3",
-                        onClick: () => toggleAnswer(answerKey)
-                      }, revealed[answerKey] ? "收起答案" : "查看答案")
-                    ),
-                    exercise.hint ? h("p", { className: "ds-hint" }, "提示：", h(MathText, { text: exercise.hint })) : null,
-                    revealed[answerKey] ? h("p", { className: "ds-cdb-p" }, "答案：", h(MathText, { text: exercise.answer })) : null,
-                    revealed[answerKey] && exercise.analysis?.length ? h(
-                      "div",
-                      { className: "ds-math-analysis" },
-                      h("div", { className: "ds-label" }, "详细解析"),
-                      ...exercise.analysis.map((step, stepIndex) => h(
-                        "div",
-                        {
-                          key: `analysis-${stepIndex}`,
-                          className: "ds-math-step"
-                        },
-                        h("span", { className: "ds-math-step-no" }, String(stepIndex + 1)),
-                        h("span", { className: "ds-math-step-text" }, h(MathText, { text: step }))
-                      ))
-                    ) : null
-                  );
-                })
-              ) : null,
-              section.pitfalls?.length ? h(
-                "div",
-                { key: "pitfalls", className: "ds-grammar-section" },
-                h("div", { className: "ds-grammar-label" }, L.pitfalls),
-                h(
-                  "div",
-                  { className: "ds-grammar-pitfalls" },
-                  ...section.pitfalls.map((item, pitIndex) => h("div", {
-                    key: `pitfall-${pitIndex}`,
-                    className: "ds-grammar-pitfall"
-                  }, item))
-                )
-              ) : null
-            );
-          })
-        ] : h("div", { className: "ds-empty" }, "从左侧选择一个章节开始学习。")
-      )
-    )
+    lessonOpen && lessonBook ? h(LessonPlayer, { book: lessonBook, onExit: () => setLessonOpen(false) }) : h(CourseReader, { apiBase, moduleKey: String(apiBase || "").split("/").pop() || "course", labels })
   );
 }
 function CProblemsView({ apiBase = `${API}/cdb` } = {}) {
@@ -10229,10 +10303,10 @@ var COURSE_META = {
   OS: { short: "OS", color: "#10b981", tagline: "进程线程 · 内存管理 · 文件与 I/O" },
   NW: { short: "NW", color: "#f59e0b", tagline: "体系结构 · 物理层 · 网络层 · 传输层" }
 };
-var STATUS_TEXT = { draft: "待审核内容", in_review: "审核中", approved: "已审核", published: "已发布" };
+var STATUS_TEXT2 = { draft: "待审核内容", in_review: "审核中", approved: "已审核", published: "已发布" };
 var DIFFICULTY_TEXT = { L1: "基础", L2: "简单", L3: "中等", L4: "较难", L5: "综合" };
 var TAG_TEXT = { syllabus_core: "大纲核心", teaching_explanation: "教学讲解", platform_extension: "拓展内容" };
-var css = `
+var css2 = `
 .ds408{display:flex;flex-direction:column;gap:14px;color:var(--dsw-alias-label-primary,#20242b);min-width:0}
 .ds408-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .ds408-input{flex:1;min-width:200px;height:38px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.25));background:transparent;color:inherit;padding:0 13px;font:inherit;font-size:13.5px;outline:none;transition:border-color .15s}
@@ -10287,13 +10361,13 @@ var css = `
 .ds408-error{padding:11px 14px;border-radius:10px;background:rgba(220,80,80,.1);color:#dc5050;font-size:13px;line-height:1.6}
 @media(max-width:680px){.ds408-entry-grid{grid-template-columns:1fr}.ds408-reader{padding:16px}.ds408-heading{font-size:20px}}
 `;
-async function getJson(path) {
+async function getJson2(path) {
   const response = await fetch(path, { headers: { accept: "application/json" } });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || data.ok === false) throw new Error(data.error || `请求失败（${response.status}）`);
   return data;
 }
-async function postJson(path, body) {
+async function postJson2(path, body) {
   const response = await fetch(path, { method: "POST", headers: { accept: "application/json", "content-type": "application/json" }, body: JSON.stringify(body) });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || data.ok === false) throw new Error(data.error || `请求失败（${response.status}）`);
@@ -10325,7 +10399,7 @@ function Exam408Panel() {
       style.id = "dsh-study/exam408.css";
       document.head.appendChild(style);
     }
-    if (style.textContent !== css) style.textContent = css;
+    if (style.textContent !== css2) style.textContent = css2;
   }, []);
   const [courses, setCourses] = useState([]);
   const [progress, setProgress] = useState(null);
@@ -10350,7 +10424,7 @@ function Exam408Panel() {
   const [view, setView] = useState("home");
   const loadProgress = useCallback(async () => {
     try {
-      const [p, m] = await Promise.all([getJson(`${BASE}/progress`), getJson(`${BASE}/mistakes`)]);
+      const [p, m] = await Promise.all([getJson2(`${BASE}/progress`), getJson2(`${BASE}/mistakes`)]);
       setProgress(p);
       setMistakes(m.mistakes || []);
     } catch (e) {
@@ -10359,7 +10433,7 @@ function Exam408Panel() {
   }, []);
   const savePosition = async (id, knowledgeId = null, nextView = "course") => {
     try {
-      await postJson(`${BASE}/progress/position`, { course_id: courseId, chapter_id: id, knowledge_id: knowledgeId, view: nextView });
+      await postJson2(`${BASE}/progress/position`, { course_id: courseId, chapter_id: id, knowledge_id: knowledgeId, view: nextView });
     } catch (e) {
       setError(`保存学习位置失败：${e.message}`);
     }
@@ -10367,7 +10441,7 @@ function Exam408Panel() {
   const updateKnowledgeStatus = async (status) => {
     if (!knowledge) return;
     try {
-      await postJson(`${BASE}/progress/knowledge`, { id: knowledge.id, status });
+      await postJson2(`${BASE}/progress/knowledge`, { id: knowledge.id, status });
       await loadProgress();
     } catch (e) {
       setError(`保存知识点进度失败：${e.message}`);
@@ -10376,7 +10450,7 @@ function Exam408Panel() {
   const submitAttempt = async () => {
     if (!question || !selectedAnswer) return;
     try {
-      const result = await postJson(`${BASE}/progress/attempt`, { question_id: question.id, selected_answer: selectedAnswer, ...!(question.options || []).length ? { self_assessment: selfAssessment === "correct" } : {} });
+      const result = await postJson2(`${BASE}/progress/attempt`, { question_id: question.id, selected_answer: selectedAnswer, ...!(question.options || []).length ? { self_assessment: selfAssessment === "correct" } : {} });
       setGradedAttempt(result.attempt);
       setShowAnswer(true);
       await loadProgress();
@@ -10386,7 +10460,7 @@ function Exam408Panel() {
   };
   const resolveWrong = async (id) => {
     try {
-      await postJson(`${BASE}/mistakes/resolve`, { question_id: id, resolved: true });
+      await postJson2(`${BASE}/mistakes/resolve`, { question_id: id, resolved: true });
       await loadProgress();
     } catch (e) {
       setError(`更新错题状态失败：${e.message}`);
@@ -10396,7 +10470,7 @@ function Exam408Panel() {
     setLoading(true);
     setError("");
     try {
-      const courseData = await getJson(`${BASE}/courses`);
+      const courseData = await getJson2(`${BASE}/courses`);
       setCourses(courseData.courses || []);
     } catch (e) {
       setError(`读取 408 课程失败：${e.message}`);
@@ -10411,12 +10485,12 @@ function Exam408Panel() {
     setKnowledge(null);
     setQuestion(null);
     try {
-      const data = await getJson(`${BASE}/chapters?course=${encodeURIComponent(id)}`);
+      const data = await getJson2(`${BASE}/chapters?course=${encodeURIComponent(id)}`);
       setChapters(data.chapters || []);
       const first = (data.chapters || []).find((x) => x.content_available);
       setChapterId(first?.id || "");
       if (first) {
-        const detail = await getJson(`${BASE}/chapter?id=${encodeURIComponent(first.id)}`);
+        const detail = await getJson2(`${BASE}/chapter?id=${encodeURIComponent(first.id)}`);
         setChapter(detail.chapter || null);
       }
     } catch (e) {
@@ -10432,7 +10506,7 @@ function Exam408Panel() {
     setDetailLoading(true);
     setError("");
     try {
-      const data = await getJson(`${BASE}/chapter?id=${encodeURIComponent(id)}`);
+      const data = await getJson2(`${BASE}/chapter?id=${encodeURIComponent(id)}`);
       setChapter(data.chapter || null);
       await savePosition(id);
     } catch (e) {
@@ -10447,7 +10521,7 @@ function Exam408Panel() {
     setError("");
     setQuestion(null);
     try {
-      const data = await getJson(`${BASE}/knowledge?id=${encodeURIComponent(id)}`);
+      const data = await getJson2(`${BASE}/knowledge?id=${encodeURIComponent(id)}`);
       setKnowledge(data.knowledge || null);
       await savePosition(data.knowledge?.chapter_id || chapterId, id, "knowledge");
       document.querySelector(".ds408-reader")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -10468,7 +10542,7 @@ function Exam408Panel() {
     setDetailLoading(true);
     setError("");
     try {
-      const data = await getJson(`${BASE}/questions?type=${type}&chapter=${encodeURIComponent(chapterId)}&page=1&pageSize=50`);
+      const data = await getJson2(`${BASE}/questions?type=${type}&chapter=${encodeURIComponent(chapterId)}&page=1&pageSize=50`);
       setQuestions(data.items || []);
     } catch (e) {
       setError(`读取题目失败：${e.message}`);
@@ -10484,7 +10558,7 @@ function Exam408Panel() {
     setDetailLoading(true);
     setError("");
     try {
-      const data = await getJson(`${BASE}/search?q=${encodeURIComponent(query.trim())}&page=1&pageSize=50`);
+      const data = await getJson2(`${BASE}/search?q=${encodeURIComponent(query.trim())}&page=1&pageSize=50`);
       setSearchResults(data.items || []);
       setView("search");
     } catch (e) {
@@ -10502,7 +10576,7 @@ function Exam408Panel() {
     setSelfAssessment("");
     setView("questions");
     try {
-      const data = await getJson(`${BASE}/question?id=${encodeURIComponent(id)}`);
+      const data = await getJson2(`${BASE}/question?id=${encodeURIComponent(id)}`);
       setQuestion(data.question || null);
     } catch (e) {
       setError(`读取题目详情失败：${e.message}`);
@@ -10558,6 +10632,12 @@ function Exam408Panel() {
       } else if (e.key === "ArrowLeft" && knowledgeIndex > 0) {
         e.preventDefault();
         openKnowledge(orderedKnowledgeIds[knowledgeIndex - 1]);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        updateKnowledgeStatus("learning");
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        updateKnowledgeStatus("mastered");
       } else if (e.key === "Escape") {
         e.preventDefault();
         closeKnowledge();
@@ -10617,7 +10697,7 @@ function Exam408Panel() {
       "div",
       { className: "ds408-toolbar", style: { marginBottom: 10 } },
       h("button", { className: "ds408-btn", type: "button", onClick: closeKnowledge }, "← 返回章节"),
-      h("span", { className: "ds408-tag" }, "快捷键 ←/→ 切换 · Esc 返回"),
+      h("span", { className: "ds408-tag" }, "快捷键 ←/→ 切换 · ↑ 学习中 · ↓ 已掌握 · Esc 返回"),
       h("span", { style: { flex: 1 } }),
       h("button", { className: "ds408-btn", type: "button", disabled: knowledgeIndex <= 0, onClick: () => openKnowledge(orderedKnowledgeIds[knowledgeIndex - 1]) }, "← 上一个"),
       h("span", { className: "ds408-id", style: { fontSize: 12.5 } }, `${knowledgeIndex + 1} / ${orderedKnowledgeIds.length}`),
@@ -10629,7 +10709,7 @@ function Exam408Panel() {
       h(Chip, null, TAG_TEXT[knowledge.tags?.[0]] || knowledge.tags?.[0] || "教学内容"),
       h(Chip, null, DIFFICULTY_TEXT[knowledge.difficulty] || knowledge.difficulty),
       h(Chip, null, knowledge.id),
-      h(Chip, null, STATUS_TEXT[knowledge.reviewStatus] || "未标注")
+      h(Chip, null, STATUS_TEXT2[knowledge.reviewStatus] || "未标注")
     ),
     h("h2", { className: "ds408-heading" }, knowledge.title),
     h("div", { className: "ds408-block", style: { borderLeft: "3px solid var(--dsw-alias-brand-primary,#5b8cff)" } }, h("div", { className: "ds408-label" }, "核心定义"), h("div", { className: "ds408-prose" }, knowledge.definition || "尚未录入")),
@@ -10637,7 +10717,7 @@ function Exam408Panel() {
     knowledge.derivation?.length ? h("div", { className: "ds408-block" }, h("div", { className: "ds408-label" }, "推导过程"), knowledge.derivation.map((x, i) => h("div", { className: "ds408-prose", key: i }, typeof x === "string" ? x : x.text || JSON.stringify(x)))) : null,
     knowledge.formulas?.length ? h("div", { className: "ds408-block" }, h("div", { className: "ds408-label" }, "公式"), knowledge.formulas.map((x, i) => h("div", { className: "ds408-prose", key: i }, typeof x === "string" ? x : x.expression || x.name || JSON.stringify(x)))) : null,
     knowledge.pitfalls?.length ? h("div", { className: "ds408-block" }, h("div", { className: "ds408-label" }, "易错点"), knowledge.pitfalls.map((x, i) => h("div", { className: "ds408-prose", key: i }, typeof x === "string" ? x : x.point || JSON.stringify(x)))) : null,
-    h("div", { className: "ds408-block" }, h("div", { className: "ds408-label" }, "我的学习状态"), h("div", { className: "ds408-toolbar" }, h("button", { className: "ds408-btn" + (progress?.knowledge?.[knowledge.id]?.status === "learning" ? " primary" : ""), type: "button", onClick: () => updateKnowledgeStatus("learning") }, "学习中"), h("button", { className: "ds408-btn" + (progress?.knowledge?.[knowledge.id]?.status === "mastered" ? " primary" : ""), type: "button", onClick: () => updateKnowledgeStatus("mastered") }, "已掌握"), h("button", { className: "ds408-btn", type: "button", onClick: () => updateKnowledgeStatus("not_started") }, "重置状态")))
+    h("div", { className: "ds408-block" }, h("div", { className: "ds408-label" }, "我的学习状态（快捷键 ↑ 学习中 · ↓ 已掌握）"), h("div", { className: "ds408-toolbar" }, h("button", { className: "ds408-btn" + (progress?.knowledge?.[knowledge.id]?.status === "learning" ? " primary" : ""), type: "button", onClick: () => updateKnowledgeStatus("learning") }, "学习中"), h("button", { className: "ds408-btn" + (progress?.knowledge?.[knowledge.id]?.status === "mastered" ? " primary" : ""), type: "button", onClick: () => updateKnowledgeStatus("mastered") }, "已掌握"), h("button", { className: "ds408-btn", type: "button", onClick: () => updateKnowledgeStatus("not_started") }, "重置状态")))
   ) : null;
   const chapterOverview = chapter ? h(
     "div",
@@ -10730,7 +10810,7 @@ function Exam408Panel() {
     question ? h(
       "div",
       { className: "ds408-question" },
-      h("div", { className: "ds408-label" }, `${question.id} · ${DIFFICULTY_TEXT[question.difficulty] || question.difficulty} · ${STATUS_TEXT[question.reviewStatus] || "待审核"}`),
+      h("div", { className: "ds408-label" }, `${question.id} · ${DIFFICULTY_TEXT[question.difficulty] || question.difficulty} · ${STATUS_TEXT2[question.reviewStatus] || "待审核"}`),
       h("div", { className: "ds408-prose", style: { fontWeight: 650, color: "inherit" } }, question.stem),
       (question.options || []).length ? (question.options || []).map((option, i) => h("button", {
         key: i,

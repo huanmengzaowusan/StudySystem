@@ -4,6 +4,7 @@
  */
 
 import { CDBPager, MathText } from './math-text.js'
+import { CourseReader } from './course-reader.js'
 import { h, useCallback, useEffect, useState } from './react.js'
 import { API, accentStyle, jsonFetch, useLastId, useStyleOnce } from './shared.js'
 
@@ -360,282 +361,25 @@ detailLoading
 }
 
 function CBasicsView({ apiBase = `${API}/cdb`, labels = {} } = {}) {
-  const L = {
-outline: labels.outline || '本章知识框架',
-examPoints: labels.examPoints || '常见考点',
-knowledge: labels.knowledge || '知识点',
-keypoints: labels.keypoints || '核心公式',
-examples: labels.examples || '典型例题',
-exercises: labels.exercises || '配套练习',
-pitfalls: labels.pitfalls || '易错点',
-  }
-  const [chapters, setChapters] = useState([])
-  const [query, setQuery] = useState('')
-  const [activeId, setActiveId] = useLastId(`cdb:${apiBase}`)
-  const [chapter, setChapter] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [err, setErr] = useState('')
-  const [revealed, setRevealed] = useState({})
-  const toggleAnswer = (key) => setRevealed((prev) => ({ ...prev, [key]: !prev[key] }))
   // 微课入口：apiBase 尾段映射到书 id，支持微课的书才显示入口。
   const lessonBook = BOOK_BY_API_BASE[String(apiBase || '').split('/').pop()] || ''
   const [lessonOpen, setLessonOpen] = useState(false)
-
-  const lengthOf = (value) => (Array.isArray(value) ? value.length : 0)
-  const stats = chapter
-? (chapter.sections || []).reduce((acc, section) => {
-    acc.sections += 1
-    acc.points += lengthOf(section.body) + lengthOf(section.knowledge) + lengthOf(section.keypoints)
-    acc.knowledge += lengthOf(section.knowledge)
-    acc.formulas += lengthOf(section.formulas) + lengthOf(section.keypoints)
-    acc.examples += lengthOf(section.examples)
-    acc.exercises += lengthOf(section.exercises)
-    acc.pitfalls += lengthOf(section.pitfalls)
-    acc.codes += section.code ? 1 : 0
-    return acc
-  }, { sections: 0, points: 0, knowledge: 0, formulas: 0, examples: 0, exercises: 0, pitfalls: 0, codes: 0 })
-: null
-  const tiles = stats
-? [
-    { key: 'sections', value: stats.sections, label: '小节' },
-    { key: 'points', value: stats.points, label: '知识要点', brand: true },
-    stats.knowledge ? { key: 'knowledge', value: stats.knowledge, label: L.knowledge } : null,
-    stats.formulas ? { key: 'formulas', value: stats.formulas, label: L.keypoints } : null,
-    stats.examples ? { key: 'examples', value: stats.examples, label: L.examples } : null,
-    stats.exercises ? { key: 'exercises', value: stats.exercises, label: L.exercises } : null,
-    stats.pitfalls ? { key: 'pitfalls', value: stats.pitfalls, label: L.pitfalls } : null,
-    stats.codes ? { key: 'codes', value: stats.codes, label: '示例代码' } : null,
-  ].filter(Boolean)
-: []
-  const chipsOf = (section) => [
-lengthOf(section.body) ? ['要点', lengthOf(section.body)] : null,
-lengthOf(section.knowledge) ? [L.knowledge, lengthOf(section.knowledge)] : null,
-lengthOf(section.keypoints) || lengthOf(section.formulas)
-  ? [L.keypoints, lengthOf(section.keypoints) + lengthOf(section.formulas)]
-  : null,
-lengthOf(section.examples) ? [L.examples, lengthOf(section.examples)] : null,
-lengthOf(section.exercises) ? [L.exercises, lengthOf(section.exercises)] : null,
-lengthOf(section.pitfalls) ? [L.pitfalls, lengthOf(section.pitfalls)] : null,
-section.code ? ['代码', 0] : null,
-  ].filter(Boolean)
-
-  useEffect(() => {
-let alive = true
-const timer = setTimeout(() => {
-  setLoading(true)
-  jsonFetch(`${apiBase}/chapters?q=${encodeURIComponent(query)}`)
-    .then((data) => {
-      if (!alive) return
-      const list = data.chapters || []
-      setChapters(list)
-      setActiveId((prev) => (list.some((item) => item.id === prev) ? prev : (list[0]?.id || '')))
-      setErr('')
-    })
-    .catch((e) => { if (alive) setErr(`读取章节失败：${e.message}`) })
-    .finally(() => { if (alive) setLoading(false) })
-}, 180)
-return () => { alive = false; clearTimeout(timer) }
-  }, [query])
-
-  useEffect(() => {
-if (!activeId) { setChapter(null); return undefined }
-let alive = true
-jsonFetch(`${apiBase}/chapter?id=${encodeURIComponent(activeId)}`)
-  .then((data) => { if (alive) { setChapter(data.chapter); setErr('') } })
-  .catch((e) => { if (alive) setErr(`读取章节失败：${e.message}`) })
-return () => { alive = false }
-  }, [activeId])
-
   return h('div', { className: 'ds-col' },
-err ? h('div', { className: 'ds-err', role: 'alert' }, err) : null,
-lessonBook
-  ? h('div', { className: 'ds-lesson-strip' },
-      h('button', {
-        type: 'button',
-        className: 'ds-btn' + (lessonOpen ? ' ds-btn2' : ''),
-        onClick: () => setLessonOpen((prev) => !prev),
-      }, lessonOpen ? '退出微课' : '微课 · 每节 5-8 分钟'),
-      h('span', { className: 'ds-hint' }, '课前诊断 → 正文 → 即时测，7 / 21 天路线图，完成状态由测验结果驱动'))
-  : null,
-lessonOpen && lessonBook
-  ? h(LessonPlayer, { book: lessonBook, onExit: () => setLessonOpen(false) })
-  : h('div', { className: 'ds-cdb' },
-  h('div', { className: 'ds-card ds-cdb-list' },
-    h('div', { className: 'ds-search' },
-      h('input', {
-        className: 'ds-input',
-        value: query,
-        placeholder: '搜索章节、知识点',
-        onChange: (event) => setQuery(event.target.value),
-      })),
-    h('div', { className: 'ds-cdb-side' },
-      loading && !chapters.length
-        ? h('div', { className: 'ds-empty' }, '正在读取章节…')
-        : chapters.length
-          ? chapters.map((item) => h('button', {
-              key: item.id,
-              type: 'button',
-              className: 'ds-cdb-item' + (item.id === activeId ? ' is-active' : ''),
-              title: item.summary || item.title,
-              onClick: () => setActiveId(item.id),
-            },
-              h('span', { className: 'ds-cdb-item-title' }, item.title),
-              h('span', { className: 'ds-cdb-item-meta' },
-                `${item.level} · ${item.sectionCount} 节`,
-                item.pointCount ? ` · ${item.pointCount} 要点` : '')))
-          : h('div', { className: 'ds-empty' }, '没有匹配的章节'))),
-  h('div', { key: `chapter-${activeId || 'empty'}`, className: 'ds-card ds-cdb-body' },
-    chapter
-      ? [
-          h('div', { key: 'head', className: 'ds-row' },
-            h('h3', { className: 'ds-detail-title' }, chapter.title),
-            h('span', { className: 'ds-badge' }, chapter.level)),
-          h('p', { key: 'summary', className: 'ds-cdb-p' }, chapter.summary),
-          tiles.length
-            ? h('div', { key: 'overview', className: 'ds-cdb-overview' },
-                ...tiles.map((tile) => h('div', {
-                  key: tile.key,
-                  className: 'ds-cdb-stat' + (tile.brand ? ' is-brand' : ''),
-                },
-                  h('b', null, String(tile.value)),
-                  h('span', null, tile.label))))
-            : null,
-          chapter.outline?.length
-            ? h('div', { key: 'outline', className: 'ds-grammar-section' },
-                h('div', { className: 'ds-grammar-label' }, L.outline),
-                ...chapter.outline.map((item, outlineIndex) => h('p', {
-                  key: `outline-${outlineIndex}`,
-                  className: 'ds-cdb-p',
-                }, `${outlineIndex + 1}. ${item}`)))
-            : null,
-          chapter.examPoints?.length
-            ? h('div', { key: 'exam-points', className: 'ds-grammar-section' },
-                h('div', { className: 'ds-grammar-label' }, L.examPoints),
-                h('div', { className: 'ds-grammar-pitfalls' },
-                  ...chapter.examPoints.map((item, pointIndex) => h('div', {
-                    key: `exam-point-${pointIndex}`,
-                    className: 'ds-grammar-pitfall',
-                  }, item))))
-            : null,
-          ...chapter.sections.map((section, index) => {
-            const chips = chipsOf(section)
-            return h('div', {
-              key: `section-${index}`,
-              className: 'ds-cdb-section',
-            },
-            h('div', { className: 'ds-cdb-h4row' },
-              h('h4', { className: 'ds-cdb-h4' }, section.title),
-              chips.length
-                ? h('div', { className: 'ds-cdb-chips' },
-                    ...chips.map(([label, value], chipIndex) => h('span', {
-                      key: `chip-${chipIndex}`,
-                      className: 'ds-cdb-chip',
-                    }, label, value ? h('b', null, String(value)) : null)))
-                : null),
-            ...section.body.map((line, lineIndex) => h('p', {
-              key: `line-${lineIndex}`,
-              className: 'ds-cdb-p',
-            }, h(MathText, { text: line }))),
-            section.knowledge?.length
-              ? h('div', { key: 'knowledge', className: 'ds-grammar-section' },
-                  h('div', { className: 'ds-grammar-label' }, `${L.knowledge}（${section.knowledge.length} 条）`),
-                  h('div', { className: 'ds-knowledge-list' },
-                    ...section.knowledge.map((item, itemIndex) => h('div', {
-                      key: `knowledge-${itemIndex}`,
-                      className: 'ds-knowledge-item',
-                    }, h(MathText, { text: item })))))
-              : null,
-            (section.keypoints || section.formulas)?.length
-              ? h('div', { key: 'keypoints', className: 'ds-grammar-section' },
-                  h('div', { className: 'ds-grammar-label' }, L.keypoints),
-                  h('div', { className: 'ds-math-lines' },
-                    (section.keypoints || section.formulas).map((line, lineIndex) => h('div', {
-                      key: `formula-${lineIndex}`,
-                      className: 'ds-math-line',
-                    }, h(MathText, { text: line })))))
-              : null,
-            section.code ? h('pre', { key: 'code', className: 'ds-pre' }, section.code) : null,
-            section.examples?.length
-              ? h('div', { key: 'examples', className: 'ds-grammar-section' },
-                  h('div', { className: 'ds-grammar-label' }, L.examples),
-                  ...section.examples.map((example, exampleIndex) => h('div', {
-                    key: `example-${exampleIndex}`,
-                    style: {
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '5px',
-                      padding: '9px 11px',
-                      borderRadius: '9px',
-                      background: 'var(--ds-surface-2)',
-                    },
-                  },
-                    h('p', { className: 'ds-cdb-p' },
-                      `例 ${exampleIndex + 1}：`,
-                      h(MathText, { text: example.question })),
-                    ...(example.steps || []).map((step, stepIndex) => h('p', {
-                      key: `step-${stepIndex}`,
-                      className: 'ds-cdb-p',
-                    }, `第 ${stepIndex + 1} 步：`, h(MathText, { text: step }))),
-                    example.answer
-                      ? h('p', { className: 'ds-cdb-p' }, '答案：', h(MathText, { text: example.answer }))
-                      : null)))
-              : null,
-            section.exercises?.length
-              ? h('div', { key: 'exercises', className: 'ds-grammar-section' },
-                  h('div', { className: 'ds-grammar-label' }, `${L.exercises}（${section.exercises.length} 题）`),
-                  ...section.exercises.map((exercise, exerciseIndex) => {
-                    const answerKey = `${activeId}-${index}-${exerciseIndex}`
-                    return h('div', {
-                      key: `exercise-${exerciseIndex}`,
-                      style: {
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '5px',
-                        padding: '9px 11px',
-                        borderRadius: '9px',
-                        background: 'var(--ds-surface-2)',
-                      },
-                    },
-                      h('div', { style: { display: 'flex', alignItems: 'flex-start', gap: '10px' } },
-                        h('p', { className: 'ds-cdb-p', style: { flex: '1 1 auto', minWidth: 0 } },
-                          `${exerciseIndex + 1}. [${exercise.level}] `,
-                          h(MathText, { text: exercise.question })),
-                        h('button', {
-                          type: 'button',
-                          className: 'ds-btn3',
-                          onClick: () => toggleAnswer(answerKey),
-                        }, revealed[answerKey] ? '收起答案' : '查看答案')),
-                      exercise.hint
-                        ? h('p', { className: 'ds-hint' }, '提示：', h(MathText, { text: exercise.hint }))
-                        : null,
-                      revealed[answerKey]
-                        ? h('p', { className: 'ds-cdb-p' }, '答案：', h(MathText, { text: exercise.answer }))
-                        : null,
-                      revealed[answerKey] && exercise.analysis?.length
-                        ? h('div', { className: 'ds-math-analysis' },
-                            h('div', { className: 'ds-label' }, '详细解析'),
-                            ...exercise.analysis.map((step, stepIndex) => h('div', {
-                              key: `analysis-${stepIndex}`,
-                              className: 'ds-math-step',
-                            },
-                              h('span', { className: 'ds-math-step-no' }, String(stepIndex + 1)),
-                              h('span', { className: 'ds-math-step-text' }, h(MathText, { text: step })))))
-                        : null)
-                  }))
-              : null,
-            section.pitfalls?.length
-              ? h('div', { key: 'pitfalls', className: 'ds-grammar-section' },
-                  h('div', { className: 'ds-grammar-label' }, L.pitfalls),
-                  h('div', { className: 'ds-grammar-pitfalls' },
-                    ...section.pitfalls.map((item, pitIndex) => h('div', {
-                      key: `pitfall-${pitIndex}`,
-                      className: 'ds-grammar-pitfall',
-                    }, item))))
-              : null)
-          }),
-        ]
-      : h('div', { className: 'ds-empty' }, '从左侧选择一个章节开始学习。'))))
+    lessonBook
+      ? h('div', { className: 'ds-lesson-strip' },
+          h('button', {
+            type: 'button',
+            className: 'ds-btn' + (lessonOpen ? ' ds-btn2' : ''),
+            onClick: () => setLessonOpen((prev) => !prev),
+          }, lessonOpen ? '\u9000\u51fa\u5fae\u8bfe' : '\u5fae\u8bfe \u00b7 \u6bcf\u8282 5-8 \u5206\u949f'),
+          h('span', { className: 'ds-hint' }, '\u8bfe\u524d\u8bca\u65ad \u2192 \u6b63\u6587 \u2192 \u5373\u65f6\u6d4b\uff0c7 / 21 \u5929\u8def\u7ebf\u56fe\uff0c\u5b8c\u6210\u72b6\u6001\u7531\u6d4b\u9a8c\u7ed3\u679c\u9a71\u52a8'))
+      : null,
+    lessonOpen && lessonBook
+      ? h(LessonPlayer, { book: lessonBook, onExit: () => setLessonOpen(false) })
+      : h(CourseReader, { apiBase, moduleKey: String(apiBase || '').split('/').pop() || 'course', labels }))
 }
+
+
 
 function CProblemsView({ apiBase = `${API}/cdb` } = {}) {
   const [rows, setRows] = useState([])
