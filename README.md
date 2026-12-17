@@ -3,7 +3,7 @@
 面向大学课程的 DSH 桌面学习插件：**计算机 / 大学数学 / 大学英语 / 大学政治**四大科目，内置离线知识库、考研 408 系统、刷题 IDE、AI 刷题与学习数据仪表盘。
 
 - **仓库**：<https://github.com/huanmengzaowusan/StudySystem>
-- **规模**：宿主 + 客户端约 1.5 万行代码，约 12 MB 离线学习数据，351 个自动化测试全绿、ESLint 零警告
+- **规模**：宿主 + 客户端约 1.5 万行代码，约 12 MB 离线学习数据，355 个自动化测试全绿、ESLint 零警告
 - **形态**：DSH 宿主插件（`cordis.patch.yml` 声明挂载），侧边栏「智能学习」入口 + 设置页，接口前缀 `/dsh-study/api`（竞赛刷题沿用 `/dsh-question/api`）
 
 功能亮点：
@@ -70,8 +70,9 @@
 - **套题库**：左侧为分类 / 状态筛选与套题列表，右侧为整卷工作台；顶部是倒计时与开始 / 暂停 / 重置，随后依次展示写作、三篇阅读（12 道题）与翻译，写作和翻译都可展开参考范文，交卷后显示总分环与逐篇得分拆解；列表与详情都支持收藏和学习状态。
 - **写作库**：左侧搜索 + 等级 / 题型 / 难度 / 状态筛选 + 题目列表，右侧为写作工作台；题目区展示指令、情境与提纲，中间是带字数统计的草稿编辑器，下方可展开结构模板、常用句型与参考范文；底部自评分、状态与收藏操作与草稿自动保存联动。
 - **翻译库**：与写作库共用双栏骨架；右侧上方是中文原文，中间是译文草稿编辑器，参考译文默认隐藏；下方按句给出拆解、短语、句式结构、易错点与自查清单，便于写完逐项对照复盘。
-- **编程语言模块**：进入后先在语言选择页选择 C / C++ / Python / Java / Go / MySQL / HTML / CSS 之一，模块页顶部用三张子模块卡切换「系统学习 / 题目 / 速查（C 语言为库函数汇总，C++、Python、Java、Go 为标准库速查，MySQL 为 SQL 速查，HTML 为标签速查，CSS 为属性速查）」；系统学习为「章节列表 + 小节详情」双栏，题目和速查为「可搜索列表 + 详情」双栏；双栏高度约束在一屏内，左右两栏各自滚动，鼠标悬停在哪一栏就用滚轮滚哪一栏，不再需要先滚动整页；题目支持难度筛选、知识点筛选、标记已做 / 收藏；C 库函数按 `.h` 头文件分组，C++ 按标准头文件、Python 按标准库模块、Java / Go / MySQL / HTML / CSS 按主题分类分组浏览，组头显示名称与条目数，并支持按组筛选。
-- **高等数学 / 线性代数 / 习概**：学习任务收进章节左侧的窄栏，完成数与进度条固定在顶部，任务列表独立滚动；右侧仍为「章节列表 + 章节详情」，任务不再占用整行，章节内容获得更多横向空间；1024px 以下任务栏折回章节上方并横向铺开。
+- **编程语言模块**：进入后先在语言选择页选择 C / C++ / Python / Java / Go / MySQL / HTML / CSS 之一，模块页顶部用三张子模块卡切换「系统学习 / 题目 / 速查（C 语言为库函数汇总，C++、Python、Java、Go 为标准库速查，MySQL 为 SQL 速查，HTML 为标签速查，CSS 为属性速查）」；系统学习采用与考研 408 一致的「顶部筛选器（章节 / 小节下拉）+ 大字号阅读区」形态，题目和速查为「可搜索列表 + 详情」双栏；双栏高度约束在一屏内，左右两栏各自滚动，鼠标悬停在哪一栏就用滚轮滚哪一栏，不再需要先滚动整页；题目支持难度筛选、知识点筛选、标记已做 / 收藏；C 库函数按 `.h` 头文件分组，C++ 按标准头文件、Python 按标准库模块、Java / Go / MySQL / HTML / CSS 按主题分类分组浏览，组头显示名称与条目数，并支持按组筛选。
+- **统一课程学习 UI（408 同款）**：编程语言八门、高等数学、线性代数与习概的系统学习共用 `client/course-reader.js` 通用课程阅读器 —— 顶部「章节 + 小节」双下拉筛选，章节汇总页展示概览统计 / 知识框架 / 常见考点 / 小节卡片（带学习中 / 已掌握标记），进入小节后为大字号阅读区（正文 16.5px / 行高 2.0），快捷键 ←/→ 切换小节、↑ 标记「学习中」、↓ 标记「已掌握」、Esc 返回章节汇总；小节状态经 `GET/POST /api/course-progress` 按模块落盘（`~/.dsh/study/course-progress.json`），跨会话保留。
+- **高等数学 / 线性代数 / 习概**：学习任务收进章节左侧的窄栏，完成数与进度条固定在顶部，任务列表独立滚动；系统学习同样使用统一课程阅读器；1024px 以下任务栏折回章节上方并横向铺开。
 - **主题与适配**：颜色全部走 DSH 主题变量，自动适配深浅色；1024px 以下系统学习任务栏折回上方，900px 以下词汇双栏与 C 语言双栏、760px 以下页面布局自动收成单列；遵循 `prefers-reduced-motion`。
 
 ## 安装
@@ -1592,6 +1593,13 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 | POST | `/dsh-study/api/exam408/progress/position` | 保存上次阅读位置（课程 / 章节 / 知识点） |
 | GET | `/dsh-study/api/exam408/mistakes?all=1` | 错题本列表（默认只看未解决，`all=1` 含已解决） |
 
+通用课程进度（编程语言 / 数学 / 政治等课程型模块的小节学习状态，支撑 ↑ 学习中 / ↓ 已掌握 快捷键）：
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/dsh-study/api/course-progress?module=` | 某模块的小节状态表与汇总（`module` 如 cdb / mathdb / lineardb / politicsdb） |
+| POST | `/dsh-study/api/course-progress` | 设置小节状态（`module` / `key` = `章节#小节序号` / `status` = learning / mastered / not_started） |
+
 竞赛模块（合并自原 dsh-question，路径保持不变，旧客户端与工具无需改地址）：
 
 | 方法 | 路径 | 说明 |
@@ -1657,9 +1665,9 @@ node tools/question.mjs show --path "luogu/普及/P1002-过河卒/solution.cpp"
 ## 开发自检
 
 ```bash
-npm run check       # ESLint 代码检查（零警告）+ 全量测试（351 个，全绿）
+npm run check       # ESLint 代码检查（零警告）+ 全量测试（355 个，全绿）
 npm test            # 全量测试，覆盖：
-                    #   科目 / 笔记 / 路径安全 / 信任栅栏 / 进度存储
+                    #   科目 / 笔记 / 路径安全 / 信任栅栏 / 进度存储 / 通用课程小节进度（学习状态存储 + 宿主路由）
                     #   今日学习（队列 / 复习间隔 / 错题变式）、学习活动统计、章节微课（11 本书 / 路线图）
                     #   词库排序 / 单词状态 / 音频索引；语法 / 听力（真人录音 + Range 流式）/ 阅读 / 套题（含本地真题导入）/ 写作 / 翻译 / 口语数据库
                     #   竞赛模块（语言映射 / 编译校验 / 高亮分词 / 任务编排 / 设置校验 / 来源栅栏）
@@ -1678,7 +1686,7 @@ dsh-study/
   package.json          DSH 插件清单（bundle patch + client slots）
   index.js              宿主半边：/dsh-study/api + /dsh-question/api 路由挂载 + 信任栅栏
   client.js             客户端构建产物（宿主加载入口；由 client/ 源码经 npm run build 打包生成，不要手改）
-  client/               客户端源码：react.js（React 运行时）、shared.js（请求 / 样式 / 播放等共享设施）、competition.js（竞赛刷题 IDE）、computer.js（八套语言知识库面板）、exam408.js（考研 408 阅读与练习界面）、math-text.js（数学公式渲染）、math.js / politics.js、settings.js、英语八个模块（vocabulary / grammar / listening / reading / papers / writing / speaking / translation）、app.js（导航 / 仪表盘 / 今日学习 / 设置页 / 插件入口）
+  client/               客户端源码：react.js（React 运行时）、shared.js（请求 / 样式 / 播放等共享设施）、course-reader.js（通用课程阅读器：408 同款「筛选器 + 大字阅读区 + ←/→/↑/↓/Esc」UI，编程语言 / 数学 / 政治共用）、competition.js（竞赛刷题 IDE）、computer.js（八套语言知识库面板）、exam408.js（考研 408 阅读与练习界面）、math-text.js（数学公式渲染）、math.js / politics.js、settings.js、英语八个模块（vocabulary / grammar / listening / reading / papers / writing / speaking / translation）、app.js（导航 / 仪表盘 / 今日学习 / 设置页 / 插件入口）
   eslint.config.js      ESLint 检查配置（npm run lint）
   cordis.patch.yml      挂载声明
   icon.svg              侧边栏图标

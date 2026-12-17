@@ -118,6 +118,7 @@ import {
 import { registerCompetition } from './lib/competition/host.js'
 import * as exam408 from './lib/exam408/db.js'
 import * as exam408Progress from './lib/exam408/progress.js'
+import { getCourseProgress, setSectionStatus } from './lib/core/course-progress.js'
 
 /** 语言数据库（C / C++）的通用路由：数据结构完全一致，只是前缀和进度文件不同。 */
 function registerDbRoutes(route, { prefix, db, label }) {
@@ -344,6 +345,26 @@ export default {
       }
       writeConfig(result.config)
       json(res, 200, { ok: true, config: readConfig(), subjects: listSubjects(), version: PLUGIN_VERSION })
+    })
+
+    // ── 通用课程进度：编程语言 / 数学 / 政治等课程型模块的小节学习状态 ──
+    route('exact', '/dsh-study/api/course-progress', async (req, res) => {
+      if (req.method === 'GET') {
+        const module = queryOf(req).get('module') || ''
+        try { json(res, 200, { ok: true, progress: getCourseProgress(module) }) }
+        catch (e) { json(res, 400, { ok: false, error: String(e?.message ?? e) }) }
+        return
+      }
+      if (req.method === 'POST') {
+        const body = await readJsonBody(req)
+        const module = String(body?.module || '')
+        try {
+          const item = setSectionStatus(module, String(body?.key || ''), String(body?.status || ''))
+          json(res, 200, { ok: true, item, progress: getCourseProgress(module) })
+        } catch (e) { json(res, 400, { ok: false, error: String(e?.message ?? e) }) }
+        return
+      }
+      json(res, 405, { ok: false, error: '用 GET 或 POST' })
     })
 
     // ── 设置：本机数据目录占用（设置页「数据目录」分组展示，全部只在本机）──

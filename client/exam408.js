@@ -214,7 +214,7 @@ export function Exam408Panel() {
   const backToCourse = () => { setView('course'); setQuestion(null); setSearchResults(null) }
   const closeKnowledge = () => { setKnowledge(null); setShowAnswer(false) }
 
-  // 知识点阅读时：← 上一个 / → 下一个 / Esc 返回章节汇总（输入框内不拦截）
+  // 知识点阅读时：← 上一个 / → 下一个 / ↑ 标记学习中 / ↓ 标记已掌握 / Esc 返回章节汇总（输入框内不拦截）
   useEffect(() => {
     if (view !== 'course' || !knowledge || knowledgeIndex < 0) return
     const onKey = (e) => {
@@ -222,6 +222,8 @@ export function Exam408Panel() {
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return
       if (e.key === 'ArrowRight' && knowledgeIndex < orderedKnowledgeIds.length - 1) { e.preventDefault(); openKnowledge(orderedKnowledgeIds[knowledgeIndex + 1]) }
       else if (e.key === 'ArrowLeft' && knowledgeIndex > 0) { e.preventDefault(); openKnowledge(orderedKnowledgeIds[knowledgeIndex - 1]) }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); updateKnowledgeStatus('learning') }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); updateKnowledgeStatus('mastered') }
       else if (e.key === 'Escape') { e.preventDefault(); closeKnowledge() }
     }
     window.addEventListener('keydown', onKey)
@@ -262,7 +264,7 @@ export function Exam408Panel() {
   const knowledgeView = knowledge ? h('div', null,
     h('div', { className: 'ds408-toolbar', style: { marginBottom: 10 } },
       h('button', { className: 'ds408-btn', type: 'button', onClick: closeKnowledge }, '← 返回章节'),
-      h('span', { className: 'ds408-tag' }, '快捷键 ←/→ 切换 · Esc 返回'),
+      h('span', { className: 'ds408-tag' }, '快捷键 ←/→ 切换 · ↑ 学习中 · ↓ 已掌握 · Esc 返回'),
       h('span', { style: { flex: 1 } }),
       h('button', { className: 'ds408-btn', type: 'button', disabled: knowledgeIndex <= 0, onClick: () => openKnowledge(orderedKnowledgeIds[knowledgeIndex - 1]) }, '← 上一个'),
       h('span', { className: 'ds408-id', style: { fontSize: 12.5 } }, `${knowledgeIndex + 1} / ${orderedKnowledgeIds.length}`),
@@ -278,7 +280,7 @@ export function Exam408Panel() {
     knowledge.derivation?.length ? h('div', { className: 'ds408-block' }, h('div', { className: 'ds408-label' }, '推导过程'), knowledge.derivation.map((x, i) => h('div', { className: 'ds408-prose', key: i }, typeof x === 'string' ? x : x.text || JSON.stringify(x)))) : null,
     knowledge.formulas?.length ? h('div', { className: 'ds408-block' }, h('div', { className: 'ds408-label' }, '公式'), knowledge.formulas.map((x, i) => h('div', { className: 'ds408-prose', key: i }, typeof x === 'string' ? x : x.expression || x.name || JSON.stringify(x)))) : null,
     knowledge.pitfalls?.length ? h('div', { className: 'ds408-block' }, h('div', { className: 'ds408-label' }, '易错点'), knowledge.pitfalls.map((x, i) => h('div', { className: 'ds408-prose', key: i }, typeof x === 'string' ? x : x.point || JSON.stringify(x)))) : null,
-    h('div', { className: 'ds408-block' }, h('div', { className: 'ds408-label' }, '我的学习状态'), h('div', { className: 'ds408-toolbar' }, h('button', { className: 'ds408-btn' + (progress?.knowledge?.[knowledge.id]?.status === 'learning' ? ' primary' : ''), type: 'button', onClick: () => updateKnowledgeStatus('learning') }, '学习中'), h('button', { className: 'ds408-btn' + (progress?.knowledge?.[knowledge.id]?.status === 'mastered' ? ' primary' : ''), type: 'button', onClick: () => updateKnowledgeStatus('mastered') }, '已掌握'), h('button', { className: 'ds408-btn', type: 'button', onClick: () => updateKnowledgeStatus('not_started') }, '重置状态'))))
+    h('div', { className: 'ds408-block' }, h('div', { className: 'ds408-label' }, '我的学习状态（快捷键 ↑ 学习中 · ↓ 已掌握）'), h('div', { className: 'ds408-toolbar' }, h('button', { className: 'ds408-btn' + (progress?.knowledge?.[knowledge.id]?.status === 'learning' ? ' primary' : ''), type: 'button', onClick: () => updateKnowledgeStatus('learning') }, '学习中'), h('button', { className: 'ds408-btn' + (progress?.knowledge?.[knowledge.id]?.status === 'mastered' ? ' primary' : ''), type: 'button', onClick: () => updateKnowledgeStatus('mastered') }, '已掌握'), h('button', { className: 'ds408-btn', type: 'button', onClick: () => updateKnowledgeStatus('not_started') }, '重置状态'))))
     : null
 
   const chapterOverview = chapter ? h('div', null,
