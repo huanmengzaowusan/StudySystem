@@ -5631,8 +5631,11 @@ var css = `
 .ds408-btn:hover{background:rgba(91,140,255,.08);border-color:rgba(91,140,255,.35)}
 .ds408-btn.primary{background:var(--dsw-alias-brand-primary,#5b8cff);border-color:transparent;color:#fff;font-weight:650}
 .ds408-btn:disabled{opacity:.45;cursor:default}
-.ds408-select{height:38px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.25));background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.05));color:inherit;font:inherit;font-size:13.5px;padding:0 11px;max-width:420px;min-width:170px;outline:none;cursor:pointer}
+.ds408-select{height:40px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.25));background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.05));color:inherit;font:inherit;font-size:13.5px;padding:0 11px;outline:none;cursor:pointer;width:100%;text-overflow:ellipsis}
 .ds408-select:focus{border-color:var(--dsw-alias-brand-primary,#5b8cff)}
+.ds408-field{flex:1;min-width:180px;max-width:440px;display:flex;align-items:center;gap:8px}
+.ds408-field-label{font-size:12px;font-weight:750;letter-spacing:1px;color:var(--dsw-alias-label-tertiary,#86909c);flex:none}
+.ds408-hint{margin-left:auto}
 .ds408-tag{font-size:11px;padding:3.5px 10px;border-radius:99px;background:rgba(127,127,127,.12);color:var(--dsw-alias-label-secondary,#667085);white-space:nowrap}
 .ds408-tag.is-learning{background:rgba(245,158,11,.16);color:#b45309}
 .ds408-tag.is-mastered{background:rgba(22,163,74,.14);color:#15803d}
@@ -5995,23 +5998,32 @@ function CourseReader({ apiBase = `${API}/cdb`, moduleKey = "", labels = {} } = 
       "div",
       { className: "ds408-topbar" },
       h(
-        "select",
-        { className: "ds408-select", value: chapterId, onChange: (e) => {
-          if (e.target.value) setChapterId(e.target.value);
-        }, "aria-label": "选择章节" },
-        h("option", { value: "" }, loading ? "正在读取章节…" : "选择章节"),
-        chapters.map((item2) => h("option", { key: item2.id, value: item2.id }, `${item2.id} ${item2.title}`))
+        "label",
+        { className: "ds408-field" },
+        h("span", { className: "ds408-field-label" }, "章节"),
+        h(
+          "select",
+          { className: "ds408-select", value: chapterId, onChange: (e) => {
+            if (e.target.value) setChapterId(e.target.value);
+          }, "aria-label": "选择章节" },
+          h("option", { value: "" }, loading ? "正在读取章节…" : "选择章节"),
+          chapters.map((item2) => h("option", { key: item2.id, value: item2.id }, `${item2.id} ${item2.title}`))
+        )
       ),
       h(
-        "select",
-        { className: "ds408-select", value: sectionIndex == null ? "" : String(sectionIndex), onChange: (e) => {
-          setSectionIndex(e.target.value === "" ? null : Number(e.target.value));
-        }, "aria-label": "选择小节", disabled: !chapter },
-        h("option", { value: "" }, "章节汇总"),
-        sections.map((item2, index) => h("option", { key: index, value: index }, `${index + 1}. ${item2.title}`))
+        "label",
+        { className: "ds408-field" },
+        h("span", { className: "ds408-field-label" }, "小节"),
+        h(
+          "select",
+          { className: "ds408-select", value: sectionIndex == null ? "" : String(sectionIndex), onChange: (e) => {
+            setSectionIndex(e.target.value === "" ? null : Number(e.target.value));
+          }, "aria-label": "选择小节", disabled: !chapter },
+          h("option", { value: "" }, "章节汇总"),
+          sections.map((item2, index) => h("option", { key: index, value: index }, `${index + 1}. ${item2.title}`))
+        )
       ),
-      h("span", { style: { flex: 1 } }),
-      h("span", { className: "ds408-tag" }, "快捷键 ←/→ 切换 · ↑ 学习中 · ↓ 已掌握 · Esc 返回")
+      h("span", { className: "ds408-tag ds408-hint" }, "←/→ 切换 · ↑ 学习中 · ↓ 已掌握 · Esc 返回")
     ),
     h(
       "main",
@@ -10316,8 +10328,10 @@ var css2 = `
 .ds408-btn.primary{background:var(--dsw-alias-brand-primary,#5b8cff);border-color:transparent;color:#fff;font-weight:650}
 .ds408-btn.primary:hover{filter:brightness(1.06)}
 .ds408-btn:disabled{opacity:.45;cursor:default}
-.ds408-select{height:38px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.25));background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.05));color:inherit;font:inherit;font-size:13.5px;padding:0 11px;max-width:420px;min-width:170px;outline:none;cursor:pointer}
+.ds408-select{height:40px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.25));background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.05));color:inherit;font:inherit;font-size:13.5px;padding:0 11px;outline:none;cursor:pointer;width:100%;text-overflow:ellipsis}
 .ds408-select:focus{border-color:var(--dsw-alias-brand-primary,#5b8cff)}
+.ds408-field{flex:1;min-width:180px;max-width:440px;display:flex;align-items:center;gap:8px}
+.ds408-field-label{font-size:12px;font-weight:750;letter-spacing:1px;color:var(--dsw-alias-label-tertiary,#86909c);flex:none}
 .ds408-entry-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .ds408-entry{border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.2));background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.05));border-radius:15px;padding:18px;text-align:left;color:inherit;display:flex;flex-direction:column;gap:10px;cursor:pointer;min-width:0;transition:border-color .15s,transform .15s,box-shadow .15s}
 .ds408-entry:hover,.ds408-entry.active{border-color:var(--course-color,var(--dsw-alias-brand-primary,#5b8cff));transform:translateY(-2px);box-shadow:0 10px 28px rgba(15,23,42,.10)}
@@ -10756,20 +10770,30 @@ function Exam408Panel() {
       h("button", { className: "ds408-btn", type: "button", onClick: backToHome }, "← 课程"),
       h("span", { className: "ds408-topbar-title" }, selectedCourse?.name || ""),
       h(
-        "select",
-        { className: "ds408-select", value: chapterId, onChange: (e) => {
-          if (e.target.value) openChapter(e.target.value);
-        }, "aria-label": "选择章节" },
-        h("option", { value: "" }, "选择章节"),
-        chapters.map((item) => h("option", { key: item.id, value: item.id }, `${item.content_available ? "✓" : "·"} ${item.id} ${item.title}`))
+        "label",
+        { className: "ds408-field" },
+        h("span", { className: "ds408-field-label" }, "章节"),
+        h(
+          "select",
+          { className: "ds408-select", value: chapterId, onChange: (e) => {
+            if (e.target.value) openChapter(e.target.value);
+          }, "aria-label": "选择章节" },
+          h("option", { value: "" }, "选择章节"),
+          chapters.map((item) => h("option", { key: item.id, value: item.id }, `${item.content_available ? "✓" : "·"} ${item.id} ${item.title}`))
+        )
       ),
       h(
-        "select",
-        { className: "ds408-select", value: knowledge?.id || "", onChange: (e) => {
-          e.target.value ? openKnowledge(e.target.value) : closeKnowledge();
-        }, "aria-label": "选择知识点", disabled: !chapter },
-        h("option", { value: "" }, "选择知识点"),
-        knowledgeItems.map((item) => h("option", { key: item.id, value: item.id }, `${item.id} ${item.title}`))
+        "label",
+        { className: "ds408-field" },
+        h("span", { className: "ds408-field-label" }, "知识点"),
+        h(
+          "select",
+          { className: "ds408-select", value: knowledge?.id || "", onChange: (e) => {
+            e.target.value ? openKnowledge(e.target.value) : closeKnowledge();
+          }, "aria-label": "选择知识点", disabled: !chapter },
+          h("option", { value: "" }, "选择知识点"),
+          knowledgeItems.map((item) => h("option", { key: item.id, value: item.id }, `${item.id} ${item.title}`))
+        )
       ),
       h("span", { style: { flex: 1 } }),
       h("button", { className: "ds408-btn" + (questionType === "example" ? " primary" : ""), type: "button", onClick: () => loadQuestions("example"), disabled: !chapterId }, "例题"),
