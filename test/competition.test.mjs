@@ -1242,6 +1242,49 @@ test('AI 补样例：解析 JSON 并合并进题目缓存', async () => {
   assert.equal(noPid.status, 400)
 })
 
+test('AI 补样例：结果填空题走「推演最终答案」专项提示并落一组空输入样例', async () => {
+  saveProblem('lanqiao', { pid: 'LT20', title: '七段码', statement: '本题为主观题/填空题，……输出一行答案。', samples: [] })
+  const oldImpl = promptImpl
+  promptImpl = async (args) => {
+    const text = args.content?.[0]?.text || ''
+    assert.match(text, /结果填空题/)
+    assert.match(text, /input 写空字符串/)
+    assert.doesNotMatch(text, /写入 \[\]/) // 填空题不允许 AI 交空数组
+    const m = text.match(/写入文件 "([^"]+)"/)
+    assert.ok(m, 'prompt 里要有回答文件路径')
+    fs.writeFileSync(m[1], JSON.stringify([
+      { name: 'AI推演1', input: '', output: '80\n' },
+    ]), 'utf8')
+    return {}
+  }
+  try {
+    const res = await call('POST', '/dsh-question/api/bank/samples', { site: 'lanqiao', pid: 'LT20' })
+    assert.equal(res.status, 200)
+    assert.equal(res.json.samples.length, 1)
+    assert.equal(res.json.samples[0].input, '')
+    assert.equal(res.json.samples[0].output, '80\n')
+    const detail = await call('GET', '/dsh-question/api/bank/problem?site=lanqiao&pid=LT20')
+    assert.equal(detail.json.problem.samples.length, 1)
+    assert.equal(detail.json.problem.samples[0].output, '80\n')
+  } finally {
+    promptImpl = oldImpl
+  }
+  // 填空题 AI 交空数组 → 报错文案走填空题分支
+  promptImpl = async (args) => {
+    const text = args.content?.[0]?.text || ''
+    const m = text.match(/写入文件 "([^"]+)"/)
+    if (m) fs.writeFileSync(m[1], '[]', 'utf8')
+    return {}
+  }
+  try {
+    const empty = await call('POST', '/dsh-question/api/bank/samples', { site: 'lanqiao', pid: 'LT20' })
+    assert.equal(empty.status, 500)
+    assert.match(empty.json.error, /未能推演出这道填空题/)
+  } finally {
+    promptImpl = oldImpl
+  }
+})
+
 test.after(() => {
   try { fs.rmSync(TMP, { recursive: true, force: true }) } catch {}
 })
