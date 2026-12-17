@@ -1,0 +1,209 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "NW",
+  "title": "计算机网络"
+ },
+ "chapter": {
+  "id": "NW02",
+  "title": "物理层",
+  "summary": "掌握码元、波特率与比特率的换算，熟练运用奈奎斯特准则与香农定理求极限速率；理解编码与调制方式、传输介质特性与四种信道复用技术。",
+  "learning_objectives": [],
+  "exam_points": [
+   "波特率与比特率换算",
+   "奈奎斯特与香农定理",
+   "编码与调制",
+   "传输介质与复用"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "NW02-01",
+   "title": "通信基础",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW02-01-K01",
+    "NW02-01-K02",
+    "NW02-01-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "NW02-02",
+   "title": "传输介质与物理设备",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW02-02-K01",
+    "NW02-02-K02",
+    "NW02-02-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "NW02-01-K01",
+   "title": "数据、信号、码元与波特率",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "码元是一个固定时长的信号波形，若每码元携带 k bit 则需 2^k 种状态；波特率 = 每秒码元数，比特率（数据率）= 波特率 × log₂V（V 为状态数）。",
+   "explanation": "数据分模拟与数字，信号是数据的电气/电磁表现形式；基带传输直接送数字信号（以太网），通带传输用载波调制（无线）。波特率相同的情况下，状态数越多比特率越高，但对噪声越敏感。",
+   "derivation": [],
+   "formulas": [
+    "比特率 = 波特率 × log₂V"
+   ],
+   "pitfalls": [
+    "「波特率 = 比特率」只在 V=2（二进制码元）时成立"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW02-01-K02",
+   "title": "奈奎斯特准则与香农定理",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "无噪声信道极限：R = 2W·log₂V（W 带宽 Hz，V 码元状态数）；有噪声信道容量：C = W·log₂(1 + S/N)；信噪比 dB = 10·log₁₀(S/N)。",
+   "explanation": "奈奎斯特准则给出码间串扰约束下的状态数上限；香农定理给出噪声信道容量上限。实际可达速率取两者较小值。想突破极限只能提高带宽或信噪比——题目常给 dB 值要求换算 S/N 再代入。",
+   "derivation": [],
+   "formulas": [
+    "R_max = 2W log₂V（无噪声）",
+    "C = W log₂(1 + S/N)（有噪声）",
+    "dB = 10 log₁₀(S/N)"
+   ],
+   "pitfalls": [
+    "给出 30dB 即 S/N = 1000，先换算再代入香农公式"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW02-01-K03",
+   "title": "编码、调制与带宽/速率关系",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "数字数据编码：不归零制（NRZ，无法自同步）、归零制、曼彻斯特编码（每比特中间跳变，自带时钟，以太网采用，带宽开销大）、差分曼彻斯特（看比特开始处有无跳变）；模拟数据数字化：采样（奈奎斯特 2W）→ 量化 → 编码（PCM）。",
+   "explanation": "调制方式：ASK 幅移、FSK 频移、PSK 相移、QAM 幅相联合——QAM 用幅相两维提高每码元比特数，是 Wi-Fi 高速率的基础。采样定理：采样率 ≥ 2×信号最高频率才能无失真恢复。",
+   "derivation": [],
+   "formulas": [
+    "采样率 ≥ 2 × 最高频率（奈奎斯特采样定理）"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW02-02-K01",
+   "title": "双绞线、同轴电缆、光纤与无线介质",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "有线介质：双绞线（UTP/STP，局域网主流，单段 100m，抗干扰一般）、同轴电缆（50Ω 基带 / 75Ω 宽带，抗干扰好）、光纤（单模——长距离高速、激光源；多模——短距离、LED 源、便宜）；无线介质：无线电、微波（直线传播需中继/卫星）、红外（短距点对点）。",
+   "explanation": "光纤优点：带宽极高、损耗低、抗电磁干扰、保密性好。无线信道广播特性：共享介质、易受干扰与窃听，需配套安全协议（WPA 系列）。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "单模光纤芯径细、只用一条光路，适合长途；多模色散大，适合楼内"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW02-02-K02",
+   "title": "中继器、集线器与物理层接口",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "中继器在物理层再生整形信号以延长距离（两端须同协议同网段）；集线器是多端口中继器——共享带宽、同一冲突域、半双工、逻辑上仍是总线形。",
+   "explanation": "物理层接口四特性：机械（接头形状）、电气（电平范围）、功能（引脚含义）、规程（时序）。中继器级联受限（经典 5-4-3 规则），冲突域过大性能崩塌，于是出现网桥/交换机。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "集线器所有端口同一冲突域，总带宽被所有主机平分"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW02-02-K03",
+   "title": "信道复用：频分、时分、波分、码分",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "信道复用：频分复用 FDM（分频段并行，模拟传输）；时分复用 TDM（分时隙轮转，数字传输；统计时分复用 STDM 按需分配时隙，提高利用率）；波分复用 WDM（光的频分）；码分复用 CDM/CDMA（同频同时，用正交码片序列区分用户）。",
+   "explanation": "CDMA 每站分配相互正交的码片向量 S，发送比特时编码为 ±S，接收方计算 (S·X)/码片数 即得发送比特；正交性保证互不干扰。STDM 的时隙按需分配，利用率高于固定 TDM 但需地址标识。",
+   "derivation": [],
+   "formulas": [
+    "CDMA 解码：规格化内积 (S·X)÷m，结果 +1 发 1、−1 发 0、0 未发送"
+   ],
+   "pitfalls": [
+    "TDM 固定时隙在无数据时浪费；STDM 用统计复用填补空隙"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/NW.json"
+ }
+}

@@ -15,6 +15,7 @@ const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-question-test-'))
 process.env.DSH_HOME = TMP
 process.env.USERPROFILE = TMP
 process.env.HOME = TMP
+process.env.DSH_AI_ANSWER_WAIT_MS = '300' // AI 求助/抓题等待注入短超时，避免故意不写文件的用例挂 9 分钟
 
 const { languageFor } = await import('../lib/competition/languages.js')
 const { writeEntry, listNotebook, readNotebookFile, listSites, exportNotebookMarkdown } = await import('../lib/competition/notebook.js')
@@ -22,7 +23,6 @@ const { verifyCode, javaClassName } = await import('../lib/competition/verify.js
 const { readJob, writeJob, patchJob, listJobs, pruneJobs, summarizeJob } = await import('../lib/competition/jobs.js')
 const { registerCompetition } = await import('../lib/competition/host.js')
 const { saveProblem, readProblem, upsertProblems } = await import('../lib/competition/bank.js')
-const { workDir } = await import('../lib/competition/paths.js')
 
 const CONFIG_FILE = path.join(TMP, 'question.config.json')
 let clientTestApi = null
@@ -1127,12 +1127,14 @@ test('编译器接口：自测运行、交卷计分、提交历史与详情', as
 test('AI 求助：hint 只给提示、solution 给题解、支持追问', async () => {
   saveProblem('luogu', { pid: 'PJP2', title: '求助测试', statement: '题面内容', samples: [{ input: '1', output: '1' }] })
   const written = []
+  const writtenFiles = []
   const oldImpl = promptImpl
   promptImpl = async (args) => {
     const text = args.content?.[0]?.text || ''
     written.push(text)
     const m = text.match(/写入文件 "([^"]+)"/)
     assert.ok(m, 'prompt 里要有回答文件路径')
+    writtenFiles.push(m[1])
     fs.writeFileSync(m[1], '## 提示\n想想前缀和', 'utf8')
     return {}
   }
@@ -1143,7 +1145,7 @@ test('AI 求助：hint 只给提示、solution 给题解、支持追问', async 
     assert.match(hint.json.text, /前缀和/)
     assert.match(written[0], /不要直接给出完整代码/)
     assert.match(written[0], /题面内容/)
-    assert.ok(!fs.existsSync(path.join(workDir, 'assist-luogu-PJP2.md')), '回答文件要清理')
+    assert.ok(!fs.existsSync(writtenFiles[0]), '回答文件要清理')
 
     const sol = await call('POST', '/dsh-question/api/bank/assist', {
       site: 'luogu', pid: 'PJP2', mode: 'solution', code: '',
@@ -1200,6 +1202,44 @@ test('AI 抓题入库：解析 JSON（含围栏）并合并缓存', async () => 
   assert.equal(again.status, 500)
   const noDiff = await call('POST', '/dsh-question/api/bank/ingest', { site: 'lanqiao' })
   assert.equal(noDiff.status, 400)
+})
+
+test('AI 补样例：解析 JSON 并合并进题目缓存', async () => {
+  const oldImpl = promptImpl
+  promptImpl = async (args) => {
+    const text = args.content?.[0]?.text || ''
+    assert.match(text, /全部样例/)
+    assert.match(text, /按题意推演/)
+    assert.match(text, /AI推演/)
+    assert.match(text, /PJP2/)
+    const m = text.match(/写入文件 "([^"]+)"/)
+    assert.ok(m, 'prompt 里要有回答文件路径')
+    fs.writeFileSync(m[1], JSON.stringify([
+      { name: '样例1', input: '2\n', output: '4\n' },
+      { name: '样例2', input: '0\n', output: '0\n' },
+      { name: 'AI推演1', input: '1000000007\n', output: '1000000007\n' },
+      { name: 'AI推演2', input: '2  \n', output: '4\n' }, // 输入与样例1 重复（尾空白差异）→ 应被去重
+    ]), 'utf8')
+    return {}
+  }
+  try {
+    const res = await call('POST', '/dsh-question/api/bank/samples', { site: 'luogu', pid: 'PJP2' })
+    assert.equal(res.status, 200)
+    assert.equal(res.json.samples.length, 3)
+    assert.match(res.json.message, /页面样例 2 组 \+ AI 推演 1 组/)
+    assert.equal(res.json.samples[0].input, '2\n')
+    const detail = await call('GET', '/dsh-question/api/bank/problem?site=luogu&pid=PJP2')
+    assert.equal(detail.json.problem.samples.length, 3)
+    assert.equal(detail.json.problem.samples[0].input, '2\n')
+    assert.equal(detail.json.problem.samples[2].name, 'AI推演1')
+  } finally {
+    promptImpl = oldImpl
+  }
+  // AI 不写文件 → 报错；缺 pid → 400
+  const bad = await call('POST', '/dsh-question/api/bank/samples', { site: 'luogu', pid: 'PJP2' })
+  assert.equal(bad.status, 500)
+  const noPid = await call('POST', '/dsh-question/api/bank/samples', { site: 'luogu' })
+  assert.equal(noPid.status, 400)
 })
 
 test.after(() => {

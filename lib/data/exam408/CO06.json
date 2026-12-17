@@ -1,0 +1,250 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "CO",
+  "title": "计算机组成原理"
+ },
+ "chapter": {
+  "id": "CO06",
+  "title": "总线与输入输出",
+  "summary": "掌握总线的组成、仲裁与定时方式并能计算带宽；理解 I/O 接口的三种编址与控制方式演进；深入掌握中断处理流程与 DMA 传送机制。",
+  "learning_objectives": [],
+  "exam_points": [
+   "总线组成、仲裁与定时",
+   "总线带宽计算",
+   "I/O 接口与控制方式",
+   "中断与 DMA 传送"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "CO06-01",
+   "title": "总线系统",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO06-01-K01",
+    "CO06-01-K02",
+    "CO06-01-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO06-02",
+   "title": "输入输出系统",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO06-02-K01",
+    "CO06-02-K02",
+    "CO06-02-K03",
+    "CO06-02-K04",
+    "CO06-02-K05"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "CO06-01-K01",
+   "title": "总线分类、组成与性能指标",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "总线是连接多个部件的公共信息传输干线，按层次分片内总线、系统总线（数据/地址/控制）与通信总线；主要性能指标为位宽、工作频率与带宽。",
+   "explanation": "总线上挂接的三态门实现分时复用，防止多设备同时驱动造成冲突；总线控制器统一管理使用权。带宽 = 位宽 × 频率 ÷ 8（B/s）。多主设备竞争使用权时需要仲裁机制。",
+   "derivation": [],
+   "formulas": [
+    "总线带宽 (B/s) = 位宽/8 × 频率"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO06-01-K02",
+   "title": "总线仲裁、定时与通信方式",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "总线仲裁分集中式（链式查询——优先级固定、对故障敏感；计数器定时查询；独立请求——响应快但线多）与分布式（各主设备自行裁决）；定时方式分同步（统一时钟，简单快）与异步（握手应答：不互锁、半互锁、全互锁）。",
+   "explanation": "同步总线适合距离短、速度接近的高速部件；异步总线适合速度差异大的设备，全互锁可靠性最高但最慢。半同步总线（增加 WAIT 应答）是同步与异步的折中。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "全互锁：请求与回答都必须等到对方确认才撤销，最可靠也最慢"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO06-01-K03",
+   "title": "总线带宽与传输时间计算",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "总线带宽 = 工作频率 × 每次传输的字节数；一次总线事务包含地址（寻址）阶段与数据阶段，突发（burst）传输一次寻址后连续传多个数据项。",
+   "explanation": "计算题注意单位换算（MHz、B、字长）；DDR 内存在时钟上升与下降沿各传输一次，等效频率翻倍。突发传输减少寻址开销，是提高有效带宽的主要手段。",
+   "derivation": [],
+   "formulas": [
+    "带宽 = 频率 × 每次传输字节数",
+    "DDR 等效频率 = 时钟频率 × 2"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO06-02-K01",
+   "title": "I/O 接口与设备控制器",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "I/O 接口是主机与外设之间的交界电路，含数据寄存器、状态寄存器与控制寄存器；编址方式有独立编址（专用 IN/OUT 指令）与统一编址（存储器映射 I/O）。",
+   "explanation": "统一编址可用普通访存指令操作 I/O、无需专用指令，但占用内存地址空间、地址译码较长；独立编址地址空间小、指令短，需要态标志区分访存与访 I/O。接口还承担电平转换、速度缓冲、串并转换等任务。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "统一编址的 I/O 端口不占主存的物理内存条，但占用地址空间"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO06-02-K02",
+   "title": "程序查询、中断驱动与 DMA 方式",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "三种基本 I/O 控制方式：程序查询——CPU 轮询设备状态寄存器，最简单但 CPU 完全等待；中断驱动——设备就绪时主动通知 CPU，每次传输 CPU 介入一次；DMA——成块数据由 DMA 控制器直接在设备与主存间传送，CPU 仅做初始化与结束处理。",
+   "explanation": "CPU 介入程度排序：查询 >> 中断 > DMA。查询适合简单低速场合；中断适合键盘等低速随机事件；DMA 适合磁盘等高速块设备。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "中断方式下每个数据（字/字节）的传送都要 CPU 执行中断服务程序；DMA 只在块首尾介入"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO06-02-K03",
+   "title": "中断请求、响应、判优与处理过程",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "中断全过程：中断请求 → 判优（硬件排队器/软件轮询）→ 响应（CPU 在每条指令执行末检查、保存断点与现场）→ 执行中断服务程序 → 返回断点继续执行。",
+   "explanation": "响应中断的条件：CPU 允许中断（开中断，IF=1）且存在未被屏蔽的请求。多重中断通过屏蔽字动态调整优先级、支持嵌套；单重中断服务期间关中断。向量中断由设备提供中断向量号，直接定位服务程序入口，避免软件查询。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "CPU 在「一条指令执行结束」时才检查中断，而不是任意时刻"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO06-02-K04",
+   "title": "DMA 传送过程及 CPU 干预分析",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "DMA 传送三阶段：初始化（CPU 设置主存起始地址、传输长度、传输方向并启动）、数据传输（DMA 控制器掌握总线自主传送整块数据）、结束处理（DMA 发中断，CPU 做善后）；DMA 与 CPU 争用主存有三种方式：停止 CPU 访存、周期挪用（窃取）、交替访问。",
+   "explanation": "周期挪用最常用：DMA 在 CPU 不使用总线的空隙挪用一个存储周期，兼顾效率与公平。DMA 结束时仍需一次中断完成状态检查与后续处理。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "DMA 传输期间 CPU 仍可执行不访存的指令（周期挪用方式下）"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO06-02-K05",
+   "title": "通道基本概念与 I/O 性能",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "通道是专门负责 I/O 的处理器，有自己的指令系统（通道程序），可独立控制多台设备完成成组数据传送；CPU 只需启动通道并在结束时处理一次中断。",
+   "explanation": "通道类型：字节多路通道（面向低速多设备、分时轮流服务）、选择通道（高速设备独占直到完毕）、数组多路通道（结合两者，成组传送+轮流服务）。通道比 DMA 更自主——DMA 只能完成固定的块传送，通道能执行一段程序。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "通道是「专用处理器」，有指令系统；DMA 控制器只是硬件状态机"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/CO.json"
+ }
+}

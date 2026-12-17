@@ -1,0 +1,376 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "NW",
+  "title": "计算机网络"
+ },
+ "chapter": {
+  "id": "NW03",
+  "title": "数据链路层",
+  "summary": "掌握成帧与差错检测（CRC 计算）、滑动窗口可靠传输（GBN/SR 窗口约束）、介质访问控制（CSMA/CD 最短帧长与退避算法）以及以太网、PPP 与无线局域网机制。",
+  "learning_objectives": [],
+  "exam_points": [
+   "成帧与 CRC",
+   "GBN/SR 滑动窗口",
+   "CSMA/CD 与以太网",
+   "交换机、VLAN 与无线局域网"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "NW03-01",
+   "title": "链路层功能与成帧",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW03-01-K01",
+    "NW03-01-K02",
+    "NW03-01-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "NW03-02",
+   "title": "可靠传输与流量控制",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW03-02-K01",
+    "NW03-02-K02",
+    "NW03-02-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "NW03-03",
+   "title": "介质访问控制",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW03-03-K01",
+    "NW03-03-K02",
+    "NW03-03-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "NW03-04",
+   "title": "局域网与链路协议",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW03-04-K01",
+    "NW03-04-K02",
+    "NW03-04-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "NW03-01-K01",
+   "title": "成帧、透明传输与差错检测",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "成帧是把物理层比特流切分为帧（解决帧定界）；透明传输指无论数据中出现什么比特组合都能正确传输（解决数据恰好包含定界符的问题）；差错检测通过冗余码发现传输错误。",
+   "explanation": "链路层为帧加首尾控制信息；「透明」是通用术语：本层不感知的内容不影响上层语义。链路层通常只检错不纠错，出错帧直接丢弃交给上层重传。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "「透明传输」考查点永远是：数据中出现定界符怎么办"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW03-01-K02",
+   "title": "字符计数、字节填充、比特填充与编码违例",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "四种定界方法：字符计数法（首部计数字段，一旦出错即失步）、字节填充法（SOH/EOT 定界，数据中的控制字符前加转义 ESC）、比特填充法（HDLC/PPP：发送端每遇 5 个连续 1 即插 0，接收端删除）、编码违例法（用非法编码作定界）。",
+   "explanation": "字节填充用于面向字节的链路（异步串口），比特填充用于面向比特的链路（同步）。字符计数法的致命弱点是计数字段本身出错后无法重新同步。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "比特填充的口诀：连续 5 个 1 后插 0；数据里本来就有的 0 不变"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW03-01-K03",
+   "title": "奇偶校验、CRC 与检错能力",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "奇偶校验 1 位冗余，只能发现奇数个位错；CRC 循环冗余校验：约定生成多项式 G（r+1 位），数据 M 左移 r 位后模 2 除以 G 得余数 R（FCS），发送 M·2^r + R，接收方整除 G 即无错。",
+   "explanation": "CRC 检错能力：可检测所有奇数位错、所有双比特错、长度 ≤ r 的突发错；但只能检错不能纠错，处理靠丢弃重传。模 2 运算即异或，不进位不借位。",
+   "derivation": [],
+   "formulas": [
+    "冗余位数 r = G 的最高次幂",
+    "FCS = (M × 2^r) mod 2 G"
+   ],
+   "pitfalls": [
+    "模 2 除法的商不重要，只取余数；商每步「够 1 就 1」按异或进行"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW03-02-K01",
+   "title": "停止等待协议与信道利用率",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "停止等待协议每发送一帧就停止等待确认，收到 ACK 再发下一帧；信道利用率 U = T_D ÷ (T_D + RTT + T_A)，在长肥管道（大带宽 × 大 RTT）下利用率极低。",
+   "explanation": "出错处理：超时重传（定时器略大于一个 RTT）；确认丢失导致发送方重传后可能出现重复帧，用 1 位序号即可去重。滑动窗口协议正是为了解决停等的低利用率而生的。",
+   "derivation": [],
+   "formulas": [
+    "U = T_D ÷ (T_D + RTT + T_A)"
+   ],
+   "pitfalls": [
+    "停等协议下「重传的帧」可能因 ACK 迟到而重复，序号去重是必须的"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW03-02-K02",
+   "title": "滑动窗口、后退 N 帧与选择重传",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "滑动窗口协议允许连续发送多个未确认帧。GBN（后退 N 帧）：接收窗口 = 1，只按序接收，出错时丢弃该帧及之后所有帧、从出错帧起重传；SR（选择重传）：接收窗口 > 1，缓存乱序正确帧、只重传真正缺失的帧。",
+   "explanation": "序号 n 位的窗口约束：GBN 发送窗口 ≤ 2^n − 1；SR 发送窗口 = 接收窗口 ≤ 2^(n−1)（收发窗口各占序号空间一半，防止新旧帧歧义）。GBN 实现简单、出错代价大；SR 更高效、缓冲开销大。",
+   "derivation": [],
+   "formulas": [
+    "GBN：W_T ≤ 2^n − 1，W_R = 1",
+    "SR：W_T = W_R ≤ 2^(n−1)"
+   ],
+   "pitfalls": [
+    "SR 窗口超限会导致「新帧被当作旧帧接受」的序号歧义"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW03-02-K03",
+   "title": "确认、超时、序号空间与窗口大小",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "确认号指向期望接收的下一帧序号（累计确认）；超时定时器驱动重传；序号区分新旧帧防止重复；窗口大小 = 允许未确认的最大帧数。",
+   "explanation": "接收方对乱序帧：GBN 直接丢弃并重复发送最近确认；SR 缓存缺失帧之后的帧、等空洞填补。捎带确认（piggyback）在反向数据帧中携带 ACK，节省带宽。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "累计确认的语义：确认号 N 表示「N 之前全部收到」"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW03-03-K01",
+   "title": "信道划分、随机访问与轮询",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "介质访问控制三类：信道划分（FDM/TDM/CDM——静态无冲突，负载重时稳定，轻载时闲置）、随机访问（争用协议——负载轻时延迟最小，重载时冲突崩溃）、轮询（令牌/主从——无冲突但有控制开销）。",
+   "explanation": "选择依据是负载特征：突发轻载用随机访问（以太网历史选择），稳定重载用信道划分或轮询。令牌环是典型轮询协议，令牌在站点间传递，持令者才能发送。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "同一时刻同一介质只允许一个发送者——所有 MAC 协议都围绕这个约束展开"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW03-03-K02",
+   "title": "ALOHA、CSMA、CSMA/CD、CSMA/CA",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "随机访问协议演进：纯 ALOHA（随时发，利用率约 18%）、时隙 ALOHA（按时隙发，约 37%）；CSMA 先听后发（1-坚持/非坚持/p-坚持）；CSMA/CD 边发边听，检测到冲突立即停止并二进制指数退避（以太网）；CSMA/CA 用于无线——无法边发边听，用 IFS + 随机退避 + 可选 RTS/CTS。",
+   "explanation": "CSMA/CD 的约束：帧发送时间 ≥ 2τ（2 倍端到端传播时延，即争用期），由此推出以太网最短帧长 64 字节。退避算法：第 i 次冲突在 0 ~ 2^min(i,10) − 1 个时隙中随机选，16 次失败放弃。",
+   "derivation": [],
+   "formulas": [
+    "最小帧长 = 2 × 传播时延 × 数据率",
+    "争用期 = 2τ"
+   ],
+   "pitfalls": [
+    "无线不能 CD 的原因：发送时自身信号淹没接收，无法检测远处冲突——只能 CA"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW03-03-K03",
+   "title": "以太网 MAC 地址、交换机与 VLAN 基础",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "MAC 地址 48 位全球唯一（前 3 字节厂商 OUI）；交换机工作原理：自学习（源 MAC + 入端口登记进 MAC 表）+ 按目的 MAC 查表转发（无表项则洪泛）；VLAN 基于端口或 802.1Q 标签把一台交换机划分为多个广播域。",
+   "explanation": "交换机每端口一个冲突域，全双工无碰撞；同一 VLAN 内广播，跨 VLAN 需三层设备（路由器/三层交换机）。802.1Q 在以太网帧源地址后插入 4 字节标签（含 VLAN ID 12 位）。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "MAC 表有老化时间防漂移；未知单播帧洪泛到同 VLAN 所有端口"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW03-04-K01",
+   "title": "以太网帧格式与交换机转发",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "Ethernet V2 帧格式：目的 MAC(6B) + 源 MAC(6B) + 类型(2B) + 数据(46~1500B) + FCS(4B)；类型字段标识上层协议（0x0800 = IPv4，0x0806 = ARP）。",
+   "explanation": "数据部分不足 46 字节必须填充，以保证碰撞检测（最短帧长 64 字节）；FCS 用 CRC 校验整个帧（不含前导码）。交换机对帧执行过滤、转发与洪泛三种决策。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "以太网最短帧 64B = 6+6+2+46+4；FCS 不校验前导码"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW03-04-K02",
+   "title": "PPP 协议基本机制",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "PPP 点对点链路协议三大组件：封装（0x7E 定界，异步链路字节填充/同步链路比特填充）、LCP（建立、配置与测试链路）、NCP（如 IPCP 协商网络层参数）；鉴别协议 PAP（明文两次握手）与 CHAP（挑战—应答，不传明文口令）。",
+   "explanation": "PPP 面向字节、帧长必须整数字节；因链路误码率低，不使用序号与确认（可靠传输交给上层）。PPPoE 是 PPP over Ethernet，为宽带拨号提供认证计费。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "PPP 无序号确认机制——「不可靠链路层」是互联网端到端哲学的体现"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW03-04-K03",
+   "title": "无线局域网基本接入机制",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "802.11 无线局域网用 CSMA/CA：因无线半双工与隐藏站问题无法边发边听；DCF 协调：帧间间隔（SIFS 最短优先级最高、DIFS）+ 随机退避；可选 RTS/CTS 预约信道解决隐藏站；每帧必须有 ACK 确认重传。",
+   "explanation": "无线链路误码率高，因此链路层逐帧确认。RTS/CTS 让周围站点听到 CTS 后静默，等效解决隐藏站；代价是额外开销，只用于长帧。基础结构模式经 AP 接入；ad hoc 模式对等直连。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "CSMA/CA 的「A」= Avoidance 回避，不是 CD 检测——无线检测不可靠"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/NW.json"
+ }
+}

@@ -34,8 +34,8 @@ test('编程语言是计算机科目下的首个模块，语言在模块内选�
   const subject = subjects.getSubject('computer')
   assert.ok(subject)
   assert.equal(subject.name, '计算机')
-  assert.deepEqual(subject.modules.map((module) => module.id), ['programming', 'competition'])
-  assert.deepEqual(subject.modules.map((module) => module.name), ['编程语言', '竞赛'])
+  assert.deepEqual(subject.modules.map((module) => module.id), ['programming', 'exam408', 'competition'])
+  assert.deepEqual(subject.modules.map((module) => module.name), ['编程语言', '考研 408', '竞赛'])
 
   const programming = subjects.getModule('computer', 'programming')
   assert.ok(programming)
@@ -79,7 +79,7 @@ test('系统学习数据完整：章节、小节与示例代码', () => {
 
 test('题目数据完整，难度筛选与搜索可用', () => {
   const all = cdb.listProblems({ pageSize: 200 })
-  assert.equal(all.total, 200)
+  assert.equal(all.total, 228)
   assert.equal(new Set(all.problems.map((item) => item.id)).size, 200)
 
   const counts = {}
@@ -118,7 +118,7 @@ test('题目数据完整，难度筛选与搜索可用', () => {
   assert.equal(new Set(points.map((item) => item.id)).size, points.length)
   assert.equal(points[points.length - 1].id, 'other')
   assert.equal(points[points.length - 1].name, '其他')
-  assert.equal(points.reduce((sum, item) => sum + item.count, 0), 200)
+  assert.equal(points.reduce((sum, item) => sum + item.count, 0), 228)
   for (const point of points.slice(0, -1)) {
     assert.ok(chapterIds.has(point.id), `知识点必须来自学习目录：${point.id}`)
     assert.equal(point.title, cdb.getChapter(point.id).title)
@@ -192,7 +192,7 @@ test('命令行入口可查询数据库并更新题目进度', () => {
   const stats = cli('c-stats')
   assert.equal(stats.ok, true)
   assert.equal(stats.stats.basics.chapters, 19)
-  assert.equal(stats.stats.problems.total, 200)
+  assert.equal(stats.stats.problems.total, 228)
   assert.equal(stats.stats.library.functions, 95)
 
   const chapter = cli('c-chapter', '--id', 'pointers')

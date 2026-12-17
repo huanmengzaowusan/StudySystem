@@ -1,0 +1,201 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "NW",
+  "title": "计算机网络"
+ },
+ "chapter": {
+  "id": "NW06",
+  "title": "应用层",
+  "summary": "掌握 DNS 层次结构与递归/迭代查询、缓存与资源记录；理解 HTTP 报文与状态码、HTTPS/TLS 安全机制；了解 FTP 与电子邮件体系、DHCP 配置流程。",
+  "learning_objectives": [],
+  "exam_points": [
+   "DNS 解析与缓存",
+   "HTTP 与 HTTPS",
+   "FTP 与电子邮件",
+   "DHCP 流程"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "NW06-01",
+   "title": "域名系统 DNS",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW06-01-K01",
+    "NW06-01-K02"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "NW06-02",
+   "title": "网络应用协议",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW06-02-K01",
+    "NW06-02-K02",
+    "NW06-02-K03",
+    "NW06-02-K04"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "NW06-01-K01",
+   "title": "DNS 层次结构、递归与迭代查询",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "DNS 是分布式层次数据库：根域名服务器 → 顶级域（TLD）服务器 → 权威服务器；查询方式：主机到本地域名服务器通常递归查询，本地服务器到各级通常迭代查询；传输默认 UDP 53。",
+   "explanation": "递归查询把解析责任交给对方；迭代查询中本地服务器自己逐级问。区域传送（主从同步）与响应过大时改用 TCP。分层设计让数据库分散维护、按域授权，避免单点。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "递归/迭代区分看「谁来继续往下问」：递归由被请求方代办，迭代由请求方自己问"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW06-01-K02",
+   "title": "DNS 缓存与资源记录基本概念",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "资源记录 RR 五元组（名字, TTL, 类, 类型, 值）：A 域名→IPv4、AAAA 域名→IPv6、CNAME 别名、MX 邮件交换、NS 授权服务器、PTR 反向解析；TTL 控制缓存时效。",
+   "explanation": "缓存链路：主机 stub resolver → 本地域名服务器 → 各级授权服务器逐级缓存；负缓存记录 NXDOMAIN 防止反复查询不存在的域名。CDN 借 DNS 调度把用户引到最近节点。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "CNAME 是别名指向另一个域名，最终必须解析到 A/AAAA 才结束"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW06-02-K01",
+   "title": "HTTP 请求/响应、连接与状态码基本概念",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "HTTP 是请求/响应式应用层协议（默认 TCP 80）：方法 GET/POST/PUT/DELETE 等；状态码 1xx 信息、2xx 成功（200）、3xx 重定向（301/302/304）、4xx 客户端错（404）、5xx 服务器错（500）；无状态，靠 Cookie/Session 维持状态。",
+   "explanation": "HTTP/1.1 默认持久连接（Connection: keep-alive）+ 管线化；HTTP/2 二进制分帧 + 多路复用解决队头阻塞（传输层仍 TCP）；HTTP/3 迁移到 QUIC/UDP。缓存字段 Cache-Control、ETag/If-None-Match。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "304 Not Modified 配合缓存使用，响应体为空——省带宽的关键机制"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW06-02-K02",
+   "title": "HTTPS、TLS 与安全通信基本关系",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "HTTPS = HTTP over TLS（TCP 443）：握手阶段协商密码套件、验证服务器证书（CA 证书链）、完成密钥交换得到会话密钥；之后用对称加密传输数据，并用 MAC/AEAD 保证完整性。",
+   "explanation": "提供三项保障：机密性（对称加密）、完整性（AEAD/HMAC）、服务器身份认证（证书链校验到受信根 CA）。TLS 1.3 握手压缩到 1-RTT 且只保留前向安全套件。证书过期、域名不匹配会触发浏览器告警。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "对称密钥靠非对称交换得到——非对称慢但适合交换，对称快但需要共享密钥"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW06-02-K03",
+   "title": "FTP、电子邮件 SMTP/POP3/IMAP",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "FTP 双连接模型：控制连接（TCP 21）全程保持传输命令，数据连接（主动模式服务器 20 端口 / 被动模式随机端口）每传一文件建立一次；邮件体系：发信 SMTP（推协议，25/465/587）、收信 POP3（110，下载到本地）与 IMAP（143，服务器端管理状态）。",
+   "explanation": "SMTP 只能传输 ASCII 文本，MIME 扩展使多媒体内容可编码传输；Web 邮箱用 HTTP 交互，但服务器之间仍然走 SMTP。FTP 明文传输已被 SFTP/FTPS 取代。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "FTP 的「主动/被动」指数据连接由服务器还是客户端发起"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW06-02-K04",
+   "title": "DHCP 与网络配置流程复习",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "DHCP 基于 UDP 67/68 自动配置主机（IP、子网掩码、默认网关、DNS）：Discover 广播 → Offer → Request → ACK；租期机制：T1（50% 租期）单播续租、T2（87.5%）广播重绑、到期释放。",
+   "explanation": "DHCP 中继代理（relay agent）把跨网段的广播请求转成定向转发，使一台 DHCP 服务器服务多个网段。分配方式：自动（永久）、动态（租期，主流）、手工（MAC 绑定）。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "DHCP Discover 是广播——新主机此时还没有 IP，只能靠广播找到服务器"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/NW.json"
+ }
+}

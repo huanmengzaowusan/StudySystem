@@ -41,7 +41,8 @@
         "<iostream> 提供 cin 和 cout。",
         "string 会自动管理字符缓冲区，不需要手动分配内存。",
         "检查输入流状态可以避免在读取失败时继续使用未初始化的变量。"
-      ]
+      ],
+      "knowledge": "start"
     },
     {
       "id": "cpp-sum",
@@ -76,7 +77,8 @@
         "long long 至少 64 位，能容纳更大的和。",
         "cin >> 连续使用时按顺序读取，空白字符会被自动跳过。",
         "cout 会根据类型自动选择输出格式。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "cpp-max3",
@@ -113,7 +115,8 @@
         "max({a, b, c}) 会在初始化列表中选出最大值。",
         "max 定义在 <algorithm> 中。",
         "花括号初始化列表让调用形式更简洁。"
-      ]
+      ],
+      "knowledge": "functions"
     },
     {
       "id": "cpp-string-reverse",
@@ -150,7 +153,8 @@
         "getline 会读取整行，包括空格。",
         "reverse 接收左闭右开迭代器区间。",
         "字符串本身就是字符容器，可以直接使用算法。"
-      ]
+      ],
+      "knowledge": "containers"
     },
     {
       "id": "cpp-vector-sum",
@@ -197,7 +201,8 @@
         "reserve 预留容量，避免 push_back 反复扩容。",
         "accumulate 的初始值写成 0LL，保证以 long long 累加。",
         "vector 的 size 返回 size_t，与 int 比较时注意类型转换。"
-      ]
+      ],
+      "knowledge": "containers"
     },
     {
       "id": "cpp-sort-array",
@@ -244,7 +249,8 @@
         "vector 可以直接用大小构造，元素默认初始化为 0。",
         "范围 for 配合引用 int& 可以直接修改容器元素。",
         "sort 平均时间复杂度 O(n log n)，通常使用内省排序。"
-      ]
+      ],
+      "knowledge": "containers"
     },
     {
       "id": "cpp-word-count",
@@ -286,7 +292,8 @@
         "istringstream 把字符串当作输入流，operator>> 自动跳过空白。",
         "while (input >> word) 在读取失败时结束循环。",
         "连续多个空格不会产生空单词。"
-      ]
+      ],
+      "knowledge": "errors"
     },
     {
       "id": "cpp-frequency",
@@ -338,7 +345,8 @@
         "map 的 operator[] 在键不存在时插入值初始化的元素。",
         "结构化绑定让遍历键值对更清晰。",
         "map 按 key 排序，因此输出天然是字典序。"
-      ]
+      ],
+      "knowledge": "containers"
     },
     {
       "id": "cpp-set-unique",
@@ -387,7 +395,8 @@
         "set 的插入是 O(log n)，重复元素不会改变集合。",
         "范围 for 按升序遍历 set。",
         "也可以用 sort + unique 处理 vector，但 set 更直接。"
-      ]
+      ],
+      "knowledge": "containers"
     },
     {
       "id": "cpp-palindrome",
@@ -435,7 +444,8 @@
         "right 初始为 size()，先自减再比较，对应最后一个字符。",
         "条件 left + 1 < right 保证两个指针不会交叉。",
         "提前 break 可以在发现不匹配时立即结束。"
-      ]
+      ],
+      "knowledge": "containers"
     },
     {
       "id": "cpp-struct-sort",
@@ -499,7 +509,8 @@
         "比较器必须满足严格弱序，否则 sort 行为未定义。",
         "先比较成绩再比较姓名，保证所有情况都有确定顺序。",
         "push_back({name, score}) 利用聚合初始化构造 Student。"
-      ]
+      ],
+      "knowledge": "classes"
     },
     {
       "id": "cpp-vector-erase",
@@ -550,7 +561,8 @@
         "remove 只是把保留的元素移到前面，并返回新的逻辑结尾。",
         "erase 再删除尾部多余的元素，两者组合是标准做法。",
         "直接边遍历边 erase 会导致迭代器失效。"
-      ]
+      ],
+      "knowledge": "containers"
     },
     {
       "id": "cpp-find-count",
@@ -599,7 +611,8 @@
         "count 返回 difference_type，用 long long 接收更直观。",
         "find 找不到时返回 end()，必须显式判断。",
         "distance 计算两个迭代器之间的元素个数。"
-      ]
+      ],
+      "knowledge": "iterators"
     },
     {
       "id": "cpp-matrix",
@@ -653,7 +666,8 @@
         "vector 的嵌套构造形式是 (行数, 每行的初始值)。",
         "转置不需要额外空间，直接按列遍历输出即可。",
         "下标转换时保持 int，避免无符号数相减出错。"
-      ]
+      ],
+      "knowledge": "containers"
     },
     {
       "id": "cpp-stack-brackets",
@@ -706,7 +720,8 @@
         "栈的后进先出特性天然适合括号匹配。",
         "右括号出现时栈必须非空，并且栈顶必须是同类型的左括号。",
         "扫描结束后栈必须为空，否则说明还有未闭合的左括号。"
-      ]
+      ],
+      "knowledge": "containers"
     },
     {
       "id": "cpp-queue-sim",
@@ -771,7 +786,8 @@
         "queue 的 pop 不返回元素，需要先 front 再 pop。",
         "size 返回 size_t，直接输出即可。",
         "所有操作在 O(1) 时间内完成。"
-      ]
+      ],
+      "knowledge": "containers"
     },
     {
       "id": "cpp-class-student",
@@ -843,7 +859,8 @@
         "构造函数初始化列表直接初始化成员，避免先默认构造再赋值。",
         "average 声明为 const 成员函数，不修改对象状态。",
         "emplace_back 直接在容器内存中构造对象，减少一次临时对象。"
-      ]
+      ],
+      "knowledge": "classes"
     },
     {
       "id": "cpp-inherit-shape",
@@ -920,7 +937,8 @@
         "基类析构函数必须是 virtual，否则通过基类指针删除派生对象会泄漏。",
         "override 让编译器检查函数签名是否真的覆盖了基类虚函数。",
         "unique_ptr<Shape> 可以安全地持有多态对象并自动释放。"
-      ]
+      ],
+      "knowledge": "inheritance"
     },
     {
       "id": "cpp-template-max",
@@ -972,7 +990,8 @@
         "模板在编译期为每种实参类型生成独立函数。",
         "const T& 避免拷贝，同时能接受临时对象。",
         "模板定义通常放在头文件中，让每个使用它的翻译单元都能看到。"
-      ]
+      ],
+      "knowledge": "templates"
     },
     {
       "id": "cpp-operator-complex",
@@ -1036,7 +1055,8 @@
         "返回新对象而不是引用，避免悬垂引用。",
         "operator<< 返回 ostream&，支持链式输出。",
         "虚部为 0 时输出 +0i，符合约定的固定格式。"
-      ]
+      ],
+      "knowledge": "raii"
     },
     {
       "id": "cpp-smart-pointer",
@@ -1084,7 +1104,8 @@
         "unique_ptr<int[]> 在析构时调用 delete[]，避免内存泄漏。",
         "数组的 unique_ptr 不支持算术运算，需要保存长度并自行下标访问。",
         "实际业务中优先使用 vector，只有在需要指针语义时才用智能指针。"
-      ]
+      ],
+      "knowledge": "smartptr"
     },
     {
       "id": "cpp-lambda-sort",
@@ -1139,7 +1160,8 @@
         "[k] 按值捕获基准值，lambda 内部可以直接使用。",
         "比较器必须满足严格弱序，差值相同时用数值兜底。",
         "abs 对 int 重载位于 <cstdlib>，也可以包含 <cmath>。"
-      ]
+      ],
+      "knowledge": "modern"
     },
     {
       "id": "cpp-word-lines",
@@ -1190,7 +1212,8 @@
         "operator>> 会留下行尾换行，直接 getline 会读到空行。",
         "isspace 的参数需要转换为 unsigned char，避免负值导致未定义行为。",
         "输入行数不足时提前跳出，避免输出多余编号。"
-      ]
+      ],
+      "knowledge": "errors"
     },
     {
       "id": "cpp-dp-knapsack",
@@ -1241,7 +1264,8 @@
         "一维 dp 把空间复杂度从 O(nW) 降到 O(W)。",
         "内层必须倒序，保证每件物品只被使用一次。",
         "j 从 weight 开始，避免访问负下标。"
-      ]
+      ],
+      "knowledge": "containers"
     }
   ]
 }

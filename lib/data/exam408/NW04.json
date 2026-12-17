@@ -1,0 +1,336 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "NW",
+  "title": "计算机网络"
+ },
+ "chapter": {
+  "id": "NW04",
+  "title": "网络层",
+  "summary": "掌握 IPv4 数据报格式与分片、IP 地址与 CIDR 子网计算、ARP/DHCP/ICMP 的作用；理解路由算法与 RIP/OSPF/BGP 差异；认识 IPv6 与 NAT。",
+  "learning_objectives": [],
+  "exam_points": [
+   "IPv4 与分片",
+   "子网划分与 CIDR 计算",
+   "ARP/DHCP/ICMP",
+   "路由协议与 IPv6/NAT"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "NW04-01",
+   "title": "网络层服务与 IP",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW04-01-K01",
+    "NW04-01-K02",
+    "NW04-01-K03",
+    "NW04-01-K04"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "NW04-02",
+   "title": "路由与转发",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW04-02-K01",
+    "NW04-02-K02",
+    "NW04-02-K03",
+    "NW04-02-K04"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "NW04-03",
+   "title": "IPv6 与网络设备",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW04-03-K01",
+    "NW04-03-K02",
+    "NW04-03-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "NW04-01-K01",
+   "title": "虚电路与数据报服务",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "数据报服务（互联网）：每分组独立选路、无连接、网络不保证可靠有序；虚电路服务：先建连接、分组沿固定路径携带 VC 号转发（X.25/ATM 思路），可靠有序但依赖连接状态。",
+   "explanation": "互联网选择数据报体现端到端设计哲学：网络保持简单，智能放在端主机。数据报对故障健壮（可绕行），虚电路易于 QoS 保证与按序交付。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "数据报网络中「可靠传输」的责任在端系统（TCP），不在网络"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW04-01-K02",
+   "title": "IPv4 数据报格式与分片/重组",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "IPv4 首部 20 字节起：版本、首部长度（4B 单位）、总长度、TTL、协议、首部校验和、源/目的 IP；分片字段：标识 + 标志（DF 不可分片/MF 后面还有片）+ 片偏移（8B 单位）。",
+   "explanation": "分组大于出接口 MTU 时在路由器分片（DF 置位则丢弃并回 ICMP）；重组只在目的主机进行。片偏移以 8 字节为单位，因此除最后一片外数据部分长度须为 8 的倍数。TTL 每过一跳减 1，为 0 丢弃并回超时报文。",
+   "derivation": [],
+   "formulas": [
+    "片偏移字段值 = 数据部分起点偏移 ÷ 8"
+   ],
+   "pitfalls": [
+    "首部校验和每跳都要重算（TTL 变了）；数据部分校验交给上层"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW04-01-K03",
+   "title": "IPv4 地址、子网划分、CIDR 与路由聚合",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "IPv4 地址 32 位，点分十进制；早期按 A/B/C 分类，现用 CIDR 无类别编址：a.b.c.d/n，前缀 n 位为网络部分。子网划分借用主机位做子网号；路由聚合（超网）把连续前缀合并成更短前缀。",
+   "explanation": "主机数 = 2^(32−n) − 2（扣除网络地址与广播地址）；n=31 点对点链路、n=32 主机路由是特例。子网计算口诀：块大小 = 256 − 掩码末字节；聚合取各子网前缀的最长公共前缀。",
+   "derivation": [],
+   "formulas": [
+    "可用主机数 = 2^(主机位) − 2",
+    "子网数 = 2^借位数"
+   ],
+   "pitfalls": [
+    "全 0 主机号是网络地址、全 1 是广播地址，都不能分配给主机"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW04-01-K04",
+   "title": "ARP、DHCP、ICMP 的作用与交互",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "ARP：同一以太网内把 IP 解析为 MAC——广播请求、单播应答、结果入缓存（老化淘汰）；DHCP：UDP 67/68，Discover 广播 → Offer → Request → ACK 四步动态分配 IP 与配置；ICMP：差错报告（目的不可达、超时、参数问题）与询问（回送请求/应答）。",
+   "explanation": "ARP 是链路层与网络层的黏合剂，跨网段时解析的是网关的 MAC。DHCP 中继代理让跨网段主机也能广播申请。ping 用 ICMP 回送请求/应答测连通性；traceroute 靠 TTL 递增收集沿途路由器。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "ICMP 差错报文不再触发新的 ICMP 差错（防风暴）"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW04-02-K01",
+   "title": "路由表、最长前缀匹配与转发过程",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "路由器按目的 IP 查路由表，采用最长前缀匹配：在前缀都匹配的表项中取最具体（n 最大）者转发；表项含目的网络/掩码、下一跳、出接口；默认路由 0.0.0.0/0 兜底。",
+   "explanation": "逐跳转发：每台路由器重写链路层帧头，IP 首部基本不变（TTL 递减、校验和重算）。主机路由 /32 优先级最高。转发与路由选择不同：转发查表即时执行，路由选择是构建表的过程。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "同 IP 可同时匹配多个前缀， longest prefix match 决定唯一出口"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW04-02-K02",
+   "title": "静态路由与动态路由",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "静态路由手工配置，开销小、可靠，适合小网或明确的边界网络；动态路由协议自动适应拓扑变化，按范围分内部网关协议 IGP（RIP、OSPF）与外部网关协议 EGP（BGP）。",
+   "explanation": "默认路由（0.0.0.0/0）是一种特殊的静态路由，广泛用于末端网络出口。动态协议按算法分距离向量（RIP）与链路状态（OSPF）两大流派。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "静态路由不会自动适应链路故障——但配合冗余与探测（如 VRRP）可半自动切换"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW04-02-K03",
+   "title": "距离向量与链路状态算法",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "距离向量（DV）：周期性把整张距离表发给邻居，分布式 Bellman-Ford，实现简单但收敛慢，存在「坏消息传得慢」（计数到无穷）问题，用水平分割、毒性逆转缓解；链路状态（LS）：向全网洪泛本路由器的邻居链路状态，各节点获得全局拓扑后独立运行 Dijkstra 算法，收敛快、无环。",
+   "explanation": "DV 交换的是「到各目的地的距离」，LS 交换的是「我有哪些邻居」。LS 算法要求全网同步视图，内存与计算开销大于 DV。OSPF 用分层区域限制洪泛与计算规模。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "计数到无穷的经典场景：A-B-C 三节点链路故障后互相引用过时信息"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW04-02-K04",
+   "title": "RIP、OSPF、BGP 的基本特点",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "RIP：DV、跳数为度量、上限 15（16 = 不可达）、每 30s 交换整表、适合小型网络；OSPF：LS、Dijkstra 最短路、代价度量、支持分区与鉴别、收敛快，是大中型网络主流 IGP；BGP：路径向量、域间策略路由、基于 TCP 179、强调可达性与策略而非最短路。",
+   "explanation": "RIP 的坏消息慢收敛在大网中不可接受；OSPF 区内计算、区间汇总分层扩展。BGP 是唯一连接互联网各 AS 的协议，路由选择受商业策略主导（邻居的邻居、转售协议等）。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "RIP 跳数 16 即不可达——15 跳限制了网络直径"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW04-03-K01",
+   "title": "IPv6 地址表示与基本首部",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "IPv6 地址 128 位，冒号十六进制表示，零压缩（:: 只能用一次）；基本首部 40 字节固定 + 可选扩展首部链；字段含流标号（QoS）、跳数限制、下一个首部；无首部校验和、路由器不做分片。",
+   "explanation": "地址类型：单播、多播、任播（投递到组内最近一个成员），取消广播。迁移技术：双栈（同时跑 v4/v6）、隧道（v6 包封装进 v4）、NAT64/DNS64 翻译。SLAAC 无状态自动配置主机地址。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    ":: 只能出现一次，::1 是环回地址（相当于 127.0.0.1）"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW04-03-K02",
+   "title": "IPv4 与 IPv6 的主要差异",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "IPv4 → IPv6 主要差异：地址 32 → 128 位；首部简化为 40 字节定长，可选功能移入扩展首部；取消首部校验和（链路层与传输层已有校验，减轻路由器负担）；分片只允许在源端进行（配合路径 MTU 发现）；内置 IPSec 支持；自动化配置。",
+   "explanation": "首部定长 + 无校验和 + 不分片，使路由器转发路径显著简化——这是 IPv6 性能优势的来源。扩展首部按链处理，路由器通常只处理到需要的那个。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "IPv6 中「源端分片」意味着中间路由器发现 MTU 不够只能丢弃并回 ICMPv6 包太大"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW04-03-K03",
+   "title": "路由器、三层交换机与 NAT 基本概念",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "路由器工作在网络层：查表转发、隔离广播域；三层交换机把路由功能硬件化融入交换架构，适合园区内部高速互访；NAT/NAPT 在出口把私网「地址:端口」映射为公网「地址:端口」，缓解 IPv4 紧张，但破坏端到端可达性。",
+   "explanation": "私有地址段：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16。NAT 表项由出向流量自动创建，外部主动访问需要静态映射、端口转发或 UPnP。NAT 使 P2P 穿透困难（打洞技术）。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "NAPT 依据「(协议, 源IP:port, 目的IP:port)」区分连接，不只是 IP"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/NW.json"
+ }
+}

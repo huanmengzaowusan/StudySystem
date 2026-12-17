@@ -39,7 +39,8 @@
         "nextLine() 读取到行尾，包含空格。",
         "trim() 去掉首尾空白，避免注册名带空格时输出异常。",
         "println 自动换行。"
-      ]
+      ],
+      "knowledge": "start"
     },
     {
       "id": "java-sum",
@@ -73,7 +74,8 @@
         "Scanner 按空白分词，nextInt 读取一个整数。",
         "Java 的 int 是 32 位，本题范围不会溢出。",
         "输出后 println 自动换行。"
-      ]
+      ],
+      "knowledge": "start"
     },
     {
       "id": "java-max3",
@@ -108,7 +110,8 @@
         "Math.max 是静态方法，直接通过类名调用。",
         "嵌套两次即可比较三个数，继续嵌套可以比较更多。",
         "也可以先排序后取最后一个。"
-      ]
+      ],
+      "knowledge": "control"
     },
     {
       "id": "java-reverse",
@@ -141,7 +144,8 @@
         "String 不可变，不能直接修改，所以借助 StringBuilder。",
         "reverse() 返回自身，可以直接传给 println。",
         "空格也会参与反转。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "java-list-sum",
@@ -179,7 +183,8 @@
         "循环次数由 n 决定，不需要先存数组。",
         "累加使用 long，避免多个大整数相加时溢出。",
         "Scanner 会按空白自动分隔数据。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "java-sort",
@@ -222,7 +227,8 @@
         "Arrays.sort 对基本类型数组使用双轴快速排序，平均 O(n log n)。",
         "手工拼接可以精确控制空格，避免末尾多一个空格。",
         "也可以用 Arrays.stream(nums).mapToObj(String::valueOf).collect(joining(\" \"))。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "java-word-count",
@@ -259,7 +265,8 @@
         "连续空格要按正则 \\s+ 切分，split(\" \") 会把空串算进去。",
         "空行需要单独判断，否则 split 会返回一个空串元素。",
         "trim 保证首尾空白不会产生额外单词。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "java-frequency",
@@ -303,7 +310,8 @@
         "TreeMap 按 String 自然顺序（字典序）遍历。",
         "merge 在键不存在时放入 1，存在时用求和函数累加。",
         "entrySet 遍历同时拿到键和值。"
-      ]
+      ],
+      "knowledge": "collections"
     },
     {
       "id": "java-unique",
@@ -345,7 +353,8 @@
         "TreeSet 底层是红黑树，插入与查找都是 O(log n)。",
         "遍历顺序即升序，无需再排序。",
         "HashSet 去重更快但不保证顺序。"
-      ]
+      ],
+      "knowledge": "collections"
     },
     {
       "id": "java-palindrome",
@@ -388,7 +397,8 @@
         "双指针原地比较，只用到 O(1) 额外空间。",
         "多数情况下不用比较到中间，可以提前返回。",
         "忽略大小写时可以统一转成小写再比较。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "java-struct-sort",
@@ -440,7 +450,8 @@
         "record 自动生成构造器、访问器和 equals / hashCode。",
         "reversed() 只反转成绩这一级，姓名仍按升序。",
         "List.sort 原地排序，稳定排序保证同分同名的原始顺序。"
-      ]
+      ],
+      "knowledge": "oop"
     },
     {
       "id": "java-list-remove",
@@ -489,7 +500,8 @@
         "用新列表保留顺序，避免边遍历边删除导致下标错乱。",
         "如果要原地删除，应从后往前遍历或使用 Iterator.remove。",
         "Python 的列表推导式在 Java 里通常写成循环加收集。"
-      ]
+      ],
+      "knowledge": "collections"
     },
     {
       "id": "java-find-count",
@@ -534,7 +546,8 @@
         "first == -1 只在第一次命中时更新，保证记录的是最小下标。",
         "单次遍历即可完成，时间复杂度 O(n)。",
         "二分查找要求数组有序，本题不适用。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "java-matrix",
@@ -582,7 +595,8 @@
         "二维数组按行优先存储，行列互换后维度也互换。",
         "输出时外层循环列、内层循环行即可。",
         "可以在原矩阵上原地转置，但仅限方阵。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "java-brackets",
@@ -632,7 +646,8 @@
         "ArrayDeque 作为栈比 Stack 类更快，push / pop 在头部操作。",
         "右括号出现时栈空，说明多了一个右括号。",
         "扫描结束后栈必须为空，否则说明还有未闭合的左括号。"
-      ]
+      ],
+      "knowledge": "collections"
     },
     {
       "id": "java-queue",
@@ -684,7 +699,8 @@
         "ArrayDeque 同时适合栈和队列，两端操作都是 O(1)。",
         "pollFirst 在队空时返回 null，peekFirst 只是查看不移除。",
         "switch 的 -> 写法不会贯穿，也不需要 break。"
-      ]
+      ],
+      "knowledge": "collections"
     },
     {
       "id": "java-class-student",
@@ -752,7 +768,8 @@
         "字段 private + 构造器初始化，对外只暴露方法，体现封装。",
         "average 用 double 计算，避免整数除法丢小数。",
         "printf 的 %.2f 负责保留两位小数，%n 是平台无关换行。"
-      ]
+      ],
+      "knowledge": "oop"
     },
     {
       "id": "java-inherit-shape",
@@ -805,7 +822,8 @@
         "父类引用 Shape 指向子类对象，调用 area 时动态分派。",
         "抽象方法强制子类实现，避免漏写面积公式。",
         "Math.PI 比 3.14 更精确，输出时再统一保留两位小数。"
-      ]
+      ],
+      "knowledge": "oop"
     },
     {
       "id": "java-record-point",
@@ -860,7 +878,8 @@
         "record 的访问器是 x() 和 y()，不是 getX()。",
         "Math.hypot 内部处理了下溢与上溢，比 sqrt(x*x + y*y) 更稳。",
         "Comparator 链式 thenComparing 描述多级排序。"
-      ]
+      ],
+      "knowledge": "modern-java"
     },
     {
       "id": "java-comparator-sort",
@@ -910,7 +929,8 @@
         "reversed() 只作用于它前面那一级：成绩降序，年龄和姓名仍升序。",
         "thenComparingInt 避免了对 int 的装箱。",
         "排序是稳定的，全部键相同时保留输入顺序。"
-      ]
+      ],
+      "knowledge": "collections"
     },
     {
       "id": "java-iterator-primes",
@@ -980,7 +1000,8 @@
         "Iterable 让对象可以直接用于增强 for，Iterator 负责维护遍历状态。",
         "匿名内部类捕获的是 PrimeIterable 的字段，线程不安全但单个迭代器内正确。",
         "判断素数只需试除到 sqrt(n)，即 d * d <= n。"
-      ]
+      ],
+      "knowledge": "collections"
     },
     {
       "id": "java-lambda-pipeline",
@@ -1027,7 +1048,8 @@
         "IntStream 的 sorted() 只能升序，降序要先 boxed 再传 Comparator。",
         "中间操作是惰性的，直到 sum 才真正执行。",
         "limit 放在 sorted 之后，先整体排序再截取前 k 个。"
-      ]
+      ],
+      "knowledge": "streams"
     },
     {
       "id": "java-regex-extract",
@@ -1068,7 +1090,8 @@
         "\\d+ 匹配连续数字，-? 允许可选的负号。",
         "find 每次定位下一个匹配，group 返回匹配到的文本。",
         "用 long 累加，避免大量数字或大数时溢出。"
-      ]
+      ],
+      "knowledge": "modern-java"
     },
     {
       "id": "java-dp-knapsack",
@@ -1111,7 +1134,8 @@
         "dp[c] 表示容量为 c 时的最大价值。",
         "容量倒序遍历保证每件物品只被使用一次。",
         "时间复杂度 O(n × capacity)，空间复杂度 O(capacity)。"
-      ]
+      ],
+      "knowledge": "types"
     }
   ]
 }

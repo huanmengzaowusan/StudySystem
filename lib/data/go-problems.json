@@ -44,7 +44,8 @@
         "package main 与 func main 组成可执行程序入口。",
         "bufio.Reader 能读取包含空格的整行；fmt.Scan 遇到空白就会停止。",
         "TrimSpace 去掉行尾的换行符，避免输出多出一行。"
-      ]
+      ],
+      "knowledge": "start"
     },
     {
       "id": "go-sum",
@@ -84,7 +85,8 @@
         "fmt.Scan 会跳过空白，适合读取以空格分隔的整数。",
         "sum 的零值是 0，可以直接累加。",
         "Go 的 for 是唯一的循环结构，三段式写法与 C 类似。"
-      ]
+      ],
+      "knowledge": "start"
     },
     {
       "id": "go-fizzbuzz",
@@ -132,7 +134,8 @@
         "switch 默认不贯穿，不需要 break。",
         "无表达式的 switch 等价于 if / else if 链。",
         "15 的倍数必须最先判断，否则会被 3 或 5 的分支截获。"
-      ]
+      ],
+      "knowledge": "control"
     },
     {
       "id": "go-max",
@@ -176,7 +179,8 @@
         "make([]int, n) 创建长度为 n 的切片，元素初始化为零值。",
         "range nums 返回下标，range nums[1:] 只遍历值。",
         "题目保证 n >= 1，因此可以直接取 nums[0]。"
-      ]
+      ],
+      "knowledge": "composite"
     },
     {
       "id": "go-reverse-string",
@@ -217,7 +221,8 @@
         "string 按字节存储，直接反转 []byte 会把一个中文字符拆坏。",
         "[]rune 按 Unicode 码点存储，适合字符级操作。",
         "双指针交换只需遍历一半长度。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "go-count-vowels",
@@ -260,7 +265,8 @@
         "ToLower 统一大小写，简化判断。",
         "range 字符串得到 rune，而不是 byte。",
         "ContainsRune 在字符串中查找一个字符，语义比手写 switch 更直接。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "go-average",
@@ -300,7 +306,8 @@
         "整数除法会截断，因此必须把 n 转成 float64。",
         "fmt.Printf 的 %.2f 控制两位小数。",
         "sum 初始化为 0.0，避免与整数类型混用。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "go-palindrome",
@@ -346,7 +353,8 @@
         "ToLower 实现大小写不敏感。",
         "[]rune 保证中文等多字节字符按字符比较。",
         "发现不匹配立即 break，复杂度为 O(n)。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "go-word-count",
@@ -400,7 +408,8 @@
         "Scanner 逐行读取，适合大文件和多行输入。",
         "strings.Fields 按任意空白分词，并自动去掉多余空格。",
         "map 的遍历顺序随机，必须先收集键再排序。"
-      ]
+      ],
+      "knowledge": "composite"
     },
     {
       "id": "go-sort-structs",
@@ -458,7 +467,8 @@
         "sort.Slice 接收 less 函数，返回 true 表示 i 应排在 j 前面。",
         "先比较成绩，再比较姓名，形成稳定的排序规则。",
         "fmt.Scan 按空白分隔，适合读取姓名和分数。"
-      ]
+      ],
+      "knowledge": "composite"
     },
     {
       "id": "go-binary-search",
@@ -514,7 +524,8 @@
         "mid 用 left + (right-left)/2 避免整数溢出。",
         "找到目标后把 left 设为 right+1，直接结束循环。",
         "数组必须有序，这是二分查找的前提。"
-      ]
+      ],
+      "knowledge": "composite"
     },
     {
       "id": "go-fib",
@@ -551,7 +562,8 @@
         "F(0)=0、F(1)=1，循环 n 次后 a 就是 F(n)。",
         "滚动变量只用 O(1) 空间。",
         "n <= 90 时结果仍在 int64 范围内；更大范围应使用 big.Int。"
-      ]
+      ],
+      "knowledge": "control"
     },
     {
       "id": "go-matrix-transpose",
@@ -612,7 +624,8 @@
         "二维切片需要逐行 make，不能只分配外层。",
         "转置后行数是原列数，列数是原行数。",
         "输出时手动控制空格，避免行尾多余空格。"
-      ]
+      ],
+      "knowledge": "composite"
     },
     {
       "id": "go-rune-count",
@@ -651,7 +664,8 @@
         "Go 字符串按 UTF-8 存储，一个中文字符通常占 3 个字节。",
         "len(s) 返回字节数，不是字符数。",
         "utf8.RuneCountInString 正确统计 Unicode 码点。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "go-json",
@@ -699,7 +713,8 @@
         "json 标签把 JSON 键映射到 Go 字段。",
         "Unmarshal 接收 []byte，因此先把字符串转换过去。",
         "解析失败要显式处理，不能假设输入一定合法。"
-      ]
+      ],
+      "knowledge": "stdlib"
     },
     {
       "id": "go-shape",
@@ -759,7 +774,8 @@
         "Circle 和 Rect 都实现 Area()，因此都满足 Shape 接口。",
         "接口变量可以持有不同具体类型，调用 Area 时动态分派。",
         "未知图形要提前返回，避免对 nil 接口调用方法。"
-      ]
+      ],
+      "knowledge": "interfaces"
     },
     {
       "id": "go-error-wrap",
@@ -809,7 +825,8 @@
         "哨兵错误 ErrInvalid 可以被调用方用 errors.Is 判断。",
         "%w 保留错误链，同时补充上下文。",
         "除零是业务错误，返回 error 比 panic 更合适。"
-      ]
+      ],
+      "knowledge": "errors"
     },
     {
       "id": "go-goroutine-sum",
@@ -860,7 +877,8 @@
         "两个 goroutine 通过有缓冲 channel 返回结果，避免主 goroutine 提前退出。",
         "nums[:mid] 和 nums[mid:] 共享底层数组，但只读访问是安全的。",
         "接收两次后主 goroutine 才退出，保证两个结果都被读取。"
-      ]
+      ],
+      "knowledge": "concurrency"
     },
     {
       "id": "go-worker-pool",
@@ -937,7 +955,8 @@
         "生产者发送完任务后关闭 jobs，worker 的 range 才能结束。",
         "WaitGroup 结束后关闭 results，主 goroutine 的 range 才能退出。",
         "并发完成顺序不确定，因此收集后排序再输出。"
-      ]
+      ],
+      "knowledge": "concurrency-advanced"
     },
     {
       "id": "go-context-timeout",
@@ -983,7 +1002,8 @@
         "WithTimeout 返回可取消的 context，defer cancel 释放定时器资源。",
         "select 同时等待任务完成和超时信号，谁先就绪执行谁。",
         "真实任务应把 ctx 传给下游调用，而不是只在外层等待。"
-      ]
+      ],
+      "knowledge": "concurrency-advanced"
     },
     {
       "id": "go-generic-filter",
@@ -1039,7 +1059,8 @@
         "Filter 对任意类型 T 工作，谓词决定元素是否保留。",
         "make([]T, 0, len(xs)) 预分配容量，减少 append 扩容。",
         "返回空切片时循环不执行，fmt.Println 输出一个空行。"
-      ]
+      ],
+      "knowledge": "generics"
     },
     {
       "id": "go-lru",
@@ -1138,7 +1159,8 @@
         "访问或写入后 MoveToFront，保证头部是最新。",
         "容量超限时删除尾部节点，同时从 map 中删除对应键。",
         "示例中 put 3 会淘汰最久未使用的 key 2。"
-      ]
+      ],
+      "knowledge": "stdlib"
     },
     {
       "id": "go-concurrent-counter",
@@ -1191,7 +1213,8 @@
         "total++ 不是原子操作，必须加锁。",
         "WaitGroup 保证所有 worker 完成后才读取 total。",
         "锁的粒度可以更大（把整个循环放进锁内），但会降低并发度。"
-      ]
+      ],
+      "knowledge": "concurrency"
     },
     {
       "id": "go-pipeline",
@@ -1256,7 +1279,8 @@
         "source 和 square 各自关闭输出通道，下游 range 才能正常结束。",
         "每一级都是独立 goroutine，形成流水线。",
         "平方和不会溢出 int 的测试范围内，实际业务要注意数值边界。"
-      ]
+      ],
+      "knowledge": "concurrency-advanced"
     }
   ]
 }

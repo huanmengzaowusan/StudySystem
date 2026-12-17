@@ -15,11 +15,11 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import os from 'node:os'
 import { json, readJsonBody, queryOf, createTrustFence } from './lib/core/http.js'
 import { listSubjects, getSubject, getModule } from './lib/core/subjects.js'
-import { readConfig, writeConfig, DEFAULTS, clampDailyMin, clampPingSec } from './lib/core/config.js'
+import { readConfig, writeConfig, DEFAULTS, applySettingsUpdate } from './lib/core/config.js'
 import { listNotes, countNotes, readNote, saveNote, setProgress, progressSummary, readProgressAll } from './lib/core/store.js'
-import { ensureWritableDirSync } from './lib/core/fsx.js'
 import { activitySummary, activitySeries, recordActivityTime } from './lib/core/activity.js'
 import { todayQueue, answerToday, behaviorSummary, reportMistakeType, reviewStats } from './lib/core/daily.js'
 import { LESSON_BOOKS, listLessonBooks, lessonPlan, getLesson, finishLesson } from './lib/core/lessons.js'
@@ -116,6 +116,8 @@ import {
   listPoliticsExercises,
 } from './lib/politics/politicsdb.js'
 import { registerCompetition } from './lib/competition/host.js'
+import * as exam408 from './lib/exam408/db.js'
+import * as exam408Progress from './lib/exam408/progress.js'
 
 /** 语言数据库（C / C++）的通用路由：数据结构完全一致，只是前缀和进度文件不同。 */
 function registerDbRoutes(route, { prefix, db, label }) {
@@ -296,6 +298,11 @@ export default {
     // ── 信任栅栏：规则见 lib/http.js（与竞赛模块共用同一份实现） ──
     const { rejected } = createTrustFence(ctx)
 
+    const PLUGIN_VERSION = JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version
+    const HOME = process.env.USERPROFILE || process.env.HOME || os.homedir()
+    const DSH_HOME = process.env.DSH_HOME || path.join(HOME, '.dsh')
+    const studyRoot = path.join(DSH_HOME, 'study')
+
     const disposers = []
     function route(kind, pathname, handler) {
       disposers.push(ctx.webServer.register({
@@ -316,7 +323,7 @@ export default {
     // ── 设置 ─────────────────────────────────────────────────────────────
     route('exact', '/dsh-study/api/settings', async (req, res) => {
       if (req.method === 'GET') {
-        json(res, 200, { ok: true, config: readConfig(), subjects: listSubjects() })
+        json(res, 200, { ok: true, config: readConfig(), subjects: listSubjects(), version: PLUGIN_VERSION })
         return
       }
       if (req.method !== 'POST') { json(res, 405, { ok: false, error: '用 GET / POST' }); return }
@@ -324,62 +331,68 @@ export default {
       const raw = await readJsonBody(req)
       if (raw && raw.reset === true) {
         writeConfig(JSON.parse(JSON.stringify(DEFAULTS)))
-        json(res, 200, { ok: true, config: readConfig(), subjects: listSubjects() })
+        json(res, 200, { ok: true, config: readConfig(), subjects: listSubjects(), version: PLUGIN_VERSION })
         return
       }
 
+      // 业务规则（白名单过滤 / clamp / 笔记目录校验 / model 归一化）集中在 core/config.js
       const incoming = (raw && typeof raw.config === 'object' && raw.config) || raw
-      const current = readConfig()
-      const known = new Set(['defaultSubject', 'dailyGoalMin', 'activityPingSec', 'notebookDir', 'model'])
-      const filtered = {}
-      for (const [key, value] of Object.entries(incoming)) {
-        if (known.has(key)) filtered[key] = value
-      }
-      const next = { ...current, ...filtered }
-
-      if (!getSubject(next.defaultSubject)) {
-        json(res, 400, { ok: false, error: '默认科目不存在' })
+      const result = applySettingsUpdate(incoming)
+      if (result.error) {
+        json(res, 400, { ok: false, error: result.error })
         return
       }
-      next.dailyGoalMin = clampDailyMin(next.dailyGoalMin, current.dailyGoalMin)
-      next.activityPingSec = clampPingSec(next.activityPingSec, current.activityPingSec)
+      writeConfig(result.config)
+      json(res, 200, { ok: true, config: readConfig(), subjects: listSubjects(), version: PLUGIN_VERSION })
+    })
 
-      const dir = String(next.notebookDir ?? '').trim()
-      if (dir) {
-        const normalized = path.normalize(dir)
-        if (!path.isAbsolute(normalized)) {
-          json(res, 400, { ok: false, error: '笔记目录必须是绝对路径' })
-          return
-        }
-        if (normalized === path.parse(normalized).root) {
-          json(res, 400, { ok: false, error: '不能用磁盘根目录当笔记目录' })
-          return
-        }
-        try {
-          const stat = fs.statSync(normalized)
-          if (!stat.isDirectory()) {
-            json(res, 400, { ok: false, error: '笔记目录指向的是一个文件，请换一个目录' })
-            return
+    // ── 设置：本机数据目录占用（设置页「数据目录」分组展示，全部只在本机）──
+    route('exact', '/dsh-study/api/settings/usage', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      const cfg = readConfig()
+      /** 目录总大小（递归；符号链接与无权限项跳过）。 */
+      const dirSize = (dir, depth = 0) => {
+        let total = 0
+        if (depth > 12) return 0
+        let entries = []
+        try { entries = fs.readdirSync(dir, { withFileTypes: true }) } catch { return -1 }
+        for (const entry of entries) {
+          const full = path.join(dir, entry.name)
+          if (entry.isSymbolicLink()) continue
+          if (entry.isDirectory()) total += Math.max(0, dirSize(full, depth + 1))
+          else {
+            try { total += fs.statSync(full).size } catch {}
           }
-        } catch {}
-        try {
-          ensureWritableDirSync(normalized)
-        } catch (e) {
-          json(res, 400, { ok: false, error: '笔记目录不可写：' + String(e?.message ?? e) })
-          return
         }
-        next.notebookDir = normalized.replace(/[\\/]+$/, '') || normalized
-      } else {
-        next.notebookDir = ''
+        return total
       }
-
-      next.model = {
-        provider: String(next.model?.provider ?? '').trim().slice(0, 80) || current.model.provider,
-        model: String(next.model?.model ?? '').trim().slice(0, 120) || current.model.model,
-      }
-
-      writeConfig(next)
-      json(res, 200, { ok: true, config: readConfig(), subjects: listSubjects() })
+      const displayPath = (dir) => '~/' + path.relative(HOME, dir).replace(/\\/g, '/')
+      const noteDir = String(cfg.notebookDir || '').trim()
+      const targets = [
+        { key: 'study', label: '学习数据', desc: '学习时长、活动事件、科目进度与错题本', dir: studyRoot },
+        { key: 'notebooks', label: '学习笔记', desc: '笔记 Markdown（目录可在「笔记存储」里更换）', dir: noteDir ? path.resolve(noteDir.replace(/^~(?=$|[\\/])/, HOME + '/')) : path.join(studyRoot, 'notebooks') },
+        { key: 'question-bank', label: '题库缓存', desc: '竞赛刷题的题目列表、题面、样例与配图缓存', dir: path.join(DSH_HOME, 'question-bank') },
+        { key: 'question-notebooks', label: '竞赛笔记本', desc: 'AI 刷题沉淀的解题笔记（按网站/难度分目录）', dir: path.join(DSH_HOME, 'question-notebooks') },
+        { key: 'question-jobs', label: '刷题任务', desc: 'AI 刷题 / 抓题任务的状态文件', dir: path.join(DSH_HOME, 'question-jobs') },
+        { key: 'question-work', label: '评测临时文件', desc: '本地评测与 AI 求助的临时工作目录', dir: path.join(DSH_HOME, 'question-work') },
+      ]
+      const items = targets.map((t) => {
+        const bytes = dirSize(t.dir)
+        return {
+          key: t.key,
+          label: t.label,
+          desc: t.desc,
+          path: displayPath(t.dir),
+          bytes: Math.max(0, bytes),
+          exists: bytes >= 0,
+        }
+      })
+      json(res, 200, {
+        ok: true,
+        version: PLUGIN_VERSION,
+        items,
+        totalBytes: items.reduce((n, x) => n + x.bytes, 0),
+      })
     })
 
     // ── 科目注册表 ───────────────────────────────────────────────────────
@@ -444,6 +457,11 @@ export default {
             noteCount: notes,
             done: summary.done,
             total: summary.total,
+            tasks: (module.tasks || []).map((task) => ({
+              id: task.id,
+              title: task.title,
+              done: summary.checked[task.id] === true,
+            })),
           }
         })
         return {
@@ -1316,6 +1334,84 @@ export default {
     registerDbRoutes(route, { prefix: '/dsh-study/api/mysqldb', db: mysqldb, label: 'MySQL' })
     registerDbRoutes(route, { prefix: '/dsh-study/api/htmldb', db: htmldb, label: 'HTML' })
     registerDbRoutes(route, { prefix: '/dsh-study/api/cssdb', db: cssdb, label: 'CSS' })
+
+    // ── 计算机考研 408：独立只读知识库 API（数据经 normalize 统一模型）──
+    route('exact', '/dsh-study/api/exam408/stats', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      json(res, 200, { ok: true, stats: exam408.stats() })
+    })
+    route('exact', '/dsh-study/api/exam408/courses', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      json(res, 200, { ok: true, courses: exam408.listCourses() })
+    })
+    route('exact', '/dsh-study/api/exam408/chapters', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      const params = queryOf(req)
+      json(res, 200, { ok: true, chapters: exam408.listChapters({ course: params.get('course') || '', query: params.get('q') || '' }) })
+    })
+    route('exact', '/dsh-study/api/exam408/chapter', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      const chapter = exam408.getChapter(queryOf(req).get('id') || '')
+      if (!chapter) { json(res, 404, { ok: false, error: '章节正文尚未录入或章节不存在' }); return }
+      json(res, 200, { ok: true, chapter })
+    })
+    route('exact', '/dsh-study/api/exam408/knowledge', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      const knowledge = exam408.getKnowledge(queryOf(req).get('id') || '')
+      if (!knowledge) { json(res, 404, { ok: false, error: '知识点正文尚未录入或知识点不存在' }); return }
+      json(res, 200, { ok: true, knowledge })
+    })
+    route('exact', '/dsh-study/api/exam408/questions', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      const params = queryOf(req)
+      json(res, 200, { ok: true, ...exam408.listQuestions({ query: params.get('q') || '', type: params.get('type') || '', chapter: params.get('chapter') || '', page: params.get('page') || 1, pageSize: params.get('pageSize') || 20 }) })
+    })
+    route('exact', '/dsh-study/api/exam408/question', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      const question = exam408.getQuestion(queryOf(req).get('id') || '')
+      if (!question) { json(res, 404, { ok: false, error: '题目不存在' }); return }
+      json(res, 200, { ok: true, question })
+    })
+    route('exact', '/dsh-study/api/exam408/search', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      const params = queryOf(req)
+      json(res, 200, { ok: true, ...exam408.search(params.get('q') || '', { page: params.get('page') || 1, pageSize: params.get('pageSize') || 20 }) })
+    })
+    route('exact', '/dsh-study/api/exam408/papers', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      json(res, 200, { ok: true, ...exam408.listPapers() })
+    })
+
+    // ── 408 学习进度与错题记录：写入用户 DSH_HOME/study ────────────────
+    route('exact', '/dsh-study/api/exam408/progress', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      try { json(res, 200, { ok: true, ...exam408Progress.getProgress() }) }
+      catch (e) { json(res, 500, { ok: false, error: String(e?.message ?? e) }) }
+    })
+    route('exact', '/dsh-study/api/exam408/progress/knowledge', async (req, res) => {
+      if (req.method !== 'POST') { json(res, 405, { ok: false, error: '用 POST' }); return }
+      try { const body = await readJsonBody(req); json(res, 200, { ok: true, item: exam408Progress.setKnowledgeStatus(body.id, body.status) }) }
+      catch (e) { json(res, 400, { ok: false, error: String(e?.message ?? e) }) }
+    })
+    route('exact', '/dsh-study/api/exam408/progress/attempt', async (req, res) => {
+      if (req.method !== 'POST') { json(res, 405, { ok: false, error: '用 POST' }); return }
+      try { const body = await readJsonBody(req); json(res, 200, { ok: true, ...exam408Progress.recordAttempt(body) }) }
+      catch (e) { json(res, 400, { ok: false, error: String(e?.message ?? e) }) }
+    })
+    route('exact', '/dsh-study/api/exam408/progress/position', async (req, res) => {
+      if (req.method !== 'POST') { json(res, 405, { ok: false, error: '用 POST' }); return }
+      try { const body = await readJsonBody(req); json(res, 200, { ok: true, position: exam408Progress.saveLastPosition(body) }) }
+      catch (e) { json(res, 400, { ok: false, error: String(e?.message ?? e) }) }
+    })
+    route('exact', '/dsh-study/api/exam408/mistakes', async (req, res) => {
+      if (req.method !== 'GET') { json(res, 405, { ok: false, error: '用 GET' }); return }
+      json(res, 200, { ok: true, mistakes: exam408Progress.listMistakes({ includeResolved: queryOf(req).get('all') === '1' }) })
+    })
+    route('exact', '/dsh-study/api/exam408/mistakes/resolve', async (req, res) => {
+      if (req.method !== 'POST') { json(res, 405, { ok: false, error: '用 POST' }); return }
+      try { const body = await readJsonBody(req); json(res, 200, { ok: true, mistake: exam408Progress.resolveMistake(body.question_id, body.resolved !== false) }) }
+      catch (e) { json(res, 400, { ok: false, error: String(e?.message ?? e) }) }
+    })
 
     // ── 高等数学知识库 ───────────────────────────────────────────────────
     route('exact', '/dsh-study/api/mathdb/stats', async (req, res) => {

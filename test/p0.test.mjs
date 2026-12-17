@@ -42,11 +42,11 @@ test('计算机科目排在首位，编程语言模块排在竞赛之前', () =>
   assert.equal(list[0].name, '计算机')
   assert.deepEqual(
     list[0].modules.map((module) => module.id),
-    ['programming', 'competition'],
+    ['programming', 'exam408', 'competition'],
   )
   assert.deepEqual(
     list[0].modules.map((module) => module.name),
-    ['编程语言', '竞赛'],
+    ['编程语言', '考研 408', '竞赛'],
   )
   // 首位只影响 UI 顺序，默认科目仍保持大学英语。
   assert.equal(subjects.defaultSubjectId(), 'english')

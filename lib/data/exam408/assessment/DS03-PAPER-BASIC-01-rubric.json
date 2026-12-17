@@ -1,0 +1,153 @@
+{
+  "paper_id": "DS03-PAPER-BASIC-01",
+  "title": "DS03 基础巩固卷",
+  "total_score": 100,
+  "grading_items": [
+    {
+      "question_id": "DS03-Q01",
+      "question_type": "选择题",
+      "max_score": 10,
+      "scoring_mode": "automatic_exact",
+      "criteria": [
+        {
+          "criterion": "选择正确选项",
+          "points": 10,
+          "evidence": "答案键与标准答案完全一致"
+        }
+      ],
+      "reference_answer": "B",
+      "common_error_feedback": "栈在同一端进行插入和删除，最后入栈的元素最先出栈。"
+    },
+    {
+      "question_id": "DS03-Q02",
+      "question_type": "选择题",
+      "max_score": 10,
+      "scoring_mode": "automatic_exact",
+      "criteria": [
+        {
+          "criterion": "选择正确选项",
+          "points": 10,
+          "evidence": "答案键与标准答案完全一致"
+        }
+      ],
+      "reference_answer": "B",
+      "common_error_feedback": "有效下标为 0 到 N-1，最后一个位置被占用时 top=N-1。"
+    },
+    {
+      "question_id": "DS03-Q05",
+      "question_type": "选择题",
+      "max_score": 10,
+      "scoring_mode": "automatic_exact",
+      "criteria": [
+        {
+          "criterion": "选择正确选项",
+          "points": 10,
+          "evidence": "答案键与标准答案完全一致"
+        }
+      ],
+      "reference_answer": "C",
+      "common_error_feedback": "链栈在栈顶进行头插，只需常数次指针操作。"
+    },
+    {
+      "question_id": "DS03-Q25",
+      "question_type": "操作题",
+      "max_score": 10,
+      "scoring_mode": "human_rubric",
+      "criteria": [
+        {
+          "criterion": "top 指向当前栈顶元素，入栈先加一再写入，出栈先读取栈顶再减一。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "最终栈为[4,9]，top=1。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        }
+      ],
+      "reference_answer": "push(4)：[4]，top=0；push(7)：[4,7]，top=1；pop()：弹出7，剩余[4]，top=0；push(9)：[4,9]，top=1。",
+      "common_error_feedback": "top 指向当前栈顶元素，入栈先加一再写入，出栈先读取栈顶再减一。最终栈为[4,9]，top=1。"
+    },
+    {
+      "question_id": "DS03-Q27",
+      "question_type": "辨析题",
+      "max_score": 10,
+      "scoring_mode": "human_rubric",
+      "criteria": [
+        {
+          "criterion": "队列遵循先进先出。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "第一次出队删除最早进入的 A，之后 D 从队尾进入，因此队列为 B、C、D。",
+          "points": 5,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        }
+      ],
+      "reference_answer": "B、C、D。",
+      "common_error_feedback": "队列遵循先进先出。第一次出队删除最早进入的 A，之后 D 从队尾进入，因此队列为 B、C、D。"
+    },
+    {
+      "question_id": "DS03-Q03",
+      "question_type": "选择题",
+      "max_score": 15,
+      "scoring_mode": "automatic_exact",
+      "criteria": [
+        {
+          "criterion": "选择正确选项",
+          "points": 15,
+          "evidence": "答案键与标准答案完全一致"
+        }
+      ],
+      "reference_answer": "B",
+      "common_error_feedback": "牺牲一个单元用于区分队空和队满，因此有效容量为 N-1。"
+    },
+    {
+      "question_id": "DS03-Q04",
+      "question_type": "选择题",
+      "max_score": 15,
+      "scoring_mode": "automatic_exact",
+      "criteria": [
+        {
+          "criterion": "选择正确选项",
+          "points": 15,
+          "evidence": "答案键与标准答案完全一致"
+        }
+      ],
+      "reference_answer": "A",
+      "common_error_feedback": "长度=(1-4+6)%6=3。"
+    },
+    {
+      "question_id": "DS03-Q08",
+      "question_type": "计算题",
+      "max_score": 20,
+      "scoring_mode": "human_rubric",
+      "criteria": [
+        {
+          "criterion": "行优先偏移公式 i*n+j。",
+          "points": 7,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "乘以元素宽度得到字节偏移。",
+          "points": 7,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        },
+        {
+          "criterion": "与基地址相加。",
+          "points": 6,
+          "evidence": "阅卷时依据学生过程作答核对；同义正确表述可得分"
+        }
+      ],
+      "reference_answer": "218。",
+      "common_error_feedback": [
+        "行优先偏移公式 i*n+j。",
+        "乘以元素宽度得到字节偏移。",
+        "与基地址相加。"
+      ]
+    }
+  ],
+  "partial_credit_policy": "非客观题按 criteria 分项给分；答案等价且推理正确时允许给分；仅结论正确但缺少题目要求的过程时，按对应评分点给分。",
+  "review_status": "draft_human_review_required"
+}

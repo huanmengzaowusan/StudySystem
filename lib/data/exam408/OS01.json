@@ -1,0 +1,200 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "OS",
+  "title": "操作系统"
+ },
+ "chapter": {
+  "id": "OS01",
+  "title": "操作系统概述",
+  "summary": "理解操作系统的目标、四大特征与资源管理职能，掌握系统调用与用户态/内核态的切换机制，理清中断、异常与系统调用三者关系及系统启动流程。",
+  "learning_objectives": [],
+  "exam_points": [
+   "操作系统四大特征",
+   "系统调用与双态切换",
+   "中断、异常与系统调用关系"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "OS01-01",
+   "title": "操作系统概念与功能",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS01-01-K01",
+    "OS01-01-K02",
+    "OS01-01-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "OS01-02",
+   "title": "操作系统结构与运行",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "OS01-02-K01",
+    "OS01-02-K02",
+    "OS01-02-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "OS01-01-K01",
+   "title": "操作系统目标、作用与基本特征",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "操作系统是管理系统资源、控制程序执行、方便用户使用的系统软件；四大资源管理职能为处理机管理、存储器管理、设备管理与文件管理。",
+   "explanation": "目标包含方便性（提供命令、图形与系统调用接口）、有效性（提高资源利用率与吞吐量）、可扩充性与开放性。OS 是裸机之上的第一层扩充，把难用的硬件抽象成进程、文件、虚拟内存等易用概念。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "操作系统本身也是程序，但其代码运行在内核态，拥有全部特权"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS01-01-K02",
+   "title": "并发、共享、虚拟、异步",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "操作系统四大特征：并发——多个事件宏观同时、微观交替；共享——资源可被多进程共同使用，分互斥共享与同时访问；虚拟——一个物理实体映射为多个逻辑对应物；异步——进程以不可预知的速度推进。",
+   "explanation": "并发与共享互为存在条件：资源共享使并发成为可能，并发要求对共享进行管理。虚拟的典型例子：SPOOLing 把一台打印机虚拟成多台逻辑打印机，虚拟存储把磁盘空间扩充进主存。异步性要求并发执行结果可再现，这正是同步机制要解决的问题。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "并行是真正同时执行（多核），并发是交替执行（宏观同时）"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS01-01-K03",
+   "title": "系统调用与用户态/内核态",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "系统调用是操作系统提供给应用程序的受控服务入口；CPU 分用户态与内核态，特权指令仅内核态可执行，系统调用通过陷入（trap）指令完成态切换。",
+   "explanation": "过程：程序传参 → 执行陷入指令 → 切换到内核态 → 内核按系统调用号分派服务例程 → 返回用户态。双态机制保护系统：应用程序无法直接操作硬件或越权访问内存。库函数可能封装系统调用（如 printf 最终调 write），也可能是纯用户态实现（如 strlen）。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "陷入是主动的（系统调用），缺页等异常是被动的——都会切内核态"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS01-02-K01",
+   "title": "操作系统内核与系统程序",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "内核是常驻内存、最贴近硬件的 OS 部分，包含时钟管理、中断处理、原语（不可中断的原子操作）与资源管理功能；shell、系统库等系统程序不属于内核。",
+   "explanation": "宏内核把主要功能都放进内核（Linux 风格，性能好但耦合高）；微内核只保留最基本机制、其余功能以用户态服务进程实现（消息传递通信，健壮但开销大）。原语保证操作的原子性，是态切换与并发控制的基础。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "微内核的功能在用户态服务进程里，不在内核地址空间"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS01-02-K02",
+   "title": "中断、异常与系统调用的关系",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "中断由 CPU 以外的事件异步触发（时钟、设备 I/O）；异常由当前指令同步产生（缺页、除零、陷入）；系统调用借助异常中的「陷入」机制进入内核。",
+   "explanation": "三者都引发态切换：保存现场 → 分派处理 → 返回恢复。时钟中断驱动时间片轮转与调度决策；缺页异常触发调页；系统调用是程序主动请求内核服务。区分同步/异步对调试与可靠性设计很重要。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "系统调用本质上是一种软件异常（陷入），与硬件中断共用同一套处理框架"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "OS01-02-K03",
+   "title": "操作系统启动与运行机制概览",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "启动流程：上电自检（BIOS/UEFI）→ 加载引导程序（GRUB 等）→ 装载 OS 内核到内存 → 内核初始化（建中断向量表、数据结构、创建初始进程）→ 进入用户态启动 init 与登录 shell。",
+   "explanation": "运行机制围绕事件驱动：中断与异常驱动内核执行，系统调用衔接用户程序与内核服务。理解启动过程有助于定位引导故障与理解「内核如何第一次跑起来」。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "引导程序必须装在被 BIOS/UEFI 认识的位置（MBR/ESP），否则无法加载内核"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/OS.json"
+ }
+}

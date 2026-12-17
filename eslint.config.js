@@ -1,7 +1,7 @@
 import globals from 'globals';
 
 export default [
-  { ignores: ['node_modules/**', 'coverage/**'] },
+  { ignores: ['node_modules/**', 'coverage/**', 'client.js', '.workbuddy/**'] },
   {
     files: ['**/*.js', '**/*.mjs'],
     languageOptions: {
@@ -26,16 +26,15 @@ export default [
     },
   },
   {
-    // 浏览器端单文件：由 DSH 模块加载器注入，require 来自工厂参数；
-    // 不做 import/export，按 script 解析。
-    files: ['client.js'],
+    // 浏览器端源码：由 esbuild 打包成根目录 client.js（构建产物，见 tools/build-client.mjs）。
+    // React 走 import；各科目 / 模块面板会有意复用 React / h / accentStyle 等名字，属于命名空间用法。
+    files: ['client/**/*.js'],
     languageOptions: {
       ecmaVersion: 2023,
-      sourceType: 'script',
-      globals: { ...globals.browser, require: 'readonly' },
+      sourceType: 'module',
+      globals: { ...globals.browser },
     },
     rules: {
-      // 各科目 / 模块面板 IIFE 会有意复用 React / h 等名字，属于单文件内的命名空间。
       'no-shadow': 'off',
     },
   },

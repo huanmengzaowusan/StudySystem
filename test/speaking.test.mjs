@@ -318,8 +318,8 @@ test('客户端注册口语面板并渲染两栏、框架与复盘笔记', async
   speaking.saveSpeakingNote('cet4-self-intro', noteText)
 
   const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
-  assert.ok(code.includes("moduleId === 'speaking'"), '模块路由应包含 speaking')
-  assert.ok(code.includes('exports.SpeakingPanel'), '应导出 SpeakingPanel')
+  assert.ok(/moduleId\s*===\s*.speaking./.test(code), '模块路由应包含 speaking')
+  assert.ok(/SpeakingPanel/.test(code), '应导出 SpeakingPanel')
   assert.ok(code.includes('ds-write-textarea'), '口语面板应提供复盘笔记编辑器')
   assert.ok(code.includes('ds-speak-framework'), '口语面板应展示表达框架')
   assert.ok(code.includes('ds-speak-note'), '口语面板应展示复盘区')

@@ -335,8 +335,8 @@ test('客户端注册翻译面板并渲染原文、译文、参考与逐句拆�
   translation.saveTranslationDraft('cet4-tea-culture', draftText)
 
   const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
-  assert.ok(code.includes("moduleId === 'translation'"), '模块路由应包含 translation')
-  assert.ok(code.includes('exports.TranslationPanel'), '应导出 TranslationPanel')
+  assert.ok(/moduleId\s*===\s*.translation./.test(code), '模块路由应包含 translation')
+  assert.ok(/TranslationPanel/.test(code), '应导出 TranslationPanel')
   assert.ok(code.includes('ds-trans-src'), '翻译面板应展示中文原文')
   assert.ok(code.includes('ds-trans-ref'), '翻译面板应展示参考译文')
   assert.ok(code.includes('ds-trans-seg'), '翻译面板应展示逐句拆解')

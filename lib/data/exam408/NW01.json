@@ -1,0 +1,230 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "NW",
+  "title": "计算机网络"
+ },
+ "chapter": {
+  "id": "NW01",
+  "title": "计算机网络体系结构",
+  "summary": "掌握网络的组成与分类、三种交换技术的差异，能计算各类时延；理解协议三要素、OSI 与 TCP/IP 分层模型及封装过程。",
+  "learning_objectives": [],
+  "exam_points": [
+   "三种交换技术与时延计算",
+   "性能指标",
+   "OSI/TCP-IP 分层与封装"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "NW01-01",
+   "title": "网络概述",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW01-01-K01",
+    "NW01-01-K02",
+    "NW01-01-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "NW01-02",
+   "title": "体系结构与协议",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "NW01-02-K01",
+    "NW01-02-K02",
+    "NW01-02-K03",
+    "NW01-02-K04"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "NW01-01-K01",
+   "title": "计算机网络组成、功能与分类",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "计算机网络由硬件（主机、链路、交换设备）、软件（协议、应用与服务）与协议标准组成；按覆盖范围分 PAN、LAN、MAN、WAN；按拓扑分星形、总线、环形、网状。",
+   "explanation": "网络的核心功能是资源共享与数据通信；互联网本质是「网络的网络」，由各级 ISP 分层互联构成。拓扑影响可靠性与成本：网状可靠性最高、星形便于管理。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "互联网不是单一网络，而是无数自治系统互联而成"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW01-01-K02",
+   "title": "电路交换、报文交换、分组交换",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "三种交换技术：电路交换——先建立独占通路再通信（电话网），实时性好、线路利用率低；报文交换——整个报文存储转发，无需建立连接但延迟大；分组交换——把报文切分成小分组存储转发，灵活高效，是互联网的基础。",
+   "explanation": "分组交换相比报文交换：首分组可立即转发（流水）、缓冲需求小、出错重传代价小；代价是每个分组都带首部开销与排队时延。比较题通常给线路速率、报文长度、分组大小，逐项算发送时延。",
+   "derivation": [],
+   "formulas": [
+    "电路交换总时间 ≈ 建立时间 + 报文/速率",
+    "分组交换（忽略传播）≈ 分组数 × L/R + (k−1) 跳 × L/R"
+   ],
+   "pitfalls": [
+    "分组交换的首个分组无需等整个报文组装，这是它比报文交换快的原因"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW01-01-K03",
+   "title": "性能指标：带宽、时延、吞吐量、丢包率",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "性能指标：带宽（链路最高速率 b/s 或频带 Hz）、吞吐量（实际观测速率）、时延 = 发送时延 + 传播时延 + 处理时延 + 排队时延、丢包率。",
+   "explanation": "发送时延 = 分组长度 ÷ 发送速率，与距离无关；传播时延 = 距离 ÷ 电磁波速率，与速率无关——两者独立存在，切勿混淆。排队时延随拥塞波动，是丢包的来源。高速链路缩短的是发送时延。",
+   "derivation": [],
+   "formulas": [
+    "发送时延 = L ÷ R",
+    "传播时延 = d ÷ v"
+   ],
+   "pitfalls": [
+    "「光纤里跑得更快」是错觉：提速改变的是发送时延，传播时延只由介质决定"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW01-02-K01",
+   "title": "网络协议三要素",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "网络协议三要素：语法——数据与控制信息的格式结构；语义——需要发出何种动作、做出何种应答；同步（时序）——事件实现顺序的详细说明。",
+   "explanation": "协议是水平的（对等实体间的通信规则），服务是垂直的（下层向上层提供的能力）。三要素共同约束通信的正确性：格式错（语法）、行为错（语义）、时序错（同步）都会导致失败。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "协议对等、服务垂直——判断题高频考点"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW01-02-K02",
+   "title": "OSI 七层与 TCP/IP 体系结构",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "OSI 七层：物理、数据链路、网络、传输、会话、表示、应用；TCP/IP 四层：网络接口、网际、传输、应用；教学常用五层模型（物理→链路→网络→传输→应用）折中。",
+   "explanation": "OSI 理论完善但实现复杂低效；TCP/IP 简洁实用成为事实标准。五层模型是考试标准框架：链路层交付帧、网络层交付分组（IP）、传输层交付段（TCP/UDP）并提供进程到进程通信。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "会话层、表示层的功能在 TCP/IP 中被并入应用层实现"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW01-02-K03",
+   "title": "分层、封装、服务、接口与协议",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "发送端数据自上而下逐层添加首部（封装），接收端逐层剥离（解封装）；服务原语四类：请求、指示、响应、证实。",
+   "explanation": "PDU 命名：报文（应用层）、段（TCP）、数据报（IP）、帧（链路层）、比特（物理层）。每层只处理本层首部，上层 payload 对下层透明——这正是「分层」解耦的意义。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "封装顺序不可乱：应用数据 → TCP 段 → IP 数据报 → 链路帧"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "NW01-02-K04",
+   "title": "各层典型设备、地址与协议",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "各层典型设备与地址：物理层——中继器/集线器（比特，无地址）；链路层——网桥/交换机（帧，MAC 地址）；网络层——路由器/三层交换机（分组，IP 地址）；传输层及以上在主机端系统实现（端口、TCP/UDP、HTTP）。",
+   "explanation": "交换机隔离冲突域（每个端口一个），路由器隔离广播域。地址对应关系：MAC 在链路层寻址、IP 在网络层寻址、端口在传输层寻址进程。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "集线器不隔离冲突域；交换机不隔离广播域（VLAN 除外）"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/NW.json"
+ }
+}

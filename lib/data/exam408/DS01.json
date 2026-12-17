@@ -1,0 +1,950 @@
+{
+  "schema_version": "1.1",
+  "course": {
+    "id": "DS",
+    "title": "数据结构"
+  },
+  "chapter": {
+    "id": "DS01",
+    "title": "绪论",
+    "level": "基础",
+    "summary": "建立数据结构基本概念、逻辑结构与存储结构、抽象数据类型、算法特性和复杂度分析基础。",
+    "learning_objectives": [
+      "区分数据、数据元素、数据项和数据对象",
+      "区分逻辑结构、存储结构和数据运算",
+      "识别集合、线性、树形和图状逻辑结构",
+      "理解顺序、链式、索引和散列存储",
+      "理解 ADT 的抽象定义与实现分离",
+      "掌握算法基本特性",
+      "分析常见循环与简单递归的时间和辅助空间复杂度"
+    ],
+    "exam_points": [
+      "数据结构基本概念",
+      "算法基本概念",
+      "算法时间复杂度和空间复杂度分析"
+    ],
+    "review_status": "draft",
+    "source_refs": [
+      {
+        "kind": "public_reference",
+        "label": "408 数据结构基础概念教学样板（平台原创整理）",
+        "verification_status": "pending"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "DS01-01",
+      "title": "数据结构基本概念",
+      "summary": "建立数据、数据元素、数据项、数据对象和数据结构的术语体系。",
+      "body": [],
+      "knowledge_ids": [
+        "DS01-01-K01",
+        "DS01-01-K02",
+        "DS01-01-K03",
+        "DS01-01-K04"
+      ],
+      "example_ids": [
+        "DS01-EX001"
+      ],
+      "exercise_ids": []
+    },
+    {
+      "id": "DS01-02",
+      "title": "逻辑结构",
+      "summary": "从抽象关系角度区分常见逻辑结构。",
+      "body": [],
+      "knowledge_ids": [
+        "DS01-02-K01",
+        "DS01-02-K02",
+        "DS01-02-K03",
+        "DS01-02-K04"
+      ],
+      "example_ids": [
+        "DS01-EX002"
+      ],
+      "exercise_ids": []
+    },
+    {
+      "id": "DS01-03",
+      "title": "存储结构",
+      "summary": "理解逻辑关系在计算机存储器中的表示方式。",
+      "body": [],
+      "knowledge_ids": [
+        "DS01-03-K01",
+        "DS01-03-K02",
+        "DS01-03-K03",
+        "DS01-03-K04"
+      ],
+      "example_ids": [],
+      "exercise_ids": []
+    },
+    {
+      "id": "DS01-04",
+      "title": "数据类型与抽象数据类型",
+      "summary": "理解数据类型、ADT，以及逻辑定义与实现之间的边界。",
+      "body": [],
+      "knowledge_ids": [
+        "DS01-04-K01",
+        "DS01-04-K02"
+      ],
+      "example_ids": [],
+      "exercise_ids": [
+        "DS01-Q001"
+      ]
+    },
+    {
+      "id": "DS01-05",
+      "title": "算法基本概念",
+      "summary": "掌握算法定义、特性以及算法与程序的区别。",
+      "body": [],
+      "knowledge_ids": [
+        "DS01-05-K01",
+        "DS01-05-K02",
+        "DS01-05-K03"
+      ],
+      "example_ids": [],
+      "exercise_ids": []
+    },
+    {
+      "id": "DS01-06",
+      "title": "算法复杂度分析",
+      "summary": "使用基本操作计数和渐进分析比较算法资源增长。",
+      "body": [],
+      "knowledge_ids": [
+        "DS01-06-K01",
+        "DS01-06-K02",
+        "DS01-06-K03",
+        "DS01-06-K04",
+        "DS01-06-K05",
+        "DS01-06-K06"
+      ],
+      "example_ids": [
+        "DS01-EX003",
+        "DS01-EX004",
+        "DS01-EX005"
+      ],
+      "exercise_ids": [
+        "DS01-Q002",
+        "DS01-Q003"
+      ]
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "DS01-01-K01",
+      "title": "数据",
+      "content_tag": "syllabus_core",
+      "difficulty": "L1",
+      "definition": "数据是信息的载体，是能够被计算机识别、存储和加工的对象。",
+      "explanation": "数据可以表现为数值、字符、图像编码或音频采样值。研究数据结构时，重点不是数据的业务含义，而是数据如何组织以及元素之间具有什么关系。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-01-K02",
+      "title": "数据元素与数据项",
+      "content_tag": "syllabus_core",
+      "difficulty": "L2",
+      "definition": "数据元素是数据的基本单位，通常作为一个整体进行考虑；数据项是组成数据元素、具有独立含义的最小单位。",
+      "explanation": "学生记录可作为一个数据元素；学号、姓名、专业、成绩可作为数据项。“最小”依赖当前抽象层次，姓名字段内部仍可继续研究字符序列。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "把数据元素和数据项视为同一层次。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-01-K03",
+      "title": "数据对象",
+      "content_tag": "syllabus_core",
+      "difficulty": "L1",
+      "definition": "数据对象是性质相同的数据元素的集合。",
+      "explanation": "某校学生记录集合可以构成学生数据对象。数据对象强调元素的共同性质，不自动规定元素之间的线性或层次关系。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-01-K04",
+      "title": "数据结构及其三要素",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "数据结构是相互之间存在一种或多种特定关系的数据元素的集合。",
+      "explanation": "分析数据结构时分别考察逻辑结构、存储结构和数据运算。逻辑结构描述关系，存储结构描述计算机中的表示，运算描述允许执行的处理。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "把数据结构仅理解为存储方式。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-02-K01",
+      "title": "集合结构",
+      "content_tag": "teaching_explanation",
+      "difficulty": "L1",
+      "definition": "集合结构中，除同属一个集合外，数据元素之间没有其他明确关系。",
+      "explanation": "集合中的元素通常不强调先后次序。分类依据是元素之间定义的关系，而不是它们在屏幕上的摆放形式。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-02-K02",
+      "title": "线性结构",
+      "content_tag": "syllabus_core",
+      "difficulty": "L2",
+      "definition": "线性结构中的元素存在一对一的前后关系。",
+      "explanation": "除首元素和尾元素外，每个元素通常有唯一直接前驱和唯一直接后继。线性表、栈、队列和字符串均可体现线性关系。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "线性结构不等于顺序存储。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-02-K03",
+      "title": "树形结构",
+      "content_tag": "syllabus_core",
+      "difficulty": "L2",
+      "definition": "树形结构中的元素具有层次关系，通常体现一对多的父子关系。",
+      "explanation": "文件目录、组织结构和树均可用树形关系建模。树的具体性质将在树与二叉树章节系统学习。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-02-K04",
+      "title": "图状结构",
+      "content_tag": "syllabus_core",
+      "difficulty": "L2",
+      "definition": "图状结构中的元素之间存在多对多关系。",
+      "explanation": "社交网络、道路网络和通信拓扑可抽象为图。一个元素可能与多个其他元素建立关系。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-03-K01",
+      "title": "顺序存储",
+      "content_tag": "syllabus_core",
+      "difficulty": "L2",
+      "definition": "顺序存储将逻辑上相邻的元素存放在物理位置相邻的存储单元中。",
+      "explanation": "通常借助数组实现，支持按下标随机访问；插入或删除中间元素可能需要移动后续元素，并通常要求连续空间。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "不要把顺序存储的随机访问优势误认为所有操作都是常数时间。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-03-K02",
+      "title": "链式存储",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "链式存储通过结点保存数据元素，并通过指针或链接关系表示元素之间的关系。",
+      "explanation": "结点物理位置不要求连续。已定位操作位置后，修改链接通常为常数次操作；但若需先遍历查找位置，查找本身可能是线性时间。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "不能笼统声称链表任意插入删除都是 O(1)。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-03-K03",
+      "title": "索引存储",
+      "content_tag": "teaching_explanation",
+      "difficulty": "L2",
+      "definition": "索引存储在保存数据的同时建立索引表，以辅助定位数据。",
+      "explanation": "索引可以减少定位成本，但需要额外空间，并产生索引建立和维护成本。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-03-K04",
+      "title": "散列存储",
+      "content_tag": "teaching_explanation",
+      "difficulty": "L2",
+      "definition": "散列存储通过散列函数将关键字映射到存储位置。",
+      "explanation": "散列可实现高效查找，但必须处理不同关键字映射到同一位置的冲突；具体冲突处理方法后续查找章节展开。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-04-K01",
+      "title": "数据类型",
+      "content_tag": "teaching_explanation",
+      "difficulty": "L1",
+      "definition": "数据类型是一组值的集合以及定义在这些值上的一组操作。",
+      "explanation": "整数类型不仅规定可表示的整数值范围，也规定可执行的算术和比较操作。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-04-K02",
+      "title": "抽象数据类型（ADT）",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "抽象数据类型由数据对象、数据对象之间的关系以及一组操作组成，描述数据的逻辑特性和操作规范。",
+      "explanation": "ADT强调“是什么”和“能做什么”，不限定内部存储实现。例如栈可以用顺序存储或链式存储实现，只要满足后进先出语义和操作约定。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "把某一种具体实现误当成 ADT 本身。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-05-K01",
+      "title": "算法定义与基本特性",
+      "content_tag": "syllabus_core",
+      "difficulty": "L2",
+      "definition": "算法是为解决特定问题而规定的有限操作步骤序列。",
+      "explanation": "基本特性包括有穷性、确定性、可行性、输入和输出。作为解决特定问题的算法，应在有限步骤后结束。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "把可长期运行的服务程序与解决特定输入问题的算法混为一谈。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-05-K02",
+      "title": "算法与程序的区别",
+      "content_tag": "teaching_explanation",
+      "difficulty": "L2",
+      "definition": "算法是解决问题的方法和步骤；程序是算法用程序设计语言实现后的具体形式。",
+      "explanation": "程序可能因服务循环、等待外部事件等原因长期运行；算法概念强调有限步骤完成问题求解。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-05-K03",
+      "title": "算法评价目标",
+      "content_tag": "teaching_explanation",
+      "difficulty": "L2",
+      "definition": "算法评价通常关注正确性、可读性、健壮性、时间效率和空间效率。",
+      "explanation": "这些目标可能相互制约。实际设计需要结合输入规模、资源限制和问题要求进行权衡。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-06-K01",
+      "title": "输入规模与基本操作计数",
+      "content_tag": "syllabus_core",
+      "difficulty": "L2",
+      "definition": "复杂度分析研究输入规模 n 增大时，算法资源消耗如何增长。",
+      "explanation": "先确定输入规模，再选择基本操作，统计其执行次数。不能简单用源代码行数代表运行时间。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-06-K02",
+      "title": "大 O 与渐进增长阶",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "若存在正常数 c 和 n₀，使 n≥n₀ 时 0≤f(n)≤c·g(n)，则 f(n)=O(g(n))。",
+      "explanation": "大 O 表示渐进上界。分析时通常忽略常数因子和低阶项；Θ 表示渐进紧确界，常用于描述精确增长阶。",
+      "derivation": [
+        "由定义可知，大 O 关注 n 足够大时的增长上界。"
+      ],
+      "formulas": [
+        "O(1)、O(log n)、O(n)、O(n log n)、O(n²)、O(2ⁿ)"
+      ],
+      "pitfalls": [
+        "O(n) 不表示运行时间恰好等于 n。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-06-K03",
+      "title": "循环与嵌套循环复杂度",
+      "content_tag": "syllabus_core",
+      "difficulty": "L4",
+      "definition": "循环复杂度由循环迭代次数及每次迭代的基本操作量共同决定。",
+      "explanation": "单层执行 n 次为 Θ(n)；两层各执行 n 次为 Θ(n²)；循环变量每次乘 2，迭代次数通常为 Θ(log n)；三角形循环需用求和式计数。",
+      "derivation": [
+        "例如 1+2+…+n=n(n+1)/2，因此三角形循环为 Θ(n²)。"
+      ],
+      "formulas": [
+        "Σ(i=1..n)i=n(n+1)/2"
+      ],
+      "pitfalls": [
+        "嵌套循环不一定就是 O(n²)，必须分析各层边界和变化方式。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-06-K04",
+      "title": "最好、最坏与平均情况",
+      "content_tag": "teaching_explanation",
+      "difficulty": "L3",
+      "definition": "最好、最坏和平均情况分别描述给定规模输入中执行次数的最小值、最大值和按概率分布计算的期望值。",
+      "explanation": "平均情况必须有输入概率模型作为依据；题目没有给定概率条件时，不应随意把平均情况当作最坏情况。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-06-K05",
+      "title": "辅助空间复杂度",
+      "content_tag": "syllabus_core",
+      "difficulty": "L3",
+      "definition": "空间复杂度描述算法运行时所需存储空间随输入规模增长的趋势。",
+      "explanation": "分析时要明确是否计入输入本身。辅助空间通常关注算法额外申请的空间以及递归调用栈。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "遍历输入数组不意味着辅助空间是 O(n)。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-06-K06",
+      "title": "简单递归复杂度入门",
+      "content_tag": "teaching_explanation",
+      "difficulty": "L3",
+      "definition": "递归算法的资源消耗取决于递归调用次数、每次调用的非递归工作量和递归深度。",
+      "explanation": "例如 f(n) 调用 f(n−1) 直至 n≤1，调用层数为 Θ(n)，若每层常数工作则时间为 Θ(n)；递归栈深度为 Θ(n)，辅助空间也为 Θ(n)。",
+      "derivation": [],
+      "formulas": [],
+      "pitfalls": [
+        "不能只算递归函数体局部变量而忽略调用栈。"
+      ],
+      "prerequisites": [],
+      "related": [],
+      "source_refs": [
+        {
+          "kind": "public_reference",
+          "label": "408 数据结构基础概念教学样板（平台原创整理）",
+          "verification_status": "pending"
+        }
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "examples": [
+    {
+      "id": "DS01-EX001",
+      "section_id": "DS01-01",
+      "knowledge_ids": [
+        "DS01-01-K02",
+        "DS01-01-K03"
+      ],
+      "type": "single_choice",
+      "difficulty": "L1",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创教学内容与原创练习",
+        "verification_status": "not_applicable"
+      },
+      "stem": "某学生信息系统中，每名学生记录包含学号、姓名、专业和成绩。下列说法正确的是？",
+      "options": [
+        "A. 学号是数据对象",
+        "B. 一名学生的完整记录可以看作一个数据元素",
+        "C. 所有学生记录之间必然构成树形结构",
+        "D. 姓名字段不能作为数据项"
+      ],
+      "answer": "B",
+      "solution_steps": [
+        {
+          "step": "将一名学生的完整记录视为整体。",
+          "reason": "数据元素通常作为一个整体进行考虑。"
+        },
+        {
+          "step": "识别记录内部字段。",
+          "reason": "学号、姓名、专业和成绩是该数据元素的数据项。"
+        },
+        {
+          "step": "判断集合关系。",
+          "reason": "所有学生记录并不会自动形成树形关系。"
+        }
+      ],
+      "scoring_points": [
+        "正确区分数据元素与数据项"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-EX002",
+      "section_id": "DS01-02",
+      "knowledge_ids": [
+        "DS01-02-K02",
+        "DS01-03-K02"
+      ],
+      "type": "single_choice",
+      "difficulty": "L2",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创教学内容与原创练习",
+        "verification_status": "not_applicable"
+      },
+      "stem": "单链表结点在内存中不连续，但通过 next 指针依次连接。其逻辑结构属于？",
+      "options": [
+        "A. 集合结构",
+        "B. 线性结构",
+        "C. 树形结构",
+        "D. 图状结构"
+      ],
+      "answer": "B",
+      "solution_steps": [
+        {
+          "step": "先判断元素之间的逻辑关系。",
+          "reason": "结点按前后次序连接，体现一对一的线性关系。"
+        },
+        {
+          "step": "排除物理位置因素。",
+          "reason": "物理地址不连续是存储结构特征，不改变逻辑结构。"
+        }
+      ],
+      "scoring_points": [
+        "区分逻辑结构与存储结构"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-EX003",
+      "section_id": "DS01-06",
+      "knowledge_ids": [
+        "DS01-06-K02",
+        "DS01-06-K03"
+      ],
+      "type": "single_choice",
+      "difficulty": "L3",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创教学内容与原创练习",
+        "verification_status": "not_applicable"
+      },
+      "stem": "分析代码的时间复杂度：for (int i=1;i<n;i*=2) for (int j=0;j<n;j++) count++;",
+      "options": [
+        "A. O(n)",
+        "B. O(log n)",
+        "C. O(n log n)",
+        "D. O(n²)"
+      ],
+      "answer": "C",
+      "solution_steps": [
+        {
+          "step": "分析外层循环。",
+          "reason": "i 每轮乘 2，达到 n 前迭代 Θ(log n) 次。"
+        },
+        {
+          "step": "分析内层循环。",
+          "reason": "每次外层迭代内层执行 n 次。"
+        },
+        {
+          "step": "相乘得到总次数。",
+          "reason": "Θ(n)·Θ(log n)=Θ(n log n)。"
+        }
+      ],
+      "scoring_points": [
+        "正确判断外层迭代次数",
+        "正确组合嵌套循环工作量"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-EX004",
+      "section_id": "DS01-06",
+      "knowledge_ids": [
+        "DS01-06-K03"
+      ],
+      "type": "calculation",
+      "difficulty": "L3",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创教学内容与原创练习",
+        "verification_status": "not_applicable"
+      },
+      "stem": "代码中外层 i 从 0 到 n−1，内层 j 从 i 到 n−1，每次执行一次基本操作。求总执行次数和时间复杂度。",
+      "answer": "总执行次数为 n+(n−1)+…+1=n(n+1)/2，因此时间复杂度为 Θ(n²)。",
+      "solution_steps": [
+        {
+          "step": "固定 i，计算内层执行次数。",
+          "reason": "j 从 i 到 n−1，执行 n−i 次。"
+        },
+        {
+          "step": "对所有 i 求和。",
+          "reason": "T(n)=Σ(i=0..n−1)(n−i)=n+(n−1)+…+1。"
+        },
+        {
+          "step": "化简求和式。",
+          "reason": "T(n)=n(n+1)/2，最高阶项为 n²/2。"
+        }
+      ],
+      "scoring_points": [
+        "正确列出求和式",
+        "正确化简并给出 Θ(n²)"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-EX005",
+      "section_id": "DS01-06",
+      "knowledge_ids": [
+        "DS01-06-K05"
+      ],
+      "type": "analysis",
+      "difficulty": "L2",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创教学内容与原创练习",
+        "verification_status": "not_applicable"
+      },
+      "stem": "算法仅使用固定数量的整型变量遍历输入数组，不申请与 n 有关的新数组，也不递归。若不计输入数组本身，辅助空间复杂度是多少？",
+      "answer": "O(1)。",
+      "solution_steps": [
+        {
+          "step": "确定统计口径。",
+          "reason": "题目明确不计输入数组本身。"
+        },
+        {
+          "step": "统计额外空间。",
+          "reason": "固定数量的变量不随 n 增长。"
+        }
+      ],
+      "scoring_points": [
+        "明确辅助空间口径",
+        "得出常数阶"
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "DS01-Q001",
+      "section_id": "DS01-04",
+      "knowledge_ids": [
+        "DS01-04-K02"
+      ],
+      "type": "single_choice",
+      "difficulty": "L2",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创教学内容与原创练习",
+        "verification_status": "not_applicable"
+      },
+      "stem": "以下哪项最能体现抽象数据类型的思想？",
+      "options": [
+        "A. 要求所有栈都必须用数组实现",
+        "B. 只规定栈的逻辑特性和基本操作，不限定具体存储实现",
+        "C. 只规定元素在内存中的物理地址",
+        "D. 规定所有操作必须具有相同时间复杂度"
+      ],
+      "answer": "B",
+      "solution_steps": [
+        {
+          "step": "判断 ADT 关注的层次。",
+          "reason": "ADT 规定数据对象、关系和操作规范，不强制具体实现。"
+        }
+      ],
+      "scoring_points": [
+        "理解抽象定义与具体实现分离"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-Q002",
+      "section_id": "DS01-06",
+      "knowledge_ids": [
+        "DS01-06-K03"
+      ],
+      "type": "calculation",
+      "difficulty": "L3",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创教学内容与原创练习",
+        "verification_status": "not_applicable"
+      },
+      "stem": "分析循环：for (int i=1;i<=n;i++) for (int j=1;j<=i;j*=2) work(); 求总时间复杂度。",
+      "answer": "Θ(n log n)。",
+      "solution_steps": [
+        {
+          "step": "固定 i。",
+          "reason": "内层 j 每次乘 2，执行 Θ(log i) 次。"
+        },
+        {
+          "step": "累加所有 i。",
+          "reason": "T(n)=Σ(i=1..n)Θ(log i)，上界为 O(n log n)，后半段 i≥n/2 时每项为 Θ(log n)，得到 Ω(n log n)。"
+        }
+      ],
+      "scoring_points": [
+        "正确识别内层对数迭代",
+        "给出求和上下界或等价论证"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "DS01-Q003",
+      "section_id": "DS01-06",
+      "knowledge_ids": [
+        "DS01-06-K02"
+      ],
+      "type": "analysis",
+      "difficulty": "L2",
+      "origin": "original",
+      "source": {
+        "kind": "original_content",
+        "label": "平台原创教学内容与原创练习",
+        "verification_status": "not_applicable"
+      },
+      "stem": "算法 A 的运行时间为 3n²+5n+8，算法 B 的运行时间为 100n+1000。比较其渐进增长阶。",
+      "answer": "A 为 Θ(n²)，B 为 Θ(n)，B 的渐进增长更慢；但对较小 n，不能仅凭阶数断言其实际运行时间更短。",
+      "solution_steps": [
+        {
+          "step": "分别保留最高阶项。",
+          "reason": "A 的最高阶项为 n²，B 的最高阶项为 n。"
+        },
+        {
+          "step": "比较增长阶。",
+          "reason": "线性增长比平方增长慢。"
+        },
+        {
+          "step": "说明渐进结论边界。",
+          "reason": "常数项和低阶项仍可能影响有限规模输入下的实际耗时。"
+        }
+      ],
+      "scoring_points": [
+        "正确判断增长阶",
+        "说明渐进分析不等同于所有 n 下的实际快慢"
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "relations": [],
+  "metadata": {
+    "created_at": "2026-12-16",
+    "version": "1.1.0",
+    "status": "draft"
+  }
+}

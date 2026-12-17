@@ -218,12 +218,12 @@ test('宿主接口可读取习概知识库', async () => {
 
 test('客户端注册习概面板并导出组件', async () => {
   const code = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8')
-  assert.ok(code.includes("moduleId === 'xi-gai'"), '模块路由应包含 xi-gai')
+  assert.ok(/moduleId\s*===\s*.xi-gai./.test(code), '模块路由应包含 xi-gai')
   assert.ok(code.includes('/politicsdb'), '面板应使用 politicsdb 接口')
   assert.ok(code.includes('核心表述'), '专题应渲染核心表述')
   assert.ok(code.includes('材料分析'), '专题应渲染材料分析')
   assert.ok(code.includes('课后思考'), '专题应渲染课后思考')
-  assert.ok(code.includes('exports.XiGaiPanel'), '应导出 XiGaiPanel')
+  assert.ok(/XiGaiPanel/.test(code), '应导出 XiGaiPanel')
 
   let captured = null
   globalThis.window = {

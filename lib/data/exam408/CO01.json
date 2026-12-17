@@ -1,0 +1,206 @@
+{
+ "schema_version": 1,
+ "course": {
+  "id": "CO",
+  "title": "计算机组成原理"
+ },
+ "chapter": {
+  "id": "CO01",
+  "title": "计算机系统概述",
+  "summary": "建立计算机系统层次结构概念，掌握存储程序思想、五大部件与指令执行基本流程，学会用吞吐率、响应时间、CPI 等指标量化性能并运用 Amdahl 定律分析优化收益。",
+  "learning_objectives": [],
+  "exam_points": [
+   "计算机系统层次结构与软硬件等价",
+   "性能指标与 CPU 执行时间计算",
+   "Amdahl 定律与优化分析",
+   "存储程序思想与五大部件",
+   "指令执行过程与数据通路"
+  ],
+  "review_status": "draft",
+  "source_refs": [
+   {
+    "kind": "generated_outline",
+    "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+    "verification_status": "pending"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "CO01-01",
+   "title": "计算机发展与性能指标",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO01-01-K01",
+    "CO01-01-K02",
+    "CO01-01-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  },
+  {
+   "id": "CO01-02",
+   "title": "冯·诺依曼结构与系统组成",
+   "summary": "",
+   "body": [],
+   "knowledge_ids": [
+    "CO01-02-K01",
+    "CO01-02-K02",
+    "CO01-02-K03"
+   ],
+   "example_ids": [],
+   "exercise_ids": []
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "CO01-01-K01",
+   "title": "计算机硬件、软件与层次结构",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "计算机系统由硬件与软件两部分组成，软硬件在逻辑功能上等价；系统按裸机—操作系统—实用程序—应用层等多级层次组织。",
+   "explanation": "硬件提供运算器、控制器、存储器与 I/O 设备等物理基础，软件分为系统软件与应用软件。分层的目的是逐层屏蔽底层细节：每层向上层提供更友好的接口。软硬件逻辑等价意味着同一功能既可硬件实现也可软件实现，取舍标准是性能、成本与灵活性。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "「软硬件逻辑等价」不是指性能相同，而是指功能可以互相替代实现"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO01-01-K02",
+   "title": "吞吐率、响应时间、时钟周期、CPI、CPU 执行时间",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "核心性能指标：吞吐率是单位时间完成的任务量；响应时间是从提交任务到完成的时间；CPU 执行时间 = 指令条数 × CPI × 时钟周期。",
+   "explanation": "时钟周期是 CPU 工作的最小时间单位，其倒数为频率（主频）；CPI 是每条指令平均时钟周期数。比较两台机器性能必须用相同 workload：主频高不代表更快，因为 CPI 与指令条数可能完全不同。常用衍生指标还有 MIPS 与 FLOPS。",
+   "derivation": [],
+   "formulas": [
+    "CPU 执行时间 = 指令条数 × CPI × 时钟周期",
+    "MIPS = 指令条数 ÷ (执行时间 × 10^6)",
+    "主频 = 1 ÷ 时钟周期"
+   ],
+   "pitfalls": [
+    "主频、CPI、指令数三者相互影响：编译优化减少指令数可能增大 CPI，不能孤立比较单一指标"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO01-01-K03",
+   "title": "Amdahl 定律与性能改进分析",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "Amdahl 定律：整体加速比 = 1 ÷ ((1−p) + p/s)，其中 p 是可优化部分耗时占比、s 是该部分的加速倍数；优化收益受未优化部分限制。",
+   "explanation": "即使把 90% 的执行时间加速 10 倍，总加速比也只有约 5.3 倍；未优化的 10% 决定了上限 1/(1−p)≈10 倍。它指导性能优化应优先投入耗时占比最大的部分，并提醒「快 100 倍的部件如果很少用到，整体几乎无感」。",
+   "derivation": [],
+   "formulas": [
+    "加速比 = 1 ÷ ((1−p) + p/s)"
+   ],
+   "pitfalls": [],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO01-02-K01",
+   "title": "存储程序思想与基本组成",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "冯·诺依曼机核心思想：指令与数据都以二进制形式同等地存放在存储器中，机器按地址自动地逐条取指并执行；由运算器、控制器、存储器、输入、输出五大部件组成。",
+   "explanation": "存储程序思想是计算机能够自动连续工作的根源，也是「通用」二字的来源。早期机器以运算器为中心，各部件都要经过运算器交换数据；现代结构以存储器为中心，通过总线连接各部件，减少数据搬运瓶颈。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "指令与数据不加区分地存在同一存储器中——区分责任由取指/取数阶段的访问时机承担"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO01-02-K02",
+   "title": "指令执行过程与数据通路概览",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "一条指令的执行分为取指令、分析（译码）、执行三个阶段；数据通路是数据在功能部件之间流动的路径，由组合逻辑与寄存器构成。",
+   "explanation": "取指阶段由 PC 提供地址，经 MAR/MDR 访存取出指令送入 IR；译码阶段识别操作码并定位操作数；执行阶段在 ALU 等部件完成运算，同时 PC 自动加上一条指令的字长指向下一条指令。数据通路的宽度与结构直接决定 CPU 速度与复杂度。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "PC 自增量等于本条指令的字节数（变长指令集如 x86 不是固定值）"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "CO01-02-K03",
+   "title": "计算机系统层次结构与软硬件功能分配",
+   "content_tag": "teaching_explanation",
+   "difficulty": "L2",
+   "definition": "计算机系统自下而上分为数字逻辑层、微程序层、传统机器（指令）层、操作系统层、汇编语言层、高级语言层与应用层。",
+   "explanation": "下三层由硬件或固件实现，其上各层由软件实现。软硬件功能分配要权衡效率与通用性：高频且性能敏感的操作（如乘法、访存管理）倾向硬件化，复杂灵活的功能（如文件管理）交给软件。虚拟机与翻译系统（编译、解释）贯穿各层。",
+   "derivation": [],
+   "formulas": [],
+   "pitfalls": [
+    "操作系统层位于传统机器层之上——应用程序无法越过它直接操纵硬件（保护机制）"
+   ],
+   "prerequisites": [],
+   "related": [],
+   "source_refs": [
+    {
+     "kind": "generated_outline",
+     "label": "基于考纲目录生成的教学正文（平台原创整理，待人工审核）",
+     "verification_status": "pending"
+    }
+   ],
+   "review_status": "draft"
+  }
+ ],
+ "examples": [],
+ "exercises": [],
+ "relations": [],
+ "metadata": {
+  "generated_from": "curriculum.json + outlines/CO.json"
+ }
+}

@@ -32,7 +32,8 @@
         "input() 读取一行并去掉行尾换行。",
         "f-string 用 f 前缀和花括号插入变量或表达式。",
         "print() 默认追加换行，不需要手动写换行符。"
-      ]
+      ],
+      "knowledge": "start"
     },
     {
       "id": "py-sum",
@@ -58,7 +59,8 @@
         "split() 按任意空白切分，默认去掉多余空格。",
         "map(int, ...) 对每个片段应用 int。",
         "Python 的整数没有固定上限，不会像 C 一样溢出。"
-      ]
+      ],
+      "knowledge": "start"
     },
     {
       "id": "py-max3",
@@ -84,7 +86,8 @@
         "max 可以接收可迭代对象，也可以接收多个位置参数。",
         "list(map(...)) 把迭代器物化为列表。",
         "输入数量不固定时，这种写法比逐个赋变量更稳。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-reverse",
@@ -110,7 +113,8 @@
         "切片不会修改原字符串，而是返回新字符串。",
         "三个参数分别是起点、终点和步长，省略起点终点表示全范围。",
         "步长为 -1 时从末尾向开头遍历。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-list-sum",
@@ -138,7 +142,8 @@
         "int(input()) 把整行转换为整数。",
         "sum 对可迭代对象求和，初始值为 0。",
         "题目保证第二行恰好有 n 个整数；需要校验时比较 len(values)。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-sort",
@@ -166,7 +171,8 @@
         "sorted 返回新列表，不修改原列表。",
         "print(*values) 把列表元素作为多个参数输出，默认用空格分隔。",
         "排序是稳定的，比较规则可以用 key 参数自定义。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-word-count",
@@ -192,7 +198,8 @@
         "split() 无参数时连续空白只算一个分隔符。",
         "split(\" \") 则会把连续空格切出空字符串，通常不是想要的结果。",
         "len 返回字符串、列表等对象的长度。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-frequency",
@@ -229,7 +236,8 @@
         "Counter 是 dict 的子类，键为元素，值为出现次数。",
         "items() 返回键值对视图，sorted 默认按键排序。",
         "列表推导式配合 range(n) 可以连续读取 n 行。"
-      ]
+      ],
+      "knowledge": "stdlib"
     },
     {
       "id": "py-unique",
@@ -257,7 +265,8 @@
         "set(values) 去掉重复元素。",
         "set 本身无序，需要排序后才能稳定输出。",
         "集合查找平均 O(1)，适合判断元素是否存在。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-palindrome",
@@ -283,7 +292,8 @@
         "条件表达式把 if / else 压缩成一行。",
         "切片反转会创建新字符串，时间复杂度 O(n)、空间复杂度 O(n)。",
         "需要原地判断时可以用双指针，额外空间 O(1)。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-struct-sort",
@@ -323,7 +333,8 @@
         "元组比较按元素依次进行，key 返回元组即可实现多级排序。",
         "成绩降序用 -score，姓名升序保持原样。",
         "list.sort 原地排序，sorted 返回新列表。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-list-remove",
@@ -355,7 +366,8 @@
         "列表推导式会创建新列表，不修改原列表。",
         "需要原地删除时可以用 while 循环反复 remove，但效率较低。",
         "print(*[]) 输出空行，符合题目要求。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-find-count",
@@ -389,7 +401,8 @@
         "count 和 index 都只遍历列表一次。",
         "index 找不到时会抛出 ValueError，因此先判断存在性。",
         "target in values 同样是线性查找。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-matrix",
@@ -422,7 +435,8 @@
         "外层列表推导式读取每一行，内层 map 转换列数据。",
         "转置不需要额外矩阵，直接按列输出即可。",
         "生成器表达式按需产生元素，print(*...) 自动用空格分隔。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-brackets",
@@ -460,7 +474,8 @@
         "栈的后进先出特性适合处理嵌套结构。",
         "右括号出现时栈不能为空，且栈顶必须是同类型左括号。",
         "扫描结束后栈必须为空，否则还有未闭合的左括号。"
-      ]
+      ],
+      "knowledge": "types"
     },
     {
       "id": "py-queue",
@@ -508,7 +523,8 @@
         "deque 两端插入删除都是 O(1)，比 list.pop(0) 更合适。",
         "判断队列是否为空再访问，避免 IndexError。",
         "操作名用字符串比较，未识别的操作直接忽略。"
-      ]
+      ],
+      "knowledge": "stdlib"
     },
     {
       "id": "py-class-student",
@@ -551,7 +567,8 @@
         "__init__ 负责初始化实例属性。",
         "@property 让 average 像字段一样访问，同时保留计算逻辑。",
         "parts[1:] 取出成绩片段，map 转换为整数列表。"
-      ]
+      ],
+      "knowledge": "oop"
     },
     {
       "id": "py-inherit-shape",
@@ -606,7 +623,8 @@
         "抽象基类不能直接实例化，子类必须实现抽象方法。",
         "多态让调用方只依赖 Shape.area，不关心具体形状。",
         "math.pi 提供双精度圆周率，格式说明符控制小数位。"
-      ]
+      ],
+      "knowledge": "oop"
     },
     {
       "id": "py-dataclass",
@@ -648,7 +666,8 @@
         "@dataclass 自动生成初始化方法。",
         "距离比较用平方和，避免开方带来的浮点误差。",
         "key 返回元组，实现距离、x、y 三级排序。"
-      ]
+      ],
+      "knowledge": "oop"
     },
     {
       "id": "py-operator-complex",
@@ -689,7 +708,8 @@
         "__add__ 让对象支持 + 运算符，返回新对象。",
         "__str__ 定义 print 和 str() 使用的人类可读格式。",
         "abs 保证虚部的数字部分非负，符号单独输出。"
-      ]
+      ],
+      "knowledge": "oop"
     },
     {
       "id": "py-generator",
@@ -721,7 +741,8 @@
         "含 yield 的函数返回生成器，调用时不会立即执行函数体。",
         "每次 next 或迭代时执行到下一个 yield。",
         "print(*生成器) 会依次消费全部元素。"
-      ]
+      ],
+      "knowledge": "advanced"
     },
     {
       "id": "py-decorator",
@@ -756,7 +777,8 @@
         "lru_cache 自动缓存参数组合与返回值。",
         "状态转移为 f(n) = f(n-1) + f(n-2)。",
         "记忆化后时间复杂度降为 O(n)。"
-      ]
+      ],
+      "knowledge": "advanced"
     },
     {
       "id": "py-json",
@@ -792,7 +814,8 @@
         "json.loads 解析字符串，json.load 从文件对象读取。",
         "解析结果是 dict，字段用键访问。",
         "真实项目中应处理 JSONDecodeError 和缺失字段。"
-      ]
+      ],
+      "knowledge": "files"
     },
     {
       "id": "py-dp-knapsack",
@@ -828,7 +851,8 @@
         "一维 dp 把空间复杂度降到 O(W)。",
         "内层倒序保证每件物品只使用一次。",
         "range 的终点是开区间，所以写 weight - 1。"
-      ]
+      ],
+      "knowledge": "types"
     }
   ]
 }
