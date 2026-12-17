@@ -3019,7 +3019,7 @@ try {
   setProblem((p) => (p && String(p.pid) === String(pid) ? { ...p, samples: j.samples || [] } : p));
   setMsg(j.message || "样例已补充");
 } catch (e) {
-  setErr(`AI 补样例失败：${e.message}`);
+  setErr(e.message);
 } finally {
   setBusy("");
 }
