@@ -23,7 +23,7 @@ const css = `
 .ds408-btn.primary{background:var(--dsw-alias-brand-primary,#5b8cff);border-color:transparent;color:#fff;font-weight:650}
 .ds408-btn.primary:hover{filter:brightness(1.06)}
 .ds408-btn:disabled{opacity:.45;cursor:default}
-.ds408-select{height:40px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.25));background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.05));color:inherit;font:inherit;font-size:13.5px;padding:0 11px;outline:none;cursor:pointer;width:100%;text-overflow:ellipsis}
+.ds408-select{height:40px;line-height:38px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.25));background:var(--dsw-alias-bg-layer-2,rgba(127,127,127,.05));color:inherit;font:inherit;font-size:13.5px;padding:0 11px;outline:none;cursor:pointer;width:100%;text-overflow:ellipsis}
 .ds408-select:focus{border-color:var(--dsw-alias-brand-primary,#5b8cff)}
 .ds408-field{flex:1;min-width:180px;max-width:440px;display:flex;align-items:center;gap:8px}
 .ds408-field-label{font-size:12px;font-weight:750;letter-spacing:1px;color:var(--dsw-alias-label-tertiary,#86909c);flex:none}
